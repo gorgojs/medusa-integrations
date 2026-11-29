@@ -9,7 +9,8 @@
 </h1>
 
 <p align="center">
-  <a href="https://docs.gorgojs.ru/medusa-integrations/apiship">Документация</a>
+  <a href="https://docs.gorgojs.ru/medusa-integrations/apiship">Документация</a> |
+  <a href="https://gorgojs.ru/medusa/plugins/gorgo-medusa-fulfillment-apiship">Каталог</a>
   <br/>
   Плагин Medusa для интеграции с агрегатором служб доставки ApiShip, предоставляющий вашему магазину доступ к 40+ перевозчикам при минимальной настройке. Готов к продакшену.
   <br/>

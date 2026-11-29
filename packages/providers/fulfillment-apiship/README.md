@@ -9,7 +9,8 @@ ApiShip Integration for Medusa
 </h1>
 
 <p align="center">
-  <a href="https://docs.gorgojs.com/medusa-integrations/apiship">Documentation</a>
+  <a href="https://docs.gorgojs.com/medusa-integrations/apiship">Documentation</a> |
+  <a href="https://gorgojs.com/medusa/plugins/gorgo-medusa-fulfillment-apiship">Catalog</a>
   <br/>
   A Medusa plugin that integrates the ApiShip delivery aggregator platform, giving your store access to 40+ delivery carriers with minimal configuration. Production-ready.
   <br/>
