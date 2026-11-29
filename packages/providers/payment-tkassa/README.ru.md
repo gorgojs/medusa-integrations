@@ -9,7 +9,8 @@
 </h1>
 
 <p align="center">
-  <a href="https://docs.gorgojs.ru/medusa-integrations/t-kassa">Документация</a>
+  <a href="https://docs.gorgojs.ru/medusa-integrations/t-kassa">Документация</a> |
+  <a href="https://gorgojs.ru/medusa/plugins/gorgo-medusa-payment-tkassa">Каталог</a>
   <br/>
   Плагин Medusa для приёма платежей через Т-Касса от Т-Банка. Готов к продакшену.
   <br/>

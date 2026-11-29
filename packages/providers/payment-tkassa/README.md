@@ -9,7 +9,8 @@ T-Kassa Payments by T-Bank for Medusa
 </h1>
 
 <p align="center">
-  <a href="https://docs.gorgojs.com/medusa-integrations/t-kassa">Documentation</a>
+  <a href="https://docs.gorgojs.com/medusa-integrations/t-kassa">Documentation</a> |
+  <a href="https://gorgojs.com/medusa/plugins/gorgo-medusa-payment-tkassa">Catalog</a>
   <br/>
   A Medusa plugin that provides T-Kassa payments by T-Bank. Production-ready.
   <br/>
