@@ -9,7 +9,8 @@ Stripe Payments for Medusa
 </h1>
 
 <p align="center">
-  <a href="https://docs.gorgojs.com/medusa-integrations/stripe">Documentation</a>
+  <a href="https://docs.gorgojs.com/medusa-integrations/stripe">Documentation</a> |
+  <a href="https://gorgojs.com/medusa/plugins/gorgo-medusa-payment-stripe">Catalog</a>
   <br/>
   A Medusa plugin that provides Stripe payments.
 </p>
