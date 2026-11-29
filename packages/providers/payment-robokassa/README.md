@@ -9,7 +9,8 @@ Robokassa Payments for Medusa
 </h1>
 
 <p align="center">
-  <a href="https://docs.gorgojs.com/medusa-integrations/robokassa">Documentation</a>
+  <a href="https://docs.gorgojs.com/medusa-integrations/robokassa">Documentation</a> |
+  <a href="https://gorgojs.com/medusa/plugins/gorgo-medusa-payment-robokassa">Catalog</a>
   <br/>
   A Medusa plugin that provides Robokassa payments. Production-ready.
   <br/>

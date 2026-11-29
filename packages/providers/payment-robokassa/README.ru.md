@@ -9,7 +9,8 @@
 </h1>
 
 <p align="center">
-  <a href="https://docs.gorgojs.ru/medusa-integrations/robokassa">Документация</a>
+  <a href="https://docs.gorgojs.ru/medusa-integrations/robokassa">Документация</a> |
+  <a href="https://gorgojs.ru/medusa/plugins/gorgo-medusa-payment-robokassa">Каталог</a>
   <br/>
   Плагин Medusa для приёма платежей через Robokassa. Готов к продакшену.
   <br/>
