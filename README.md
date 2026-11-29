@@ -14,6 +14,7 @@
 
 <h4 align="center">
   <a href="https://docs.gorgojs.com">Documentation</a> |
+  <a href="https://gorgojs.com/medusa/plugins">Plugin catalog</a> |
   <a href="https://gorgojs.com">Website</a>
 </h4>
 
@@ -55,6 +56,7 @@
   <strong><a href="./packages/modules/integration">Integration Module</a></strong><br/>
   Lets any plugin, provider or module declare its options, so store admins configure them under <strong>Settings → Integrations</strong> in the Medusa Admin without editing <code>medusa-config</code> or redeploying. It generates the Admin API, forms and validation for you. Every plugin below except the Yandex Market feed is configured through it.<br/>
   <a href="https://docs.gorgojs.com/medusa-modules/integration">docs</a> |
+  <a href="https://gorgojs.com/medusa/plugins/gorgo-medusa-integration">catalog</a> |
   <a href="https://www.npmjs.com/package/@gorgo/medusa-integration">npm</a> |
   <a href="./examples/all-integrations">example</a>
 </p>
@@ -74,6 +76,7 @@ The plugins require Medusa 2.23.0 or later. A [daily workflow](.github/workflows
   <strong><a href="./packages/providers/payment-stripe">Stripe</a></strong><br/>
   Payment provider with Apple Pay, Google Pay and Link express checkout, one- and two-step payments, refunds, and a storefront example.<br/>
   <a href="https://docs.gorgojs.com/medusa-integrations/stripe">docs</a> |
+  <a href="https://gorgojs.com/medusa/plugins/gorgo-medusa-payment-stripe">catalog</a> |
   <a href="https://www.npmjs.com/package/@gorgo/medusa-payment-stripe">npm</a> |
   <a href="./examples/payment-stripe">example</a>
 </p>
@@ -89,6 +92,7 @@ The plugins require Medusa 2.23.0 or later. A [daily workflow](.github/workflows
   <strong><a href="./packages/providers/payment-paypal">PayPal</a></strong><br/>
   Payment provider with a PayPal express checkout button, one- and two-step payments, refunds, and a storefront example.<br/>
   <a href="https://docs.gorgojs.com/medusa-integrations/paypal">docs</a> |
+  <a href="https://gorgojs.com/medusa/plugins/gorgo-medusa-payment-paypal">catalog</a> |
   <a href="https://www.npmjs.com/package/@gorgo/medusa-payment-paypal">npm</a> |
   <a href="./examples/payment-paypal">example</a>
 </p>
@@ -104,6 +108,7 @@ The plugins require Medusa 2.23.0 or later. A [daily workflow](.github/workflows
   <strong><a href="./packages/providers/payment-mollie">Mollie</a></strong><br/>
   Payment provider with a hosted payment page that offers every method enabled in your Mollie profile, refunds, and a storefront example.<br/>
   <a href="https://docs.gorgojs.com/medusa-integrations/mollie">docs</a> |
+  <a href="https://gorgojs.com/medusa/plugins/gorgo-medusa-payment-mollie">catalog</a> |
   <a href="https://www.npmjs.com/package/@gorgo/medusa-payment-mollie">npm</a> |
   <a href="./examples/payment-mollie">example</a>
 </p>
@@ -119,6 +124,7 @@ The plugins require Medusa 2.23.0 or later. A [daily workflow](.github/workflows
   <strong><a href="./packages/providers/payment-authorizenet">Authorize.net</a></strong><br/>
   Payment provider with Google Pay express checkout, one- and two-step payments, refunds, and a storefront example.<br/>
   <a href="https://docs.gorgojs.com/medusa-integrations/authorizenet">docs</a> |
+  <a href="https://gorgojs.com/medusa/plugins/gorgo-medusa-payment-authorizenet">catalog</a> |
   <a href="https://www.npmjs.com/package/@gorgo/medusa-payment-authorizenet">npm</a> |
   <a href="./examples/payment-authorizenet">example</a>
 </p>
@@ -134,6 +140,7 @@ The plugins require Medusa 2.23.0 or later. A [daily workflow](.github/workflows
   <strong><a href="./packages/providers/payment-yookassa">Yookassa</a></strong><br/>
   Payment provider with hosted checkout, webhook handling, refunds, fiscal receipts, and a storefront example.<br/>
   <a href="https://docs.gorgojs.com/medusa-integrations/yookassa">docs</a> |
+  <a href="https://gorgojs.com/medusa/plugins/gorgo-medusa-payment-yookassa">catalog</a> |
   <a href="https://www.npmjs.com/package/@gorgo/medusa-payment-yookassa">npm</a> |
   <a href="./examples/payment-yookassa">example</a>
 </p>
@@ -149,6 +156,7 @@ The plugins require Medusa 2.23.0 or later. A [daily workflow](.github/workflows
   <strong><a href="./packages/providers/payment-tkassa">T-Kassa by T-Bank</a></strong><br/>
   Payment provider with payment initialization, webhook handling, refunds, receipt support, and a storefront example.<br/>
   <a href="https://docs.gorgojs.com/medusa-integrations/t-kassa">docs</a> |
+  <a href="https://gorgojs.com/medusa/plugins/gorgo-medusa-payment-tkassa">catalog</a> |
   <a href="https://www.npmjs.com/package/@gorgo/medusa-payment-tkassa">npm</a> |
   <a href="./examples/payment-tkassa">example</a>
 </p>
@@ -164,6 +172,7 @@ The plugins require Medusa 2.23.0 or later. A [daily workflow](.github/workflows
   <strong><a href="./packages/providers/payment-robokassa">Robokassa</a></strong><br/>
   Payment provider with hosted checkout flows, notifications, refunds, receipt generation, and example storefront integration.<br/>
   <a href="https://docs.gorgojs.com/medusa-integrations/robokassa">docs</a> |
+  <a href="https://gorgojs.com/medusa/plugins/gorgo-medusa-payment-robokassa">catalog</a> |
   <a href="https://www.npmjs.com/package/@gorgo/medusa-payment-robokassa">npm</a> |
   <a href="./examples/payment-robokassa">example</a>
 </p>
@@ -181,6 +190,7 @@ The plugins require Medusa 2.23.0 or later. A [daily workflow](.github/workflows
   <strong><a href="./packages/providers/fulfillment-apiship">ApiShip</a></strong><br/>
   Fulfillment provider with delivery rate calculation, shipment creation, pickup-point delivery, document retrieval, and Admin tooling.<br/>
   <a href="https://docs.gorgojs.com/medusa-integrations/apiship">docs</a> |
+  <a href="https://gorgojs.com/medusa/plugins/gorgo-medusa-fulfillment-apiship">catalog</a> |
   <a href="https://www.npmjs.com/package/@gorgo/medusa-fulfillment-apiship">npm</a> |
   <a href="./examples/fulfillment-apiship">example</a>
 </p>
@@ -198,6 +208,7 @@ The plugins require Medusa 2.23.0 or later. A [daily workflow](.github/workflows
   <strong><a href="./packages/providers/erp-1c">1C:Enterprise Catalog</a></strong><br/>
   Imports products, categories and prices from 1C:Enterprise into Medusa, with an example backend.<br/>
   <a href="https://docs.gorgojs.com/medusa-integrations/1c-enterprise-catalog">docs</a> |
+  <a href="https://gorgojs.com/medusa/plugins/gorgo-medusa-1c">catalog</a> |
   <a href="https://www.npmjs.com/package/@gorgo/medusa-1c">npm</a> |
   <a href="./examples/erp-1c">example</a>
 </p>
@@ -217,6 +228,7 @@ The paid [1C:Enterprise](https://docs.gorgojs.com/medusa-integrations/1c-enterpr
   <strong><a href="./packages/providers/feed-yandex">Yandex Market YML Feed</a></strong><br/>
   Feed generator that exports catalog data in YML format and exposes feed management through Medusa Admin.<br/>
   <a href="https://docs.gorgojs.com/medusa-integrations/yandex-yml-feed">docs</a> |
+  <a href="https://gorgojs.com/medusa/plugins/gorgo-medusa-feed-yandex">catalog</a> |
   <a href="https://www.npmjs.com/package/@gorgo/medusa-feed-yandex">npm</a> |
   <a href="./examples/feed-yandex">example</a>
 </p>

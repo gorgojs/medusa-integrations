@@ -14,6 +14,7 @@
 
 <h4 align="center">
   <a href="https://docs.gorgojs.ru">Документация</a> |
+  <a href="https://gorgojs.ru/medusa/plugins">Каталог плагинов</a> |
   <a href="https://gorgojs.ru">Сайт</a>
 </h4>
 
@@ -55,6 +56,7 @@
   <strong><a href="./packages/modules/integration">Модуль интеграций</a></strong><br/>
   Плагин, провайдер или модуль описывает свои параметры, и администратор магазина меняет их в разделе <strong>Настройки → Интеграции</strong> в Medusa Admin без правки <code>medusa-config</code> и повторного развёртывания. API для Admin, формы и валидацию модуль создаёт сам. Через него настраиваются все плагины ниже, кроме фида для Яндекс Маркета.<br/>
   <a href="https://docs.gorgojs.ru/medusa-modules/integration">документация</a> |
+  <a href="https://gorgojs.ru/medusa/plugins/gorgo-medusa-integration">каталог</a> |
   <a href="https://www.npmjs.com/package/@gorgo/medusa-integration">npm</a> |
   <a href="./examples/all-integrations">пример</a>
 </p>
@@ -74,6 +76,7 @@
   <strong><a href="./packages/providers/payment-yookassa">ЮKassa</a></strong><br/>
   Провайдер платежей: создание платежей, обработка вебхуков, возвраты и фискальные чеки по 54-ФЗ. В комплекте пример витрины.<br/>
   <a href="https://docs.gorgojs.ru/medusa-integrations/yookassa">документация</a> |
+  <a href="https://gorgojs.ru/medusa/plugins/gorgo-medusa-payment-yookassa">каталог</a> |
   <a href="https://www.npmjs.com/package/@gorgo/medusa-payment-yookassa">npm</a> |
   <a href="./examples/payment-yookassa">пример</a>
 </p>
@@ -89,6 +92,7 @@
   <strong><a href="./packages/providers/payment-tkassa">Т-Касса от Т-Банка</a></strong><br/>
   Провайдер платежей: создание платежей, обработка вебхуков, возвраты и фискальные чеки по 54-ФЗ. В комплекте пример витрины.<br/>
   <a href="https://docs.gorgojs.ru/medusa-integrations/t-kassa">документация</a> |
+  <a href="https://gorgojs.ru/medusa/plugins/gorgo-medusa-payment-tkassa">каталог</a> |
   <a href="https://www.npmjs.com/package/@gorgo/medusa-payment-tkassa">npm</a> |
   <a href="./examples/payment-tkassa">пример</a>
 </p>
@@ -104,6 +108,7 @@
   <strong><a href="./packages/providers/payment-robokassa">Robokassa</a></strong><br/>
   Провайдер платежей: создание платежей, обработка уведомлений, возвраты и фискальные чеки по 54-ФЗ. В комплекте пример интеграции с витриной.<br/>
   <a href="https://docs.gorgojs.ru/medusa-integrations/robokassa">документация</a> |
+  <a href="https://gorgojs.ru/medusa/plugins/gorgo-medusa-payment-robokassa">каталог</a> |
   <a href="https://www.npmjs.com/package/@gorgo/medusa-payment-robokassa">npm</a> |
   <a href="./examples/payment-robokassa">пример</a>
 </p>
@@ -119,6 +124,7 @@
   <strong><a href="./packages/providers/payment-stripe">Stripe</a></strong><br/>
   Провайдер платежей с быстрой оплатой через Apple Pay, Google Pay и Link, одно- и двухстадийной оплатой и возвратами. В комплекте пример витрины.<br/>
   <a href="https://docs.gorgojs.ru/medusa-integrations/stripe">документация</a> |
+  <a href="https://gorgojs.ru/medusa/plugins/gorgo-medusa-payment-stripe">каталог</a> |
   <a href="https://www.npmjs.com/package/@gorgo/medusa-payment-stripe">npm</a> |
   <a href="./examples/payment-stripe">пример</a>
 </p>
@@ -134,6 +140,7 @@
   <strong><a href="./packages/providers/payment-paypal">PayPal</a></strong><br/>
   Провайдер платежей с кнопкой быстрой оплаты PayPal, одно- и двухстадийной оплатой и возвратами. В комплекте пример витрины.<br/>
   <a href="https://docs.gorgojs.ru/medusa-integrations/paypal">документация</a> |
+  <a href="https://gorgojs.ru/medusa/plugins/gorgo-medusa-payment-paypal">каталог</a> |
   <a href="https://www.npmjs.com/package/@gorgo/medusa-payment-paypal">npm</a> |
   <a href="./examples/payment-paypal">пример</a>
 </p>
@@ -149,6 +156,7 @@
   <strong><a href="./packages/providers/payment-mollie">Mollie</a></strong><br/>
   Провайдер платежей с оплатой на странице Mollie всеми способами, включёнными в профиле, и возвратами. В комплекте пример витрины.<br/>
   <a href="https://docs.gorgojs.ru/medusa-integrations/mollie">документация</a> |
+  <a href="https://gorgojs.ru/medusa/plugins/gorgo-medusa-payment-mollie">каталог</a> |
   <a href="https://www.npmjs.com/package/@gorgo/medusa-payment-mollie">npm</a> |
   <a href="./examples/payment-mollie">пример</a>
 </p>
@@ -164,6 +172,7 @@
   <strong><a href="./packages/providers/payment-authorizenet">Authorize.net</a></strong><br/>
   Провайдер платежей с быстрой оплатой через Google Pay, одно- и двухстадийной оплатой и возвратами. В комплекте пример витрины.<br/>
   <a href="https://docs.gorgojs.ru/medusa-integrations/authorizenet">документация</a> |
+  <a href="https://gorgojs.ru/medusa/plugins/gorgo-medusa-payment-authorizenet">каталог</a> |
   <a href="https://www.npmjs.com/package/@gorgo/medusa-payment-authorizenet">npm</a> |
   <a href="./examples/payment-authorizenet">пример</a>
 </p>
@@ -181,6 +190,7 @@
   <strong><a href="./packages/providers/fulfillment-apiship">ApiShip</a></strong><br/>
   Провайдер доставки: расчёт тарифов, создание отправлений, доставка в пункты выдачи, получение сопроводительных документов и управление из Medusa Admin.<br/>
   <a href="https://docs.gorgojs.ru/medusa-integrations/apiship">документация</a> |
+  <a href="https://gorgojs.ru/medusa/plugins/gorgo-medusa-fulfillment-apiship">каталог</a> |
   <a href="https://www.npmjs.com/package/@gorgo/medusa-fulfillment-apiship">npm</a> |
   <a href="./examples/fulfillment-apiship">пример</a>
 </p>
@@ -198,6 +208,7 @@
   <strong><a href="./packages/providers/erp-1c">1С:Предприятие Каталог</a></strong><br/>
   Импорт товаров, категорий и цен из 1С:Предприятия в Medusa. В комплекте пример backend-приложения.<br/>
   <a href="https://docs.gorgojs.ru/medusa-integrations/1c-enterprise-catalog">документация</a> |
+  <a href="https://gorgojs.ru/medusa/plugins/gorgo-medusa-1c">каталог</a> |
   <a href="https://www.npmjs.com/package/@gorgo/medusa-1c">npm</a> |
   <a href="./examples/erp-1c">пример</a>
 </p>
@@ -217,6 +228,7 @@
   <strong><a href="./packages/providers/feed-yandex">YML-фид для Яндекс Маркета</a></strong><br/>
   Экспорт каталога в формате YML (Yandex Market Language) с управлением фидами из Medusa Admin.<br/>
   <a href="https://docs.gorgojs.ru/medusa-integrations/yandex-yml-feed">документация</a> |
+  <a href="https://gorgojs.ru/medusa/plugins/gorgo-medusa-feed-yandex">каталог</a> |
   <a href="https://www.npmjs.com/package/@gorgo/medusa-feed-yandex">npm</a> |
   <a href="./examples/feed-yandex">пример</a>
 </p>
