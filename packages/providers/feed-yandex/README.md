@@ -9,7 +9,8 @@ Yandex Market YML Feed Generator for Medusa
 </h1>
 
 <p align="center">
-  <a href="https://docs.gorgojs.com/medusa-integrations/yandex-yml-feed">Documentation</a>
+  <a href="https://docs.gorgojs.com/medusa-integrations/yandex-yml-feed">Documentation</a> |
+  <a href="https://gorgojs.com/medusa/plugins/gorgo-medusa-feed-yandex">Catalog</a>
   <br/>
   A Medusa plugin that generates a product feed in <a href="https://yandex.com/support/direct/feeds/requirements-yml.html">YML (Yandex Market Language)</a> format.
   <br/>

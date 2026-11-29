@@ -9,7 +9,8 @@
 </h1>
 
 <p align="center">
-  <a href="https://docs.gorgojs.ru/medusa-integrations/yandex-yml-feed">Документация</a>
+  <a href="https://docs.gorgojs.ru/medusa-integrations/yandex-yml-feed">Документация</a> |
+  <a href="https://gorgojs.ru/medusa/plugins/gorgo-medusa-feed-yandex">Каталог</a>
   <br/>
   Плагин Medusa, который генерирует фид товаров в формате <a href="https://yandex.com/support/direct/feeds/requirements-yml.html">YML (Yandex Market Language)</a>.
   <br/>
