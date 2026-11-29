@@ -9,7 +9,8 @@
 </h1>
 
 <p align="center">
-  <a href="https://docs.gorgojs.ru/medusa-integrations/yookassa">Документация</a>
+  <a href="https://docs.gorgojs.ru/medusa-integrations/yookassa">Документация</a> |
+  <a href="https://gorgojs.ru/medusa/plugins/gorgo-medusa-payment-yookassa">Каталог</a>
   <br/>
   Плагин Medusa для приёма платежей через ЮKassa. Готов к продакшену.
   <br/>

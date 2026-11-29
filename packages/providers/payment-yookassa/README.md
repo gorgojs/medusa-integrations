@@ -9,7 +9,8 @@ YooKassa Payments for Medusa
 </h1>
 
 <p align="center">
-  <a href="https://docs.gorgojs.com/medusa-integrations/yookassa">Documentation</a>
+  <a href="https://docs.gorgojs.com/medusa-integrations/yookassa">Documentation</a> |
+  <a href="https://gorgojs.com/medusa/plugins/gorgo-medusa-payment-yookassa">Catalog</a>
   <br/>
   A Medusa plugin that provides YooKassa payments. Production-ready.
   <br/>
