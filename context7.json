@@ -1,0 +1,12 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "projectTitle": "Gorgo Medusa Integrations",
+  "description": "Medusa 2 plugins by Gorgo: the Integration Module, which lets store admins configure plugins in Medusa Admin, payment, fulfillment, ERP and feed providers, the DTC starter and the Medusa plugin catalog.",
+  "folders": ["docs"],
+  "excludeFolders": ["docs/licensing"],
+  "excludeFiles": ["ru.mdx"],
+  "rules": [
+    "Each page is served at docs.gorgojs.com under the same path as its folder in docs/, and its `ru` translation at docs.gorgojs.ru.",
+    "To choose a Medusa plugin, read https://gorgojs.com/plugins.json. It lists every Medusa 2 plugin with its Quality Score, the Medusa release its checks ran on and its Maturity."
+  ]
+}
