@@ -125,6 +125,34 @@ We take the release dates and the download counts from npm and update them every
 
 ---
 
+## Catalog for AI Agents
+
+The catalog serves its data to AI agents without an API key. gorgojs.com answers in English and gorgojs.ru in the `ru` locale:
+
+- [`/plugins.json`](https://gorgojs.com/plugins.json) lists every plugin with its category, service, Quality Score, the result of each group of checks, the Medusa release the checks ran on, Maturity and, for a paid plugin, the price.
+- `/medusa/plugins/<slug>.json` describes one plugin and adds the install command and the documentation link.
+- The MCP server at `https://gorgojs.com/mcp` gives a coding agent three tools. `search_plugins` finds plugins by text, category, service and region, `get_plugin` returns one plugin with the checks it failed, and `compare_plugins` puts several plugins side by side.
+
+To connect the MCP server to Claude Code, run the following command:
+
+```bash title="Terminal"
+claude mcp add --transport http gorgo https://gorgojs.com/mcp
+```
+
+Cursor and other clients take a remote server by its URL. In Cursor, add it to `.cursor/mcp.json` in your project:
+
+```json title=".cursor/mcp.json"
+{
+  "mcpServers": {
+    "gorgo": {
+      "url": "https://gorgojs.com/mcp"
+    }
+  }
+}
+```
+
+---
+
 ## For Plugin Authors
 
 ### How to Get Listed
@@ -149,7 +177,7 @@ If the plugin still isn't in the catalog a few days after you published it, writ
 
 ### How to Get <VerifiedBadge /> 4/4 Excellent Quality
 
-A plugin listed in the catalog scores 4/4 if it passes every check on this page. We run the install checks only for the plugins we have a test configuration for. Until we add one for your plugin, the Compatibility group shows Not checked and the score stays below 4/4, so write to the [Telegram support chat](https://t.me/gorgojs_chat) to have it added.
+A plugin listed in the catalog scores 4/4 if it passes every check listed in [Quality Score](#quality-score). We run the install checks only for the plugins we have a test configuration for. Until we add one for your plugin, the Compatibility group shows Not checked and the score stays below 4/4, so write to the [Telegram support chat](https://t.me/gorgojs_chat) to have it added.
 
 These steps help a plugin pass:
 
