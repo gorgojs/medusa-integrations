@@ -9,7 +9,8 @@
 </h1>
 
 <p align="center">
-  <a href="https://docs.gorgojs.ru/medusa-modules/integration">Документация</a>
+  <a href="https://docs.gorgojs.ru/medusa-modules/integration">Документация</a> |
+  <a href="https://gorgojs.ru/medusa/plugins/gorgo-medusa-integration">Каталог</a>
   <br/>
   Модуль Medusa, который позволяет любому плагину или провайдеру описывать свои параметры, а администраторам магазина управлять ими в Admin, без правок <code>medusa-config</code> и без повторного развёртывания.
   <br/>

@@ -9,7 +9,8 @@ Integration Module for Medusa
 </h1>
 
 <p align="center">
-  <a href="https://docs.gorgojs.com/medusa-modules/integration">Documentation</a>
+  <a href="https://docs.gorgojs.com/medusa-modules/integration">Documentation</a> |
+  <a href="https://gorgojs.com/medusa/plugins/gorgo-medusa-integration">Catalog</a>
   <br/>
   A Medusa module that lets any plugin or provider declare its options and store admins manage them in the Admin, with no <code>medusa-config</code> edits and no redeploys.
   <br/>
