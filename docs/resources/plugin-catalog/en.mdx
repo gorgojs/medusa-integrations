@@ -1,0 +1,166 @@
+---
+title: "Plugin Catalog"
+description: "How plugins get into the Gorgo plugin catalog, how Gorgo checks them, and what the Quality Score and Maturity mean."
+---
+
+# {frontmatter.title}
+
+The [Medusa plugin catalog](https://gorgojs.com/medusa/plugins) lists Medusa v2 plugins by category. Each plugin shows a Quality Score and a Maturity level. The score counts the groups of our checks the plugin passes, and Maturity reflects how long and how regularly it is released and downloaded. In this document, you'll learn how a plugin gets into the catalog, how the score and Maturity are worked out, and what you can do as a plugin author.
+
+## How Plugins Get Into the Catalog
+
+You don't apply for a place in the catalog. Every day we collect Medusa v2 plugins from npm, the [Medusa integrations directory](https://medusajs.com/integrations) and the [Medusa repository](https://github.com/medusajs/medusa), and add Gorgo's own plugins, the paid ones among them. A new plugin appears in the catalog once we have reviewed it.
+
+<Note type="default" title="">
+
+We pick a plugin's category from its keywords, name and description. If a category is wrong, write to the [Telegram support chat](https://t.me/gorgojs_chat) or open an issue in the [medusa-integrations](https://github.com/gorgojs/medusa-integrations/issues) repository on GitHub, and we'll correct it.
+
+</Note>
+
+The catalog doesn't list a plugin without a proper README. Refer to [For Plugin Authors](#for-plugin-authors) to learn what a plugin needs to get listed.
+
+---
+
+## Quality Score
+
+Gorgo checks every plugin in the catalog against 18 criteria in four groups, covering security, compatibility with the latest Medusa release, maintenance and documentation. A group counts as passed when the plugin passes every check in it, and the Quality Score is the number of groups passed out of four.
+
+Hover over the score on a plugin card or tap it to see the result of each group and the checks the plugin failed:
+
+![Quality Score of the Klaviyo plugin in the catalog with the Maintenance group expanded](/static/plugin-catalog/en/quality-score.webp)
+
+<Note type="default" title="">
+
+To see only the plugins with <VerifiedBadge /> 4/4, turn on the <VerifiedBadge /> **Excellent quality** filter in the catalog. It shows the plugins that pass all 18 checks.
+
+</Note>
+
+### What We Check
+
+#### Security
+
+- **No install scripts** – the published package has no `preinstall`, `install` or `postinstall` script of its own.
+- **No known vulnerabilities** – the plugin's own dependencies, apart from Medusa packages, have no known vulnerabilities rated high or critical.
+- **No malware reports** – the OSV database has no malicious-package report for the plugin or its dependencies.
+- **No secrets in the package** – the published archive has no `.env` files, key files or bundled `node_modules`, and none of its files contains a private key or a common API token.
+- **No obfuscation** – the published JavaScript shows no signs of obfuscation.
+
+#### Compatibility
+
+- **Medusa version ranges** – the version ranges the plugin declares for Medusa core packages admit the latest Medusa release.
+- **Clean install** – the plugin installs into a new Medusa project on the latest release without `--force` or `--legacy-peer-deps`.
+- **Build** – `medusa build` succeeds, including Medusa Admin with the plugin's admin extensions.
+- **Migrations** – `medusa db:migrate` succeeds and, when the plugin ships migrations, creates its tables.
+- **Startup** – the server starts, `/health` responds with `200`, and the startup log has no errors.
+
+#### Maintenance
+
+- **Public repository** – the source code is in a public GitHub repository that is not archived, and the npm package is not deprecated.
+- **Recent release** – the latest version was published no more than 180 days ago.
+- **Up to date with Medusa** – the plugin was built against a Medusa release no more than 120 days older than the latest one, or its version ranges admit the latest release and it installs on that release without errors.
+- **Tests in CI** – the repository has test files and a CI workflow that runs them.
+- **Open-source license** – `package.json` declares an OSI-approved license.
+
+#### Documentation
+
+- **Setup instructions** – the README shows how to install the plugin and register it in `medusa-config.ts`.
+- **English** – the README is written mostly in English.
+- **Environment variables** – the README lists every environment variable the plugin reads.
+
+### How We Check Plugins
+
+We check the package as it is published, along with its public repository. To check compatibility, we install the plugin into a new Medusa project on the latest release, build it, run the migrations and start the server. We use placeholder values instead of real API keys, so the check confirms that the plugin starts, not that a payment goes through or a provider receives an order.
+
+<Note type="default" title="">
+
+Packages that `@medusajs/medusa` depends on, such as `@medusajs/auth-google`, are installed together with Medusa, so the **Setup instructions** check doesn't look for an install command in their README. The packages Medusa registers by default, such as `@medusajs/draft-order`, don't need a registration example either. A new project already has their tables, so the **Migrations** check doesn't expect new ones.
+
+</Note>
+
+We check every plugin in the catalog again each week. When a check can't run, it shows **Not checked**, and a group with such a check doesn't count toward the score.
+
+Our own plugins go through the same checks. The [Maintenance](/resources/maintenance) page describes how we test and update them.
+
+### What the Score Means
+
+A plugin that scores 4/4 gets the <VerifiedBadge /> badge and the **Excellent quality** mark. The mark confirms that a specific plugin version passed these checks on a specific Medusa release. It is not an endorsement or a guarantee from us, so make sure a plugin fits your store before you use it in production.
+
+The security checks look for known risks in the published package. They are not an audit of the plugin's code.
+
+A lower score is not a warning. A plugin may work well and still fail one of the checks on this page, and the plugin page shows which one.
+
+---
+
+## Maturity
+
+Maturity isn't a quality rating and doesn't count towards the Quality Score. It describes how long and how regularly a plugin has been released and used. It describes the package, not the version we checked.
+
+Hover over the Maturity level on a plugin card or tap it to see what it is based on:
+
+![Maturity of the Klaviyo plugin in the catalog with the first release, the number of versions and the downloads by month](/static/plugin-catalog/en/maturity.webp)
+
+<Note type="default" title="">
+
+To see the plugins of one level, turn on the **Maturity** filter in the catalog.
+
+</Note>
+
+A plugin gets the first level in this table whose rule it meets:
+
+| Level | Rule |
+|---|---|
+| <MaturityIcon level="new" /> **New** | The first stable release is less than 2 months old. |
+| <MaturityIcon level="inactive" /> **Inactive** | There has been no release for 12 months. |
+| <MaturityIcon level="growing" /> **Growing** | At least one of the conditions below doesn't hold. |
+| <MaturityIcon level="established" /> **Established** | All the conditions below hold. |
+
+An Established plugin meets all of these conditions:
+
+- 6 months or more have passed since its first stable release.
+- It had releases in 4 or more of the last 12 calendar months.
+- It has 1,000 or more npm downloads in the last 30 days.
+- The median monthly downloads of the last three whole months are at least half the median of the three months before.
+
+We take the release dates and the download counts from npm and update them every week.
+
+---
+
+## For Plugin Authors
+
+### How to Get Listed
+
+We list plugins by rules similar to the ones Medusa uses for its [integrations directory](https://medusajs.com/integrations). Publish the plugin to npm as the [Medusa documentation](https://docs.medusajs.com/learn/fundamentals/plugins/create#5-publish-plugin-to-npm) describes, with the `medusa-v2` and `medusa-plugin-integration` keywords and the keyword of the plugin's category:
+
+```json title="package.json"
+{
+  "keywords": ["medusa-v2", "medusa-plugin-integration", "medusa-plugin-payment"]
+}
+```
+
+A plugin that is already in the Medusa integrations directory needs no keywords.
+
+The plugin also needs a README with the install command and the registration in `medusa-config.ts`, or the catalog won't list it.
+
+<Note type="default" title="">
+
+If the plugin still isn't in the catalog a few days after you published it, write to the [Telegram support chat](https://t.me/gorgojs_chat) or open an issue in the [medusa-integrations](https://github.com/gorgojs/medusa-integrations/issues) repository on GitHub.
+
+</Note>
+
+### How to Get <VerifiedBadge /> 4/4 Excellent Quality
+
+A plugin listed in the catalog scores 4/4 if it passes every check on this page. We run the install checks only for the plugins we have a test configuration for. Until we add one for your plugin, the Compatibility group shows Not checked and the score stays below 4/4, so write to the [Telegram support chat](https://t.me/gorgojs_chat) to have it added.
+
+These steps help a plugin pass:
+
+- Keep the `@medusajs/*` peer dependency ranges open to new minor releases instead of pinning an exact version.
+- Host the public repository on GitHub, where we read the repository status.
+- Describe the install command, the `medusa-config.ts` registration and every environment variable in the README.
+
+Maturity depends on how regularly you release the plugin and how often people download it. There is nothing to fix, because the level changes with time.
+
+<Note type="default" title="">
+
+If your plugin meets the criteria but scores lower, or you disagree with a result, write to the [Telegram support chat](https://t.me/gorgojs_chat) or open an issue in the [medusa-integrations](https://github.com/gorgojs/medusa-integrations/issues) repository on GitHub.
+
+</Note>
