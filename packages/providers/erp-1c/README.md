@@ -9,7 +9,8 @@
 </h1>
 
 <p align="center">
-  <a href="https://docs.gorgojs.com/medusa-integrations/1c-enterprise-catalog">Documentation</a>
+  <a href="https://docs.gorgojs.com/medusa-integrations/1c-enterprise-catalog">Documentation</a> |
+  <a href="https://gorgojs.com/medusa/plugins/gorgo-medusa-1c">Catalog</a>
   <br/>
   Import products, categories and prices from 1C:Enterprise into Medusa.
   <br/>

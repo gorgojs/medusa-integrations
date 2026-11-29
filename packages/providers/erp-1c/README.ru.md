@@ -9,7 +9,8 @@
 </h1>
 
 <p align="center">
-  <a href="https://docs.gorgojs.ru/medusa-integrations/1c-enterprise-catalog">Документация</a>
+  <a href="https://docs.gorgojs.ru/medusa-integrations/1c-enterprise-catalog">Документация</a> |
+  <a href="https://gorgojs.ru/medusa/plugins/gorgo-medusa-1c">Каталог</a>
   <br/>
   Импорт товаров, категорий и цен из ERP 1С:Предприятие в Medusa.
   <br/>
