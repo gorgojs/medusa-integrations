@@ -39,6 +39,15 @@ npx create-medusa-plugin [plugin-name] [options]
       children: []
     },
     {
+      name: "-c, --category <id>",
+      type: "string",
+      description: "Категория каталога плагинов Gorgo. Утилита записывает `medusa-plugin-<id>` в ключевые слова npm плагина вместо `medusa-plugin-other` из стартера, рядом с `medusa-v2` и `medusa-plugin-integration`. Принимает `payment`, `shipping`, `notification`, `cms`, `search`, `analytics`, `auth`, `erp`, `crm`, `catalog`, `marketplace`, `tax`, `subscriptions`, `reviews`, `file`, `admin` или `other`. Если опцию не указать, утилита спросит.",
+      optional: true,
+      defaultValue: "other",
+      expandable: false,
+      children: []
+    },
+    {
       name: "--directory-path <path>",
       type: "string",
       description: "Путь к директории, в которой будет создан корневой репозиторий.",

@@ -39,6 +39,15 @@ Replace `[plugin-name]` with your desired plugin name.
       children: []
     },
     {
+      name: "-c, --category <id>",
+      type: "string",
+      description: "Category of the Gorgo plugin catalog. The tool writes `medusa-plugin-<id>` into the plugin's npm keywords in place of the starter's `medusa-plugin-other`, next to `medusa-v2` and `medusa-plugin-integration`. Takes `payment`, `shipping`, `notification`, `cms`, `search`, `analytics`, `auth`, `erp`, `crm`, `catalog`, `marketplace`, `tax`, `subscriptions`, `reviews`, `file`, `admin` or `other`. If you omit it, the tool asks.",
+      optional: true,
+      defaultValue: "other",
+      expandable: false,
+      children: []
+    },
+    {
       name: "--directory-path <path>",
       type: "string",
       description: "Path to the output directory for the root repository.",
