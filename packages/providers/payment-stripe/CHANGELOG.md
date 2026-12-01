@@ -1,5 +1,15 @@
 # @gorgo/medusa-payment-stripe
 
+## 2.2.0
+
+### Features
+
+- require medusa 2.23 and build the admin on react 19 by [@ttokyose](https://github.com/ttokyose) in [`9cf243c`](https://github.com/gorgojs/medusa-integrations/commit/9cf243c5f0dc0f3fb5666b4c10d9c0b4a69635c6)
+
+### Documentation
+
+- link the plugin page in the gorgo catalog from the readme by [@gorgohead](https://github.com/gorgohead) in [`61aa3dd`](https://github.com/gorgojs/medusa-integrations/commit/61aa3ddbb3989a84616233b11adf026d291e0171)
+
 ## 2.1.0
 
 ### Highlights
