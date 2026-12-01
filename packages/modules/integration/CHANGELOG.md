@@ -1,5 +1,34 @@
 # @gorgo/medusa-integration
 
+## 2.1.0
+
+### Features
+
+- replace last_test_status with last_test that keeps the test's time and message by [@KaneFlak](https://github.com/KaneFlak) in [`e52d27f`](https://github.com/gorgojs/medusa-integrations/commit/e52d27f838dd62fc25f2b1a55eb0e9acd2342a56)
+
+- send only changed metadata keys from the admin form by [@KaneFlak](https://github.com/KaneFlak) in [`f77c1f8`](https://github.com/gorgojs/medusa-integrations/commit/f77c1f8060f6c5ae2c56284e3e998dd203c9b093)
+
+- add updateMetadataKey that writes one metadata key under a row lock by [@KaneFlak](https://github.com/KaneFlak) in [`b5d4922`](https://github.com/gorgojs/medusa-integrations/commit/b5d4922047f175900c59fe9e4457b282b1825252)
+
+- keep metadata and json below the provider widgets on the integration page by [@KaneFlak](https://github.com/KaneFlak) in [`7295325`](https://github.com/gorgojs/medusa-integrations/commit/72953256196e96bf2ec9f0752328092d3172e3ce)
+
+- show and edit an integration's metadata in the admin by [@KaneFlak](https://github.com/KaneFlak) in [`03aacb2`](https://github.com/gorgojs/medusa-integrations/commit/03aacb21756c72a98b7caf0fca8ee32660760c20)
+
+- require medusa 2.23 and build the admin on react 19 by [@ttokyose](https://github.com/ttokyose) in [`9cf243c`](https://github.com/gorgojs/medusa-integrations/commit/9cf243c5f0dc0f3fb5666b4c10d9c0b4a69635c6)
+
+- show the price and a buy button of a paid integration in the catalog by [@gorgohead](https://github.com/gorgohead) in [`0944762`](https://github.com/gorgojs/medusa-integrations/commit/0944762d307a0c41f3a29511f90e5afe4caa923b)
+
+### Documentation
+
+- link the plugin page in the gorgo catalog from the readme by [@gorgohead](https://github.com/gorgohead) in [`d18dc76`](https://github.com/gorgojs/medusa-integrations/commit/d18dc76167ac6e563eeed68f18bf43827159cf58)
+
+- point the demo video at the latest cut by [@gorgohead](https://github.com/gorgohead) in [`4e367e6`](https://github.com/gorgojs/medusa-integrations/commit/4e367e6c9fb5366ef15a5beb0d813bd767751cbb)
+
+### Dependencies
+
+- Updated dependencies:
+  - @gorgo/license@1.1.0
+
 ## 2.0.0
 
 ### Highlights
@@ -21,7 +50,7 @@ await upsertIntegrationWorkflow(req.scope).run({
     values: { sandbox: false },
     actor: { type: req.auth_context.actor_type, id: req.auth_context.actor_id },
   },
-})
+});
 ```
 
 Read the history through the new `/admin/integrations/changes` routes of the Admin API or through the module's service. The `integration.updated` event now carries the actor and the ids of the changed fields. Refer to [Settings Change History](https://docs.gorgojs.com/medusa-modules/integration/change-history) for what the module records and to [View the Change History in Medusa Admin](https://docs.gorgojs.com/medusa-modules/integration/view-change-history) for the Admin.
@@ -90,18 +119,18 @@ yarn add @gorgo/medusa-integration@^2.0.0 @gorgo/medusa-payment-yookassa@^2.1.0
 
 These versions work with 2.0:
 
-| Package | Version |
-| --- | --- |
-| `@gorgo/medusa-payment-yookassa` | 2.1.0 |
-| `@gorgo/medusa-payment-tkassa` | 2.1.0 |
-| `@gorgo/medusa-payment-robokassa` | 2.1.0 |
-| `@gorgo/medusa-payment-stripe` | 2.1.0 |
-| `@gorgo/medusa-payment-paypal` | 2.1.0 |
-| `@gorgo/medusa-payment-authorizenet` | 2.1.0 |
-| `@gorgo/medusa-payment-mollie` | 2.1.0 |
-| `@gorgo/medusa-fulfillment-apiship` | 2.2.0 |
-| `@gorgo/medusa-1c` | 0.4.0 |
-| `@gorgo-store/medusa-erp-1c` | 0.4.0 |
+| Package                              | Version |
+| ------------------------------------ | ------- |
+| `@gorgo/medusa-payment-yookassa`     | 2.1.0   |
+| `@gorgo/medusa-payment-tkassa`       | 2.1.0   |
+| `@gorgo/medusa-payment-robokassa`    | 2.1.0   |
+| `@gorgo/medusa-payment-stripe`       | 2.1.0   |
+| `@gorgo/medusa-payment-paypal`       | 2.1.0   |
+| `@gorgo/medusa-payment-authorizenet` | 2.1.0   |
+| `@gorgo/medusa-payment-mollie`       | 2.1.0   |
+| `@gorgo/medusa-fulfillment-apiship`  | 2.2.0   |
+| `@gorgo/medusa-1c`                   | 0.4.0   |
+| `@gorgo-store/medusa-erp-1c`         | 0.4.0   |
 
 #### 2. Run the Migrations
 
