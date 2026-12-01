@@ -206,6 +206,7 @@ The rest already ship with working localhost defaults:
 | `NEXT_PUBLIC_STRIPE_KEY` | Stripe publishable key, needed only if you take payments through Stripe |
 | `NEXT_PUBLIC_MEDUSA_PAYMENTS_PUBLISHABLE_KEY`, `NEXT_PUBLIC_MEDUSA_PAYMENTS_ACCOUNT_ID` | Key and connected account for Medusa Cloud Payments. The key is used when `NEXT_PUBLIC_STRIPE_KEY` is empty |
 | `NEXT_PUBLIC_GA_MEASUREMENT_ID` | Google Analytics 4 measurement ID. Leave it empty and the storefront loads no analytics script at all |
+| `NEXT_PUBLIC_NOINDEX` | Set it to `true` to close the storefront from search indexing: every page gets `noindex`, the sitemap is empty, and `robots.txt` has no sitemap line. Off by default. Use it on a demo or staging copy |
 | `REVALIDATE_SECRET` | Has to match the same variable in `apps/backend/.env`, because the backend sends that value with every revalidation webhook. Change it before production |
 | `MEDUSA_CLOUD_S3_HOSTNAME`, `MEDUSA_CLOUD_S3_PATHNAME` | Allow images from the Medusa Cloud bucket. Needed only when you deploy there |
 | `NODE_ENV` | Node environment |

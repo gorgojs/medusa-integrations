@@ -206,6 +206,7 @@ NEXT_PUBLIC_MEDUSA_PUBLISHABLE_KEY=pk_6c3...
 | `NEXT_PUBLIC_STRIPE_KEY` | Публикуемый ключ Stripe, нужен только если вы принимаете платежи через Stripe |
 | `NEXT_PUBLIC_MEDUSA_PAYMENTS_PUBLISHABLE_KEY`, `NEXT_PUBLIC_MEDUSA_PAYMENTS_ACCOUNT_ID` | Ключ и подключённый аккаунт Medusa Cloud Payments. Ключ используется, когда `NEXT_PUBLIC_STRIPE_KEY` пуст |
 | `NEXT_PUBLIC_GA_MEASUREMENT_ID` | Идентификатор ресурса Google Analytics 4. Оставьте её пустой, и витрина не загрузит ни одного скрипта аналитики |
+| `NEXT_PUBLIC_NOINDEX` | Задайте `true`, чтобы закрыть витрину от индексации поисковиками: на каждой странице появится `noindex`, карта сайта станет пустой, а в `robots.txt` пропадёт строка с картой сайта. По умолчанию выключена. Включайте на демо- или тестовой копии |
 | `REVALIDATE_SECRET` | Должен совпадать с одноимённой переменной в `apps/backend/.env`, потому что бэкенд отправляет его с каждым вебхуком ревалидации. Смените его перед продакшеном |
 | `MEDUSA_CLOUD_S3_HOSTNAME`, `MEDUSA_CLOUD_S3_PATHNAME` | Разрешают изображения из бакета Medusa Cloud. Нужны только при развёртывании там |
 | `NODE_ENV` | Окружение Node |
