@@ -35,7 +35,7 @@ function PromoBanner(props: { dismissed: boolean }) {
           </span>
 
           <a
-            href="https://docs.gorgojs.com/tools/medusa-dtc-starter/getting-started"
+            href="https://docs.gorgojs.com/medusa-starters/dtc/getting-started"
             target="_blank"
             rel="noreferrer"
             className="bg-[linear-gradient(28.74deg,#481f20_-6.11%,#bf5c3c_29.6%,#dbbb7c_62.19%)] bg-clip-text text-transparent hover:opacity-80 transition-opacity"

@@ -129,7 +129,7 @@ export default async function Footer() {
                 </li>
                 <li>
                   <a
-                    href="https://docs.gorgojs.com/tools/medusa-dtc-starter"
+                    href="https://docs.gorgojs.com/medusa-starters/dtc"
                     target="_blank"
                     rel="noreferrer"
                     className="txt-compact-medium text-ui-fg-subtle hover:text-ui-fg-base transition-colors"

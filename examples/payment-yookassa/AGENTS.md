@@ -23,7 +23,7 @@ describe.
   storefront variable, when `apps/storefront/` exists
 
 Long-form guides live at
-[docs.gorgojs.com/tools/medusa-dtc-starter](https://docs.gorgojs.com/tools/medusa-dtc-starter) and
+[docs.gorgojs.com/medusa-starters/dtc](https://docs.gorgojs.com/medusa-starters/dtc) and
 are written in the `gorgojs/medusa-integrations` repository, not here.
 
 ## Directory Structure

@@ -14,7 +14,7 @@
 </p>
 
 <h4 align="center">
-  <a href="https://docs.gorgojs.com/tools/medusa-dtc-starter">Starter documentation</a> |
+  <a href="https://docs.gorgojs.com/medusa-starters/dtc">Starter documentation</a> |
   <a href="https://dtc-starter-demo.gorgojs.com">Live demo</a> |
   <a href="https://gorgojs.com">Gorgo</a>
 </h4>
@@ -66,7 +66,7 @@ Copy [`.env.template`](.env.template) to `.env.local`. `NEXT_PUBLIC_MEDUSA_PUBLI
 | `MEDUSA_CLOUD_S3_HOSTNAME`, `MEDUSA_CLOUD_S3_PATHNAME` | Add the Medusa Cloud bucket to the allowed image hosts | — |
 | `NODE_ENV` | Node environment | `development` |
 
-See [Set Up Country Detection](https://docs.gorgojs.com/tools/medusa-dtc-starter/setup-country-detection) and [Set Up Address Autocomplete](https://docs.gorgojs.com/tools/medusa-dtc-starter/setup-address-autocomplete) for what the two pluggable providers do and how to add one of your own.
+See [Set Up Country Detection](https://docs.gorgojs.com/medusa-starters/dtc/setup-country-detection) and [Set Up Address Autocomplete](https://docs.gorgojs.com/medusa-starters/dtc/setup-address-autocomplete) for what the two pluggable providers do and how to add one of your own.
 
 ## Analytics
 

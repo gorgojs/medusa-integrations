@@ -58,7 +58,7 @@ const Hero = async () => {
               </Button>
             </a>
             <a
-              href="https://docs.gorgojs.com/tools/medusa-dtc-starter"
+              href="https://docs.gorgojs.com/medusa-starters/dtc"
               target="_blank"
               rel="noopener noreferrer"
             >

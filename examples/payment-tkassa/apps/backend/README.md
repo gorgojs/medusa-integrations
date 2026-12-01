@@ -14,7 +14,7 @@
 </p>
 
 <h4 align="center">
-  <a href="https://docs.gorgojs.com/tools/medusa-dtc-starter">Starter documentation</a> |
+  <a href="https://docs.gorgojs.com/medusa-starters/dtc">Starter documentation</a> |
   <a href="https://docs.medusajs.com">Medusa documentation</a> |
   <a href="https://gorgojs.com">Gorgo</a>
 </h4>
