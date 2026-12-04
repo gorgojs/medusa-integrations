@@ -1,0 +1,110 @@
+{
+  "eventLog": {
+    "bus": {
+      "source": "Medusa",
+      "events": {
+        "order_placed": {
+          "label": "Order placed",
+          "message": "Order #{{display_id}} placed"
+        },
+        "order_canceled": {
+          "label": "Order canceled",
+          "message": "Order #{{display_id}} canceled"
+        },
+        "order_completed": {
+          "label": "Order completed",
+          "message": "Order #{{display_id}} completed"
+        },
+        "order_archived": {
+          "label": "Order archived",
+          "message": "Order #{{display_id}} archived"
+        },
+        "order_updated": {
+          "label": "Order updated",
+          "message": "Order #{{display_id}} updated"
+        },
+        "order_fulfillment_created": {
+          "label": "Fulfillment created",
+          "message": "Fulfillment created for order #{{display_id}}"
+        },
+        "order_fulfillment_canceled": {
+          "label": "Fulfillment canceled",
+          "message": "Fulfillment canceled for order #{{display_id}}"
+        },
+        "order_return_requested": {
+          "label": "Return requested",
+          "message": "Return requested for order #{{display_id}}"
+        },
+        "order_return_received": {
+          "label": "Return received",
+          "message": "Return received for order #{{display_id}}"
+        },
+        "order_claim_created": {
+          "label": "Claim created",
+          "message": "Claim created for order #{{display_id}}"
+        },
+        "order_exchange_created": {
+          "label": "Exchange created",
+          "message": "Exchange created for order #{{display_id}}"
+        },
+        "order_transfer_requested": {
+          "label": "Order transfer requested",
+          "message": "Transfer of order #{{display_id}} requested"
+        },
+        "order_edit_requested": {
+          "label": "Order edit requested",
+          "message": "Edit of order #{{display_id}} requested"
+        },
+        "order_edit_confirmed": {
+          "label": "Order edit confirmed",
+          "message": "Edit of order #{{display_id}} confirmed"
+        },
+        "order_edit_canceled": {
+          "label": "Order edit canceled",
+          "message": "Edit of order #{{display_id}} canceled"
+        },
+        "payment_captured": {
+          "label": "Payment captured",
+          "message": "Payment of {{amount}} {{currency_code}} captured for order #{{display_id}}"
+        },
+        "payment_refunded": {
+          "label": "Payment refunded",
+          "message": "Refund of {{amount}} {{currency_code}} for order #{{display_id}}"
+        },
+        "shipment_created": {
+          "label": "Shipment created",
+          "message": "Order #{{display_id}} shipped"
+        },
+        "delivery_created": {
+          "label": "Delivery created",
+          "message": "Order #{{display_id}} delivered"
+        },
+        "customer_created": {
+          "label": "Customer created",
+          "message": "Customer created"
+        },
+        "customer_deleted": {
+          "label": "Customer deleted",
+          "message": "Customer deleted"
+        }
+      },
+      "attributes": {
+        "order_id": "Order",
+        "display_id": "Order number",
+        "payment_id": "Payment",
+        "amount": "Amount",
+        "currency_code": "Currency",
+        "provider_id": "Payment provider",
+        "fulfillment_id": "Fulfillment",
+        "return_id": "Return",
+        "claim_id": "Claim",
+        "exchange_id": "Exchange",
+        "order_change_id": "Order change",
+        "customer_id": "Customer",
+        "no_notification": "Without notification",
+        "actions": "Changes",
+        "event_group_id": "Workflow run"
+      }
+    }
+  }
+}

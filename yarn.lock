@@ -1940,6 +1940,19 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@gorgo/event-logger@workspace:*, @gorgo/event-logger@workspace:packages/utils/event-logger":
+  version: 0.0.0-use.local
+  resolution: "@gorgo/event-logger@workspace:packages/utils/event-logger"
+  dependencies:
+    "@swc/core": "npm:^1.7.28"
+    "@swc/jest": "npm:^0.2.36"
+    "@types/jest": "npm:^29.5.13"
+    "@types/node": "npm:^20.0.0"
+    jest: "npm:^29.7.0"
+    typescript: "npm:^5.6.2"
+  languageName: unknown
+  linkType: soft
+
 "@gorgo/it-erp-1c@workspace:integration-tests/erp-1c":
   version: 0.0.0-use.local
   resolution: "@gorgo/it-erp-1c@workspace:integration-tests/erp-1c"
@@ -1951,6 +1964,23 @@ __metadata:
     "@medusajs/test-utils": "npm:2.23.2"
     "@swc/core": "npm:^1.7.28"
     "@swc/jest": "npm:^0.2.36"
+    "@types/jest": "npm:^29.5.13"
+    "@types/node": "npm:^22.13.11"
+    jest: "npm:^29.7.0"
+    pg-god: "npm:^1.0.12"
+    typescript: "npm:^5.8.2"
+  languageName: unknown
+  linkType: soft
+
+"@gorgo/it-event-log@workspace:integration-tests/event-log":
+  version: 0.0.0-use.local
+  resolution: "@gorgo/it-event-log@workspace:integration-tests/event-log"
+  dependencies:
+    "@gorgo/medusa-event-log": "workspace:*"
+    "@gorgo/medusa-integration": "workspace:*"
+    "@medusajs/framework": "npm:2.23.1"
+    "@medusajs/medusa": "npm:2.23.1"
+    "@medusajs/test-utils": "npm:2.23.1"
     "@types/jest": "npm:^29.5.13"
     "@types/node": "npm:^22.13.11"
     jest: "npm:^29.7.0"
@@ -2210,6 +2240,50 @@ __metadata:
   languageName: unknown
   linkType: soft
 
+"@gorgo/medusa-event-log@workspace:*, @gorgo/medusa-event-log@workspace:packages/modules/event-log":
+  version: 0.0.0-use.local
+  resolution: "@gorgo/medusa-event-log@workspace:packages/modules/event-log"
+  dependencies:
+    "@gorgo/event-logger": "npm:^0.1.0"
+    "@medusajs/admin-sdk": "npm:^2.23.0"
+    "@medusajs/cli": "npm:^2.23.0"
+    "@medusajs/dashboard": "npm:^2.23.0"
+    "@medusajs/framework": "npm:^2.23.0"
+    "@medusajs/icons": "npm:^2.23.0"
+    "@medusajs/medusa": "npm:^2.23.0"
+    "@medusajs/test-utils": "npm:^2.23.0"
+    "@medusajs/ui": "npm:^4.3.0"
+    "@swc/core": "npm:^1.7.28"
+    "@swc/jest": "npm:^0.2.36"
+    "@tanstack/react-table": "npm:8.20.5"
+    "@tanstack/react-virtual": "npm:^3.14.23"
+    "@types/jest": "npm:^29.5.13"
+    "@types/node": "npm:^20.0.0"
+    "@types/react": "npm:^19.3.0"
+    "@types/react-dom": "npm:^19.3.0"
+    jest: "npm:^29.7.0"
+    prop-types: "npm:^15.8.1"
+    react: "npm:^19.3.1"
+    react-dom: "npm:^19.3.1"
+    react-router-dom: "npm:^7.18.5"
+    ts-node: "npm:^10.9.2"
+    typescript: "npm:^5.6.2"
+    vite: "npm:^8.3.8"
+    yalc: "npm:^1.0.0-pre.53"
+  peerDependencies:
+    "@medusajs/admin-sdk": ^2.23.0
+    "@medusajs/cli": ^2.23.0
+    "@medusajs/dashboard": ^2.23.0
+    "@medusajs/deps": ^2.23.0
+    "@medusajs/framework": ^2.23.0
+    "@medusajs/icons": ^2.23.0
+    "@medusajs/medusa": ^2.23.0
+    "@medusajs/test-utils": ^2.23.0
+    "@medusajs/ui": ^4.3.0
+    react-router-dom: ^6.30.4 || ^7.0.0
+  languageName: unknown
+  linkType: soft
+
 "@gorgo/medusa-feed-yandex@workspace:*, @gorgo/medusa-feed-yandex@workspace:packages/providers/feed-yandex":
   version: 0.0.0-use.local
   resolution: "@gorgo/medusa-feed-yandex@workspace:packages/providers/feed-yandex"
@@ -2303,7 +2377,9 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@gorgo/medusa-integration@workspace:packages/modules/integration"
   dependencies:
+    "@gorgo/event-logger": "npm:^0.1.0"
     "@gorgo/license": "npm:^1.1.0"
+    "@gorgo/medusa-event-log": "workspace:*"
     "@gorgo/telemetry": "npm:^1.4.2"
     "@medusajs/admin-sdk": "npm:^2.23.0"
     "@medusajs/cli": "npm:^2.23.0"
@@ -2329,6 +2405,7 @@ __metadata:
     vite: "npm:^8.3.8"
     yalc: "npm:^1.0.0-pre.53"
   peerDependencies:
+    "@gorgo/medusa-event-log": ^0.1.0
     "@medusajs/admin-sdk": ^2.23.0
     "@medusajs/cli": ^2.23.0
     "@medusajs/dashboard": ^2.23.0
@@ -2339,6 +2416,9 @@ __metadata:
     "@medusajs/test-utils": ^2.23.0
     "@medusajs/ui": ^4.3.0
     react-router-dom: ^6.30.4 || ^7.0.0
+  peerDependenciesMeta:
+    "@gorgo/medusa-event-log":
+      optional: true
   languageName: unknown
   linkType: soft
 
@@ -8109,6 +8189,18 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@tanstack/react-table@npm:8.20.5":
+  version: 8.20.5
+  resolution: "@tanstack/react-table@npm:8.20.5"
+  dependencies:
+    "@tanstack/table-core": "npm:8.20.5"
+  peerDependencies:
+    react: ">=16.8"
+    react-dom: ">=16.8"
+  checksum: 10c0/574fa62fc6868a3b1113dbd043323f8b73aeb60555609caa164d5137a14636d4502784a961191afde2ec46f33f8c2bbfc4561d27a701c3d084e899a632dda3c8
+  languageName: node
+  linkType: hard
+
 "@tanstack/react-table@npm:9.3.1":
   version: 9.3.1
   resolution: "@tanstack/react-table@npm:9.3.1"
@@ -8133,10 +8225,29 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@tanstack/react-virtual@npm:^3.14.23":
+  version: 3.14.31
+  resolution: "@tanstack/react-virtual@npm:3.14.31"
+  dependencies:
+    "@tanstack/virtual-core": "npm:3.19.16"
+  peerDependencies:
+    react: ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
+    react-dom: ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
+  checksum: 10c0/e3dc776f35462e2d390d400cb41df2c65ed54e0537a285e11bc1b06f015c24348f1626b8541b5a1e3ad6bffa88e38fa2eb4f41006aff61db258b6f559618c1ce
+  languageName: node
+  linkType: hard
+
 "@tanstack/store@npm:0.11.3, @tanstack/store@npm:^0.11.2":
   version: 0.11.3
   resolution: "@tanstack/store@npm:0.11.3"
   checksum: 10c0/4a3ca3c4e3b4eb93b9683cb154ac8f51fbd18cef5a8e30b1f246bbf8e3a44d8f2918f7e844d5e62a6c814b0a2ef9d4e97abff232f55445a41c618aca371984db
+  languageName: node
+  linkType: hard
+
+"@tanstack/table-core@npm:8.20.5":
+  version: 8.20.5
+  resolution: "@tanstack/table-core@npm:8.20.5"
+  checksum: 10c0/3c27b5debd61b6bd9bfbb40bfc7c5d5af90873ae1a566b20e3bf2d2f4f2e9a78061c081aacc5259a00e256f8df506ec250eb5472f5c01ff04baf9918b554982b
   languageName: node
   linkType: hard
 
@@ -8153,6 +8264,13 @@ __metadata:
   version: 3.19.17
   resolution: "@tanstack/virtual-core@npm:3.19.17"
   checksum: 10c0/1f08378fe656712982d30b1c7c24f172178440fc4a48ea9fb1ddc6809ebfa14362b2e8bf07ad96c1b63f900fce4556fb149ae89d49dfd8ad78f8b9e1bad9b24c
+  languageName: node
+  linkType: hard
+
+"@tanstack/virtual-core@npm:3.19.16":
+  version: 3.19.16
+  resolution: "@tanstack/virtual-core@npm:3.19.16"
+  checksum: 10c0/85709ff3f798d2e4f939f52cda382e6a5d9a7d29741ef2c1ffa1f3ab19511e119f48b059410130178f012ff4cc0a16e428e1bc7a56875bbc12b1c15e14b36536
   languageName: node
   linkType: hard
 
