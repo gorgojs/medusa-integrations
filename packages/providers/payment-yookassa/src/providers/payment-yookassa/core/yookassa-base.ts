@@ -38,7 +38,6 @@ import {
   UpdatePaymentOutput,
   RetrievePaymentOutput,
   RetrievePaymentInput,
-  Logger
 } from "@medusajs/framework/types"
 import { createTelemetryClient } from "@gorgo/telemetry"
 import {
@@ -49,11 +48,16 @@ import {
 } from "../utils"
 import { PaymentOptions, YookassaEvent, TaxSystemCode, VatCode } from "../types"
 import { ProviderKeys } from "../../../types"
-import { resolveIntegrationOptions } from "@gorgo/medusa-integration"
+import { getEventLogger, packageInfo, resolveIntegrationOptions, type EventLogger } from "@gorgo/medusa-integration"
+import { yookassaEvents, yookassaTranslations, type YookassaEvents } from "../journal-events"
+
+/** The package's name and version, for the journal. */
+const PACKAGE = packageInfo(__dirname)
 import { YookassaOptions } from "../../integration-yookassa/services/yookassa-integration"
 
 abstract class YookassaBase extends AbstractPaymentProvider {
-  protected logger_: Logger
+  /** stdout and the integration's journal. Payment steps go there as events, request bodies stay in stdout. */
+  protected log_: EventLogger<YookassaEvents>
   protected container_: Record<string, any>
   protected instanceId_: string | null
   private static telemetry_ = createTelemetryClient({ packageDir: __dirname })
@@ -68,13 +72,20 @@ abstract class YookassaBase extends AbstractPaymentProvider {
   /** 
    * Construct a new instance of the YookassaBase provider.
    */
-  protected constructor(container: { logger: Logger } & Record<string, any>, options?: Record<string, unknown>) {
+  protected constructor(container: Record<string, any>, options?: Record<string, unknown>) {
     // @ts-ignore
     super(...arguments)
 
-    this.logger_ = container.logger
     this.container_ = container
     this.instanceId_ = (options?.id as string | undefined) ?? null
+    this.log_ = getEventLogger(container, {
+      integration: ProviderKeys.YOOKASSA,
+      instanceId: this.instanceId_,
+      events: yookassaEvents,
+      translations: yookassaTranslations,
+      package: PACKAGE,
+      prefix: "[YooKassa]",
+    })
   }
 
   abstract get paymentOptions(): PaymentOptions
@@ -130,7 +141,7 @@ abstract class YookassaBase extends AbstractPaymentProvider {
     data,
     context,
   }: InitiatePaymentInput): Promise<InitiatePaymentOutput> {
-    this.logger_.debug(`YookassaBase.initiatePayment input:\n${JSON.stringify({ currency_code, amount, data, context }, null, 2)}`)
+    this.log_.stdout.debug(`YookassaBase.initiatePayment input:\n${JSON.stringify({ currency_code, amount, data, context }, null, 2)}`)
 
     const options = await this.resolveOptions()
     const client = this.getClient(options)
@@ -147,7 +158,12 @@ abstract class YookassaBase extends AbstractPaymentProvider {
           cart
         )
       } catch (e: Error | unknown) {
-        this.logger_.warn(`Receipt generation failed in YookassaBase.initiatePayment for cart ${cart?.id}: ${e instanceof Error ? e.message : String(e)}. Skipping receipt generation.`)
+        const error = e instanceof Error ? e.message : String(e)
+        void this.log_.event(
+          "receipt.skipped",
+          { payment_session_id: data?.session_id as string | undefined, cart_id: cart?.id, error },
+          { level: "warn", message: `Receipt generation failed for cart ${cart?.id}: ${error}. Skipping receipt generation.` }
+        )
       }
     }
     const receiptTemplate = buildReceiptTemplate(receipt)
@@ -172,11 +188,24 @@ abstract class YookassaBase extends AbstractPaymentProvider {
         id: paymentId,
         data: response as unknown as Record<string, unknown>,
       }
-      this.logger_.debug(`YookassaBase.initiatePayment output:\n${JSON.stringify(output, null, 2)}`)
+      this.log_.stdout.debug(`YookassaBase.initiatePayment output:\n${JSON.stringify(output, null, 2)}`)
+      const created = response as Payment
+      void this.log_.event(
+        "payment.created",
+        {
+          vendor_payment_id: paymentId,
+          payment_session_id: data?.session_id as string | undefined,
+          amount: Number(createPayload.amount.value),
+          currency: createPayload.amount.currency,
+          status: created?.status,
+          receipt: !!createPayload.receipt,
+        },
+        { message: `Payment ${paymentId} created for ${createPayload.amount.value} ${createPayload.amount.currency}` }
+      )
 
       return output
     } catch (e) {
-      throw this.buildError("An error occurred in initiatePayment", e)
+      throw this.fail("initiatePayment", "An error occurred in initiatePayment", e)
     }
   }
 
@@ -186,11 +215,12 @@ abstract class YookassaBase extends AbstractPaymentProvider {
   async getPaymentStatus(
     input: GetPaymentStatusInput
   ): Promise<GetPaymentStatusOutput> {
-    this.logger_.debug(`YookassaBase.getPaymentStatus input:\n${JSON.stringify(input, null, 2)}`)
+    this.log_.stdout.debug(`YookassaBase.getPaymentStatus input:\n${JSON.stringify(input, null, 2)}`)
 
     const id = input.data?.id as string
     if (!id) {
-      throw this.buildError(
+      throw this.fail(
+        "getPaymentStatus",
         "No payment ID provided while getting payment status",
         new Error("No payment ID provided")
       )
@@ -220,11 +250,11 @@ abstract class YookassaBase extends AbstractPaymentProvider {
         default:
           output = { status: PaymentSessionStatus.PENDING, data: paymentData }
       }
-      this.logger_.debug(`YookassaBase.getPaymentStatus output:\n${JSON.stringify(output, null, 2)}`)
+      this.log_.stdout.debug(`YookassaBase.getPaymentStatus output:\n${JSON.stringify(output, null, 2)}`)
 
       return output
     } catch (e) {
-      throw this.buildError("An error occurred in getPaymentStatus", e)
+      throw this.fail("getPaymentStatus", "An error occurred in getPaymentStatus", e, id)
     }
   }
 
@@ -232,7 +262,7 @@ abstract class YookassaBase extends AbstractPaymentProvider {
    * Capture an existing payment.
    */
   async capturePayment(input: CapturePaymentInput): Promise<CapturePaymentOutput> {
-    this.logger_.debug(`YookassaBase.capturePayment input:\n${JSON.stringify(input, null, 2)}`)
+    this.log_.stdout.debug(`YookassaBase.capturePayment input:\n${JSON.stringify(input, null, 2)}`)
 
     const payment = input.data as unknown as Payment
 
@@ -250,11 +280,17 @@ abstract class YookassaBase extends AbstractPaymentProvider {
       const response = await client.capturePayment(payment.id, payload, idempotencyKey)
 
       const output = { data: response as unknown as Record<string, unknown> }
-      this.logger_.debug(`YookassaBase.capturePayment output:\n${JSON.stringify(output, null, 2)}`)
+      this.log_.stdout.debug(`YookassaBase.capturePayment output:\n${JSON.stringify(output, null, 2)}`)
+      const captured = (response as Payment)?.amount ?? payment.amount
+      void this.log_.event(
+        "payment.captured",
+        { vendor_payment_id: payment.id, payment_session_id: payment.metadata?.session_id, amount: Number(captured?.value), currency: captured?.currency },
+        { message: `Payment ${payment.id} captured for ${captured?.value} ${captured?.currency}` }
+      )
 
       return output
     } catch (e) {
-      throw this.buildError("An error occurred in capturePayment", e)
+      throw this.fail("capturePayment", "An error occurred in capturePayment", e, payment.id)
     }
   }
 
@@ -262,10 +298,10 @@ abstract class YookassaBase extends AbstractPaymentProvider {
    * Authorize a payment by retrieving its status.
    */
   async authorizePayment(input: AuthorizePaymentInput): Promise<AuthorizePaymentOutput> {
-    this.logger_.debug(`YookassaBase.authorizePayment input:\n${JSON.stringify(input, null, 2)}`)
+    this.log_.stdout.debug(`YookassaBase.authorizePayment input:\n${JSON.stringify(input, null, 2)}`)
 
     const output = await this.getPaymentStatus(input)
-    this.logger_.debug(`YookassaBase.authorizePayment output:\n${JSON.stringify(output, null, 2)}`)
+    this.log_.stdout.debug(`YookassaBase.authorizePayment output:\n${JSON.stringify(output, null, 2)}`)
 
     return output
   }
@@ -274,7 +310,7 @@ abstract class YookassaBase extends AbstractPaymentProvider {
    * Cancel an existing payment.
    */
   async cancelPayment(input: CancelPaymentInput): Promise<CancelPaymentOutput> {
-    this.logger_.debug(`YookassaBase.cancelPayment input:\n${JSON.stringify(input, null, 2)}`)
+    this.log_.stdout.debug(`YookassaBase.cancelPayment input:\n${JSON.stringify(input, null, 2)}`)
 
     const paymentId = input.data?.id as string
     const idempotencyKey = input.context?.idempotency_key
@@ -286,11 +322,12 @@ abstract class YookassaBase extends AbstractPaymentProvider {
       const response = await client.cancelPayment(paymentId, idempotencyKey)
 
       const output = { data: response as unknown as Record<string, unknown> }
-      this.logger_.debug(`YookassaBase.cancelPayment output:\n${JSON.stringify(output, null, 2)}`)
+      this.log_.stdout.debug(`YookassaBase.cancelPayment output:\n${JSON.stringify(output, null, 2)}`)
+      void this.log_.event("payment.canceled", { vendor_payment_id: paymentId, payment_session_id: (input.data?.metadata as Record<string, string> | undefined)?.session_id }, { message: `Payment ${paymentId} canceled` })
 
       return output
     } catch (e) {
-      throw this.buildError("An error occurred in cancelPayment", e)
+      throw this.fail("cancelPayment", "An error occurred in cancelPayment", e, paymentId)
     }
   }
 
@@ -298,7 +335,7 @@ abstract class YookassaBase extends AbstractPaymentProvider {
    * Retrieve a payment.
    */
   async retrievePayment(input: RetrievePaymentInput): Promise<RetrievePaymentOutput> {
-    this.logger_.debug(`YookassaBase.retrievePayment input:\n${JSON.stringify(input, null, 2)}`)
+    this.log_.stdout.debug(`YookassaBase.retrievePayment input:\n${JSON.stringify(input, null, 2)}`)
 
     const options = await this.resolveOptions()
     const client = this.getClient(options)
@@ -307,11 +344,11 @@ abstract class YookassaBase extends AbstractPaymentProvider {
       const payment = await client.getPayment(input.data?.id as string)
 
       const output = { data: payment as unknown as Record<string, unknown> }
-      this.logger_.debug(`YookassaBase.retrievePayment output:\n${JSON.stringify(output, null, 2)}`)
+      this.log_.stdout.debug(`YookassaBase.retrievePayment output:\n${JSON.stringify(output, null, 2)}`)
 
       return output
     } catch (e) {
-      throw this.buildError("An error occurred in retrievePayment", e)
+      throw this.fail("retrievePayment", "An error occurred in retrievePayment", e, input.data?.id as string | undefined)
     }
   }
 
@@ -323,12 +360,13 @@ abstract class YookassaBase extends AbstractPaymentProvider {
     data,
     context,
   }: RefundPaymentInput): Promise<RefundPaymentOutput> {
-    this.logger_.debug(`YookassaBase.refundPayment input:\n${JSON.stringify({ amount, data, context }, null, 2)}`)
+    this.log_.stdout.debug(`YookassaBase.refundPayment input:\n${JSON.stringify({ amount, data, context }, null, 2)}`)
 
     const payment = data as unknown as Payment
     const id = payment?.id
     if (!id) {
-      throw this.buildError(
+      throw this.fail(
+        "refundPayment",
         "No payment ID provided while refunding payment",
         new Error("No payment ID provided")
       )
@@ -356,11 +394,16 @@ abstract class YookassaBase extends AbstractPaymentProvider {
       await client.createRefund(payload, context?.idempotency_key)
 
       const output = await this.retrievePayment({ data })
-      this.logger_.debug(`YookassaBase.refundPayment output:\n${JSON.stringify(output, null, 2)}`)
+      this.log_.stdout.debug(`YookassaBase.refundPayment output:\n${JSON.stringify(output, null, 2)}`)
+      void this.log_.event(
+        "payment.refunded",
+        { vendor_payment_id: id, payment_session_id: payment.metadata?.session_id, amount: Number(payload.amount.value), currency: payload.amount.currency },
+        { message: `Payment ${id} refunded for ${payload.amount.value} ${payload.amount.currency}` }
+      )
 
       return output
     } catch (e) {
-      throw this.buildError("An error occurred in refundPayment", e)
+      throw this.fail("refundPayment", "An error occurred in refundPayment", e, id)
     }
   }
 
@@ -369,10 +412,10 @@ abstract class YookassaBase extends AbstractPaymentProvider {
    * Payment deletion is not supported by YooKassa.
    */
   async deletePayment(input: DeletePaymentInput): Promise<DeletePaymentOutput> {
-    this.logger_.debug(`YookassaBase.deletePayment input:\n${JSON.stringify(input, null, 2)}`)
+    this.log_.stdout.debug(`YookassaBase.deletePayment input:\n${JSON.stringify(input, null, 2)}`)
 
     const output = input
-    this.logger_.debug(`YookassaBase.deletePayment output:\n${JSON.stringify(output, null, 2)}`)
+    this.log_.stdout.debug(`YookassaBase.deletePayment output:\n${JSON.stringify(output, null, 2)}`)
 
     return output
   }
@@ -382,10 +425,10 @@ abstract class YookassaBase extends AbstractPaymentProvider {
    * Payment update is not supported by YooKassa.
    */
   async updatePayment(input: UpdatePaymentInput): Promise<UpdatePaymentOutput> {
-    this.logger_.debug(`YookassaBase.updatePayment input:\n${JSON.stringify(input, null, 2)}`)
+    this.log_.stdout.debug(`YookassaBase.updatePayment input:\n${JSON.stringify(input, null, 2)}`)
 
     const output = input
-    this.logger_.debug(`YookassaBase.updatePayment output:\n${JSON.stringify(output, null, 2)}`)
+    this.log_.stdout.debug(`YookassaBase.updatePayment output:\n${JSON.stringify(output, null, 2)}`)
 
     return output
   }
@@ -394,15 +437,23 @@ abstract class YookassaBase extends AbstractPaymentProvider {
    * Process webhook event and map it to Medusa action.
    */
   async getWebhookActionAndData(webhookData: ProviderWebhookPayload["payload"]): Promise<WebhookActionResult> {
-    this.logger_.debug(`YookassaBase.getWebhookActionAndData payload:\n${JSON.stringify(webhookData, null, 2)}`)
+    this.log_.stdout.debug(`YookassaBase.getWebhookActionAndData payload:\n${JSON.stringify(webhookData, null, 2)}`)
+
+    const { event, object } = webhookData.data as unknown as YookassaEvent
+    const objectId = (object as Payment | Refund | undefined)?.id
 
     const isValid = await this.isWebhookEventValid(webhookData)
-    if (!isValid)
+    if (!isValid) {
+      // The notification does not match the object's state at YooKassa: forged, or overtaken by a later one.
+      void this.log_.event(
+        "webhook.rejected",
+        { vendor_payment_id: objectId, notification: event },
+        { level: "warn", message: `Webhook ${event} for ${objectId} does not match its status at YooKassa, ignored` }
+      )
       return {
         action: PaymentActions.NOT_SUPPORTED
       }
-
-    const { event, object } = webhookData.data as unknown as YookassaEvent
+    }
 
     let result: WebhookActionResult
     switch (event) {
@@ -438,7 +489,17 @@ abstract class YookassaBase extends AbstractPaymentProvider {
           action: PaymentActions.NOT_SUPPORTED
         }
     }
-    this.logger_.debug(`YookassaBase.getWebhookActionAndData result:\n${JSON.stringify(result, null, 2)}`)
+    this.log_.stdout.debug(`YookassaBase.getWebhookActionAndData result:\n${JSON.stringify(result, null, 2)}`)
+    void this.log_.event(
+      "webhook.received",
+      {
+        vendor_payment_id: objectId,
+        payment_session_id: (object as Payment | undefined)?.metadata?.session_id,
+        notification: event,
+        action: result.action,
+      },
+      { message: `Webhook ${event} for ${objectId}: ${result.action}` }
+    )
 
     return result
   }
@@ -466,8 +527,33 @@ abstract class YookassaBase extends AbstractPaymentProvider {
           return false
       }
     } catch (e) {
-      throw this.buildError(`An error occurred in isWebhookEventValid when validating a ${object}`, e)
+      throw this.fail(
+        "isWebhookEventValid",
+        `An error occurred in isWebhookEventValid when validating a ${object}`,
+        e,
+        (webhookData.data.object as Payment | Refund | undefined)?.id
+      )
     }
+  }
+
+  /**
+   * The error to throw for a failed operation, written to the journal on the way: Medusa reports
+   * it to whoever called, but only the journal keeps it where the merchant looks for it later.
+   */
+  protected fail(operation: string, message: string, error: unknown, paymentId?: string): Error {
+    const built = this.buildError(message, error as Error)
+    const httpStatus = axios.isAxiosError(error) ? error.response?.status : undefined
+    void this.log_.event(
+      "request.failed",
+      {
+        operation,
+        vendor_payment_id: paymentId,
+        http_status: httpStatus != null ? String(httpStatus) : undefined,
+        error: built.message,
+      },
+      { level: "error", message: built.message }
+    )
+    return built
   }
 
   /**

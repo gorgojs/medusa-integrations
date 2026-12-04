@@ -1,0 +1,54 @@
+{
+  "yookassa": {
+    "eventLog": {
+      "events": {
+        "paymentCreated": {
+          "label": "Payment created",
+          "message": "Payment {{vendor_payment_id}} created for {{amount}} {{currency}}"
+        },
+        "paymentCaptured": {
+          "label": "Payment captured",
+          "message": "Payment {{vendor_payment_id}} captured for {{amount}} {{currency}}"
+        },
+        "paymentCanceled": {
+          "label": "Payment canceled",
+          "message": "Payment {{vendor_payment_id}} canceled"
+        },
+        "paymentRefunded": {
+          "label": "Refund",
+          "message": "{{amount}} {{currency}} refunded on payment {{vendor_payment_id}}"
+        },
+        "webhookReceived": {
+          "label": "Notification received",
+          "message": "Notification {{notification}} for payment {{vendor_payment_id}}"
+        },
+        "webhookRejected": {
+          "label": "Notification rejected",
+          "message": "Notification {{notification}} for payment {{vendor_payment_id}} does not match its status at YooKassa and was ignored"
+        },
+        "receiptSkipped": {
+          "label": "Receipt not generated",
+          "message": "No receipt for cart {{cart_id}}, the payment was created without one"
+        },
+        "requestFailed": {
+          "label": "YooKassa request failed",
+          "message": "The {{operation}} request to YooKassa failed. {{error}}"
+        }
+      },
+      "attributes": {
+        "vendor_payment_id": "YooKassa payment",
+        "payment_session_id": "Payment session",
+        "amount": "Amount",
+        "currency": "Currency",
+        "status": "Status",
+        "receipt": "With receipt",
+        "notification": "Notification",
+        "action": "Medusa action",
+        "cart_id": "Cart",
+        "operation": "Operation",
+        "http_status": "HTTP status",
+        "error": "Error"
+      }
+    }
+  }
+}
