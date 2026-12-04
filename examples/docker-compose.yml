@@ -33,10 +33,23 @@ services:
       # This configuration file is used by pgAdmin to connect to the PostgreSQL database
       - source: pgadmin_servers
         target: /pgadmin4/servers.json
+  victorialogs:
+    # Storage of the event log for examples/event-log, read by its Admin page
+    image: victoriametrics/victoria-logs:v1.53.0
+    container_name: victorialogs
+    restart: unless-stopped
+    command:
+      - -storageDataPath=/victoria-logs-data
+      - -retentionPeriod=30d
+    ports:
+      - "9428:9428"
+    volumes:
+      - victorialogs_data:/victoria-logs-data
 
 volumes:
   pgdata:
   pgadmin_data:
+  victorialogs_data:
 
 configs:
   pgadmin_servers:
@@ -63,6 +76,7 @@ configs:
     content: |
       CREATE DATABASE medusa_all_integrations;
       CREATE DATABASE medusa_erp_1c;
+      CREATE DATABASE medusa_event_log;
       CREATE DATABASE medusa_feed_yandex;
       CREATE DATABASE medusa_fulfillment_apiship;
       CREATE DATABASE medusa_payment_paypal;

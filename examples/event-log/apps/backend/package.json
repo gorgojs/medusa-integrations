@@ -1,0 +1,54 @@
+{
+  "name": "@event-log/backend",
+  "version": "0.0.1",
+  "description": "Gorgo Event Log for Medusa: the journal in memory or in VictoriaLogs, written by store code, Medusa itself and payment providers.",
+  "author": "Gorgo (https://gorgojs.com)",
+  "license": "MIT",
+  "keywords": [
+    "medusa",
+    "event-log",
+    "victorialogs"
+  ],
+  "scripts": {
+    "build": "medusa build",
+    "start": "medusa start",
+    "predev": "yalc add @gorgo/event-logger && medusa plugin:add @gorgo/medusa-event-log @gorgo/medusa-integration @gorgo/medusa-payment-tkassa @gorgo/medusa-payment-yookassa",
+    "dev": "yarn predev && yarn && medusa develop",
+    "seed": "medusa exec ./src/scripts/seed-event-log.ts",
+    "demo": "medusa exec ./src/scripts/event-log-demo.ts"
+  },
+  "dependencies": {
+    "@medusajs/admin-sdk": "2.23.1",
+    "@medusajs/admin-shared": "2.23.1",
+    "@medusajs/caching": "2.23.1",
+    "@medusajs/cli": "2.23.1",
+    "@medusajs/dashboard": "2.23.1",
+    "@medusajs/draft-order": "2.23.1",
+    "@medusajs/framework": "2.23.1",
+    "@medusajs/medusa": "2.23.1",
+    "@medusajs/ui": "4.3.0",
+    "@tanstack/react-query": "5.107.1",
+    "react-i18next": "18.0.1",
+    "react-router-dom": "7.18.5",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@medusajs/test-utils": "2.23.1",
+    "@swc/core": "^1.7.28",
+    "@types/node": "^20.12.11",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "msw": "^2.7.0",
+    "prop-types": "^15.8.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "ts-node": "^10.9.2",
+    "typescript": "^6.0.3",
+    "vite": "^8.3.8",
+    "yalc": "^1.0.0-pre.53"
+  },
+  "engines": {
+    "node": "^22.23.4 || ^24.22.1 || >=26.12.1"
+  },
+  "packageManager": "yarn@4.9.2"
+}

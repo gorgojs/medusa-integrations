@@ -1,0 +1,26 @@
+{
+  "name": "event-log",
+  "packageManager": "yarn@4.9.2",
+  "engines": {
+    "node": "^22.23.4 || ^24.22.1 || >=26.12.1"
+  },
+  "scripts": {
+    "dev": "turbo dev",
+    "build": "turbo build",
+    "start": "turbo start",
+    "backend:dev": "turbo dev --filter=@event-log/backend",
+    "backend:seed": "turbo seed --filter=@event-log/backend"
+  },
+  "resolutions": {
+    "@gorgo/event-logger": "file:./apps/backend/.yalc/@gorgo/event-logger",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0"
+  },
+  "devDependencies": {
+    "turbo": "^2.0.14"
+  },
+  "workspaces": [
+    "apps/**",
+    "!apps/backend/.medusa/**"
+  ]
+}
