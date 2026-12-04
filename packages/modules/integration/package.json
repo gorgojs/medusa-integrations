@@ -48,10 +48,12 @@
     "test:unit": "TEST_TYPE=unit NODE_OPTIONS=--experimental-vm-modules jest --silent --runInBand --forceExit"
   },
   "dependencies": {
+    "@gorgo/event-logger": "^0.1.0",
     "@gorgo/license": "^1.1.0",
     "@gorgo/telemetry": "^1.4.2"
   },
   "devDependencies": {
+    "@gorgo/medusa-event-log": "workspace:*",
     "@medusajs/admin-sdk": "^2.23.0",
     "@medusajs/cli": "^2.23.0",
     "@medusajs/dashboard": "^2.23.0",
@@ -77,6 +79,7 @@
     "yalc": "^1.0.0-pre.53"
   },
   "peerDependencies": {
+    "@gorgo/medusa-event-log": "^0.1.0",
     "@medusajs/admin-sdk": "^2.23.0",
     "@medusajs/cli": "^2.23.0",
     "@medusajs/dashboard": "^2.23.0",
@@ -88,7 +91,13 @@
     "@medusajs/ui": "^4.3.0",
     "react-router-dom": "^6.30.4 || ^7.0.0"
   },
+  "peerDependenciesMeta": {
+    "@gorgo/medusa-event-log": {
+      "optional": true
+    }
+  },
   "engines": {
     "node": "^22.23.4 || ^24.22.1 || >=26.12.1"
-  }
+  },
+  "private": true
 }

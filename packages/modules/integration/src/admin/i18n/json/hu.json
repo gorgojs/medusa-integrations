@@ -248,6 +248,31 @@
         "copied": "Vágólapra másolva",
         "copyFailed": "Nem sikerült a vágólapra másolni"
       }
+    },
+    "eventLog": {
+      "title": "Event Log",
+      "levels": {
+        "debug": "Debug",
+        "info": "Info",
+        "warn": "Warning",
+        "error": "Error"
+      },
+      "notInstalled": {
+        "badge": "Not installed",
+        "title": "See everything {{name}} does",
+        "description": "The Event Log module keeps what {{name}} imported, what failed and why. Install it to see the latest events here.",
+        "sample": {
+          "finished": {
+            "label": "Exchange finished",
+            "message": "Exchange finished (orders) in 74 ms"
+          },
+          "failed": {
+            "label": "Sign-in failed",
+            "message": "Couldn't sign in (wrong login or password)"
+          }
+        },
+        "setup": "Set up Event Log"
+      }
     }
   }
 }

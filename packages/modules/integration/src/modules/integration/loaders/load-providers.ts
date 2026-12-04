@@ -7,9 +7,11 @@ import {
   ModulesSdkTypes,
 } from "@medusajs/framework/types"
 import { createTelemetryClient, getMachineId } from "@gorgo/telemetry"
+import { registerEventSource } from "@gorgo/event-logger"
 import {
   INTEGRATION_OPTIONS_KEY,
   INTEGRATION_PACKAGE_META_KEY,
+  IntegrationProviderRegistrationPrefix,
   type PackageMetaMap,
 } from "../types"
 import IntegrationProviderService from "../services/integration-provider"
@@ -71,6 +73,35 @@ const warnUnmarkedSecrets = (container: any, logger?: Logger): void => {
 }
 
 /**
+ * Declares each provider's event catalog and translations to the journal at start, so a source
+ * nobody has written to yet is known too: 1C writes on its first exchange, a payment on its first
+ * payment. One source per provider, however many instances it has. A provider that fails to build
+ * is skipped; the others are still declared.
+ */
+export const registerEventSources = (container: any, packageMeta: PackageMetaMap): void => {
+  const keys = Object.keys(container.registrations ?? {}).filter((k) => k.startsWith(IntegrationProviderRegistrationPrefix))
+  const done = new Set<string>()
+  for (const key of keys) {
+    try {
+      const provider = container.resolve(key)
+      const identifier: string = provider.getIdentifier()
+      const { events, translations } = provider.descriptor ?? {}
+      if (done.has(identifier) || !(events || translations)) continue
+      done.add(identifier)
+      const meta = packageMeta[identifier]
+      registerEventSource({
+        integration: identifier,
+        events,
+        translations,
+        ...(meta?.name && meta?.version ? { package: { name: meta.name, version: meta.version } } : {}),
+      })
+    } catch {
+      // A provider that cannot be built says so where it is used; the journal does without it.
+    }
+  }
+}
+
+/**
  * Registers each integration-provider class from the integration plugin's `options.providers`,
  * each entry being `{ resolve, id?, options? }`, under `int_<identifier>_<instanceId>` (see
  * `registerIntegrationProvider`). Also exposes the resolved module options (encryptionKey, …)
@@ -99,6 +130,9 @@ export default async ({
     providers: options?.providers || [],
     registerServiceFn: async (klass, container, details) => registerIntegrationProvider(klass, container, details),
   })
+
+  // Before telemetry, which may fail: the catalogs do not depend on it.
+  registerEventSources(container, packageMeta)
 
   warnUnmarkedSecrets(container, logger)
 
