@@ -5,6 +5,7 @@ import { YOOKASSA_ICON } from "../icon"
 import { validateVatCode, validateTaxSystemCode } from "../utils"
 import { vatCodes, taxSystemCodes } from "../../payment-yookassa/types"
 import { ProviderKeys } from "../../../types"
+import { yookassaEvents, yookassaTranslations } from "../../payment-yookassa/journal-events"
 
 const VAT_CODE_LABELS = {
   1: "yookassa.vatCodes.noVat",
@@ -34,6 +35,8 @@ const descriptor = defineIntegration({
   description: "yookassa.description",
   icon: YOOKASSA_ICON,
   preferredLayoutId: "core:two-column",
+  events: yookassaEvents,
+  translations: yookassaTranslations,
 
   options: {
     shopId: {

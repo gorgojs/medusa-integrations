@@ -1,0 +1,54 @@
+{
+  "yookassa": {
+    "eventLog": {
+      "events": {
+        "paymentCreated": {
+          "label": "Платёж создан",
+          "message": "Платёж {{vendor_payment_id}} создан на сумму {{amount}} {{currency}}"
+        },
+        "paymentCaptured": {
+          "label": "Платёж списан",
+          "message": "Платёж {{vendor_payment_id}} списан на сумму {{amount}} {{currency}}"
+        },
+        "paymentCanceled": {
+          "label": "Платёж отменён",
+          "message": "Платёж {{vendor_payment_id}} отменён"
+        },
+        "paymentRefunded": {
+          "label": "Возврат",
+          "message": "По платежу {{vendor_payment_id}} возвращено {{amount}} {{currency}}"
+        },
+        "webhookReceived": {
+          "label": "Уведомление получено",
+          "message": "Уведомление {{notification}} по платежу {{vendor_payment_id}}"
+        },
+        "webhookRejected": {
+          "label": "Уведомление отклонено",
+          "message": "Уведомление {{notification}} по платежу {{vendor_payment_id}} не совпадает со статусом в ЮKassa и пропущено"
+        },
+        "receiptSkipped": {
+          "label": "Чек не сформирован",
+          "message": "Чек для корзины {{cart_id}} не сформирован, платёж создан без чека"
+        },
+        "requestFailed": {
+          "label": "Ошибка запроса к ЮKassa",
+          "message": "Запрос {{operation}} к ЮKassa завершился ошибкой. {{error}}"
+        }
+      },
+      "attributes": {
+        "vendor_payment_id": "Платёж в ЮKassa",
+        "payment_session_id": "Платёжная сессия",
+        "amount": "Сумма",
+        "currency": "Валюта",
+        "status": "Статус",
+        "receipt": "С чеком",
+        "notification": "Уведомление",
+        "action": "Действие в Medusa",
+        "cart_id": "Корзина",
+        "operation": "Операция",
+        "http_status": "HTTP-статус",
+        "error": "Ошибка"
+      }
+    }
+  }
+}
