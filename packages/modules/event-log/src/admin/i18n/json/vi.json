@@ -1,0 +1,234 @@
+{
+  "eventLog": {
+    "status": {
+      "succeeded": "Succeeded",
+      "partial": "With warnings",
+      "failed": "Failed"
+    },
+    "duration": {
+      "ms": "{{ms}} ms",
+      "s": "{{s}} s",
+      "minSec": "{{m}} min {{s}} s",
+      "hm": "{{h}} h {{m}} min"
+    },
+    "page": {
+      "title": "Event Log",
+      "subtitle": "What plugins did: exchanges, imports, webhooks and errors",
+      "search": "Search messages",
+      "empty": "No events yet. They appear once a plugin runs.",
+      "emptyFiltered": "No events match your filters.",
+      "refresh": "Refresh",
+      "copyLink": "Copy link to this view",
+      "linkCopied": "Link copied",
+      "loadingMore": "Loading more events…",
+      "allShown_one": "{{formatted}} event, all shown",
+      "allShown_other": "{{formatted}} events, all shown",
+      "limitReached": "Showing the first {{shown}} of {{total}}. Narrow the filters or the period to see the rest."
+    },
+    "columns": {
+      "time": "Time",
+      "source": "Source",
+      "level": "Level",
+      "event": "Event",
+      "message": "Message"
+    },
+    "sort": {
+      "tooltip": "Sort",
+      "asc": "Ascending",
+      "desc": "Descending"
+    },
+    "levels": {
+      "debug": "Debug",
+      "info": "Info",
+      "warn": "Warning",
+      "error": "Error"
+    },
+    "period": {
+      "custom": "Custom",
+      "from": "From",
+      "to": "To",
+      "label": "Period",
+      "live": "Live",
+      "wholeRun": "Whole run",
+      "wholeRunHint": "The run sets the time. Remove the run filter to pick a period.",
+      "presets": {
+        "15m": "Last 15 minutes",
+        "1h": "Last hour",
+        "24h": "Last 24 hours",
+        "7d": "Last 7 days",
+        "30d": "Last 30 days"
+      },
+      "now": "Now",
+      "apply": "Apply"
+    },
+    "sources": {
+      "app": "App"
+    },
+    "event": {
+      "loading": "Loading…",
+      "notFound": "This event wasn't found. It may have expired.",
+      "instance": "Instance",
+      "status": "Result",
+      "duration": "Duration",
+      "run": "Run",
+      "showRun": "All events of this run",
+      "id": "Event ID",
+      "attributes": "Details",
+      "noAttributes": "No details",
+      "heading": "Event details",
+      "message": "Message",
+      "copyMessage": "Copy message",
+      "previous": "Newer event",
+      "next": "Older event",
+      "copyLink": "Copy link to this event",
+      "linkCopied": "Link copied",
+      "showAllEvent": "Show all such events",
+      "showAllSource": "Show all events of this source",
+      "showAllInstance": "Show all events of this instance",
+      "around": "Around this event",
+      "showInTable": "Show in table",
+      "thisEvent": "this event",
+      "copyJson": "Copy as JSON",
+      "copied": "Copied"
+    },
+    "boolean": {
+      "true": "Yes",
+      "false": "No"
+    },
+    "banners": {
+      "notConfigured": {
+        "title": "The event log isn't set up",
+        "description_one": "Plugins write their events to the server output only. {{count}} event since the last restart wasn't kept. Add a storage to medusa-config.ts:",
+        "description_other": "Plugins write their events to the server output only. {{count}} events since the last restart weren't kept. Add a storage to medusa-config.ts:"
+      },
+      "inMemory": {
+        "title": "The event log is kept in the server's memory",
+        "description": "event-log-local is meant for development. In production the event log is lost on every restart, and with separate server and worker processes you only see one of them. Use event-log-victorialogs."
+      },
+      "unavailable": {
+        "title": "The event log storage is unavailable",
+        "rejected": "The storage refused the request. Check its key or address in medusa-config.ts.",
+        "unreachable": "The storage didn't answer. Each batch of events is retried for about half a minute and then dropped, so events are lost until it's back."
+      },
+      "noReader": "Events are being written, but none of the storages can be read from Admin."
+    },
+    "storages": {
+      "title": "Where the event log is written",
+      "subtitle": "Set in medusa-config.ts. Every event goes to each storage.",
+      "default": "Default",
+      "ok": "Working",
+      "failing": "Failing",
+      "off": "Off",
+      "never": "never",
+      "lastError": "Last error at {{time}}: {{message}}",
+      "pick": "Storage",
+      "button": "Storages",
+      "readFrom": "Read from",
+      "manage": "Storages…",
+      "facts": {
+        "address": "Address",
+        "keeps": "Keeps",
+        "kept": "Kept",
+        "sent": "Sent",
+        "queue": "Queue"
+      },
+      "keepsLevel": "{{level}} and above",
+      "keptInMemory": "{{kept}} of {{capacity}} events in memory",
+      "sent_one": "{{formatted}} event · last {{last}}",
+      "sent_other": "{{formatted}} events · last {{last}}",
+      "queue": "{{queued}} waiting · {{dropped}} dropped",
+      "localNote": "Memory of this Medusa process. Events are lost on restart and aren't seen by a worker or a script. For production, add VictoriaLogs.",
+      "checkAgain": "Check again",
+      "checkedAt": "Checked {{time}}",
+      "howToAdd": "How to add a storage",
+      "close": "Close",
+      "check": {
+        "button": "Check storage",
+        "running": "Writing a test event and looking for it…",
+        "seconds": "{{s}} s",
+        "answeredIn": "Answered in {{ms}} ms",
+        "foundHint": "Admin reads what the storage writes.",
+        "queueWaits": "Events wait in the queue and are sent when the storage is back. Past its limit the oldest are dropped.",
+        "notReadable": "Admin can't read this storage, so the event isn't looked for.",
+        "works": "The storage works",
+        "broken": "The storage check failed",
+        "steps": {
+          "reachable": {
+            "ok": "Reachable",
+            "failed": "Not reachable",
+            "skipped": "Not checked"
+          },
+          "written": {
+            "ok": "Test event written",
+            "failed": "Test event not written",
+            "skipped": "Test event not written"
+          },
+          "found": {
+            "ok": "Found by search in {{time}}",
+            "failed": "Written, but not found",
+            "skipped": "Search not checked"
+          }
+        }
+      }
+    },
+    "chart": {
+      "total_one": "{{formatted}} event",
+      "total_other": "{{formatted}} events",
+      "label": "Events per level over the period",
+      "none": "No events",
+      "now": "Now"
+    },
+    "filters": {
+      "all": "All",
+      "selected_one": "{{count}} selected",
+      "selected_other": "{{count}} selected"
+    },
+    "live": {
+      "newEvents_one": "{{count}} new event",
+      "newEvents_other": "{{count}} new events",
+      "hint": "They wait at the top while you scroll, so the rows you're reading don't move.",
+      "backToTop": "Back to top"
+    },
+    "export": {
+      "title": "Export",
+      "json": "Export JSON",
+      "csv": "Export CSV",
+      "running": "Exporting events…",
+      "done_one": "{{count}} event exported",
+      "done_other": "{{count}} events exported",
+      "cut": "Only the first {{limit}} are in the file. Narrow the filters to get the rest.",
+      "failed": "Couldn't export the events"
+    },
+    "empty": {
+      "noMatches": {
+        "title": "No events match",
+        "description": "Nothing matches these filters in this period.",
+        "lastSeen": "Nothing matches in this period. The last matching event was {{time}}.",
+        "widen": "Show {{period}}",
+        "clear": "Clear filters"
+      },
+      "noEvents": {
+        "title": "No events yet",
+        "description": "Plugins write here when they exchange data, take a payment or get a webhook. Store code writes through getEventLogger.",
+        "test": "Send test event",
+        "docs": "How to write events"
+      },
+      "unavailable": {
+        "title": "Can't read events",
+        "rejected": "{{storage}} refused the request. New events still wait in the queue.",
+        "unreachable": "{{storage}} doesn't answer. New events wait in the queue and are sent when it's back.",
+        "description": "Check that the storage is running and its address in medusa-config.ts.",
+        "withFallback": "Read {{fallback}} meanwhile, or check the storage.",
+        "retry": "Retry",
+        "readFallback": "Read {{fallback}}"
+      },
+      "notConfigured": {
+        "title": "Nowhere to write events",
+        "docs": "Set up a storage"
+      },
+      "noReader": {
+        "title": "No storage to read from"
+      }
+    }
+  }
+}
