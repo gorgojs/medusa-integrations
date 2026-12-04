@@ -1,0 +1,149 @@
+---
+title: "Admin API Routes"
+description: "Reference of the Admin API routes of the Event Log Module: reading events, the live stream, the catalogs and the storages."
+---
+
+# {frontmatter.title}
+
+This reference lists the Admin API routes of the Event Log Module, for developers who read the log from a widget, a script or another tool.
+
+Every route needs an authenticated admin user or a secret API key, like any other route under `/admin`. The routes only read the log. Events are written through [`getEventLogger`](/medusa-modules/event-log/write-events), never through the API.
+
+## Using the Routes
+
+In an Admin widget or page, call a route through Medusa's JS SDK:
+
+```ts title="src/admin/lib/order-problems.ts"
+import type { AdminLogListResponse } from "@gorgo/medusa-event-log"
+import { sdk } from "./sdk"
+
+const { events, next, state } = await sdk.client.fetch<AdminLogListResponse>("/admin/event-log", {
+  query: { source: "app:orders", level: ["warn", "error"], limit: 10 },
+})
+```
+
+`events` holds the newest ten warnings and errors of the source `app:orders`. Check `state` before you show them. When it isn't `ok`, `events` is empty because the storage couldn't be read, not because nothing was written.
+
+---
+
+## Events
+
+| Method | Path | What it does |
+| --- | --- | --- |
+| `GET` | `/admin/event-log` | Lists events, newest first, a page at a time. |
+| `GET` | `/admin/event-log/:id` | Returns one event by its id. |
+| `GET` | `/admin/event-log/histogram` | Counts events per level in time slices. |
+| `GET` | `/admin/event-log/stream` | Sends new events as they're written, as Server-Sent Events. |
+
+### List Events
+
+`GET /admin/event-log` reads the default storage, or the one in `storage`, and accepts these query parameters:
+
+<MedusaTypeList sectionTitle="Query" types={[
+  { name: "source", type: "string | string[]", description: "Sources, such as `integration:yookassa` or `app:orders`.", optional: true, expandable: false, children: [] },
+  { name: "level", type: "string | string[]", description: "Levels: `debug`, `info`, `warn`, `error`.", optional: true, expandable: false, children: [] },
+  { name: "event", type: "string | string[]", description: "Event names.", optional: true, expandable: false, children: [] },
+  { name: "run_id", type: "string", description: "The events of one run.", optional: true, expandable: false, children: [] },
+  { name: "instance", type: "string", description: "The events of one instance. An empty value keeps the events written without one.", optional: true, expandable: false, children: [] },
+  { name: "finished", type: "\"true\" | \"false\"", description: "With `true`, only the events that close a run.", optional: true, expandable: false, children: [] },
+  { name: "q", type: "string", description: "Words of the message or part of the event's name, case-insensitive, or the exact id of an event or a run.", optional: true, expandable: false, children: [] },
+  { name: "related", type: "string", description: "`order:<id>`, the [history of an order](/medusa-modules/event-log/order-history).", optional: true, expandable: false, children: [] },
+  { name: "attr", type: "object", description: "Filters on attributes the catalogs mark as `facet`: `attr[status]=succeeded`, `attr[reason][0]=a&attr[reason][1]=b`, or a range on a numeric one, `attr[amount][gte]=1000`. Any other key is refused with `400`.", optional: true, expandable: false, children: [] },
+  { name: "start", type: "string", description: "The start of the period, an ISO 8601 date with a time zone.", optional: true, expandable: false, children: [] },
+  { name: "end", type: "string", description: "The end of the period.", optional: true, expandable: false, children: [] },
+  { name: "order", type: "string", description: "`time`, `source`, `level` or `event`, with `-` in front for descending.", optional: true, defaultValue: "-time", expandable: false, children: [] },
+  { name: "limit", type: "number", description: "Events per page, 1 to 100.", optional: true, defaultValue: "20", expandable: false, children: [] },
+  { name: "cursor", type: "string", description: "`next` of the previous page. Only with the default order and no `offset`.", optional: true, expandable: false, children: [] },
+  { name: "offset", type: "number", description: "Events to skip, for a page of a sorted list.", optional: true, expandable: false, children: [] },
+  { name: "storage", type: "string", description: "The `id` of a storage other than the default one.", optional: true, expandable: false, children: [] }
+]}/>
+
+The response is `{ events, next, limit, count, state, storage }`. `next` is the cursor of the next page, or `null` on the last one. `count` is the number of matching events, or `null` when the storage can't count. `storage` is the id of the storage that was read.
+
+`state` says whether the storage answered:
+
+- `ok` – the storage answered;
+- `not_configured` – no readable storage is set up;
+- `rejected` – the storage refused the request, for example because of a wrong key;
+- `unreachable` – the storage didn't answer.
+
+The route answers `200` in each of these states, with an empty `events` when the state isn't `ok`.
+
+### Get an Event
+
+`GET /admin/event-log/:id` returns `{ event }`, the event with all its attributes. It accepts `storage` as a query parameter. The route answers `404` when the storage has no event with this id, and `500` when the storage can't be read.
+
+### Count Events in Time Slices
+
+`GET /admin/event-log/histogram` takes the filters of the list and returns `{ buckets, step_ms, start, end, state }`. Without `start`, the period is the last 24 hours. The route picks a round slice length that keeps the period within about 60 slices, and each bucket holds its `time` and its `counts` per level. `state` is `unsupported` when the storage can't count, with empty `buckets`, and the other states are as for the list.
+
+### Stream New Events
+
+`GET /admin/event-log/stream` takes the filters of the list and keeps the response open as Server-Sent Events. It sends `ready` once it listens, then a `log` event for each matching event as it's written, before any storage has it, and a comment every 25 seconds so proxies keep the connection open.
+
+The stream carries only the events of the process that serves it. A process keeps at most 100 open streams, and past that the route answers `503`.
+
+---
+
+## Catalogs
+
+| Method | Path | What it does |
+| --- | --- | --- |
+| `GET` | `/admin/event-log/schema` | Returns the catalogs, facets and names of every source. |
+
+`GET /admin/event-log/schema` returns `{ catalogs, facets, labels }`. `catalogs` holds each source's [catalog](/medusa-modules/event-log/event-catalog), `facets` the attributes the list can filter on with their types, and `labels` the name of each source that gave one. The route reads the database and the memory of the process, not the storage.
+
+---
+
+## Storages
+
+| Method | Path | What it does |
+| --- | --- | --- |
+| `GET` | `/admin/event-log/storages` | Lists the storages and the state of their queues. |
+| `POST` | `/admin/event-log/storages/:id/send-test` | Checks a storage with a test event. |
+
+### List Storages
+
+`GET /admin/event-log/storages` returns `{ storages, unstored }`. `unstored` is the number of events written since the start while no storage was set up. Each storage has these fields:
+
+<MedusaTypeList sectionTitle="storage" types={[
+  { name: "id", type: "string", description: "The `id` of the storage's entry in `medusa-config.ts`.", optional: false, expandable: false, children: [] },
+  { name: "provider", type: "string", description: "The provider's identifier, such as `event-log-victorialogs`.", optional: false, expandable: false, children: [] },
+  { name: "readable", type: "boolean", description: "Whether the Admin can read from it.", optional: false, expandable: false, children: [] },
+  { name: "is_default", type: "boolean", description: "Whether the Admin reads from it by default.", optional: false, expandable: false, children: [] },
+  { name: "enabled", type: "boolean", description: "Whether the storage gets events.", optional: false, expandable: false, children: [] },
+  { name: "detail", type: "string | null", description: "Why the storage is off, or a note about it.", optional: false, expandable: false, children: [] },
+  { name: "address", type: "string | null", description: "Where the storage is, without credentials.", optional: false, expandable: false, children: [] },
+  { name: "kept", type: "number | null", description: "Events kept now, for a storage with a fixed size.", optional: false, expandable: false, children: [] },
+  { name: "capacity", type: "number | null", description: "How many events the storage keeps, for a storage with a fixed size.", optional: false, expandable: false, children: [] },
+  { name: "level", type: "string", description: "The lowest level the log keeps, from the module's `level` option.", optional: false, expandable: false, children: [] },
+  { name: "queued", type: "number", description: "Events waiting to be sent, and in flight.", optional: false, expandable: false, children: [] },
+  { name: "sent", type: "number", description: "Events sent since the start.", optional: false, expandable: false, children: [] },
+  { name: "dropped", type: "number", description: "Events dropped since the start, after the retries or past the queue's limit.", optional: false, expandable: false, children: [] },
+  { name: "last_success_at", type: "string | null", description: "When a batch was last sent.", optional: false, expandable: false, children: [] },
+  { name: "last_error", type: "{ at: string; message: string } | null", description: "The last failed send.", optional: false, expandable: false, children: [] },
+  { name: "notices", type: "object[]", description: "Banners the provider asks the Admin to show.", optional: false, expandable: false, children: [] }
+]}/>
+
+The counters belong to the process that answers. With a separate server and worker, the worker's queue isn't in them.
+
+### Check a Storage
+
+`POST /admin/event-log/storages/:id/send-test` checks a storage in three steps. It asks the storage whether it answers, writes the test event `event_log.test_sent` straight to it, past the queue, and looks for the event by its id for up to ten seconds. It returns `{ ok, detail, event_id, steps }`. Each of the `steps`, `reachable`, `written` and `found`, has a `state` of `ok`, `failed` or `skipped`, the time it took in `ms` and the reason in `detail` when it failed. A step after a failed one is skipped, and so is `found` for a storage the Admin can't read.
+
+## References
+
+<CardList items={[
+  {
+    title: "Event Log Module Service",
+    href: "/medusa-modules/event-log/service"
+  },
+  {
+    title: "Order History",
+    href: "/medusa-modules/event-log/order-history"
+  },
+  {
+    title: "Event Catalog",
+    href: "/medusa-modules/event-log/event-catalog"
+  }
+]}/>

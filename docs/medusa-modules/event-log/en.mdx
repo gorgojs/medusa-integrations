@@ -1,0 +1,255 @@
+---
+title: "Event Log Module for Medusa"
+description: "A Medusa module that keeps a log of what plugins, integrations and your own code did, from exchanges and payments to webhooks and errors, and shows it in Medusa Admin and on the order's page."
+---
+
+{/* TODO: module logo */}
+
+# {frontmatter.title}
+
+The Event Log Module keeps a log of what happens in your store besides the data itself. A payment provider took a payment or got a webhook, an ERP exchange imported a catalog, a nightly job recalculated loyalty points, a request to a third-party service failed. Plugins, integrations and your own code write named events, and the module sends them to the storages you configure and shows them in Medusa Admin.
+
+The module is a good fit when store admins and developers keep asking "what happened to this order" or "did the exchange run last night", and the answer is buried in the server output of one of several processes.
+
+<Note type="default" title="Looking for no-code docs?">
+
+Refer to [View the Event Log in Medusa Admin](/medusa-modules/event-log/view-event-log) to learn how to find events, filter them and check a storage in the Admin.
+
+</Note>
+
+## Features
+
+- **[Event log in Admin](/medusa-modules/event-log/view-event-log)** – A **Settings → Event Log** page with a volume chart, search, filters, live updates, a card per event and export to JSON or CSV.
+- **[Order history](/medusa-modules/event-log/order-history)** – The order's page shows the events of the order and of its cart, payment sessions, payments, fulfillments and returns, whoever wrote them.
+- **[One writer for any code](/medusa-modules/event-log/write-events)** – `getEventLogger` writes from a plugin, a provider, a subscriber, a scheduled job or a workflow step, and never throws or waits for the network.
+- **[Event catalogs](/medusa-modules/event-log/event-catalog)** – Declare your events once, and the Admin shows their names and messages in the admin user's language, renders each attribute by its type and offers filters on the ones you mark.
+- **[Runs](/medusa-modules/event-log/write-events#group-events-into-a-run)** – Group the events of one exchange or job under one run with a result, a duration and a count of problems.
+- **[Medusa's own events](/medusa-modules/event-log/medusa-events)** – Order and payment events of Medusa's event bus go to the log next to what the plugins wrote.
+- **[Integrations](/medusa-modules/event-log/integration-events)** – Every provider of the [Integration Module](/medusa-modules/integration) writes under its integration, and its page in the Admin shows its latest events.
+- **[Storages](/medusa-modules/event-log/storage-providers)** – Keep the log in VictoriaLogs or, for development, in the server's memory, or [write a provider](/medusa-modules/event-log/create-event-log-provider) for another storage.
+- **[No secrets in the log](/medusa-modules/event-log/sensitive-data)** – The module masks tokens, passwords, keys, emails, phone numbers and card data before an event leaves the process.
+
+---
+
+## Installation
+
+The Event Log Module requires Medusa v2.23.0 or later and Node.js v22.23.4 or later (22.x), v24.22.1 or later (24.x), or v26.12.1 or later. Install it in your Medusa application:
+
+<CodeTabs>
+  <CodeTab label="yarn" value="yarn">
+    ```bash
+    yarn add @gorgo/medusa-event-log
+    ```
+  </CodeTab>
+  <CodeTab label="npm" value="npm">
+    ```bash
+    npm install @gorgo/medusa-event-log
+    ```
+  </CodeTab>
+</CodeTabs>
+
+Then register it as a plugin in `medusa-config.ts`, together with the storage the log is kept in:
+
+```ts title="medusa-config.ts"
+module.exports = defineConfig({
+  // ...
+  plugins: [
+    {
+      resolve: "@gorgo/medusa-event-log",
+      options: {
+        providers: [
+          {
+            resolve: "@gorgo/medusa-event-log/providers/event-log-victorialogs",
+            id: "victorialogs",
+            options: {
+              url: process.env.VICTORIALOGS_URL,
+            },
+          },
+        ],
+      },
+    },
+  ],
+})
+```
+
+Every event goes to each storage in `providers`, and the Admin reads from one of them. For a first look without VictoriaLogs, use `@gorgo/medusa-event-log/providers/event-log-local`, which keeps the log in the server's memory. Refer to [Event Log Module Options](/medusa-modules/event-log/module-options) to learn about `providers` and the other options.
+
+The module keeps what it knows about each source of events in its own table. Run the migrations after you install or update it:
+
+<CodeTabs>
+  <CodeTab label="yarn" value="yarn">
+    ```bash
+    yarn medusa db:migrate
+    ```
+  </CodeTab>
+  <CodeTab label="npx" value="npx">
+    ```bash
+    npx medusa db:migrate
+    ```
+  </CodeTab>
+</CodeTabs>
+
+Once the migrations run, restart the server. The Admin gets the **Settings → Event Log** page, and the order's page gets its history.
+
+---
+
+## How to Use the Event Log Module
+
+Installed integrations that support the log write to it right away. Your own code takes two steps.
+
+### Declare Your Events
+
+Declare the events your code writes in a catalog, with i18n keys for their names and messages and a type for each attribute:
+
+```ts title="src/event-log/catalog.ts"
+import { defineEvents } from "@gorgo/medusa-event-log"
+
+export const orderEvents = defineEvents({
+  "order.review.required": {
+    label: "store.eventLog.orderReviewRequired.label",
+    message: "store.eventLog.orderReviewRequired.message",
+    level: "warn",
+    attributes: {
+      order_id: { type: "entity", entity: "order", facet: true },
+      reason: { type: "code", facet: true },
+    },
+  },
+})
+```
+
+`defineEvents` checks the catalog when the file loads, so a malformed event name or attribute fails at startup. The Admin shows the `order_id` attribute of type `entity` as a link to the order, and `facet: true` adds a filter on it. Refer to [Event Catalog](/medusa-modules/event-log/event-catalog) to learn every attribute type.
+
+### Write an Event
+
+In the code that knows what happened, such as a subscriber, get a writer with `getEventLogger` and write the event by its name:
+
+```ts title="src/subscribers/order-placed.ts"
+import type { SubscriberArgs, SubscriberConfig } from "@medusajs/framework"
+import { getEventLogger } from "@gorgo/medusa-event-log"
+import { orderEvents } from "../event-log/catalog"
+
+export default async function orderPlaced({ event, container }: SubscriberArgs<{ id: string }>) {
+  const log = getEventLogger(container, { app: "orders", events: orderEvents })
+
+  await log.event(
+    "order.review.required",
+    { order_id: event.data.id, reason: "high_total" },
+    { level: "warn" }
+  )
+}
+
+export const config: SubscriberConfig = {
+  event: "order.placed",
+}
+```
+
+The event is written under the source `app:orders`, and the attributes are typed by the catalog. Writing only queues the event, so a storage that is down never fails the subscriber. Refer to [Write Events to the Event Log](/medusa-modules/event-log/write-events) to learn about sources, runs and writing from other kinds of code.
+
+The event then shows on **Settings → Event Log** and in the history on the order's page, as [View the Event Log in Medusa Admin](/medusa-modules/event-log/view-event-log) describes.
+
+---
+
+## 💬 Support & Community
+
+Got questions or ideas about the module? Join the Telegram support chat [@gorgojs_chat](https://t.me/gorgojs_chat)
+
+Connect with other Medusa developers on Telegram [@medusajs_chat](https://t.me/medusajs_chat)
+
+The [Maintenance](/resources/maintenance) page explains how we test, update and fix the module.
+
+## Next Steps
+
+<CardList items={[
+  {
+    title: "Event Log Module Options",
+    href: "/medusa-modules/event-log/module-options"
+  }
+]}/>
+
+### Concepts
+
+<CardList items={[
+  {
+    title: "Event Log Concepts",
+    href: "/medusa-modules/event-log/concepts"
+  },
+  {
+    title: "Order History",
+    href: "/medusa-modules/event-log/order-history"
+  },
+  {
+    title: "What the Event Log Never Stores",
+    href: "/medusa-modules/event-log/sensitive-data"
+  }
+]}/>
+
+### Server Guides
+
+<CardList items={[
+  {
+    title: "Write Events to the Event Log",
+    href: "/medusa-modules/event-log/write-events"
+  },
+  {
+    title: "Write Medusa's Events to the Event Log",
+    href: "/medusa-modules/event-log/medusa-events"
+  },
+  {
+    title: "Write an Integration's Events",
+    href: "/medusa-modules/event-log/integration-events"
+  },
+  {
+    title: "Run VictoriaLogs Locally with Docker",
+    href: "/medusa-modules/event-log/victorialogs-docker"
+  },
+  {
+    title: "How to Create an Event Log Storage Provider",
+    href: "/medusa-modules/event-log/create-event-log-provider"
+  }
+]}/>
+
+### Admin User Guides
+
+<CardList items={[
+  {
+    title: "View the Event Log in Medusa Admin",
+    href: "/medusa-modules/event-log/view-event-log"
+  },
+  {
+    title: "View an Order's History in Medusa Admin",
+    href: "/medusa-modules/event-log/view-order-history"
+  }
+]}/>
+
+### References
+
+<CardList items={[
+  {
+    title: "Event Catalog",
+    href: "/medusa-modules/event-log/event-catalog"
+  },
+  {
+    title: "Event Logger",
+    href: "/medusa-modules/event-log/event-logger"
+  },
+  {
+    title: "Event Log Storage Providers",
+    href: "/medusa-modules/event-log/storage-providers"
+  },
+  {
+    title: "Admin API Routes",
+    href: "/medusa-modules/event-log/admin-api"
+  },
+  {
+    title: "Event Log Module Service",
+    href: "/medusa-modules/event-log/service"
+  },
+  {
+    title: "Event Log Module Data Models",
+    href: "/medusa-modules/event-log/data-models"
+  },
+  {
+    title: "Changelog @gorgo/medusa-event-log",
+    href: "/medusa-modules/event-log/changelog"
+  }
+]}/>

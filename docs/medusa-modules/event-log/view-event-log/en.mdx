@@ -1,0 +1,156 @@
+---
+title: "View the Event Log in Medusa Admin"
+description: "Learn how to find events in the event log in Medusa Admin, open an event and its run, export events and check a storage."
+---
+
+# {frontmatter.title}
+
+In this guide, you'll learn how to find events on the **Event Log** page in Medusa Admin, open the details of an event, and check that the log's storage works.
+
+The page shows what plugins, integrations, Medusa and your store's code wrote, such as exchanges, payments, webhooks and errors. Every view of it has its own link, so you can send a colleague the exact events you're looking at.
+
+<Note type="default" title="">
+
+For what an event, a source and a run are, refer to [Event Log Concepts](/medusa-modules/event-log/concepts).
+
+</Note>
+
+## Open the Event Log
+
+To open the event log:
+
+1. Go to **Settings**.
+2. Click **Event Log**.
+
+The page shows the newest events first, with a chart of their number per level over the period above the table. Each row has the event's **Time**, **Source**, **Level**, **Event** and **Message**.
+
+![Event Log page in Medusa Admin with the chart of events per level, the filter bar and the table of events](/static/event-log/en/event-log-page.webp)
+
+---
+
+## Find Events
+
+The bar between the chart and the table narrows it. Every filter you set goes into the page's address.
+
+### Period
+
+The **Period** menu picks **Last 15 minutes**, **Last hour**, **Last 24 hours**, **Last 7 days** or **Last 30 days**. **Custom range** sets the start and the end yourself.
+
+### Live
+
+The **Live** switch is in the page's header, next to the storage button. With it turned on, new events are counted at the top of the table as they're written, and the rows you're reading don't move. Click **Back to top** to see them.
+
+### Search
+
+The search finds events by words of their message, by their name, by an event's id or by a run's id. Paste an event's id, and its details open.
+
+### Source and Level
+
+The source and level menus in the bar keep the events of the sources and levels you pick. The source menu lists every integration, every source that declared its events, and the sources seen in the table.
+
+### More Filters
+
+Click **Add filter** to add one of these:
+
+- **Event** – events with one name;
+- **Run** – the events of one run;
+- **Order history** – the [history of an order](/medusa-modules/event-log/view-order-history) by its id;
+- **Instance** – the events of one instance of an integration;
+- a filter for each attribute that a source's catalog marks as filterable, such as an amount, a status or a provider.
+
+### Sort
+
+Click a column's header to sort by **Time**, **Source**, **Level** or **Event**, ascending or descending.
+
+---
+
+## Open an Event
+
+Click a row to open the event's details. The **Overview** tab shows the event's message, its source, level and time, its **Instance**, **Run**, **Result** and **Duration** when it has them, and its **Details**, the attributes rendered by their types. Ids of orders and customers link to their pages. The **JSON** tab shows the whole event, and **Copy as JSON** copies it.
+
+From the details you can:
+
+- go to the **Newer event** or the **Older event** in the table;
+- **Show all such events**, **Show all events of this source** or **Show all events of this instance**;
+- open the events **Around this event**, a minute before and after it;
+- **Copy link to this event**.
+
+![Details of a YooKassa payment event with its message, source, attributes and the events around it](/static/event-log/en/event-details.webp)
+
+---
+
+## Follow a Run
+
+A run groups the events of one exchange or job. Its last event has a **Result**, which is **Succeeded**, **With warnings** or **Failed**, and a **Duration**.
+
+To see every event of a run:
+
+1. Open any event of the run.
+2. Click **Show all events of this run**.
+
+The table shows the run's events, and the period follows the run until you remove the **Run** filter.
+
+![Event Log filtered by one run, with the events of a loyalty recalculation that finished with warnings](/static/event-log/en/run-events.webp)
+
+---
+
+## Export Events
+
+The export saves the events of the current view to a file.
+
+To export events:
+
+1. Set the filters and the period.
+2. Click the download icon (**Export**) at the right of the bar above the table.
+3. Choose **Export JSON** or **Export CSV**.
+
+The file holds up to 10,000 events. When the view has more, a notification says so. Narrow the filters to get the rest.
+
+---
+
+## Check a Storage
+
+The button with the storage's name in the page's header shows where the log is read from. Its dot changes color when a storage is failing.
+
+To check a storage:
+
+1. Click the button with the storage's name.
+2. Choose **Storages…**.
+3. Click **Check storage** on the storage's card.
+
+The check writes a test event, `event_log.test_sent`, straight to the storage and looks for it by its id. The result lists three steps, which are whether the storage is reachable, whether the test event was written, and whether it was found. A storage the Admin can't read stops after the write.
+
+Each card also shows the storage's **Address**, which levels it **Keeps**, how many events were **Sent** and when, and the **Queue** of events waiting for it and dropped. When several storages can be read from, the button's menu picks the one the page reads.
+
+![Storages drawer after a check, with the VictoriaLogs storage reachable, the test event written and found](/static/event-log/en/storages.webp)
+
+---
+
+## Messages on the Page
+
+The page shows a banner when something stops the log from working:
+
+- **The event log isn't set up** – the module has no storage, and events go to the server output only. Add a storage to `medusa-config.ts`, as [Event Log Module Options](/medusa-modules/event-log/module-options#providers) describes.
+- **The event log is kept in the server's memory** – the storage is `event-log-local` in production. The log is lost on every restart. Use `event-log-victorialogs` instead.
+- **The event log storage is unavailable** – the storage refused the request or didn't answer. New events wait in the queue while it's down, and the oldest are dropped past its limit.
+
+## References
+
+<CardList items={[
+  {
+    title: "View an Order's History in Medusa Admin",
+    href: "/medusa-modules/event-log/view-order-history"
+  },
+  {
+    title: "Event Log Concepts",
+    href: "/medusa-modules/event-log/concepts"
+  },
+  {
+    title: "Event Log Storage Providers",
+    href: "/medusa-modules/event-log/storage-providers"
+  },
+  {
+    title: "Write Events to the Event Log",
+    href: "/medusa-modules/event-log/write-events"
+  }
+]}/>

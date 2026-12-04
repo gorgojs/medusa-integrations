@@ -1,0 +1,95 @@
+---
+title: "Сервис модуля журнала событий"
+description: "Справочник по методам сервиса модуля журнала событий, который берётся из контейнера под ключом gorgoEventLog."
+---
+
+# {frontmatter.title}
+
+В этом справочнике перечислены методы сервиса модуля журнала событий. Он нужен разработчикам, которые читают журнал из своего кода или которым нужно то, чего нет в `getEventLogger`.
+
+Для записи событий используйте не сервис, а [`getEventLogger`](/medusa-modules/event-log/write-events). Он выводит строку в вывод сервера, хранит источник и запуск и работает в магазине без модуля.
+
+## Получение сервиса
+
+Получите сервис из контейнера по ключу модуля `EVENT_LOG_MODULE`:
+
+```ts title="src/api/admin/order-problems/route.ts"
+import type { AuthenticatedMedusaRequest, MedusaResponse } from "@medusajs/framework/http"
+import { EVENT_LOG_MODULE, type EventLogModuleService } from "@gorgo/medusa-event-log"
+
+export const GET = async (req: AuthenticatedMedusaRequest, res: MedusaResponse) => {
+  const eventLog = req.scope.resolve<EventLogModuleService>(EVENT_LOG_MODULE)
+
+  const { events } = await eventLog.query({
+    level: ["warn", "error"],
+    from: new Date(Date.now() - 24 * 60 * 60 * 1000),
+    limit: 50,
+  })
+
+  res.json({ events })
+}
+```
+
+`EVENT_LOG_MODULE` равен `gorgoEventLog`. Запрос читает хранилище по умолчанию и возвращает 50 самых новых предупреждений и ошибок за последние сутки. Если хранилище для чтения не настроено или не может ответить, он бросает `EventLogStorageUnavailable`, поэтому перехватывайте ошибку там, где пустой список подходит лучше.
+
+---
+
+## Запись
+
+| Метод | Возвращает | Описание |
+| --- | --- | --- |
+| `emit(event)` | `string \| undefined` | Ставит событие в очередь каждого хранилища и возвращает его id. Никогда не бросает ошибок и не ждёт сети. Возвращает `undefined`, если уровень события не сохраняется. |
+| `registerCatalog(source, catalog, meta?)` | `void` | Объявляет каталог источника, с `label`, `translations` и `package` в `meta`. |
+| `flush()` | `Promise<void>` | Отправляет все события из очередей в их хранилища. |
+
+`emit` принимает `name`, `source`, `level`, `message`, `time`, `instanceId`, `runId`, `status`, `durationMs` и `attributes` события. Модуль добавляет id и маскирует атрибуты так же, как для `getEventLogger`.
+
+---
+
+## Чтение
+
+Каждый метод чтения последним аргументом принимает необязательный `storageId`, чтобы читать не хранилище по умолчанию.
+
+| Метод | Возвращает | Описание |
+| --- | --- | --- |
+| `query(query, storageId?)` | `Promise<{ events, next? }>` | Одна страница событий, подходящих под `LogQuery`. |
+| `get(id, storageId?)` | `Promise<LogEvent \| null>` | Одно событие по id. |
+| `count(query, storageId?)` | `Promise<number \| null>` | Сколько событий подходит, или `null`, если хранилище не умеет считать. |
+| `histogram(query, storageId?)` | `Promise<LogHistogramBucket[] \| null>` | События по уровням в интервалах длиной `query.stepMs`, или `null`, если хранилище этого не умеет. |
+| `subscribe(listener)` | `(() => void) \| undefined` | Вызывает `listener` для каждого события, которое этот процесс запишет дальше. Возвращает функцию, которая отменяет подписку, или `undefined`, если слушателей уже 100. |
+| `schema()` | `Promise<LogSchema>` | Каталоги, фильтры и названия всех источников. |
+
+`LogQuery` принимает `from`, `to`, `level`, `source`, `event`, `runId`, `instance`, `finished`, `text`, `facets`, `limit` (от 1 до 100), `cursor`, `order` и `offset`, те же фильтры, что и [`GET /admin/event-log`](/medusa-modules/event-log/admin-api#список-событий).
+
+---
+
+## Хранилища
+
+| Метод | Возвращает | Описание |
+| --- | --- | --- |
+| `listStorages()` | `LogStorageState[]` | Хранилища с состоянием их очередей в этом процессе. |
+| `testStorage(storageId)` | `Promise<LogStorageCheck>` | Проверяет хранилище тестовым событием, как **Проверить хранилище** в панели администратора. |
+| `unstoredCount()` | `number` | События, записанные с момента запуска, пока хранилище не было настроено. |
+
+---
+
+## Источники
+
+У сервиса также есть методы, которые Medusa создаёт для его модели данных [`EventLogSource`](/medusa-modules/event-log/data-models), например `listEventLogSources`. Эти записи модуль пишет сам, когда объявляется источник. Читайте их, но не изменяйте.
+
+## Материалы
+
+<CardList items={[
+  {
+    title: "API-роуты Admin",
+    href: "/medusa-modules/event-log/admin-api"
+  },
+  {
+    title: "Модели данных модуля журнала событий",
+    href: "/medusa-modules/event-log/data-models"
+  },
+  {
+    title: "Запись событий в журнал",
+    href: "/medusa-modules/event-log/write-events"
+  }
+]}/>
