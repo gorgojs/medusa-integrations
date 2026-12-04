@@ -1,0 +1,54 @@
+{
+  "name": "@gorgo/event-logger",
+  "version": "0.1.0",
+  "description": "Writes events to the Gorgo Event Log from a Medusa plugin or store code, and to stdout without it",
+  "author": {
+    "name": "Gorgo",
+    "url": "https://gorgojs.com"
+  },
+  "license": "MIT",
+  "homepage": "https://docs.gorgojs.com/medusa-modules/event-log",
+  "bugs": "https://github.com/gorgojs/medusa-integrations/issues",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/gorgojs/medusa-integrations",
+    "directory": "packages/utils/event-logger"
+  },
+  "files": [
+    "dist",
+    "LICENSE"
+  ],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "keywords": [
+    "medusa",
+    "medusa-v2",
+    "gorgo",
+    "event-log",
+    "logging"
+  ],
+  "scripts": {
+    "build": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\" && tsc",
+    "prepublishOnly": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\" && tsc",
+    "test:unit": "jest --config jest.config.js"
+  },
+  "devDependencies": {
+    "@swc/core": "^1.7.28",
+    "@swc/jest": "^0.2.36",
+    "@types/jest": "^29.5.13",
+    "@types/node": "^20.0.0",
+    "jest": "^29.7.0",
+    "typescript": "^5.6.2"
+  },
+  "engines": {
+    "node": "^22.23.4 || ^24.22.1 || >=26.12.1"
+  },
+  "private": true
+}
