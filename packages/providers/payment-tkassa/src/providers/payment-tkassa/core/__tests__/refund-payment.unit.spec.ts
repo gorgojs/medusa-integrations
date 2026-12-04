@@ -135,18 +135,34 @@ describe("TkassaBase.refundPayment", () => {
     ).rejects.toThrow(/An error occurred in refundPayment/)
   })
 
-  // Documents a defensive gap in tkassa-base.refundPayment: generateRefundReceipt
-  // is called unconditionally BEFORE the try/catch, so a missing data.receipt
-  // crashes with an unwrapped TypeError instead of a friendly provider error.
-  // If/when the source is hardened, this assertion will need updating.
-  it("throws (unwrapped) when data.receipt is missing — no guard around generateRefundReceipt", async () => {
+  it("refunds a payment that has no receipt at all, sending none", async () => {
+    let captured: any
+    server.use(
+      http.post(`${TKASSA_BASE_URL}/v2/Cancel`, async ({ request }) => {
+        captured = await captureRequest(request)
+        return HttpResponse.json(okCancelResponse)
+      })
+    )
     const tkassa = makeProvider(baseOptions)
 
-    await expect(
-      tkassa.refundPayment({
-        amount: 1500,
-        data: { PaymentId: "987654", OrderId: "cart_01HX", amount: 150000 }, // no receipt
-      } as any)
-    ).rejects.toThrow(/Cannot read properties of undefined/)
+    await tkassa.refundPayment({ amount: 1500, data: { PaymentId: "987654", OrderId: "cart_01HX", amount: 150000 } } as any)
+
+    expect(captured.body.Receipt).toBeUndefined()
+  })
+
+  it("refunds a payment made without a receipt, sending none", async () => {
+    let captured: any
+    server.use(
+      http.post(`${TKASSA_BASE_URL}/v2/Cancel`, async ({ request }) => {
+        captured = await captureRequest(request)
+        return HttpResponse.json(okCancelResponse)
+      })
+    )
+    const tkassa = makeProvider(baseOptions)
+
+    await tkassa.refundPayment({ amount: 500, data: { PaymentId: "987654", OrderId: "cart_01HX", amount: 150000, receipt: {} } } as any)
+
+    expect(captured.body.Amount).toBe(50000)
+    expect(captured.body.Receipt).toBeUndefined()
   })
 })
