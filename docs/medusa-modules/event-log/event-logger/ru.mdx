@@ -1,0 +1,154 @@
+---
+title: "Логгер событий"
+description: "Справочник по getEventLogger, логгеру, который он возвращает, registerEventSource и packageInfo из @gorgo/event-logger."
+---
+
+# {frontmatter.title}
+
+В этом справочнике перечислены функции, которые пишут в журнал событий, и методы логгера. Он нужен разработчикам плагинов, интеграций и кода магазина.
+
+Функции экспортирует `@gorgo/event-logger`, а `@gorgo/medusa-event-log` и `@gorgo/medusa-integration` экспортируют их повторно. Плагин импортирует их из `@gorgo/event-logger`, у которого нет зависимостей. Так плагин работает и в магазине без модуля журнала событий, а его строки уходят только в вывод сервера.
+
+## Функции
+
+| Функция | Возвращает | Описание |
+| --- | --- | --- |
+| [`getEventLogger(container, options)`](#geteventlogger) | `EventLogger` | Логгер для одного источника. |
+| [`registerEventSource(options)`](#registereventsource) | `void` | Объявляет каталог источника до первой записи. |
+| [`defineEvents(catalog)`](/medusa-modules/event-log/event-catalog) | Каталог | Проверяет каталог и сохраняет его литеральные типы. |
+| [`packageInfo(dir)`](#packageinfo) | `{ name, version } \| undefined` | Имя и версия пакета, к которому относится директория. |
+
+### getEventLogger
+
+`getEventLogger(container, options)` возвращает логгер. В `container` подходит всё, у чего есть `resolve`, например контейнер Medusa, `req.scope` или контейнер шага, а также объект, который Medusa передаёт в конструктор провайдера. Логгер берёт из него логгер Medusa и находит в нём модуль журнала событий. Если контейнер модуль не видит, логгер находит модуль, опубликованный для всего процесса.
+
+Параметры состоят из источника и таких полей:
+
+<MedusaTypeList sectionTitle="EventLoggerOptions" types={[
+  {
+    name: "integration | plugin | app",
+    type: "string | true",
+    description: "Источник, ровно один из вариантов `{ integration: \"<identifier>\" }`, `{ plugin: \"<package name>\" }`, `{ app: true }` или `{ app: \"<area>\" }`. Источник в неверном формате записывается как `app` с одним предупреждением.",
+    optional: false,
+    expandable: false,
+    children: []
+  },
+  {
+    name: "events",
+    type: "EventCatalog",
+    description: "Каталог источника. Типизирует метод `event` логгера и регистрируется для панели администратора, когда логгер впервые находит модуль.",
+    optional: true,
+    expandable: false,
+    children: []
+  },
+  {
+    name: "label",
+    type: "string",
+    description: "Название источника в панели администратора или его ключ i18n. Интеграцию называет её дескриптор.",
+    optional: true,
+    expandable: false,
+    children: []
+  },
+  {
+    name: "translations",
+    type: "Record<string, Record<string, unknown>>",
+    description: "Тексты ключей каталога по языкам, в форме JSON переводов панели администратора, для читателей вне панели администратора.",
+    optional: true,
+    expandable: false,
+    children: []
+  },
+  {
+    name: "package",
+    type: "{ name: string; version: string }",
+    description: "Пакет, в котором поставляется источник. Обычно `packageInfo(__dirname)`.",
+    optional: true,
+    expandable: false,
+    children: []
+  },
+  {
+    name: "instanceId",
+    type: "string | null",
+    description: "Для провайдера, зарегистрированного несколько раз, указывает, какой инстанс пишет.",
+    optional: true,
+    expandable: false,
+    children: []
+  },
+  {
+    name: "run",
+    type: "EventRun | null",
+    description: "Запуск, начатый в другом месте, например в предыдущем запросе, который нужно продолжить. Это объект, который вернул `startRun`.",
+    optional: true,
+    expandable: false,
+    children: []
+  },
+  {
+    name: "prefix",
+    type: "string",
+    description: "Префикс строк логгера в выводе сервера.",
+    optional: true,
+    defaultValue: "[<source>]",
+    expandable: false,
+    children: []
+  }
+]}/>
+
+Создать логгер дёшево, поэтому подписчик или роут может создавать его на каждый вызов. Провайдер держит один логгер всё время работы процесса.
+
+### registerEventSource
+
+`registerEventSource(options)` объявляет источник при загрузке пакета, до первого события. Функция принимает источник, поля `events`, `label`, `translations` и `package`, как у `getEventLogger`, и необязательный `logger` с методом `warn` для сообщения о неверном источнике. По умолчанию это `console`.
+
+Ей не нужен контейнер, и она никогда не бросает ошибок. Источник, объявленный до запуска модуля, дожидается его.
+
+### packageInfo
+
+`packageInfo(dir)` возвращает имя и версию из ближайшего `package.json` выше `dir`, в котором есть оба поля, или `undefined`. Вызывайте её один раз на файл с `__dirname`. Функция никогда не бросает ошибок.
+
+---
+
+## Методы логгера
+
+Каждый метод выводит свою строку в вывод сервера. Запись в журнал только ставит событие в очередь, поэтому промис каждого метода, кроме `group`, разрешается сразу и никогда не отклоняется. Промис `group` отклоняется с ошибкой `fn`.
+
+| Метод | Пишет в журнал | Описание |
+| --- | --- | --- |
+| `event(name, attributes?, opts?)` | Всегда | Именованное событие с уровнем `opts.level` (по умолчанию `info`) и сообщением `opts.message` (по умолчанию имя). |
+| `debug(message, details?)` | Сохраняется, только где включён `debug` | Подробность для поиска проблемы. |
+| `info(message, details?)` | Только с `details.event` | Строка о том, что произошло. |
+| `warn(message, details?)` | Всегда | Что-то пошло не так, а работа продолжается. |
+| `error(message, details?)` | Всегда | Работа не удалась. |
+| `startRun(name, attributes?, opts?)` | Всегда | Открывает запуск и пишет `<name>.started`. Возвращает `EventRun`. |
+| `finishRun(status?, attributes?, opts?)` | Всегда | Закрывает запуск событием `<name>.finished`. |
+| `group(name, fn, attributes?)` | Всегда | Запуск вокруг `fn`. Возвращает то, что вернула `fn`. |
+| `with(attributes)` | – | Тот же логгер, который добавляет `attributes` к каждому событию. |
+| `stdout.debug` … `stdout.error` | Никогда | Строка только в вывод сервера. |
+| `currentRun` | – | Текущий запуск или `null`. |
+
+`details` у `debug`, `info`, `warn` и `error` содержит `event`, имя события, и `attributes`. `warn` или `error` без `event` записывается как `log.written`.
+
+### Запуски
+
+`startRun` даёт запуску новый id и пишет с ним все последующие события логгера. `finishRun` пишет закрывающее событие со статусом запуска `status`, его длительностью и `problems`, числом строк `warn` и `error`, записанных, пока запуск был открыт. Уровень события зависит от статуса:
+
+| Статус | Когда | Уровень `<name>.finished` |
+| --- | --- | --- |
+| `succeeded` | Проблем не записано | `info` |
+| `partial` | Записан `warn` или `error` | `warn` |
+| `failed` | Передан в `finishRun` или `fn` в `group` бросила ошибку | `error` |
+
+Если `fn` бросает ошибку, `group` закрывает запуск как `failed` с сообщением ошибки в `error` и пробрасывает ошибку дальше. У логгера одновременно идёт один запуск, общий с логгерами, созданными из него через `with`.
+
+Объект `EventRun` хранит `id`, `name`, `startedAt` и `problems` запуска. Логгер считает проблемы прямо в этом объекте, поэтому сохраняйте тот объект, который ваш код передаёт следующему запросу.
+
+## Материалы
+
+<CardList items={[
+  {
+    title: "Запись событий в журнал",
+    href: "/medusa-modules/event-log/write-events"
+  },
+  {
+    title: "Каталог событий",
+    href: "/medusa-modules/event-log/event-catalog"
+  }
+]}/>

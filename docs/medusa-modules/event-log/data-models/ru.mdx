@@ -1,0 +1,50 @@
+---
+title: "Модели данных модуля журнала событий"
+description: "Справочник по модели данных, которую модуль журнала событий хранит в базе данных, EventLogSource."
+---
+
+# {frontmatter.title}
+
+В этом справочнике перечислены модели данных модуля журнала событий. Он нужен разработчикам, которые читают, что модуль знает о каждом источнике событий.
+
+Самих событий в базе данных нет, они хранятся в [хранилищах](/medusa-modules/event-log/storage-providers). В базе данных одна модель, `EventLogSource`, с тем, что логгеры объявили о каждом источнике, то есть его каталог, название, переводы и пакет. Модуль хранит её, чтобы панель администратора знала источник после перезапуска и когда события записал другой процесс, например воркер. Medusa добавляет к модели `created_at`, `updated_at` и `deleted_at`, они ниже не перечислены.
+
+<Note type="warning">
+
+Модуль сам пишет эти записи, когда логгер или Модуль интеграций объявляет источник. Не создавайте и не изменяйте их из своего кода. Вместо этого объявляйте источник через [`registerEventSource`](/medusa-modules/event-log/event-logger#registereventsource).
+
+</Note>
+
+## EventLogSource
+
+Одна запись на источник, в таблице `gorgo_event_log_source`.
+
+<MedusaTypeList sectionTitle="EventLogSource" types={[
+  { name: "id", type: "string", description: "Id записи с префиксом `evsrc`.", optional: false, expandable: false, children: [] },
+  { name: "source", type: "string", description: "Источник, например `integration:yookassa`, `plugin:@acme/medusa-crm` или `app:orders`. Уникален.", optional: false, expandable: false, children: [] },
+  { name: "label", type: "string | null", description: "Название источника в панели администратора или его ключ i18n.", optional: true, expandable: false, children: [] },
+  { name: "catalog", type: "object", description: "[Каталог событий](/medusa-modules/event-log/event-catalog) источника.", optional: false, defaultValue: "{}", expandable: false, children: [] },
+  { name: "translations", type: "object", description: "Тексты ключей каталога по языкам, в форме JSON переводов панели администратора.", optional: false, defaultValue: "{}", expandable: false, children: [] },
+  { name: "package_name", type: "string | null", description: "npm-пакет, в котором поставляется источник.", optional: true, expandable: false, children: [] },
+  { name: "package_version", type: "string | null", description: "Версия этого пакета.", optional: true, expandable: false, children: [] },
+  { name: "hash", type: "string | null", description: "Хэш каталога и переводов. Модуль сравнивает его, чтобы не перезаписывать источник, который не изменился.", optional: true, expandable: false, children: [] }
+]}/>
+
+Логгер, который передаёт только название, сохраняет каталог и переводы, объявленные другим логгером того же источника. Когда каталог источника меняется в новой версии его пакета, запись обновляется, и события, записанные раньше, показываются с новыми текстами.
+
+## Материалы
+
+<CardList items={[
+  {
+    title: "Сервис модуля журнала событий",
+    href: "/medusa-modules/event-log/service"
+  },
+  {
+    title: "Каталог событий",
+    href: "/medusa-modules/event-log/event-catalog"
+  },
+  {
+    title: "Основные концепции журнала событий",
+    href: "/medusa-modules/event-log/concepts"
+  }
+]}/>

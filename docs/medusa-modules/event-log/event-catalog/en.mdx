@@ -1,0 +1,199 @@
+---
+title: "Event Catalog"
+description: "Reference of the event catalog a source declares with defineEvents: event names, their texts and every attribute type."
+---
+
+# {frontmatter.title}
+
+This reference lists what a source declares about its events in a catalog, for developers of plugins, integrations and store code that write to the event log.
+
+A catalog is optional. An event without one is still stored and shown with its raw message and attributes. With one, the Admin shows a readable name and message in the admin user's language, renders each attribute by its type, links ids to their pages and offers filters on the attributes marked `facet`.
+
+## Declaring a Catalog
+
+Declare a catalog with `defineEvents`, which `@gorgo/event-logger`, `@gorgo/medusa-event-log` and `@gorgo/medusa-integration` all export:
+
+```ts title="src/event-log/catalog.ts"
+import { defineEvents } from "@gorgo/medusa-event-log"
+import en from "./i18n/en.json"
+import ru from "./i18n/ru.json"
+
+const K = "store.eventLog"
+
+export const translations = { en, ru }
+
+export const loyaltyEvents = defineEvents({
+  "loyalty.customers.recalculated": {
+    label: `${K}.events.customersRecalculated.label`,
+    message: `${K}.events.customersRecalculated.message`,
+    level: "info",
+    attributes: {
+      customers: { type: "count", label: `${K}.attributes.customers` },
+      skipped: { type: "count", label: `${K}.attributes.skipped`, facet: true },
+    },
+  },
+})
+```
+
+`translations` holds the texts of the keys, which the writer's `translations` option takes. `defineEvents` returns the catalog with its literal types, so a writer made with it takes only declared attribute keys with values of the declared types, and still takes undeclared ones. It also checks the catalog when the file loads and throws on a mistake, so a typo fails at startup rather than as a blank cell in the Admin.
+
+Pass the catalog to `getEventLogger` as `events`, or to an Integration Module descriptor as `events`.
+
+---
+
+## Event Names
+
+The catalog's keys are event names. A name is `<area>.<action>` in lowercase, with at least one dot, in the past tense, such as `payment.captured`, `exchange.catalog.imported`, `order-edit.confirmed`. Letters, digits, `_` and `-` are allowed after the first letter of each part.
+
+A run's events are named after the run, `<run>.started` and `<run>.finished`. Declare them in the catalog to give them texts.
+
+---
+
+## Event Fields
+
+Each event of the catalog accepts these fields:
+
+<MedusaTypeList sectionTitle="EventDef" types={[
+  {
+    name: "label",
+    type: "string",
+    optional: true,
+    description: "The i18n key of the event's name, such as `store.eventLog.events.customersRecalculated.label`. Without it, the Admin shows the event's name.",
+    expandable: false,
+    children: []
+  },
+  {
+    name: "message",
+    type: "string",
+    optional: true,
+    description: "The i18n key of the event's message. The Admin interpolates the event's attributes into it (`{{customers}}`), and falls back to the message the writer gave.",
+    expandable: false,
+    children: []
+  },
+  {
+    name: "level",
+    type: "\"debug\" | \"info\" | \"warn\" | \"error\"",
+    optional: true,
+    description: "The level the event is usually written at. It is documentation only, and the writer still sets the level.",
+    expandable: false,
+    children: []
+  },
+  {
+    name: "attributes",
+    type: "Record<string, EventAttributeDef>",
+    optional: true,
+    description: "The event's attributes by key. Keys are snake_case.",
+    expandable: false,
+    children: []
+  }
+]}/>
+
+The i18n keys point at the Admin's i18n. The Admin reads them from its default `translation` namespace, so a plugin exports these texts under `translation` in its Admin i18n. Pass the same texts to the writer's `translations` option for readers outside the Admin.
+
+---
+
+## Attribute Fields
+
+Each attribute accepts these fields:
+
+<MedusaTypeList sectionTitle="EventAttributeDef" types={[
+  {
+    name: "type",
+    type: "EventAttributeType",
+    optional: false,
+    description: "How the value is rendered and which value it holds. Refer to [Attribute Types](#attribute-types).",
+    expandable: false,
+    children: []
+  },
+  {
+    name: "label",
+    type: "string",
+    optional: true,
+    description: "The i18n key of the attribute's name. Without it, the Admin shows the key.",
+    expandable: false,
+    children: []
+  },
+  {
+    name: "facet",
+    type: "boolean",
+    optional: true,
+    description: "Whether the Admin offers a filter on the attribute. Only for `count`, `number`, `duration`, `bytes`, `boolean`, `code` and `entity`.",
+    expandable: false,
+    children: []
+  },
+  {
+    name: "entity",
+    type: "EventEntityKind",
+    optional: true,
+    description: "For `entity`, which entity the id belongs to, one of `order`, `product`, `customer`, `collection`, `category`, `region`, `sales_channel` or `stock_location`. Required for `entity`.",
+    expandable: false,
+    children: []
+  },
+  {
+    name: "of",
+    type: "EventAttributeType",
+    optional: true,
+    defaultValue: "code",
+    description: "For `list`, how each item is rendered. Any type except `list` and `json`.",
+    expandable: false,
+    children: []
+  },
+  {
+    name: "values",
+    type: "Record<string, string>",
+    optional: true,
+    description: "For `code` and a `list` of codes, the i18n key of each known value, such as `{ high_total: \"store.eventLog.reasons.high_total\" }`. A value missing here is shown as written. A facet with values is offered as a choice.",
+    expandable: false,
+    children: []
+  }
+]}/>
+
+---
+
+## Attribute Types
+
+| Type | Holds | Facet |
+| --- | --- | --- |
+| `count` | A whole number of things: created, skipped, orders | Yes, compared as a number |
+| `number` | Any other number, such as an amount | Yes, compared as a number |
+| `duration` | Milliseconds | Yes, compared as a number |
+| `bytes` | A size in bytes | Yes, compared as a number |
+| `boolean` | `true` or `false` | Yes |
+| `code` | A short machine value: a status, a reason, a file name, an SKU | Yes |
+| `entity` | An id of a store entity, shown as a link to its page | Yes |
+| `text` | Free text, such as an error message | No |
+| `list` | A list of short values | No |
+| `url` | An address, shown as a link | No |
+| `json` | Anything else, shown as JSON | No |
+
+---
+
+## Rules `defineEvents` Checks
+
+`defineEvents` throws when one of these rules is broken:
+
+- an event name isn't `<area>.<action>` in lowercase;
+- an attribute key isn't snake_case;
+- an attribute of a type outside the facet column above has `facet: true`;
+- an attribute other than `code` or a `list` of codes has `values`;
+- an `entity` attribute has no `entity`;
+- two events of the catalog declare one facet key with different types.
+
+A filter on a key has to mean the same thing for every event. Across the catalogs of different sources, a key declared as a facet with different types isn't offered as a filter at all.
+
+## References
+
+<CardList items={[
+  {
+    title: "Write Events to the Event Log",
+    href: "/medusa-modules/event-log/write-events"
+  },
+  {
+    title: "Event Logger",
+    href: "/medusa-modules/event-log/event-logger"
+  },
+  {
+    title: "Write an Integration's Events",
+    href: "/medusa-modules/event-log/integration-events"
+  }
+]}/>

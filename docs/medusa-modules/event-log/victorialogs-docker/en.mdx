@@ -1,0 +1,120 @@
+---
+title: "Run VictoriaLogs Locally with Docker"
+description: "Learn how to run VictoriaLogs in Docker for local development and connect the Event Log Module to it."
+---
+
+# {frontmatter.title}
+
+In this guide, you'll learn how to run VictoriaLogs in Docker on your machine and keep the event log in it while you develop.
+
+[VictoriaLogs](https://docs.victoriametrics.com/victorialogs/) is an open-source log database. Unlike the in-memory storage, it keeps the log across restarts and takes the events of every process, so a `medusa exec` script and a separate worker write to the same log the Admin reads.
+
+<Prerequisites items={[
+  {
+    text: "Event Log Module installed in your Medusa application",
+    link: "/medusa-modules/event-log#installation"
+  },
+  {
+    text: "Docker with Docker Compose",
+    link: "https://docs.docker.com/compose/install/"
+  }
+]}/>
+
+## Step 1: Add VictoriaLogs to Docker Compose
+
+Add a `victorialogs` service to the `docker-compose.yml` of your project, or create the file:
+
+```yaml title="docker-compose.yml"
+services:
+  victorialogs:
+    image: victoriametrics/victoria-logs:v1.53.0
+    container_name: victorialogs
+    restart: unless-stopped
+    command:
+      - -storageDataPath=/victoria-logs-data
+      - -retentionPeriod=30d
+    ports:
+      - "9428:9428"
+    volumes:
+      - victorialogs_data:/victoria-logs-data
+
+volumes:
+  victorialogs_data:
+```
+
+VictoriaLogs listens on port `9428` and keeps its data in the `victorialogs_data` volume, so the log survives a restart of the container. `-retentionPeriod=30d` deletes events older than 30 days. Set it to how long you want to look back.
+
+---
+
+## Step 2: Start VictoriaLogs
+
+Start the container:
+
+```bash
+docker compose up -d victorialogs
+```
+
+Once it runs, `http://localhost:9428/select/vmui` opens the VictoriaLogs web UI, where you can query raw records with LogsQL. You don't need it for the Admin, but it helps to see what reached the storage.
+
+---
+
+## Step 3: Connect the Module
+
+Set the address in your environment:
+
+```text title=".env"
+VICTORIALOGS_URL=http://localhost:9428
+```
+
+Then register the VictoriaLogs storage in the module's options:
+
+```ts title="medusa-config.ts"
+module.exports = defineConfig({
+  // ...
+  plugins: [
+    {
+      resolve: "@gorgo/medusa-event-log",
+      options: {
+        providers: [
+          {
+            resolve: "@gorgo/medusa-event-log/providers/event-log-victorialogs",
+            id: "victorialogs",
+            options: {
+              url: process.env.VICTORIALOGS_URL,
+            },
+          },
+        ],
+      },
+    },
+  ],
+})
+```
+
+Restart Medusa to load the new storage. The module checks `url` when it starts and refuses an empty or malformed address. Refer to [Event Log Storage Providers](/medusa-modules/event-log/storage-providers#event-log-victorialogs) for the provider's other options.
+
+---
+
+## Step 4: Test It Out
+
+Open **Settings → Event Log** in the Admin, click the **victorialogs** button in the page's header and choose **Storages…**. The storage's card shows its address and how many events were sent. Click **Check storage**, and the module writes a test event, finds it by its id and shows each step's result.
+
+Then do something that writes an event, such as placing an order, and it appears in the table.
+
+The `examples/event-log` project in the [medusa-integrations repository](https://github.com/gorgojs/medusa-integrations/tree/main/examples/event-log) runs this setup with the shared `examples/docker-compose.yml`, store code that writes events, and demo payments.
+
+## References
+
+<CardList items={[
+  {
+    title: "Event Log Storage Providers",
+    href: "/medusa-modules/event-log/storage-providers"
+  },
+  {
+    title: "View the Event Log in Medusa Admin",
+    href: "/medusa-modules/event-log/view-event-log"
+  },
+  {
+    title: "Event Log Module Options",
+    href: "/medusa-modules/event-log/module-options"
+  }
+]}/>
