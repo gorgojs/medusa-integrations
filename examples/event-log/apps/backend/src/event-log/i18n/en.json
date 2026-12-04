@@ -1,0 +1,30 @@
+{
+  "store": {
+    "eventLog": {
+      "events": {
+        "orderReviewApproved": {
+          "label": "Order approved",
+          "message": "Order #{{display_id}} for {{total}} {{currency}} passed the review rules"
+        },
+        "orderReviewRequired": {
+          "label": "Order needs review",
+          "message": "Order #{{display_id}} for {{total}} {{currency}} needs a manual review: {{reason}}"
+        },
+        "customersRecalculated": {
+          "label": "Loyalty recalculated",
+          "message": "Loyalty points recalculated for {{customers}} customers"
+        }
+      },
+      "attributes": {
+        "order_id": "Order",
+        "display_id": "Number",
+        "total": "Total",
+        "currency": "Currency",
+        "items": "Items",
+        "customers": "Customers",
+        "skipped": "Skipped",
+        "reason": "Reason"
+      }
+    }
+  }
+}

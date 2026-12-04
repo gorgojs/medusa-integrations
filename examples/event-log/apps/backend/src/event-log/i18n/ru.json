@@ -1,0 +1,30 @@
+{
+  "store": {
+    "eventLog": {
+      "events": {
+        "orderReviewApproved": {
+          "label": "Заказ одобрен",
+          "message": "Заказ №{{display_id}} на сумму {{total}} {{currency}} прошёл проверку"
+        },
+        "orderReviewRequired": {
+          "label": "Заказ на проверку",
+          "message": "Заказ №{{display_id}} на сумму {{total}} {{currency}} нужно проверить вручную: {{reason}}"
+        },
+        "customersRecalculated": {
+          "label": "Баллы пересчитаны",
+          "message": "Баллы лояльности пересчитаны для {{customers}} покупателей"
+        }
+      },
+      "attributes": {
+        "order_id": "Заказ",
+        "display_id": "Номер",
+        "total": "Сумма",
+        "currency": "Валюта",
+        "items": "Позиций",
+        "customers": "Покупателей",
+        "skipped": "Пропущено",
+        "reason": "Причина"
+      }
+    }
+  }
+}
