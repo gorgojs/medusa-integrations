@@ -1,0 +1,110 @@
+{
+  "eventLog": {
+    "bus": {
+      "source": "Medusa",
+      "events": {
+        "order_placed": {
+          "label": "Заказ оформлен",
+          "message": "Заказ #{{display_id}} оформлен"
+        },
+        "order_canceled": {
+          "label": "Заказ отменён",
+          "message": "Заказ #{{display_id}} отменён"
+        },
+        "order_completed": {
+          "label": "Заказ выполнен",
+          "message": "Заказ #{{display_id}} выполнен"
+        },
+        "order_archived": {
+          "label": "Заказ в архиве",
+          "message": "Заказ #{{display_id}} перенесён в архив"
+        },
+        "order_updated": {
+          "label": "Заказ изменён",
+          "message": "Заказ #{{display_id}} изменён"
+        },
+        "order_fulfillment_created": {
+          "label": "Отгрузка создана",
+          "message": "Создана отгрузка заказа #{{display_id}}"
+        },
+        "order_fulfillment_canceled": {
+          "label": "Отгрузка отменена",
+          "message": "Отменена отгрузка заказа #{{display_id}}"
+        },
+        "order_return_requested": {
+          "label": "Запрошен возврат",
+          "message": "Запрошен возврат по заказу #{{display_id}}"
+        },
+        "order_return_received": {
+          "label": "Возврат получен",
+          "message": "Получен возврат по заказу #{{display_id}}"
+        },
+        "order_claim_created": {
+          "label": "Создана претензия",
+          "message": "Создана претензия по заказу #{{display_id}}"
+        },
+        "order_exchange_created": {
+          "label": "Создан обмен",
+          "message": "Создан обмен по заказу #{{display_id}}"
+        },
+        "order_transfer_requested": {
+          "label": "Запрошена передача заказа",
+          "message": "Запрошена передача заказа #{{display_id}}"
+        },
+        "order_edit_requested": {
+          "label": "Запрошено изменение заказа",
+          "message": "Запрошено изменение заказа #{{display_id}}"
+        },
+        "order_edit_confirmed": {
+          "label": "Изменение заказа подтверждено",
+          "message": "Подтверждено изменение заказа #{{display_id}}"
+        },
+        "order_edit_canceled": {
+          "label": "Изменение заказа отменено",
+          "message": "Отменено изменение заказа #{{display_id}}"
+        },
+        "payment_captured": {
+          "label": "Платёж списан",
+          "message": "Списан платёж {{amount}} {{currency_code}} по заказу #{{display_id}}"
+        },
+        "payment_refunded": {
+          "label": "Платёж возвращён",
+          "message": "Возврат {{amount}} {{currency_code}} по заказу #{{display_id}}"
+        },
+        "shipment_created": {
+          "label": "Заказ отправлен",
+          "message": "Заказ #{{display_id}} отправлен"
+        },
+        "delivery_created": {
+          "label": "Заказ доставлен",
+          "message": "Заказ #{{display_id}} доставлен"
+        },
+        "customer_created": {
+          "label": "Покупатель создан",
+          "message": "Создан покупатель"
+        },
+        "customer_deleted": {
+          "label": "Покупатель удалён",
+          "message": "Удалён покупатель"
+        }
+      },
+      "attributes": {
+        "order_id": "Заказ",
+        "display_id": "Номер заказа",
+        "payment_id": "Платёж",
+        "amount": "Сумма",
+        "currency_code": "Валюта",
+        "provider_id": "Платёжный провайдер",
+        "fulfillment_id": "Отгрузка",
+        "return_id": "Возврат",
+        "claim_id": "Претензия",
+        "exchange_id": "Обмен",
+        "order_change_id": "Изменение заказа",
+        "customer_id": "Покупатель",
+        "no_notification": "Без уведомления",
+        "actions": "Изменений",
+        "event_group_id": "Запуск воркфлоу"
+      }
+    }
+  }
+}
