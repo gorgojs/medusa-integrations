@@ -1,0 +1,306 @@
+---
+title: "Запись событий в журнал"
+description: "Как записывать события в журнал из плагина или кода магазина через getEventLogger, объединять их в запуски и объявлять источник до первой записи."
+---
+
+# {frontmatter.title}
+
+В этом руководстве вы узнаете, как записывать события в журнал из своего кода, будь то плагин, провайдер, подписчик, запланированная задача или шаг воркфлоу.
+
+<Note type="default" title="">
+
+Что такое событие, источник и запуск, описано в [Основных концепциях журнала событий](/medusa-modules/event-log/concepts).
+
+</Note>
+
+<Prerequisites items={[
+  {
+    text: "Модуль журнала событий установлен в приложении Medusa, чтобы видеть события в панели администратора",
+    link: "/medusa-modules/event-log#установка"
+  }
+]}/>
+
+## Получение логгера
+
+`getEventLogger` возвращает логгер для одного [источника](/medusa-modules/event-log/concepts#источники). Код магазина импортирует его из `@gorgo/medusa-event-log`. Плагин импортирует его из `@gorgo/event-logger`, пакета без зависимостей, поэтому плагин не зависит от модуля и работает в магазине без него:
+
+<CodeTabs>
+  <CodeTab label="yarn" value="yarn">
+    ```bash
+    yarn add @gorgo/event-logger
+    ```
+  </CodeTab>
+  <CodeTab label="npm" value="npm">
+    ```bash
+    npm install @gorgo/event-logger
+    ```
+  </CodeTab>
+</CodeTabs>
+
+Оба пакета экспортируют одни и те же `getEventLogger`, `defineEvents` и `registerEventSource`. Передайте логгеру контейнер и источник:
+
+```ts title="src/subscribers/order-placed.ts"
+import { getEventLogger } from "@gorgo/medusa-event-log"
+import { orderEvents, translations } from "../event-log/catalog"
+
+const log = getEventLogger(container, {
+  app: "orders",
+  label: "Orders",
+  events: orderEvents,
+  translations,
+})
+```
+
+Логгер пишет под источником `app:orders`, который панель администратора называет **Orders**. Каталог `events` типизирует имена событий и атрибуты, которые принимает логгер, а `translations` содержит тексты ключей каталога для читателей за пределами панели администратора. Все параметры перечислены в справочнике [Логгер событий](/medusa-modules/event-log/event-logger).
+
+Источник задаётся одним из способов:
+
+- `{ app: true }` или `{ app: "<area>" }` – код магазина или одна его часть;
+- `{ plugin: "<package name>" }` – плагин;
+- `{ integration: "<identifier>" }` – пакет с провайдером Модуля интеграций. Подробнее в руководстве [Запись событий интеграции](/medusa-modules/event-log/integration-events).
+
+Если модуля нет в `medusa-config.ts`, логгер пишет строки только в вывод сервера, а первое записанное событие выводит одну строку о том, как включить журнал.
+
+---
+
+## Запись именованного события
+
+`event` записывает именованное событие из каталога источника, по умолчанию с уровнем `info`:
+
+```ts title="src/subscribers/order-placed.ts"
+await log.event("order.review.approved", {
+  order_id: order.id,
+  display_id: String(order.display_id),
+  total: Number(order.total),
+  currency: order.currency_code.toUpperCase(),
+})
+
+await log.event(
+  "order.review.required",
+  { order_id: order.id, reason: "high_total" },
+  { level: "warn", message: `Order #${order.display_id} needs a manual review` }
+)
+```
+
+Логгер также выводит сообщение в вывод сервера с префиксом `[app:orders]`. Без `message` сообщением становится имя события, а панель администратора показывает переведённое сообщение из каталога, если оно там есть. Событие, которого нет в каталоге, всё равно записывается. Каталог дополняется позже кода, который пишет событие, поэтому логгер никогда его не отклоняет.
+
+`event` возвращает промис, который разрешается сразу. Запись только ставит событие в очередь и никогда не выбрасывает ошибку, поэтому `await` можно ставить или не ставить, а упавшее хранилище никогда не ломает ваш код.
+
+---
+
+## Вывод строк
+
+`debug`, `info`, `warn` и `error` выводят строку в вывод сервера, как логгер Medusa. Часть из них попадает и в журнал:
+
+- `warn` и `error` всегда попадают в журнал. Без имени события они записываются как `log.written`.
+- `info` попадает в журнал, только если имя события передано в `details.event`. Строки о ходе долгого обмена остаются в выводе сервера.
+- `debug` попадает в журнал, но журнал хранит его, только если параметр модуля [`level` или `levels`](/medusa-modules/event-log/module-options#level-и-levels) включает `debug`.
+
+Например:
+
+```ts title="src/jobs/sync-brands.ts"
+log.info(`Fetched page ${page} of ${pages}`)
+
+log.warn(`${skipped} brands have no handle, skipped`, {
+  event: "brands.sync.skipped",
+  attributes: { skipped },
+})
+```
+
+Первая строка остаётся в выводе сервера. Вторая попадает в журнал как событие `brands.sync.skipped` с уровнем `warn` и атрибутом `skipped`. Чтобы вывести строку только в вывод сервера, используйте `log.stdout.info(…)` и соседние методы.
+
+---
+
+## Атрибуты для каждого события
+
+`with` возвращает тот же логгер, который добавляет атрибуты к каждому записанному событию:
+
+```ts title="src/jobs/sync-brands.ts"
+const syncLog = log.with({ mode: "full", channel: "web" })
+
+await syncLog.event("brands.sync.finished", { synced: 120 })
+```
+
+Событие содержит `mode`, `channel` и `synced`. Атрибут, переданный в вызов, важнее атрибута из `with`. Новый логгер разделяет запуск с логгером, из которого он получен.
+
+---
+
+## Объединение событий в запуск
+
+Запуск объединяет события одной работы под одним идентификатором запуска, а его завершающее событие содержит итог, длительность и число проблем.
+
+### Запуск вокруг функции
+
+`group` открывает запуск, вызывает вашу функцию с логгером и закрывает запуск, когда функция возвращает значение или выбрасывает ошибку. Используйте его для работы, которая укладывается в один вызов, например для запланированной задачи:
+
+```ts title="src/jobs/recalculate-loyalty.ts"
+import type { MedusaContainer } from "@medusajs/framework/types"
+import { Modules } from "@medusajs/framework/utils"
+import { getEventLogger } from "@gorgo/medusa-event-log"
+import { loyaltyEvents, translations } from "../event-log/catalog"
+
+export default async function recalculateLoyaltyJob(container: MedusaContainer) {
+  const log = getEventLogger(container, {
+    app: "loyalty",
+    label: "Loyalty",
+    events: loyaltyEvents,
+    translations,
+  })
+  const customerService = container.resolve(Modules.CUSTOMER)
+
+  await log
+    .group("loyalty.recalculate", async (run) => {
+      const customers = await customerService.listCustomers({}, { select: ["id", "email"] })
+      const skipped = customers.filter((customer) => !customer.email).length
+      if (skipped) {
+        await run.warn(`${skipped} customers have no email, skipped`, { attributes: { skipped } })
+      }
+      await run.event("loyalty.customers.recalculated", {
+        customers: customers.length - skipped,
+        skipped,
+      })
+    })
+    .catch(() => undefined)
+}
+
+export const config = {
+  name: "recalculate-loyalty",
+  schedule: "0 3 * * *",
+}
+```
+
+Запуск сначала записывает `loyalty.recalculate.started`, а в конце `loyalty.recalculate.finished`. Завершающее событие получает итог `succeeded`, если всё прошло без проблем, `partial`, если внутри записан `warn` или `error`, как предупреждение о пропущенных покупателях здесь, и `failed` с сообщением ошибки, если функция её выбросила. `group` пробрасывает ошибку дальше, поэтому задача её перехватывает. Сбой к этому моменту уже есть в журнале.
+
+У логгера один запуск за раз. Для работы, которая идёт параллельно, получите отдельный логгер на каждую часть.
+
+### Запуск на несколько запросов
+
+Некоторая работа начинается в одном запросе и заканчивается в другом, например обмен, в котором ERP обращается к магазину несколько раз. `startRun` открывает запуск и возвращает его, а `finishRun` закрывает:
+
+```ts title="src/api/erp/exchange/route.ts"
+const SOURCE = { plugin: "@acme/medusa-erp" }
+
+// первый запрос обмена
+const started = await getEventLogger(req.scope, SOURCE).startRun("exchange.catalog", { files: 3 })
+await saveExchange(sessionId, { run: started })
+
+// следующий запрос того же обмена
+const exchange = await loadExchange(sessionId)
+const log = getEventLogger(req.scope, { ...SOURCE, run: exchange.run })
+await log.event("exchange.catalog.imported", { created: 40, updated: 12 })
+await log.finishRun()
+```
+
+`startRun` возвращает объект `EventRun` с идентификатором запуска, его именем, временем начала и числом проблем. `saveExchange` и `loadExchange` обозначают место, где ваш код хранит состояние обмена. Сохраните запуск там и передайте его как `run` логгеру в следующем запросе. Без итога `finishRun` закрывает запуск как `partial`, если были записаны проблемы, и как `succeeded` в остальных случаях. Чтобы задать итог самостоятельно, передайте `"failed"`, `"partial"` или `"succeeded"`.
+
+---
+
+## Запись из другого кода
+
+`getEventLogger` принимает всё, у чего есть `resolve`, или объект, который Medusa передаёт в конструктор провайдера.
+
+### Шаг воркфлоу
+
+Шаг получает контейнер во втором аргументе:
+
+```ts title="src/workflows/sync-brands/steps/send-brands.ts"
+import { createStep, StepResponse } from "@medusajs/framework/workflows-sdk"
+import { getEventLogger } from "@gorgo/medusa-event-log"
+
+export const sendBrandsStep = createStep("send-brands", async (brands: { id: string }[], { container }) => {
+  const log = getEventLogger(container, { app: "brands" })
+  // ... отправка брендов
+  await log.event("brands.sent", { sent: brands.length })
+  return new StepResponse(brands.length)
+})
+```
+
+Событие записывается при выполнении шага, поэтому шаг, который выполнился и затем был откатан компенсацией, всё равно оставляет событие в журнале. Если читателю важно знать об откате, запишите отдельное событие из функции компенсации.
+
+### API-роут
+
+Роут передаёт `req.scope`:
+
+```ts title="src/api/admin/brands/sync/route.ts"
+import type { AuthenticatedMedusaRequest, MedusaResponse } from "@medusajs/framework/http"
+import { getEventLogger } from "@gorgo/medusa-event-log"
+
+export const POST = async (req: AuthenticatedMedusaRequest, res: MedusaResponse) => {
+  const log = getEventLogger(req.scope, { app: "brands" })
+  await log.event("brands.sync.requested")
+  res.json({ ok: true })
+}
+```
+
+Логгер находит логгер Medusa и модуль в области запроса.
+
+### Провайдер
+
+Провайдер оплаты, доставки или другой провайдер получает зависимости в конструкторе, и модуля среди них нет, потому что контейнер провайдера не видит другие модули. Передайте зависимости в `getEventLogger`, и он найдёт модуль, который опубликовал себя для всего процесса:
+
+```ts title="src/providers/acme-payment/service.ts"
+import { AbstractPaymentProvider } from "@medusajs/framework/utils"
+import { getEventLogger, packageInfo, type EventLogger } from "@gorgo/event-logger"
+
+const PACKAGE = packageInfo(__dirname)
+
+export default class AcmePaymentProvider extends AbstractPaymentProvider {
+  static identifier = "acme"
+  protected log_: EventLogger
+
+  constructor(cradle: Record<string, unknown>, options: Record<string, unknown>) {
+    super(cradle, options)
+    this.log_ = getEventLogger(cradle, { plugin: "@acme/medusa-payment-acme", package: PACKAGE })
+  }
+
+  // ... методы AbstractPaymentProvider, которые пишут через this.log_
+}
+```
+
+Провайдер держит один логгер всё время жизни процесса. `packageInfo(__dirname)` читает имя и версию пакета, к которому относится файл, поэтому панель администратора и другие читатели знают, какая версия записала событие. Провайдер [Модуля интеграций](/medusa-modules/integration) пишет под своей интеграцией, как описано в руководстве [Запись событий интеграции](/medusa-modules/event-log/integration-events).
+
+---
+
+## Объявление источника до первой записи
+
+Логгер регистрирует каталог своего источника при первом создании. Провайдер, который создаёт логгер поздно, например при первой оплате, до этого момента неизвестен панели администратора, и имён его событий нет в фильтрах. `registerEventSource` объявляет источник при загрузке пакета:
+
+```ts title="src/providers/acme-payment/index.ts"
+import { registerEventSource, packageInfo } from "@gorgo/event-logger"
+import { acmeEvents, translations } from "./event-log"
+
+registerEventSource({
+  plugin: "@acme/medusa-payment-acme",
+  label: "Acme",
+  events: acmeEvents,
+  translations,
+  package: packageInfo(__dirname),
+})
+```
+
+Ему не нужен контейнер, и он никогда не выбрасывает ошибку. Источник, объявленный до старта модуля, ждёт его, и модуль забирает источник при загрузке. Провайдеру Модуля интеграций это не нужно, потому что Модуль интеграций объявляет `events` и `translations` каждого дескриптора при старте Medusa.
+
+## Материалы
+
+<CardList items={[
+  {
+    title: "Каталог событий",
+    href: "/medusa-modules/event-log/event-catalog"
+  },
+  {
+    title: "Логгер событий",
+    href: "/medusa-modules/event-log/event-logger"
+  },
+  {
+    title: "История заказа",
+    href: "/medusa-modules/event-log/order-history"
+  },
+  {
+    title: "Что журнал событий никогда не хранит",
+    href: "/medusa-modules/event-log/sensitive-data"
+  },
+  {
+    title: "Просмотр журнала событий в панели администратора Medusa",
+    href: "/medusa-modules/event-log/view-event-log"
+  }
+]}/>

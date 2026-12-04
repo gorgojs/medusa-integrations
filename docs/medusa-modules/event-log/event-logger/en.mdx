@@ -1,0 +1,154 @@
+---
+title: "Event Logger"
+description: "Reference of getEventLogger, the writer it returns, registerEventSource and packageInfo from @gorgo/event-logger."
+---
+
+# {frontmatter.title}
+
+This reference lists the functions that write to the event log and the methods of the writer, for developers of plugins, integrations and store code.
+
+`@gorgo/event-logger` exports them, and `@gorgo/medusa-event-log` and `@gorgo/medusa-integration` re-export them. A plugin imports them from `@gorgo/event-logger`, which has no dependencies, so the plugin works in a store without the Event Log Module and its lines go to the server output only.
+
+## Functions
+
+| Function | Returns | Description |
+| --- | --- | --- |
+| [`getEventLogger(container, options)`](#geteventlogger) | `EventLogger` | A writer for one source. |
+| [`registerEventSource(options)`](#registereventsource) | `void` | Declares a source's catalog before anything is written. |
+| [`defineEvents(catalog)`](/medusa-modules/event-log/event-catalog) | The catalog | Checks a catalog and keeps its literal types. |
+| [`packageInfo(dir)`](#packageinfo) | `{ name, version } \| undefined` | The name and version of the package a directory belongs to. |
+
+### getEventLogger
+
+`getEventLogger(container, options)` returns a writer. The `container` is anything with `resolve`, such as Medusa's container, `req.scope` or a step's container, or the object Medusa passes to a provider's constructor. The writer takes Medusa's logger from it, and finds the Event Log Module in it or, when the container can't see the module, the module published for the process.
+
+The options are a source and these fields:
+
+<MedusaTypeList sectionTitle="EventLoggerOptions" types={[
+  {
+    name: "integration | plugin | app",
+    type: "string | true",
+    description: "The source, exactly one of these: `{ integration: \"<identifier>\" }`, `{ plugin: \"<package name>\" }`, `{ app: true }` or `{ app: \"<area>\" }`. A malformed source is written as `app`, with one warning.",
+    optional: false,
+    expandable: false,
+    children: []
+  },
+  {
+    name: "events",
+    type: "EventCatalog",
+    description: "The source's catalog. Types the writer's `event` and is registered for the Admin the first time the writer finds the module.",
+    optional: true,
+    expandable: false,
+    children: []
+  },
+  {
+    name: "label",
+    type: "string",
+    description: "The source's name in the Admin, or an i18n key of it. An integration is named by its descriptor instead.",
+    optional: true,
+    expandable: false,
+    children: []
+  },
+  {
+    name: "translations",
+    type: "Record<string, Record<string, unknown>>",
+    description: "Texts of the catalog's keys by language, in the shape of the Admin's i18n JSON, for readers outside the Admin.",
+    optional: true,
+    expandable: false,
+    children: []
+  },
+  {
+    name: "package",
+    type: "{ name: string; version: string }",
+    description: "The package the source ships in, usually `packageInfo(__dirname)`.",
+    optional: true,
+    expandable: false,
+    children: []
+  },
+  {
+    name: "instanceId",
+    type: "string | null",
+    description: "For a provider registered more than once, which instance writes.",
+    optional: true,
+    expandable: false,
+    children: []
+  },
+  {
+    name: "run",
+    type: "EventRun | null",
+    description: "A run started elsewhere, such as in an earlier request, to continue. The object `startRun` returned.",
+    optional: true,
+    expandable: false,
+    children: []
+  },
+  {
+    name: "prefix",
+    type: "string",
+    description: "The prefix of the writer's lines in the server output.",
+    optional: true,
+    defaultValue: "[<source>]",
+    expandable: false,
+    children: []
+  }
+]}/>
+
+Making a writer is cheap, so a subscriber or a route can make one per call. A provider keeps one for the life of the process.
+
+### registerEventSource
+
+`registerEventSource(options)` declares a source when a package loads, before its first event. It takes a source and the `events`, `label`, `translations` and `package` fields of `getEventLogger`, and an optional `logger` with a `warn` method for a malformed source, `console` by default.
+
+It needs no container and never throws. A source declared before the module starts waits for it.
+
+### packageInfo
+
+`packageInfo(dir)` returns the name and version from the nearest `package.json` above `dir` that has both, or `undefined`. Call it once per file with `__dirname`. It never throws.
+
+---
+
+## Writer Methods
+
+Every method prints its line to the server output. Writing to the log only queues the event, so the promise of every method except `group` resolves at once and never rejects. `group` rejects with the error of `fn`.
+
+| Method | Writes to the log | Description |
+| --- | --- | --- |
+| `event(name, attributes?, opts?)` | Always | A named event, at `opts.level` (`info` by default), with `opts.message` (the name by default). |
+| `debug(message, details?)` | Kept only where `debug` is turned on | A detail for finding a problem. |
+| `info(message, details?)` | Only with `details.event` | A line of what happened. |
+| `warn(message, details?)` | Always | Something went wrong, and the work goes on. |
+| `error(message, details?)` | Always | The work failed. |
+| `startRun(name, attributes?, opts?)` | Always | Opens a run and writes `<name>.started`. Returns the `EventRun`. |
+| `finishRun(status?, attributes?, opts?)` | Always | Closes the run with `<name>.finished`. |
+| `group(name, fn, attributes?)` | Always | A run around `fn`. Returns what `fn` returns. |
+| `with(attributes)` | – | The same writer, adding `attributes` to every event. |
+| `stdout.debug` … `stdout.error` | Never | A line to the server output only. |
+| `currentRun` | – | The run in progress, or `null`. |
+
+`details` of `debug`, `info`, `warn` and `error` holds `event`, the event's name, and `attributes`. A `warn` or an `error` without `event` is written as `log.written`.
+
+### Runs
+
+`startRun` gives the run a new id and writes every later event of the writer with it. `finishRun` writes the closing event with the run's `status`, its duration and `problems`, the number of `warn` and `error` lines written while the run was open, at a level that follows the status:
+
+| Status | When | Level of `<name>.finished` |
+| --- | --- | --- |
+| `succeeded` | No problems were written | `info` |
+| `partial` | A `warn` or an `error` was written | `warn` |
+| `failed` | Passed to `finishRun`, or `fn` of `group` threw | `error` |
+
+`group` closes the run as `failed` with the error's message in `error` when `fn` throws, then throws the error on. A writer has one run at a time, shared with the writers `with` made from it.
+
+The `EventRun` object holds the run's `id`, `name`, `startedAt` and `problems`. The writer counts problems on this very object, so store the object your code passes on to the next request.
+
+## References
+
+<CardList items={[
+  {
+    title: "Write Events to the Event Log",
+    href: "/medusa-modules/event-log/write-events"
+  },
+  {
+    title: "Event Catalog",
+    href: "/medusa-modules/event-log/event-catalog"
+  }
+]}/>

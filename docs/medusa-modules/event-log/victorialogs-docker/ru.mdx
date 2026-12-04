@@ -1,0 +1,120 @@
+---
+title: "Локальный запуск VictoriaLogs в Docker"
+description: "Как запустить VictoriaLogs в Docker для локальной разработки и подключить к нему модуль журнала событий."
+---
+
+# {frontmatter.title}
+
+В этом руководстве вы узнаете, как запустить VictoriaLogs в Docker на своём компьютере и хранить в нём журнал событий во время разработки.
+
+[VictoriaLogs](https://docs.victoriametrics.com/victorialogs/) представляет собой базу данных логов с открытым исходным кодом. В отличие от хранилища в памяти, она сохраняет журнал между перезапусками и принимает события всех процессов, поэтому скрипт `medusa exec` и отдельный воркер пишут в тот же журнал, который читает панель администратора.
+
+<Prerequisites items={[
+  {
+    text: "Модуль журнала событий установлен в приложении Medusa",
+    link: "/medusa-modules/event-log#установка"
+  },
+  {
+    text: "Docker с Docker Compose",
+    link: "https://docs.docker.com/compose/install/"
+  }
+]}/>
+
+## Шаг 1: Добавьте VictoriaLogs в Docker Compose
+
+Добавьте сервис `victorialogs` в `docker-compose.yml` проекта или создайте этот файл:
+
+```yaml title="docker-compose.yml"
+services:
+  victorialogs:
+    image: victoriametrics/victoria-logs:v1.53.0
+    container_name: victorialogs
+    restart: unless-stopped
+    command:
+      - -storageDataPath=/victoria-logs-data
+      - -retentionPeriod=30d
+    ports:
+      - "9428:9428"
+    volumes:
+      - victorialogs_data:/victoria-logs-data
+
+volumes:
+  victorialogs_data:
+```
+
+VictoriaLogs слушает порт `9428` и хранит данные в томе `victorialogs_data`, поэтому журнал переживает перезапуск контейнера. `-retentionPeriod=30d` удаляет события старше 30 дней. Задайте срок, на который вам нужно заглядывать в прошлое.
+
+---
+
+## Шаг 2: Запустите VictoriaLogs
+
+Запустите контейнер:
+
+```bash
+docker compose up -d victorialogs
+```
+
+После запуска по адресу `http://localhost:9428/select/vmui` открывается веб-интерфейс VictoriaLogs, где можно искать исходные записи через LogsQL. Для панели администратора он не нужен, но помогает увидеть, что дошло до хранилища.
+
+---
+
+## Шаг 3: Подключите модуль
+
+Задайте адрес в переменных окружения:
+
+```text title=".env"
+VICTORIALOGS_URL=http://localhost:9428
+```
+
+Затем зарегистрируйте хранилище VictoriaLogs в параметрах модуля:
+
+```ts title="medusa-config.ts"
+module.exports = defineConfig({
+  // ...
+  plugins: [
+    {
+      resolve: "@gorgo/medusa-event-log",
+      options: {
+        providers: [
+          {
+            resolve: "@gorgo/medusa-event-log/providers/event-log-victorialogs",
+            id: "victorialogs",
+            options: {
+              url: process.env.VICTORIALOGS_URL,
+            },
+          },
+        ],
+      },
+    },
+  ],
+})
+```
+
+Перезапустите Medusa, чтобы загрузить новое хранилище. Модуль проверяет `url` при старте и не принимает пустой или неверный адрес. Остальные параметры провайдера описаны на странице [Провайдеры хранилищ журнала событий](/medusa-modules/event-log/storage-providers#event-log-victorialogs).
+
+---
+
+## Шаг 4: Проверьте результат
+
+Откройте **Настройки → Журнал событий** в панели администратора, нажмите кнопку **victorialogs** в шапке страницы и выберите **Хранилища…**. Карточка хранилища показывает его адрес и число отправленных событий. Нажмите **Проверить хранилище**, и модуль запишет тестовое событие, найдёт его по идентификатору и покажет результат каждого шага.
+
+Затем сделайте что-нибудь, что записывает событие, например оформите заказ, и событие появится в таблице.
+
+Проект `examples/event-log` в [репозитории medusa-integrations](https://github.com/gorgojs/medusa-integrations/tree/main/examples/event-log) запускает эту конфигурацию с общим `examples/docker-compose.yml`, кодом магазина, который пишет события, и демо-платежами.
+
+## Материалы
+
+<CardList items={[
+  {
+    title: "Провайдеры хранилищ журнала событий",
+    href: "/medusa-modules/event-log/storage-providers"
+  },
+  {
+    title: "Просмотр журнала событий в панели администратора Medusa",
+    href: "/medusa-modules/event-log/view-event-log"
+  },
+  {
+    title: "Параметры модуля журнала событий",
+    href: "/medusa-modules/event-log/module-options"
+  }
+]}/>

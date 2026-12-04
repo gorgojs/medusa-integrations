@@ -1,0 +1,125 @@
+---
+title: "Провайдеры хранилищ журнала событий"
+description: "Справочник по провайдерам хранилищ, которые поставляются с модулем журнала событий, event-log-victorialogs и event-log-local, и их параметрам."
+---
+
+# {frontmatter.title}
+
+В этом справочнике перечислены провайдеры хранилищ, которые поставляются с модулем журнала событий, и их параметры. Он нужен разработчикам, которые настраивают, где хранится журнал.
+
+Хранилище регистрируется в параметре `providers` модуля. Каждое событие уходит в каждое хранилище, а панель администратора читает хранилище по умолчанию. Как зарегистрировать хранилище и выбрать хранилище по умолчанию, описано в [Параметрах модуля журнала событий](/medusa-modules/event-log/module-options#providers).
+
+| Провайдер | Где хранит журнал | Читается в панели администратора | Для чего |
+| --- | --- | --- | --- |
+| [`event-log-victorialogs`](#event-log-victorialogs) | Ваш VictoriaLogs | Да | Продакшен и разработка |
+| [`event-log-local`](#event-log-local) | Память процесса Medusa | Да | Разработка и тесты |
+
+---
+
+## event-log-victorialogs
+
+Хранит журнал в [VictoriaLogs](https://docs.victoriametrics.com/victorialogs/). Пишет события в формате OTLP в `<url>/insert/opentelemetry/v1/logs` и читает их на LogsQL из `<url>/select/logsql/query`. Журнал переживает перезапуски, и в него пишет каждый процесс приложения.
+
+```ts title="medusa-config.ts"
+{
+  resolve: "@gorgo/medusa-event-log/providers/event-log-victorialogs",
+  id: "victorialogs",
+  options: {
+    url: process.env.VICTORIALOGS_URL,
+    headers: {
+      Authorization: `Bearer ${process.env.VICTORIALOGS_TOKEN}`,
+    },
+  },
+}
+```
+
+Заголовки `headers` здесь нужны для прокси с аутентификацией перед VictoriaLogs, например vmauth. Сам VictoriaLogs хранит журнал столько, сколько задаёт его флаг `-retentionPeriod`. Локальная установка описана в руководстве [Локальный запуск VictoriaLogs в Docker](/medusa-modules/event-log/victorialogs-docker).
+
+<MedusaTypeList sectionTitle="options" types={[
+  {
+    name: "url",
+    type: "string",
+    description: "Базовый адрес VictoriaLogs, например `http://victorialogs:9428`. Без корректного адреса Medusa не запустится.",
+    optional: false,
+    expandable: false,
+    children: []
+  },
+  {
+    name: "headers",
+    type: "Record<string, string>",
+    description: "Заголовки, которые отправляются с каждым запросом.",
+    optional: true,
+    expandable: false,
+    children: []
+  },
+  {
+    name: "timeout_ms",
+    type: "number",
+    description: "Тайм-аут каждого запроса в миллисекундах.",
+    optional: true,
+    defaultValue: "5000 для записи, 10000 для чтения",
+    expandable: false,
+    children: []
+  }
+]}/>
+
+Запись, на которую VictoriaLogs ответил статусом `408`, `429` или `5xx` либо не ответил вовсе, повторяется. При любом другом статусе ошибки порция сразу отбрасывается, потому что повтор закончится так же. Панель администратора показывает адрес хранилища без пользователя, пароля и строки запроса.
+
+---
+
+## event-log-local
+
+Хранит последние события в памяти процесса Medusa, и панель администратора читает их с теми же фильтрами, что и VictoriaLogs. Ему ничего не нужно для работы, поэтому это хранилище для первого знакомства и для тестов.
+
+```ts title="medusa-config.ts"
+{
+  resolve: "@gorgo/medusa-event-log/providers/event-log-local",
+  id: "local",
+  options: {
+    max_events: 5000,
+  },
+}
+```
+
+Провайдер хранит `max_events` самых новых событий и отбрасывает более старые.
+
+<MedusaTypeList sectionTitle="options" types={[
+  {
+    name: "max_events",
+    type: "number",
+    description: "Сколько последних событий хранится. Положительное число.",
+    optional: true,
+    defaultValue: "5000",
+    expandable: false,
+    children: []
+  }
+]}/>
+
+<Note type="warning">
+
+Не используйте `event-log-local` в продакшене. Журнал пропадает при каждом перезапуске, а при отдельных сервере и воркере панель администратора видит только события сервера. При `NODE_ENV=production` провайдер выводит предупреждение при запуске, а страница журнала событий показывает баннер.
+
+</Note>
+
+---
+
+## Собственное хранилище
+
+Чтобы хранить журнал где-то ещё, напишите провайдер, который наследует `AbstractEventLogProvider`. Подробнее в руководстве [Как создать провайдер хранилища журнала событий](/medusa-modules/event-log/create-event-log-provider).
+
+## Материалы
+
+<CardList items={[
+  {
+    title: "Параметры модуля журнала событий",
+    href: "/medusa-modules/event-log/module-options"
+  },
+  {
+    title: "Локальный запуск VictoriaLogs в Docker",
+    href: "/medusa-modules/event-log/victorialogs-docker"
+  },
+  {
+    title: "Как создать провайдер хранилища журнала событий",
+    href: "/medusa-modules/event-log/create-event-log-provider"
+  }
+]}/>
