@@ -1,0 +1,57 @@
+---
+title: "View an Order's History in Medusa Admin"
+description: "Learn how to see what happened to an order in Medusa Admin, with Medusa's events, payments, webhooks and exchanges in one list."
+---
+
+# {frontmatter.title}
+
+In this guide, you'll learn how to see the history of an order in Medusa Admin.
+
+The history shows the events of the order and of its cart, payment sessions, payments, fulfillments and returns, whoever wrote them, such as Medusa, a payment provider, an ERP exchange or your store's code. Use it to answer what happened to an order and when, such as whether a payment provider got the webhook for its payment.
+
+<Note type="default" title="">
+
+For how events are tied to an order and how your own code adds to the history, refer to [Order History](/medusa-modules/event-log/order-history).
+
+</Note>
+
+## The Order's Event Log
+
+The **Event Log** section below the order's details shows the order's five latest events, each with its name, time, level, source and message. While the page is open, the list is read again every 10 seconds.
+
+To view an order's history:
+
+1. Go to **Orders**.
+2. Open the order.
+3. Scroll to the **Event Log** section.
+
+Click **Show 5 more** to load older events, and click an event to open its details. When the order has no events yet, the section says **No events for this order yet**.
+
+![Event Log section on an order's page with the T-Kassa payment, refund and notification events](/static/event-log/en/order-event-log.webp)
+
+---
+
+## The Whole History in the Event Log
+
+**View all** below the list opens **Settings → Event Log** with the **Order history** filter set to the order. There you can search the history, narrow it by source, level or period, and export it.
+
+To open an order's history from the Event Log page instead:
+
+1. Go to **Settings → Event Log**.
+2. Click **Add filter** and choose **Order history**.
+3. Enter the order's id, such as `order_01…`.
+
+Refer to [View the Event Log in Medusa Admin](/medusa-modules/event-log/view-event-log) for the rest of the page.
+
+## References
+
+<CardList items={[
+  {
+    title: "Order History",
+    href: "/medusa-modules/event-log/order-history"
+  },
+  {
+    title: "View the Event Log in Medusa Admin",
+    href: "/medusa-modules/event-log/view-event-log"
+  }
+]}/>

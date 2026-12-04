@@ -1,0 +1,125 @@
+---
+title: "Event Log Storage Providers"
+description: "Reference of the storage providers that ship with the Event Log Module, event-log-victorialogs and event-log-local, and their options."
+---
+
+# {frontmatter.title}
+
+This reference lists the storage providers that ship with the Event Log Module and their options, for developers who set up where the log is kept.
+
+You register a storage in the `providers` option of the module. Every event goes to each storage, and the Admin reads from the default one. Refer to [Event Log Module Options](/medusa-modules/event-log/module-options#providers) for how to register one and pick the default.
+
+| Provider | Keeps the log in | Readable in the Admin | For |
+| --- | --- | --- | --- |
+| [`event-log-victorialogs`](#event-log-victorialogs) | Your VictoriaLogs | Yes | Production and development |
+| [`event-log-local`](#event-log-local) | The memory of the Medusa process | Yes | Development and tests |
+
+---
+
+## event-log-victorialogs
+
+Keeps the log in [VictoriaLogs](https://docs.victoriametrics.com/victorialogs/). It writes events in OTLP to `<url>/insert/opentelemetry/v1/logs` and reads them with LogsQL from `<url>/select/logsql/query`. The log outlives restarts, and every process of the application writes to it.
+
+```ts title="medusa-config.ts"
+{
+  resolve: "@gorgo/medusa-event-log/providers/event-log-victorialogs",
+  id: "victorialogs",
+  options: {
+    url: process.env.VICTORIALOGS_URL,
+    headers: {
+      Authorization: `Bearer ${process.env.VICTORIALOGS_TOKEN}`,
+    },
+  },
+}
+```
+
+The `headers` here are for a proxy with authentication in front of VictoriaLogs, such as vmauth. VictoriaLogs itself keeps the log as long as its `-retentionPeriod` flag says. Refer to [Run VictoriaLogs Locally with Docker](/medusa-modules/event-log/victorialogs-docker) for a local setup.
+
+<MedusaTypeList sectionTitle="options" types={[
+  {
+    name: "url",
+    type: "string",
+    description: "The base address of VictoriaLogs, such as `http://victorialogs:9428`. Medusa doesn't start without a valid one.",
+    optional: false,
+    expandable: false,
+    children: []
+  },
+  {
+    name: "headers",
+    type: "Record<string, string>",
+    description: "Headers sent with every request.",
+    optional: true,
+    expandable: false,
+    children: []
+  },
+  {
+    name: "timeout_ms",
+    type: "number",
+    description: "The timeout of each request, in milliseconds.",
+    optional: true,
+    defaultValue: "5000 for writes, 10000 for reads",
+    expandable: false,
+    children: []
+  }
+]}/>
+
+A write that VictoriaLogs answers with `408`, `429` or a `5xx` status, or doesn't answer, is retried. Any other error status drops the batch at once, since it would fail the same way again. The Admin shows the storage's address without a user, a password or a query string.
+
+---
+
+## event-log-local
+
+Keeps the latest events in the memory of the Medusa process, readable in the Admin with the same filters as VictoriaLogs. It needs nothing to run, which makes it the storage for a first look and for tests.
+
+```ts title="medusa-config.ts"
+{
+  resolve: "@gorgo/medusa-event-log/providers/event-log-local",
+  id: "local",
+  options: {
+    max_events: 5000,
+  },
+}
+```
+
+The provider keeps the newest `max_events` events and drops the oldest past that.
+
+<MedusaTypeList sectionTitle="options" types={[
+  {
+    name: "max_events",
+    type: "number",
+    description: "How many of the latest events are kept. A positive number.",
+    optional: true,
+    defaultValue: "5000",
+    expandable: false,
+    children: []
+  }
+]}/>
+
+<Note type="warning">
+
+Don't use `event-log-local` in production. The log is lost on every restart, and with a separate server and worker, the Admin sees only the events of the server. With `NODE_ENV=production`, the provider prints a warning when it starts, and the Event Log page shows a banner.
+
+</Note>
+
+---
+
+## Your Own Storage
+
+To keep the log anywhere else, write a provider that extends `AbstractEventLogProvider`. Refer to [How to Create an Event Log Storage Provider](/medusa-modules/event-log/create-event-log-provider).
+
+## References
+
+<CardList items={[
+  {
+    title: "Event Log Module Options",
+    href: "/medusa-modules/event-log/module-options"
+  },
+  {
+    title: "Run VictoriaLogs Locally with Docker",
+    href: "/medusa-modules/event-log/victorialogs-docker"
+  },
+  {
+    title: "How to Create an Event Log Storage Provider",
+    href: "/medusa-modules/event-log/create-event-log-provider"
+  }
+]}/>

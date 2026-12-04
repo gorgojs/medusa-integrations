@@ -1,0 +1,149 @@
+---
+title: "API-роуты Admin"
+description: "Справочник по API-роутам Admin модуля журнала событий: чтение событий, поток новых событий, каталоги и хранилища."
+---
+
+# {frontmatter.title}
+
+В этом справочнике перечислены API-роуты Admin модуля журнала событий. Он нужен разработчикам, которые читают журнал из виджета, скрипта или другого инструмента.
+
+Каждому роуту нужен авторизованный администратор или секретный API-ключ, как любому другому роуту под `/admin`. Роуты только читают журнал. События пишутся через [`getEventLogger`](/medusa-modules/event-log/write-events) и никогда через API.
+
+## Вызов роутов
+
+В виджете или на странице панели администратора вызывайте роут через JS SDK Medusa:
+
+```ts title="src/admin/lib/order-problems.ts"
+import type { AdminLogListResponse } from "@gorgo/medusa-event-log"
+import { sdk } from "./sdk"
+
+const { events, next, state } = await sdk.client.fetch<AdminLogListResponse>("/admin/event-log", {
+  query: { source: "app:orders", level: ["warn", "error"], limit: 10 },
+})
+```
+
+В `events` окажутся десять самых новых предупреждений и ошибок источника `app:orders`. Перед тем как их показывать, проверьте `state`. Если он не `ok`, `events` пуст, потому что хранилище не удалось прочитать, а не потому, что ничего не записано.
+
+---
+
+## События
+
+| Метод | Путь | Что делает |
+| --- | --- | --- |
+| `GET` | `/admin/event-log` | Возвращает события постранично, самые новые первыми. |
+| `GET` | `/admin/event-log/:id` | Возвращает одно событие по id. |
+| `GET` | `/admin/event-log/histogram` | Считает события по уровням во временных интервалах. |
+| `GET` | `/admin/event-log/stream` | Отправляет новые события по мере записи как Server-Sent Events. |
+
+### Список событий
+
+`GET /admin/event-log` читает хранилище по умолчанию или то, что указано в `storage`, и принимает такие параметры запроса:
+
+<MedusaTypeList sectionTitle="Query" types={[
+  { name: "source", type: "string | string[]", description: "Источники, например `integration:yookassa` или `app:orders`.", optional: true, expandable: false, children: [] },
+  { name: "level", type: "string | string[]", description: "Уровни `debug`, `info`, `warn`, `error`.", optional: true, expandable: false, children: [] },
+  { name: "event", type: "string | string[]", description: "Имена событий.", optional: true, expandable: false, children: [] },
+  { name: "run_id", type: "string", description: "События одного запуска.", optional: true, expandable: false, children: [] },
+  { name: "instance", type: "string", description: "События одного инстанса. Пустое значение оставляет события, записанные без инстанса.", optional: true, expandable: false, children: [] },
+  { name: "finished", type: "\"true\" | \"false\"", description: "С `true` только события, которые закрывают запуск.", optional: true, expandable: false, children: [] },
+  { name: "q", type: "string", description: "Слова сообщения или часть имени события без учёта регистра либо точный id события или запуска.", optional: true, expandable: false, children: [] },
+  { name: "related", type: "string", description: "`order:<id>`, [история заказа](/medusa-modules/event-log/order-history).", optional: true, expandable: false, children: [] },
+  { name: "attr", type: "object", description: "Фильтры по атрибутам, которые каталоги отметили как `facet`, например `attr[status]=succeeded`, `attr[reason][0]=a&attr[reason][1]=b` или диапазон по числовому атрибуту `attr[amount][gte]=1000`. Любой другой ключ отклоняется с ответом `400`.", optional: true, expandable: false, children: [] },
+  { name: "start", type: "string", description: "Начало периода, дата в ISO 8601 с часовым поясом.", optional: true, expandable: false, children: [] },
+  { name: "end", type: "string", description: "Конец периода.", optional: true, expandable: false, children: [] },
+  { name: "order", type: "string", description: "`time`, `source`, `level` или `event`, с `-` впереди для сортировки по убыванию.", optional: true, defaultValue: "-time", expandable: false, children: [] },
+  { name: "limit", type: "number", description: "Событий на странице, от 1 до 100.", optional: true, defaultValue: "20", expandable: false, children: [] },
+  { name: "cursor", type: "string", description: "`next` предыдущей страницы. Только с сортировкой по умолчанию и без `offset`.", optional: true, expandable: false, children: [] },
+  { name: "offset", type: "number", description: "Сколько событий пропустить, для страницы отсортированного списка.", optional: true, expandable: false, children: [] },
+  { name: "storage", type: "string", description: "`id` хранилища, если нужно не хранилище по умолчанию.", optional: true, expandable: false, children: [] }
+]}/>
+
+Ответ имеет вид `{ events, next, limit, count, state, storage }`. `next` содержит курсор следующей страницы или `null` на последней. `count` содержит число подходящих событий или `null`, если хранилище не умеет считать. `storage` содержит id прочитанного хранилища.
+
+`state` говорит, ответило ли хранилище:
+
+- `ok` – хранилище ответило;
+- `not_configured` – хранилище, из которого можно читать, не настроено;
+- `rejected` – хранилище отклонило запрос, например из-за неверного ключа;
+- `unreachable` – хранилище не ответило.
+
+В каждом из этих состояний роут отвечает `200`, а при состоянии, отличном от `ok`, `events` пуст.
+
+### Получение события
+
+`GET /admin/event-log/:id` возвращает `{ event }`, событие со всеми атрибутами. Принимает параметр запроса `storage`. Роут отвечает `404`, если в хранилище нет события с таким id, и `500`, если хранилище не удаётся прочитать.
+
+### Подсчёт событий по интервалам
+
+`GET /admin/event-log/histogram` принимает фильтры списка и возвращает `{ buckets, step_ms, start, end, state }`. Без `start` период равен последним 24 часам. Роут выбирает круглую длину интервала, при которой в период помещается около 60 интервалов, и каждый элемент `buckets` содержит свой `time` и `counts` по уровням. Если хранилище не умеет считать, `state` равен `unsupported`, а `buckets` пуст. Остальные состояния те же, что у списка.
+
+### Поток новых событий
+
+`GET /admin/event-log/stream` принимает фильтры списка и держит ответ открытым как Server-Sent Events. Сначала роут отправляет `ready`, когда начинает слушать, затем событие `log` на каждое подходящее событие в момент записи, ещё до того, как его получило хранилище, и каждые 25 секунд комментарий, чтобы прокси не закрывали соединение.
+
+В потоке только события процесса, который его обслуживает. Процесс держит не больше 100 открытых потоков, а сверх этого роут отвечает `503`.
+
+---
+
+## Каталоги
+
+| Метод | Путь | Что делает |
+| --- | --- | --- |
+| `GET` | `/admin/event-log/schema` | Возвращает каталоги, фильтры и названия всех источников. |
+
+`GET /admin/event-log/schema` возвращает `{ catalogs, facets, labels }`. В `catalogs` [каталог событий](/medusa-modules/event-log/event-catalog) каждого источника, в `facets` атрибуты, по которым список умеет фильтровать, с их типами, а в `labels` название каждого источника, который его передал. Роут читает базу данных и память процесса, а не хранилище.
+
+---
+
+## Хранилища
+
+| Метод | Путь | Что делает |
+| --- | --- | --- |
+| `GET` | `/admin/event-log/storages` | Возвращает хранилища и состояние их очередей. |
+| `POST` | `/admin/event-log/storages/:id/send-test` | Проверяет хранилище тестовым событием. |
+
+### Список хранилищ
+
+`GET /admin/event-log/storages` возвращает `{ storages, unstored }`. `unstored` содержит число событий, записанных с момента запуска, пока хранилище не было настроено. У каждого хранилища такие поля:
+
+<MedusaTypeList sectionTitle="storage" types={[
+  { name: "id", type: "string", description: "`id` записи хранилища в `medusa-config.ts`.", optional: false, expandable: false, children: [] },
+  { name: "provider", type: "string", description: "Идентификатор провайдера, например `event-log-victorialogs`.", optional: false, expandable: false, children: [] },
+  { name: "readable", type: "boolean", description: "Может ли панель администратора читать из него.", optional: false, expandable: false, children: [] },
+  { name: "is_default", type: "boolean", description: "Читает ли панель администратора из него по умолчанию.", optional: false, expandable: false, children: [] },
+  { name: "enabled", type: "boolean", description: "Получает ли хранилище события.", optional: false, expandable: false, children: [] },
+  { name: "detail", type: "string | null", description: "Почему хранилище выключено, или примечание о нём.", optional: false, expandable: false, children: [] },
+  { name: "address", type: "string | null", description: "Где находится хранилище, без учётных данных.", optional: false, expandable: false, children: [] },
+  { name: "kept", type: "number | null", description: "Сколько событий хранится сейчас, для хранилища фиксированного размера.", optional: false, expandable: false, children: [] },
+  { name: "capacity", type: "number | null", description: "Сколько событий вмещает хранилище фиксированного размера.", optional: false, expandable: false, children: [] },
+  { name: "level", type: "string", description: "Минимальный уровень, который хранит журнал, из параметра модуля `level`.", optional: false, expandable: false, children: [] },
+  { name: "queued", type: "number", description: "События, ожидающие отправки, и те, что отправляются сейчас.", optional: false, expandable: false, children: [] },
+  { name: "sent", type: "number", description: "События, отправленные с момента запуска.", optional: false, expandable: false, children: [] },
+  { name: "dropped", type: "number", description: "События, отброшенные с момента запуска после повторов или сверх лимита очереди.", optional: false, expandable: false, children: [] },
+  { name: "last_success_at", type: "string | null", description: "Когда последний раз удалось отправить порцию.", optional: false, expandable: false, children: [] },
+  { name: "last_error", type: "{ at: string; message: string } | null", description: "Последняя неудачная отправка.", optional: false, expandable: false, children: [] },
+  { name: "notices", type: "object[]", description: "Баннеры, которые провайдер просит показать в панели администратора.", optional: false, expandable: false, children: [] }
+]}/>
+
+Счётчики относятся к процессу, который отвечает. При отдельных сервере и воркере очереди воркера в них нет.
+
+### Проверка хранилища
+
+`POST /admin/event-log/storages/:id/send-test` проверяет хранилище в три шага. Сначала спрашивает, отвечает ли хранилище, затем пишет тестовое событие `event_log.test_sent` прямо в него, минуя очередь, и до десяти секунд ищет событие по id. Возвращает `{ ok, detail, event_id, steps }`. У каждого из шагов `steps`, `reachable`, `written` и `found`, есть `state` со значением `ok`, `failed` или `skipped`, время в `ms` и причина в `detail`, если шаг не удался. Шаг после неудачного пропускается, как и `found` для хранилища, которое панель администратора не может читать.
+
+## Материалы
+
+<CardList items={[
+  {
+    title: "Сервис модуля журнала событий",
+    href: "/medusa-modules/event-log/service"
+  },
+  {
+    title: "История заказа",
+    href: "/medusa-modules/event-log/order-history"
+  },
+  {
+    title: "Каталог событий",
+    href: "/medusa-modules/event-log/event-catalog"
+  }
+]}/>

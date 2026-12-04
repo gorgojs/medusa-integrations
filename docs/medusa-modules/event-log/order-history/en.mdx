@@ -1,0 +1,103 @@
+---
+title: "Order History"
+description: "Learn how the Event Log Module finds the events of an order, whoever wrote them, and how to tie your own events to an order."
+---
+
+# {frontmatter.title}
+
+In this document, you'll learn how the Event Log Module builds the history of an order and how your own events get into it.
+
+<Note type="default" title="">
+
+To see the history on the order's page, refer to [View an Order's History in Medusa Admin](/medusa-modules/event-log/view-order-history).
+
+</Note>
+
+## What the History Shows
+
+The history of an order holds the events of the order itself and of everything tied to it, which is its cart, payment sessions, payments, fulfillments and returns. Any [source](/medusa-modules/event-log/concepts#sources) can write them. In one list, Medusa's `order.placed`, a payment provider's webhook, an ERP exchange that sent the order and your own subscriber's review of it follow each other in time.
+
+---
+
+## How Events Are Tied to an Order
+
+A writer ties an event to an order by putting an id it knows into the event's attributes, under one of these keys:
+
+| Attribute | Holds |
+| --- | --- |
+| `order_id` | The order's id |
+| `order_ids` | A list of order ids, for a batch that went through several orders, such as an ERP exchange |
+| `cart_id` | The id of the cart the order was placed from |
+| `payment_session_id` | The id of a payment session of the order |
+| `payment_id` | The id of a payment of the order |
+| `fulfillment_id` | The id of a fulfillment of the order |
+| `return_id` | The id of a return of the order |
+
+The module makes the tie when the history is read, not when the event is written. It reads the order's cart, payment sessions, payments, fulfillments and returns in one query and looks for each id under its own key. A payment provider knows only the payment session when it takes a payment, and it still shows up on the order's page, without looking the order up.
+
+The [events of Medusa's event bus](/medusa-modules/event-log/medusa-events) carry `order_id` for payment and fulfillment events too, because the module looks up the order of a payment or a fulfillment before it writes the event.
+
+---
+
+## Tie Your Own Events to an Order
+
+Put the id your code already has under its key. A subscriber that reviews a placed order writes `order_id`:
+
+```ts title="src/subscribers/order-placed.ts"
+await log.event("order.review.required", {
+  order_id: order.id,
+  display_id: String(order.display_id),
+  reason: "high_total",
+})
+```
+
+The event now shows in the history of that order. Declare `order_id` in the [catalog](/medusa-modules/event-log/event-catalog) as an `entity` attribute with `entity: "order"`, and the Admin shows it as a link to the order in the log.
+
+A job that exports several orders at once writes them as a list:
+
+```ts title="src/jobs/export-orders.ts"
+await log.event("export.orders.sent", {
+  order_ids: orders.map((order) => order.id),
+  sent: orders.length,
+})
+```
+
+The event shows in the history of each order in `order_ids`. Keep the list to the orders the event is about. The module cuts attributes over 16 KB, so a list of thousands of ids is replaced by a marker, and the event drops out of every history.
+
+<Note type="warning">
+
+Write ids and numbers, not the customer's name, address or email. Everyone with access to the Admin reads the log, and the storage keeps it as long as it's configured to. The module masks keys such as `email` and `phone`, but it can't recognise personal data under a key like `note`. Refer to [What the Event Log Never Stores](/medusa-modules/event-log/sensitive-data).
+
+</Note>
+
+---
+
+## Limits
+
+- The history needs a readable storage. When the storage doesn't answer, the section on the order's page says so, and with no storage set up, the section isn't shown on the order's page.
+- An order that was deleted still finds the events written with its `order_id` or in `order_ids`. Events tied through its cart, payments or fulfillments drop out, since the order no longer lists them.
+- The history shows what the storage still keeps. Events older than the storage's retention are gone.
+
+---
+
+## Reading the History
+
+- In the Admin, on the order's page, and in **Settings → Event Log** with the **Order history** filter. Refer to [View an Order's History in Medusa Admin](/medusa-modules/event-log/view-order-history).
+- Through the Admin API, with `related=order:<id>` on `GET /admin/event-log`. Refer to [Admin API Routes](/medusa-modules/event-log/admin-api).
+
+## References
+
+<CardList items={[
+  {
+    title: "View an Order's History in Medusa Admin",
+    href: "/medusa-modules/event-log/view-order-history"
+  },
+  {
+    title: "Write Events to the Event Log",
+    href: "/medusa-modules/event-log/write-events"
+  },
+  {
+    title: "Admin API Routes",
+    href: "/medusa-modules/event-log/admin-api"
+  }
+]}/>

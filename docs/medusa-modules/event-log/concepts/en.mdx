@@ -1,0 +1,140 @@
+---
+title: "Event Log Concepts"
+description: "Learn what an event is, who writes it, how it reaches a storage and how the Admin reads it."
+---
+
+# {frontmatter.title}
+
+In this document, you'll learn what the Event Log Module records, who writes to it, and how an event travels from your code to a storage and to the Admin.
+
+## Who Takes Part
+
+Four parts work together:
+
+- **Writers** – plugins, integrations, Medusa's event bus and your own code. Each one gets a writer with `getEventLogger` from `@gorgo/event-logger` and writes events.
+- **The module** – `@gorgo/medusa-event-log`. It checks the level of each event, masks secrets, queues the event and sends it to every storage.
+- **Storages** – where the log is kept, such as VictoriaLogs. Each one is a [storage provider](/medusa-modules/event-log/storage-providers) listed in the module's options.
+- **The Admin** – reads the log back from the default storage on **Settings → Event Log**, on the order's page and on an integration's page.
+
+`@gorgo/event-logger` has no dependencies and doesn't depend on the module. A plugin that writes events works the same in a store without the module, and its lines go to the server output only.
+
+---
+
+## Events
+
+An event is one thing that happened, written once. It has these parts:
+
+- **Name** – `<area>.<action>` in lowercase and in the past tense, such as `payment.captured` or `exchange.catalog.imported`.
+- **Source** – who wrote it, such as `integration:yookassa`. Refer to [Sources](#sources).
+- **Level** – `debug`, `info`, `warn` or `error`.
+- **Message** – a line of English text the writer gives. The Admin shows a translation instead when the source's [catalog](#event-catalogs) has one.
+- **Attributes** – counters, reasons and ids, such as `{ order_id: "order_01…", amount: 1990 }`.
+- **Instance** – which instance of a provider wrote it, for a provider registered more than once.
+- **Run** – the run the event belongs to, with its result and duration on the run's last event. Refer to [Runs](#runs).
+
+The module adds an id and a time. The id is a ULID, so ids sort in the order the events happened, and the Admin and the Admin API find an event by it.
+
+---
+
+## Sources
+
+The source says who wrote an event. A writer picks it once, and the Admin filters by it. There are four kinds of source:
+
+| Source | Written by | Option of `getEventLogger` |
+| --- | --- | --- |
+| `integration:<identifier>` | A package with an [Integration Module](/medusa-modules/integration) provider, from anywhere in that package | `{ integration: "yookassa" }` |
+| `plugin:<package name>` | Any other plugin | `{ plugin: "@acme/medusa-crm" }` |
+| `app` or `app:<area>` | Your store's own code, or one part of it | `{ app: true }` or `{ app: "orders" }` |
+| `medusa` | The module itself, for the [events of Medusa's event bus](/medusa-modules/event-log/medusa-events) | – |
+
+Keep a source the same for good. The integration's page finds its events by the source, the catalog is registered under it, and a source that changes splits the history in two. A source that breaks the format is written as `app`, with one warning in the server output.
+
+---
+
+## Event Catalogs
+
+A catalog declares a source's events, the i18n keys of their names and messages, and a type for each attribute. It's optional. An event without a declaration is still stored and shown with its raw message and attributes.
+
+With a catalog, the Admin shows a readable name and a message in the admin user's language, renders each attribute by its type, links ids of orders and customers to their pages, and offers a filter on each attribute marked `facet`. Refer to [Event Catalog](/medusa-modules/event-log/event-catalog) to learn how to declare one.
+
+The module keeps each source's catalog, name, translations and package in the database. The Admin then knows a source after a restart, and when another process, such as the worker or a `medusa exec` script, wrote the events.
+
+---
+
+## Runs
+
+A run groups the events of one piece of work, such as an exchange with an ERP or a nightly job, under one run id. It opens with `<name>.started` and closes with `<name>.finished`, which carries the run's result, its duration and the number of warnings and errors written inside it.
+
+The result is one of the following:
+
+- `succeeded` – the run finished without warnings or errors;
+- `partial` – the run finished, and a warning or an error was written inside it;
+- `failed` – the run threw, and the error is on the closing event.
+
+In the Admin, every event of a run is one click away from any of them. Refer to [Group Events into a Run](/medusa-modules/event-log/write-events#group-events-into-a-run).
+
+---
+
+## Levels
+
+The level says how much an event matters. The log keeps `info` and above by default:
+
+- `debug` – details for finding a problem. Dropped unless the module's [`level` or `levels`](/medusa-modules/event-log/module-options#level-and-levels) option turns them on.
+- `info` – what happened, as expected. A writer's `info` line without an event name stays in the server output only, so progress lines of a long exchange don't fill the log.
+- `warn` – something went wrong, and the work went on.
+- `error` – the work failed.
+
+Every `warn` and `error` a writer prints goes to the log, with or without an event name.
+
+---
+
+## How an Event Travels
+
+Writing an event only puts it in a queue. The module sends the queue to each storage in the background:
+
+```mermaid alt="Diagram showcasing how an event goes from a writer to the storages and back to the Admin"
+flowchart TD
+  writer["getEventLogger"] -->|"event()"| module["Event Log Module"]
+  module -->|"level, masking"| queue["queue per storage"]
+  queue -->|"batches"| storage[("storage")]
+  admin(["Medusa Admin"]) -->|"reads"| storage
+```
+
+The writer prints the line to the server output, and the module drops the event if its level is below the one configured for the source. Then it [masks secrets](/medusa-modules/event-log/sensitive-data), cuts long values and puts the event in one queue per storage.
+
+A queue sends what it has every two seconds, or at once when 100 events are waiting. A batch that fails is retried five times with a growing pause, about half a minute in all, and then dropped. A batch the storage refuses, for example because of a wrong key, is dropped at once, since it would be refused again. While a storage is down, its queue keeps up to 10,000 events and drops the oldest past that. Each storage has its own queue, so one that is down never holds back the others.
+
+Writing never throws and never waits for the network. A log that can't be written is never a reason to fail the work it describes. When Medusa shuts down, the module sends what is still queued.
+
+### Several Processes
+
+A Medusa application can run as a server and a worker, and scripts run in a process of their own. Each process loads the module and writes to the storages itself. A storage that every process writes to, such as VictoriaLogs, shows the events of all of them in one log. The in-memory storage keeps only the events of the process the Admin talks to, which is why it's meant for development.
+
+A provider's container in Medusa can't see other modules. The module therefore also publishes itself for the whole process when it loads, and `getEventLogger` finds it from any container, including a payment provider's.
+
+---
+
+## The Admin
+
+The module adds three places to the Admin:
+
+- **Settings → Event Log** – every event of every source, with filters, a card per event and the status of the storages. Refer to [View the Event Log in Medusa Admin](/medusa-modules/event-log/view-event-log).
+- **The order's page** – the order's history, from every source. Refer to [Order History](/medusa-modules/event-log/order-history).
+- **An integration's page** – the integration's latest events and their counts per level, when the [Integration Module](/medusa-modules/integration) is installed. Refer to [Write an Integration's Events](/medusa-modules/event-log/integration-events).
+
+## Next Steps
+
+<CardList items={[
+  {
+    title: "Write Events to the Event Log",
+    href: "/medusa-modules/event-log/write-events"
+  },
+  {
+    title: "Event Catalog",
+    href: "/medusa-modules/event-log/event-catalog"
+  },
+  {
+    title: "Event Log Module Options",
+    href: "/medusa-modules/event-log/module-options"
+  }
+]}/>

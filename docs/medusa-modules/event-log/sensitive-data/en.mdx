@@ -1,0 +1,91 @@
+---
+title: "What the Event Log Never Stores"
+description: "Learn which values the Event Log Module masks or cuts before an event leaves the process, and which of Medusa's events it never writes."
+---
+
+# {frontmatter.title}
+
+In this document, you'll learn which values the Event Log Module keeps out of the log and what your code still has to keep out itself.
+
+Everyone with access to the Admin reads the log, and a storage keeps it for as long as it's configured to. The module therefore cleans every event on the way in, in the process that writes it, before any storage or the Admin sees it. The same rules apply to every storage and every source.
+
+## Masked Keys
+
+The module replaces the value of a secret or personal key with `[redacted]`, at any depth of the attributes. It compares keys in lowercase, without `_`, `-`, `.` and spaces, so `apiKey`, `api_key`, `X-Api-Key` and `API KEY` are one key.
+
+A key is masked when it contains one of these words:
+
+- `token`, `secret`, `password`, `passwd`, `passphrase`;
+- `apikey`, `privatekey`, `authorization`, `signature`, `cookie`, `credential`, `license`;
+- `email`, `phone`.
+
+So `refresh_token`, `secretKey`, `Set-Cookie`, `terminalPassword` and `customer_email` are masked too.
+
+These keys are masked only as the whole key, because they're too short to look for inside other words. They name card data as payment providers send it:
+
+- `pan`, `card_id`, `card_number`, `cvv`, `cvv2`, `cvc`, `exp_date`, `rebill_id`;
+- `auth`, `pwd`.
+
+For example, a writer that puts a webhook's body into an event:
+
+```ts
+await log.event("payment.webhook.received", {
+  status: "CONFIRMED",
+  Pan: "430000******0777",
+  Token: "f3e1…",
+  customer: { email: "jane@example.com", id: "cus_01…" },
+})
+```
+
+The log keeps `status` and `customer.id` as written, and `Pan`, `Token` and `customer.email` as `[redacted]`.
+
+---
+
+## Size Limits
+
+The module also cuts what would make an event too large to read:
+
+- a string longer than 2,000 characters, in the message or in an attribute, is cut to 2,000 and ends in `…`;
+- objects nested deeper than ten levels are replaced with `[too deep]`, and a value that refers to itself with `[circular]`;
+- attributes larger than 16 KB after that are replaced as a whole with `{ _truncated: true, _original_bytes: <size> }`.
+
+An `Error` in the attributes is stored as its message, and a `Date` as an ISO string. Functions, symbols and `undefined` values are left out.
+
+---
+
+## Medusa's Events Never Written
+
+The bridge of [Medusa's events](/medusa-modules/event-log/medusa-events) never writes these, whatever the module's `events` option lists:
+
+- `auth.*` – a password reset carries its token;
+- `user.*` and `invite.*` – who has access to the Admin is a question for an audit log, not for this one;
+- `payment.webhook_received` – a webhook's body is the payment provider's raw data.
+
+---
+
+## What Your Code Still Decides
+
+Masking works on keys. A value under a key the module doesn't know, such as an address under `shipping`, a name under `note` or a token in a URL, goes to the log as written.
+
+<Note type="warning">
+
+Write ids, statuses, counters and amounts. Don't write a customer's name, address or other personal data, and don't put a request's full body or headers into an event. When you need more detail to find a problem, write it at the `debug` level and turn `debug` on for the source only while you look.
+
+</Note>
+
+## References
+
+<CardList items={[
+  {
+    title: "Write Events to the Event Log",
+    href: "/medusa-modules/event-log/write-events"
+  },
+  {
+    title: "Event Log Module Options",
+    href: "/medusa-modules/event-log/module-options"
+  },
+  {
+    title: "Event Log Concepts",
+    href: "/medusa-modules/event-log/concepts"
+  }
+]}/>

@@ -1,0 +1,109 @@
+---
+title: "Write Medusa's Events to the Event Log"
+description: "Learn how to choose which events of Medusa's event bus the Event Log Module writes, and what each of them carries."
+---
+
+# {frontmatter.title}
+
+In this guide, you'll learn how to choose the events of Medusa's event bus that go to the event log, next to what plugins and your own code write.
+
+The Event Log Module subscribes to the events you name and writes each one under the source `medusa`, which the Admin names **Medusa**. An order's history then shows `order.placed` and `payment.captured` next to the payment provider's webhook and the ERP exchange that sent the order.
+
+<Prerequisites items={[
+  {
+    text: "Event Log Module installed in your Medusa application",
+    link: "/medusa-modules/event-log#installation"
+  }
+]}/>
+
+## The Default Events
+
+Without the `events` option, the module writes a short list of events a store admin asks about, a few per order:
+
+- `order.placed`, `order.canceled`, `order.completed`;
+- `order.fulfillment_created`, `order.return_requested`;
+- `payment.captured`, `payment.refunded`.
+
+---
+
+## Choose the Events
+
+Set the `events` option of the module to the events you want:
+
+```ts title="medusa-config.ts"
+module.exports = defineConfig({
+  // ...
+  plugins: [
+    {
+      resolve: "@gorgo/medusa-event-log",
+      options: {
+        events: ["order.*", "order-edit.*", "payment.captured", "payment.refunded", "customer.created"],
+        providers: [
+          // ...
+        ],
+      },
+    },
+  ],
+})
+```
+
+The list replaces the default one. Restart Medusa after you change it, since the module reads the list when it loads. An entry is one of the following:
+
+- **An event name** – a core event, such as `customer.created`, or one your code emits, such as `brand.synced`.
+- **`<area>.*`** – every core event of an area that Medusa emits, such as `order.*` or `product.*`. It doesn't match your own events, so list those by name.
+
+Set `events: false` to write none of Medusa's events. The module skips `"*"`, a malformed name and an area with no core events, each with a warning in the server output, and starts with the rest.
+
+The module never writes `auth.*`, `user.*`, `invite.*` and `payment.webhook_received`. Refer to [What the Event Log Never Stores](/medusa-modules/event-log/sensitive-data#medusas-events-never-written) for why.
+
+---
+
+## What Each Event Carries
+
+The module turns the event's data into attributes:
+
+- `id` becomes the id of what the event is about, such as `order_id` for `order.placed`, `customer_id` for `customer.created`, `fulfillment_id` for `shipment.created` and `delivery.created`;
+- `actions` of an order edit becomes their number;
+- the rest of the data is written as it came, and the [masking rules](/medusa-modules/event-log/sensitive-data) apply to it;
+- `event_group_id` holds the event group the event was emitted in, when it has one.
+
+The module then adds what a store admin asks first and the data doesn't say:
+
+- for `payment.*` events, the payment's `amount`, `currency_code`, `provider_id`, and the `order_id` and `display_id` of its order. For `payment.refunded`, `amount` is the latest refund's;
+- for an event with a `fulfillment_id`, the `order_id` and `display_id` of its order;
+- for an event with an `order_id`, the order's `display_id`.
+
+That takes one query per event. When it fails, the event is written without these attributes.
+
+---
+
+## Names and Messages in the Admin
+
+The module ships a catalog for the source `medusa` with names and messages, in English and Russian, for the order, order edit, payment, shipment, delivery and customer events above. For example, the Admin shows `payment.captured` with a message that names the amount and the order's number.
+
+An event outside the catalog, such as `product.updated` or your own `brand.synced`, is written with its name as the message and its data as attributes.
+
+---
+
+## Which Events Reach the Log
+
+The module writes what reaches the event bus. Medusa emits a workflow's events only when the workflow succeeds, so a failed checkout leaves no `order.placed`. Write the failure from your own code if a store admin needs to see it, as [Write Events to the Event Log](/medusa-modules/event-log/write-events) describes.
+
+The module's subscriber runs in the process Medusa runs subscribers in, which is the worker when the server and the worker are separate. Use a storage that every process writes to, such as VictoriaLogs, so the Admin sees these events.
+
+## References
+
+<CardList items={[
+  {
+    title: "Event Log Module Options",
+    href: "/medusa-modules/event-log/module-options"
+  },
+  {
+    title: "Order History",
+    href: "/medusa-modules/event-log/order-history"
+  },
+  {
+    title: "Write Events to the Event Log",
+    href: "/medusa-modules/event-log/write-events"
+  }
+]}/>

@@ -1,0 +1,199 @@
+---
+title: "Каталог событий"
+description: "Справочник по каталогу событий, который источник объявляет через defineEvents: имена событий, их тексты и все типы атрибутов."
+---
+
+# {frontmatter.title}
+
+В этом справочнике перечислено, что источник объявляет о своих событиях в каталоге. Он нужен разработчикам плагинов, интеграций и кода магазина, которые пишут в журнал событий.
+
+Каталог необязателен. Событие без него всё равно сохраняется и показывается с исходным сообщением и атрибутами. С каталогом панель администратора показывает понятное имя и сообщение на языке администратора, отрисовывает каждый атрибут по его типу, превращает id в ссылки на страницы и предлагает фильтры по атрибутам с пометкой `facet`.
+
+## Объявление каталога
+
+Каталог объявляется через `defineEvents`, который экспортируют `@gorgo/event-logger`, `@gorgo/medusa-event-log` и `@gorgo/medusa-integration`:
+
+```ts title="src/event-log/catalog.ts"
+import { defineEvents } from "@gorgo/medusa-event-log"
+import en from "./i18n/en.json"
+import ru from "./i18n/ru.json"
+
+const K = "store.eventLog"
+
+export const translations = { en, ru }
+
+export const loyaltyEvents = defineEvents({
+  "loyalty.customers.recalculated": {
+    label: `${K}.events.customersRecalculated.label`,
+    message: `${K}.events.customersRecalculated.message`,
+    level: "info",
+    attributes: {
+      customers: { type: "count", label: `${K}.attributes.customers` },
+      skipped: { type: "count", label: `${K}.attributes.skipped`, facet: true },
+    },
+  },
+})
+```
+
+`translations` содержит тексты ключей, которые принимает параметр `translations` логгера. `defineEvents` возвращает каталог с литеральными типами. Логгер, созданный с ним, принимает объявленные ключи атрибутов только со значениями объявленных типов и при этом не отказывается от необъявленных. Кроме того, `defineEvents` проверяет каталог при загрузке файла и бросает ошибку, поэтому опечатка обнаружится при запуске, а не пустой ячейкой в панели администратора.
+
+Передайте каталог в `getEventLogger` как `events` или в дескриптор провайдера Модуля интеграций в поле `events`.
+
+---
+
+## Имена событий
+
+Ключи каталога служат именами событий. Имя записывается как `<area>.<action>` строчными буквами, минимум с одной точкой и в прошедшем времени, например `payment.captured`, `exchange.catalog.imported` или `order-edit.confirmed`. После первой буквы каждой части допустимы буквы, цифры, `_` и `-`.
+
+События запуска называются по запуску, `<run>.started` и `<run>.finished`. Объявите их в каталоге, чтобы у них были тексты.
+
+---
+
+## Поля события
+
+Каждое событие каталога принимает такие поля:
+
+<MedusaTypeList sectionTitle="EventDef" types={[
+  {
+    name: "label",
+    type: "string",
+    optional: true,
+    description: "Ключ i18n имени события, например `store.eventLog.events.customersRecalculated.label`. Без него панель администратора показывает имя события.",
+    expandable: false,
+    children: []
+  },
+  {
+    name: "message",
+    type: "string",
+    optional: true,
+    description: "Ключ i18n сообщения события. Панель администратора подставляет в него атрибуты события (`{{customers}}`), а если ключа нет, показывает сообщение, которое передал логгер.",
+    expandable: false,
+    children: []
+  },
+  {
+    name: "level",
+    type: "\"debug\" | \"info\" | \"warn\" | \"error\"",
+    optional: true,
+    description: "Уровень, с которым событие обычно пишется. Поле служит только документацией, уровень всё равно задаёт логгер.",
+    expandable: false,
+    children: []
+  },
+  {
+    name: "attributes",
+    type: "Record<string, EventAttributeDef>",
+    optional: true,
+    description: "Атрибуты события по ключам. Ключи в snake_case.",
+    expandable: false,
+    children: []
+  }
+]}/>
+
+Ключи i18n указывают на переводы панели администратора. Она читает их из пространства имён по умолчанию `translation`, поэтому плагин экспортирует эти тексты под `translation` в своих переводах для панели администратора. Те же тексты передайте в параметр `translations` логгера для читателей вне панели администратора.
+
+---
+
+## Поля атрибута
+
+Каждый атрибут принимает такие поля:
+
+<MedusaTypeList sectionTitle="EventAttributeDef" types={[
+  {
+    name: "type",
+    type: "EventAttributeType",
+    optional: false,
+    description: "Как отрисовывается значение и какое значение хранится. Подробнее в разделе [Типы атрибутов](#типы-атрибутов).",
+    expandable: false,
+    children: []
+  },
+  {
+    name: "label",
+    type: "string",
+    optional: true,
+    description: "Ключ i18n названия атрибута. Без него панель администратора показывает ключ.",
+    expandable: false,
+    children: []
+  },
+  {
+    name: "facet",
+    type: "boolean",
+    optional: true,
+    description: "Предлагает ли панель администратора фильтр по атрибуту. Только для `count`, `number`, `duration`, `bytes`, `boolean`, `code` и `entity`.",
+    expandable: false,
+    children: []
+  },
+  {
+    name: "entity",
+    type: "EventEntityKind",
+    optional: true,
+    description: "Для `entity` указывает, к какой сущности относится id. Одно из значений `order`, `product`, `customer`, `collection`, `category`, `region`, `sales_channel` или `stock_location`. Для `entity` обязательно.",
+    expandable: false,
+    children: []
+  },
+  {
+    name: "of",
+    type: "EventAttributeType",
+    optional: true,
+    defaultValue: "code",
+    description: "Для `list` указывает, как отрисовывается каждый элемент. Любой тип, кроме `list` и `json`.",
+    expandable: false,
+    children: []
+  },
+  {
+    name: "values",
+    type: "Record<string, string>",
+    optional: true,
+    description: "Для `code` и `list` из кодов задаёт ключ i18n каждого известного значения, например `{ high_total: \"store.eventLog.reasons.high_total\" }`. Значение, которого здесь нет, показывается как записано. Фильтр по атрибуту со списком значений предлагает выбор из них.",
+    expandable: false,
+    children: []
+  }
+]}/>
+
+---
+
+## Типы атрибутов
+
+| Тип | Что хранит | Фильтр |
+| --- | --- | --- |
+| `count` | Целое число предметов, например созданных, пропущенных, заказов | Да, сравнивается как число |
+| `number` | Любое другое число, например сумму | Да, сравнивается как число |
+| `duration` | Миллисекунды | Да, сравнивается как число |
+| `bytes` | Размер в байтах | Да, сравнивается как число |
+| `boolean` | `true` или `false` | Да |
+| `code` | Короткое машинное значение, например статус, причину, имя файла, SKU | Да |
+| `entity` | Id сущности магазина, показывается ссылкой на её страницу | Да |
+| `text` | Произвольный текст, например сообщение об ошибке | Нет |
+| `list` | Список коротких значений | Нет |
+| `url` | Адрес, показывается ссылкой | Нет |
+| `json` | Всё остальное, показывается как JSON | Нет |
+
+---
+
+## Что проверяет defineEvents
+
+`defineEvents` бросает ошибку, если нарушено одно из правил:
+
+- имя события не в формате `<area>.<action>` строчными буквами;
+- ключ атрибута не в snake_case;
+- у атрибута с типом, которого нет среди фильтруемых в таблице выше, стоит `facet: true`;
+- `values` есть у атрибута, который не `code` и не `list` из кодов;
+- у атрибута `entity` нет поля `entity`;
+- два события каталога объявляют один ключ фильтра с разными типами.
+
+Фильтр по ключу должен значить одно и то же для каждого события. Если каталоги разных источников объявляют один ключ фильтра с разными типами, фильтр по нему не предлагается вовсе.
+
+## Материалы
+
+<CardList items={[
+  {
+    title: "Запись событий в журнал",
+    href: "/medusa-modules/event-log/write-events"
+  },
+  {
+    title: "Логгер событий",
+    href: "/medusa-modules/event-log/event-logger"
+  },
+  {
+    title: "Запись событий интеграции",
+    href: "/medusa-modules/event-log/integration-events"
+  }
+]}/>

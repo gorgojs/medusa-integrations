@@ -1,0 +1,275 @@
+---
+title: "Как создать провайдер хранилища журнала событий"
+description: "Как создать провайдер хранилища для модуля журнала событий, какие методы в нём реализовать и как проверить его набором тестов на соответствие."
+---
+
+# {frontmatter.title}
+
+В этом документе вы узнаете, как создать провайдер хранилища для модуля журнала событий и какие методы в нём реализуются.
+
+Провайдер хранилища передаёт порции событий в хранилище и, если панель администратора должна из него читать, отвечает на запросы. Остальное делает модуль. Он проверяет уровни, маскирует секреты, буферизует события, отправляет порции и повторяет неудачные отправки.
+
+<Note type="default" title="">
+
+Где хранилище находится на пути события, описано в [Основных концепциях журнала событий](/medusa-modules/event-log/concepts#путь-события).
+
+</Note>
+
+<Prerequisites items={[
+  {
+    text: "Модуль журнала событий установлен в приложении Medusa",
+    link: "/medusa-modules/event-log#установка"
+  }
+]}/>
+
+## Пример реализации
+
+Провайдер VictoriaLogs, `src/providers/event-log-victorialogs/service.ts` в `@gorgo/medusa-event-log`, представляет собой полноценное читаемое хранилище. Он пишет OTLP, читает через LogsQL, считает события, строит график объёма и проверяет хранилище. Используйте его как образец хранилища, из которого читает панель администратора.
+
+В этом руководстве создаётся провайдер поменьше, который отправляет события на ваш собственный HTTP-адрес и не читается панелью администратора.
+
+---
+
+## 1. Создайте директорию провайдера
+
+Создайте директорию для провайдера в приложении Medusa или плагине, например `src/modules/event-log-acme`.
+
+---
+
+## 2. Создайте сервис провайдера
+
+Создайте файл `src/modules/event-log-acme/service.ts` с классом, который наследует `AbstractEventLogProvider`:
+
+```ts title="src/modules/event-log-acme/service.ts"
+import { AbstractEventLogProvider } from "@gorgo/medusa-event-log"
+
+type AcmeOptions = {
+  url: string
+  api_key: string
+}
+
+export default class AcmeEventLogProvider extends AbstractEventLogProvider<AcmeOptions> {
+  static identifier = "event-log-acme"
+
+  // TODO add methods
+}
+```
+
+Базовый класс хранит параметры записи из `medusa-config.ts` в `this.options_` с типом `AcmeOptions`. Параметры приходят в snake_case, как у собственных провайдеров Medusa. Классу пока не хватает `export`, единственного метода, который реализует каждое хранилище.
+
+### identifier
+
+Статическое свойство `identifier` называет провайдер в карточках хранилищ панели администратора и в ошибках модуля. Начинайте его с `event-log-`.
+
+#### Пример
+
+```ts title="src/modules/event-log-acme/service.ts"
+static identifier = "event-log-acme"
+```
+
+`id` записи в `medusa-config.ts` называет одно зарегистрированное хранилище, поэтому проект может зарегистрировать один и тот же провайдер дважды с разными `id`.
+
+### validateOptions
+
+Medusa вызывает статический метод `validateOptions` с параметрами записи до регистрации провайдера. Выбросьте ошибку, чтобы отклонить параметры, и Medusa не запустится.
+
+#### Пример
+
+```ts title="src/modules/event-log-acme/service.ts"
+static validateOptions(options: Record<string, unknown> | undefined): void {
+  if (typeof options?.url !== "string" || !options.url) {
+    throw new Error("event-log-acme: `url` is required")
+  }
+}
+```
+
+Сообщение ошибки разработчик увидит в выводе сервера, поэтому назовите в нём параметр и то, что с ним не так.
+
+### export
+
+Модуль вызывает `export` с порцией до 1000 записей и ресурсом процесса, который пишет, `{ "service.name": "medusa" }`. Запишите порцию в хранилище и завершите промис. Модуль отправляет в каждое хранилище по одной порции за раз.
+
+<Note type="default" title="">
+
+Выбросьте `Error`, чтобы модуль повторил отправку порции, например когда хранилище не отвечает. Выбросьте `EventLogExportRejected`, чтобы порция была отброшена, если хранилище отклонит её снова, например из-за неверного ключа.
+
+</Note>
+
+#### Пример
+
+```ts title="src/modules/event-log-acme/service.ts"
+import { AbstractEventLogProvider, EventLogExportRejected, type LogRecord, type LogResource } from "@gorgo/medusa-event-log"
+
+async export(records: LogRecord[], resource: LogResource): Promise<void> {
+  const response = await fetch(`${this.options_.url}/events`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "X-Api-Key": this.options_.api_key },
+    body: JSON.stringify({ resource, records }),
+    signal: AbortSignal.timeout(5000),
+  })
+  await response.text()
+  if (response.ok) return
+  if (response.status === 400 || response.status === 401 || response.status === 403) {
+    throw new EventLogExportRejected(`HTTP ${response.status}`)
+  }
+  throw new Error(`HTTP ${response.status}`)
+}
+```
+
+Каждая `LogRecord` содержит `id` события в формате ULID, `time` в миллисекундах, `level`, `name`, `message`, `source`, `instanceId`, `runId`, `status`, `durationMs` и `attributes`. Модуль уже замаскировал и обрезал запись, поэтому провайдер сохраняет её как есть.
+
+### enabled
+
+Модуль проверяет `enabled` при старте, чтобы решить, получает ли провайдер порции, а панель администратора вызывает его снова при каждом показе хранилищ, поэтому не обращайтесь в нём к сети. Провайдер, который возвращает `{ ok: false }`, не получает порций и показывается в панели администратора выключенным, а `detail` объясняет причину. Без этого метода провайдер считается включённым.
+
+#### Пример
+
+```ts title="src/modules/event-log-acme/service.ts"
+enabled() {
+  return this.options_.api_key ? { ok: true } : { ok: false, detail: "No API key" }
+}
+```
+
+`detail` у включённого провайдера панель администратора показывает как примечание, так делает `event-log-local` в продакшене.
+
+### describe и notices
+
+`describe` возвращает то, что показывает карточка хранилища в панели администратора, то есть его `address`, а для хранилища фиксированного размера число хранимых событий `kept` из `capacity`. `notices` возвращает баннеры для панели администратора. Панель администратора вызывает оба метода при каждом просмотре хранилищ, поэтому они не должны обращаться к сети.
+
+#### Пример
+
+```ts title="src/modules/event-log-acme/service.ts"
+describe() {
+  return { address: new URL(this.options_.url).origin }
+}
+```
+
+Никогда не возвращайте из `describe` учётные данные. Адрес выше не содержит пользователя, пароля и строки запроса, даже если они есть в URL.
+
+### check
+
+`check` делает один запрос к хранилищу для кнопки **Проверить хранилище** в панели администратора. Он возвращает `{ ok: true }` или `{ ok: false, detail }` с причиной.
+
+#### Пример
+
+```ts title="src/modules/event-log-acme/service.ts"
+async check() {
+  try {
+    const response = await fetch(`${this.options_.url}/health`, { signal: AbortSignal.timeout(5000) })
+    await response.text()
+    return response.ok ? { ok: true } : { ok: false, detail: `HTTP ${response.status}` }
+  } catch (error) {
+    return { ok: false, detail: (error as Error).message }
+  }
+}
+```
+
+После `check` проверка в панели администратора записывает тестовое событие через `export`. Для хранилища без `get` проверка на этом заканчивается.
+
+### Методы чтения
+
+Хранилище, из которого читает панель администратора, реализует `query` и `get`, а при желании `count` и `histogram`:
+
+- `query(query)` возвращает `{ events, next? }`, одну страницу событий, подходящих под `LogQuery`, от новых к старым, если `query.order` не задаёт другой порядок. `next` содержит идентификатор последнего события для следующей страницы.
+- `get(id)` возвращает одно событие по идентификатору или `null`.
+- `count(query)` возвращает число подходящих событий. Без него панель администратора не показывает общее число.
+- `histogram(query)` возвращает число событий по уровням в интервалах длиной `query.stepMs`. Без него панель администратора не показывает график.
+
+Выбрасывайте из них `EventLogStorageUnavailable`, когда хранилище не может ответить, и панель администратора сообщит, что хранилище недоступно. `recordToEvent` превращает `LogRecord` в событие той формы, которую возвращают эти методы. Полная реализация есть в провайдере VictoriaLogs.
+
+### onSource и shutdown
+
+`onSource(info)` получает при старте провайдера все источники, известные журналу, а затем каждый новый или изменённый, с его каталогом событий, переводами, именем и пакетом. Реализуйте его, если хранилище читает не только панель администратора и читателям тоже нужны каталоги. `shutdown()` вызывается при остановке Medusa, после отправки очереди.
+
+---
+
+## 3. Создайте определение провайдера модуля
+
+Создайте файл `src/modules/event-log-acme/index.ts`, который экспортирует провайдер как провайдер модуля журнала событий:
+
+```ts title="src/modules/event-log-acme/index.ts"
+import { ModuleProvider } from "@medusajs/framework/utils"
+import { EVENT_LOG_MODULE } from "@gorgo/medusa-event-log"
+import AcmeEventLogProvider from "./service"
+
+export default ModuleProvider(EVENT_LOG_MODULE, {
+  services: [AcmeEventLogProvider],
+})
+```
+
+`EVENT_LOG_MODULE` содержит ключ модуля, `gorgoEventLog`.
+
+---
+
+## 4. Зарегистрируйте провайдер в конфигурации Medusa
+
+Добавьте провайдер в параметр модуля `providers`:
+
+```ts title="medusa-config.ts"
+module.exports = defineConfig({
+  // ...
+  plugins: [
+    {
+      resolve: "@gorgo/medusa-event-log",
+      options: {
+        providers: [
+          {
+            resolve: "./src/modules/event-log-acme",
+            id: "acme",
+            options: {
+              url: process.env.ACME_LOGS_URL,
+              api_key: process.env.ACME_LOGS_API_KEY,
+            },
+          },
+        ],
+      },
+    },
+  ],
+})
+```
+
+Теперь каждое событие попадает и в новое хранилище.
+
+<Note type="warning">
+
+Если в проекте больше одного читаемого хранилища, отметьте ровно одно из них `is_default: true`, иначе Medusa не запустится. Провайдер без `query` не читаемый и не может быть хранилищем по умолчанию.
+
+</Note>
+
+---
+
+## 5. Протестируйте провайдер
+
+Запустите Medusa, откройте **Настройки → Журнал событий** в панели администратора и выберите **Хранилища…** в меню кнопки с именем хранилища. Карточка **acme** показывает число отправленных событий, а **Проверить хранилище** вызывает `check` и записывает тестовое событие.
+
+Читаемое хранилище можно также проверить на соответствие контракту, который соблюдает каждое хранилище, набором тестов из `@gorgo/medusa-event-log/testing`:
+
+```ts title="src/modules/event-log-acme/__tests__/conformance.spec.ts"
+import { runEventLogProviderConformance } from "@gorgo/medusa-event-log/testing"
+import AcmeEventLogProvider from "../service"
+
+runEventLogProviderConformance(
+  "event-log-acme",
+  () => new AcmeEventLogProvider({}, { url: process.env.ACME_LOGS_URL!, api_key: "test" }),
+  { settle: () => new Promise((resolve) => setTimeout(resolve, 1500)) }
+)
+```
+
+Набор пишет события под собственным источником и проверяет, что они возвращаются, что каждый фильтр сужает выборку одинаково, что фасеты сравнивают числа как числа, что страницы идут без пропусков и повторов и что событие находится по идентификатору. `settle` ждёт, пока записанные события станут доступны для чтения, если хранилище делает их доступными для поиска с задержкой.
+
+## Материалы
+
+<CardList items={[
+  {
+    title: "Провайдеры хранилищ журнала событий",
+    href: "/medusa-modules/event-log/storage-providers"
+  },
+  {
+    title: "Параметры модуля журнала событий",
+    href: "/medusa-modules/event-log/module-options"
+  },
+  {
+    title: "Основные концепции журнала событий",
+    href: "/medusa-modules/event-log/concepts"
+  }
+]}/>

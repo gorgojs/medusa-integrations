@@ -1,0 +1,163 @@
+---
+title: "Write an Integration's Events"
+description: "Learn how an Integration Module provider declares its events in the descriptor, writes them under its integration and shows them on the integration's page in Medusa Admin."
+---
+
+# {frontmatter.title}
+
+In this guide, you'll learn how a package with an [Integration Module](/medusa-modules/integration) provider writes to the event log, so its events show on the integration's page in the Admin.
+
+Everything such a package writes, from its payment provider to its subscribers and jobs, goes under one source, `integration:<identifier>`. The Admin names the source by the integration's display name, filters the log by its instances and shows its latest events on its page.
+
+<Prerequisites items={[
+  {
+    text: "An Integration Module provider",
+    link: "/medusa-modules/integration/create-integration-module-provider"
+  },
+  {
+    text: "Event Log Module installed in your Medusa application, to see the events in the Admin",
+    link: "/medusa-modules/event-log#installation"
+  }
+]}/>
+
+## Example
+
+The YooKassa plugin, `@gorgo/medusa-payment-yookassa`, is the model for this guide. Its catalog is in `src/providers/payment-yookassa/journal-events.ts`, its descriptor in `src/providers/integration-yookassa/services/yookassa-integration.ts`, and its payment provider writes the steps of a payment, the webhooks it gets and the requests YooKassa refuses.
+
+---
+
+## Step 1: Declare the Events in the Descriptor
+
+Declare the catalog with `defineEvents`, which `@gorgo/medusa-integration` re-exports, and put it in the descriptor's `events` field, with its texts in `translations`:
+
+```ts title="src/providers/integration-acme/services/acme-integration.ts"
+import { AbstractIntegrationProviderService, defineEvents, defineIntegration } from "@gorgo/medusa-integration"
+import en from "../../payment-acme/event-log-i18n/en.json"
+import ru from "../../payment-acme/event-log-i18n/ru.json"
+
+export const acmeEvents = defineEvents({
+  "payment.captured": {
+    label: "acme.eventLog.paymentCaptured.label",
+    message: "acme.eventLog.paymentCaptured.message",
+    attributes: {
+      payment_session_id: { type: "code" },
+      amount: { type: "number" },
+      status: { type: "code", facet: true },
+    },
+  },
+})
+
+const descriptor = defineIntegration({
+  category: "payment",
+  displayName: "acme.name",
+  events: acmeEvents,
+  translations: { en, ru },
+  // options, sections ...
+})
+
+export default class AcmeIntegrationProvider extends AbstractIntegrationProviderService {
+  static identifier = "acme"
+
+  get descriptor() {
+    return descriptor
+  }
+}
+```
+
+When Medusa starts, the Integration Module declares the `events` and `translations` of every registered provider to the event log, once per identifier however many instances it has. The Admin knows the integration's events before the first one is written, so there's no need for `registerEventSource`. Refer to [Event Catalog](/medusa-modules/event-log/event-catalog) for every attribute type.
+
+---
+
+## Step 2: Add the Texts to the Admin
+
+The Admin reads the names and messages of events from its default `translation` namespace, while an integration's own texts are in the `gorgo` namespace. Export the catalog's texts under `translation` in the plugin's Admin i18n:
+
+```ts title="src/admin/i18n/index.ts"
+import en from "./json/en.json" with { type: "json" }
+import ru from "./json/ru.json" with { type: "json" }
+import eventLogEn from "../../providers/payment-acme/event-log-i18n/en.json" with { type: "json" }
+import eventLogRu from "../../providers/payment-acme/event-log-i18n/ru.json" with { type: "json" }
+
+export default {
+  en: { gorgo: en, translation: eventLogEn },
+  ru: { gorgo: ru, translation: eventLogRu },
+}
+```
+
+The same JSON files feed the descriptor's `translations`, so the server and the Admin read one set of texts. Without the `translation` entry, the Admin shows the catalog's keys instead of the names.
+
+---
+
+## Step 3: Write Under the Integration
+
+In the provider that does the work, get a writer with the integration's identifier and the instance it runs as:
+
+```ts title="src/providers/payment-acme/service.ts"
+import type { CapturePaymentInput, CapturePaymentOutput } from "@medusajs/framework/types"
+import { AbstractPaymentProvider } from "@medusajs/framework/utils"
+import { getEventLogger, packageInfo, type EventLogger } from "@gorgo/medusa-integration"
+import { acmeEvents } from "../integration-acme/services/acme-integration"
+
+const PACKAGE = packageInfo(__dirname)
+
+export default class AcmePaymentProvider extends AbstractPaymentProvider {
+  static identifier = "acme"
+  protected log_: EventLogger<typeof acmeEvents>
+
+  constructor(cradle: Record<string, unknown>, options: { id?: string }) {
+    super(cradle, options)
+    this.log_ = getEventLogger(cradle, {
+      integration: "acme",
+      instanceId: options.id ?? null,
+      events: acmeEvents,
+      package: PACKAGE,
+      prefix: "[Acme]",
+    })
+  }
+
+  async capturePayment(input: CapturePaymentInput): Promise<CapturePaymentOutput> {
+    const payment = await this.capture(input) // your call to Acme's API
+    await this.log_.event("payment.captured", {
+      payment_session_id: input.data?.session_id,
+      amount: payment.amount,
+      status: payment.status,
+    })
+    return { data: payment }
+  }
+
+  // ... the other methods of AbstractPaymentProvider
+}
+```
+
+The event is written under `integration:acme`, with the instance in `instanceId`. Write `payment_session_id` in a payment provider's events, and the event shows in the [history of the order](/medusa-modules/event-log/order-history) that the session belongs to. The `prefix` replaces `[integration:acme]` at the start of the server output lines.
+
+Use the same `{ integration: "acme" }` in the package's subscribers, jobs and API routes, so everything the package does shows on the integration's page.
+
+---
+
+## Step 4: Test It Out
+
+Run a payment through the provider, then open the integration's page under **Settings → Integrations**.
+
+The **Event Log** section shows the integration's latest events and their counts per level for the period you pick, and new events appear as they're written. **View all** opens **Settings → Event Log** filtered by the integration and its instance.
+
+![Event Log section on the T-Kassa integration's page with the counts per level and the latest events](/static/event-log/en/integration-event-log.webp)
+
+Without the Event Log Module installed, the section is marked **Not installed** and shows sample events of what it would hold, and the provider's writer prints its lines to the server output as before.
+
+## References
+
+<CardList items={[
+  {
+    title: "Write Events to the Event Log",
+    href: "/medusa-modules/event-log/write-events"
+  },
+  {
+    title: "Event Catalog",
+    href: "/medusa-modules/event-log/event-catalog"
+  },
+  {
+    title: "Integration Provider Descriptor",
+    href: "/medusa-modules/integration/descriptor"
+  }
+]}/>

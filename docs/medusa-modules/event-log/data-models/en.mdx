@@ -1,0 +1,50 @@
+---
+title: "Event Log Module Data Models"
+description: "Reference of the data model the Event Log Module keeps in the database, EventLogSource."
+---
+
+# {frontmatter.title}
+
+This reference lists the data model of the Event Log Module, for developers who read what the module knows about each source of events.
+
+The events themselves aren't in the database. They're kept in the [storages](/medusa-modules/event-log/storage-providers). The database holds one model, `EventLogSource`, with each source's catalog, name, translations and package as its writers declared them. The module keeps it so the Admin knows a source after a restart, and when another process, such as the worker, wrote the events. Medusa adds `created_at`, `updated_at` and `deleted_at` to the model, which aren't listed below.
+
+<Note type="warning">
+
+The module writes these records itself when a writer or the Integration Module declares a source. Don't create or change them from your own code. Declare a source with [`registerEventSource`](/medusa-modules/event-log/event-logger#registereventsource) instead.
+
+</Note>
+
+## EventLogSource
+
+One record per source, in the `gorgo_event_log_source` table.
+
+<MedusaTypeList sectionTitle="EventLogSource" types={[
+  { name: "id", type: "string", description: "The record's id, with the `evsrc` prefix.", optional: false, expandable: false, children: [] },
+  { name: "source", type: "string", description: "The source, such as `integration:yookassa`, `plugin:@acme/medusa-crm` or `app:orders`. Unique.", optional: false, expandable: false, children: [] },
+  { name: "label", type: "string | null", description: "The source's name in the Admin, or an i18n key of it.", optional: true, expandable: false, children: [] },
+  { name: "catalog", type: "object", description: "The source's [event catalog](/medusa-modules/event-log/event-catalog).", optional: false, defaultValue: "{}", expandable: false, children: [] },
+  { name: "translations", type: "object", description: "The texts of the catalog's keys by language, in the shape of the Admin's i18n JSON.", optional: false, defaultValue: "{}", expandable: false, children: [] },
+  { name: "package_name", type: "string | null", description: "The npm package the source ships in.", optional: true, expandable: false, children: [] },
+  { name: "package_version", type: "string | null", description: "The version of that package.", optional: true, expandable: false, children: [] },
+  { name: "hash", type: "string | null", description: "A hash of the catalog and the translations. The module compares it to skip writing a source that didn't change.", optional: true, expandable: false, children: [] }
+]}/>
+
+A writer that gives only a name keeps the catalog and translations another writer of the same source declared. When the catalog of a source changes in a new version of its package, the record follows, and events written earlier are shown with the new texts.
+
+## References
+
+<CardList items={[
+  {
+    title: "Event Log Module Service",
+    href: "/medusa-modules/event-log/service"
+  },
+  {
+    title: "Event Catalog",
+    href: "/medusa-modules/event-log/event-catalog"
+  },
+  {
+    title: "Event Log Concepts",
+    href: "/medusa-modules/event-log/concepts"
+  }
+]}/>

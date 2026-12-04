@@ -1,0 +1,95 @@
+---
+title: "Event Log Module Service"
+description: "Reference of the methods of the Event Log Module's service, which you resolve from the container as gorgoEventLog."
+---
+
+# {frontmatter.title}
+
+This reference lists the methods of the Event Log Module's service, for developers who read the log from their own code or need what `getEventLogger` doesn't offer.
+
+To write events, use [`getEventLogger`](/medusa-modules/event-log/write-events) instead of the service. It prints the line to the server output, keeps the source and the run, and works in a store without the module.
+
+## Resolving the Service
+
+Resolve the service from the container by the module's key, `EVENT_LOG_MODULE`:
+
+```ts title="src/api/admin/order-problems/route.ts"
+import type { AuthenticatedMedusaRequest, MedusaResponse } from "@medusajs/framework/http"
+import { EVENT_LOG_MODULE, type EventLogModuleService } from "@gorgo/medusa-event-log"
+
+export const GET = async (req: AuthenticatedMedusaRequest, res: MedusaResponse) => {
+  const eventLog = req.scope.resolve<EventLogModuleService>(EVENT_LOG_MODULE)
+
+  const { events } = await eventLog.query({
+    level: ["warn", "error"],
+    from: new Date(Date.now() - 24 * 60 * 60 * 1000),
+    limit: 50,
+  })
+
+  res.json({ events })
+}
+```
+
+`EVENT_LOG_MODULE` is `gorgoEventLog`. The query reads the default storage and returns the newest 50 warnings and errors of the last day. It throws an `EventLogStorageUnavailable` when no readable storage is set up or the storage can't answer, so catch it where an empty list is the better answer.
+
+---
+
+## Writing
+
+| Method | Returns | Description |
+| --- | --- | --- |
+| `emit(event)` | `string \| undefined` | Queues an event for every storage and returns its id. Never throws, never waits for the network. Returns `undefined` when the event's level isn't kept. |
+| `registerCatalog(source, catalog, meta?)` | `void` | Declares a source's catalog, with its `label`, `translations` and `package` in `meta`. |
+| `flush()` | `Promise<void>` | Sends every queued event to its storages. |
+
+`emit` takes the event's `name`, `source`, `level`, `message`, `time`, `instanceId`, `runId`, `status`, `durationMs` and `attributes`. The module adds the id and masks the attributes, as it does for `getEventLogger`.
+
+---
+
+## Reading
+
+Each reading method takes an optional `storageId` as its last argument, to read a storage other than the default one.
+
+| Method | Returns | Description |
+| --- | --- | --- |
+| `query(query, storageId?)` | `Promise<{ events, next? }>` | One page of events that match a `LogQuery`. |
+| `get(id, storageId?)` | `Promise<LogEvent \| null>` | One event by its id. |
+| `count(query, storageId?)` | `Promise<number \| null>` | How many events match, or `null` when the storage can't count. |
+| `histogram(query, storageId?)` | `Promise<LogHistogramBucket[] \| null>` | Events per level in slices of `query.stepMs`, or `null` when the storage can't tell. |
+| `subscribe(listener)` | `(() => void) \| undefined` | Calls `listener` with every event this process writes from now on. Returns the function that stops it, or `undefined` past 100 listeners. |
+| `schema()` | `Promise<LogSchema>` | The catalogs, facets and names of every source. |
+
+`LogQuery` takes `from`, `to`, `level`, `source`, `event`, `runId`, `instance`, `finished`, `text`, `facets`, `limit` (1 to 100), `cursor`, `order` and `offset`, the same filters as [`GET /admin/event-log`](/medusa-modules/event-log/admin-api#list-events).
+
+---
+
+## Storages
+
+| Method | Returns | Description |
+| --- | --- | --- |
+| `listStorages()` | `LogStorageState[]` | The storages with the state of their queues in this process. |
+| `testStorage(storageId)` | `Promise<LogStorageCheck>` | Checks a storage with a test event, as **Check storage** in the Admin does. |
+| `unstoredCount()` | `number` | Events written since the start while no storage was set up. |
+
+---
+
+## Sources
+
+The service also has the methods Medusa generates for its [`EventLogSource`](/medusa-modules/event-log/data-models) data model, such as `listEventLogSources`. The module writes these records itself when a source is declared. Read them, and don't change them.
+
+## References
+
+<CardList items={[
+  {
+    title: "Admin API Routes",
+    href: "/medusa-modules/event-log/admin-api"
+  },
+  {
+    title: "Event Log Module Data Models",
+    href: "/medusa-modules/event-log/data-models"
+  },
+  {
+    title: "Write Events to the Event Log",
+    href: "/medusa-modules/event-log/write-events"
+  }
+]}/>

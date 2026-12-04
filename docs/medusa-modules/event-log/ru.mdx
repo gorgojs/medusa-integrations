@@ -1,0 +1,255 @@
+---
+title: "Модуль журнала событий для Medusa"
+description: "Модуль Medusa, который ведёт журнал того, что сделали плагины, интеграции и ваш собственный код, от обменов и платежей до вебхуков и ошибок, и показывает его в панели администратора Medusa и на странице заказа."
+---
+
+{/* TODO: module logo */}
+
+# {frontmatter.title}
+
+Модуль журнала событий ведёт журнал того, что происходит в магазине помимо самих данных. Платёжный провайдер принял платёж или получил вебхук, обмен с ERP загрузил каталог, ночная задача пересчитала баллы лояльности, запрос к стороннему сервису завершился ошибкой. Плагины, интеграции и ваш собственный код записывают именованные события, а модуль отправляет их в настроенные хранилища и показывает в панели администратора Medusa.
+
+Модуль пригодится, когда администраторы магазина и разработчики постоянно спрашивают, что случилось с заказом или прошёл ли ночью обмен, а ответ теряется в выводе сервера одного из нескольких процессов.
+
+<Note type="default" title="Ищете инструкции без кода?">
+
+Как искать события, фильтровать их и проверять хранилище в панели администратора, читайте в руководстве [Просмотр журнала событий в панели администратора Medusa](/medusa-modules/event-log/view-event-log).
+
+</Note>
+
+## Возможности
+
+- **[Журнал событий в панели администратора](/medusa-modules/event-log/view-event-log)** – страница **Настройки → Журнал событий** с графиком объёма, поиском, фильтрами, обновлением в реальном времени, карточкой каждого события и выгрузкой в JSON или CSV.
+- **[История заказа](/medusa-modules/event-log/order-history)** – на странице заказа видны события самого заказа и его корзины, платёжных сессий, платежей, отгрузок и возвратов, кто бы их ни записал.
+- **[Один логгер для любого кода](/medusa-modules/event-log/write-events)** – `getEventLogger` пишет из плагина, провайдера, подписчика, запланированной задачи или шага воркфлоу, никогда не бросает исключений и не ждёт сети.
+- **[Каталоги событий](/medusa-modules/event-log/event-catalog)** – опишите события один раз, и панель администратора покажет их названия и сообщения на языке администратора, отрисует каждый атрибут по его типу и предложит фильтры по отмеченным атрибутам.
+- **[Запуски](/medusa-modules/event-log/write-events#объединение-событий-в-запуск)** – объединяйте события одного обмена или задачи в запуск с итогом, длительностью и числом проблем.
+- **[Собственные события Medusa](/medusa-modules/event-log/medusa-events)** – события заказов и платежей из шины событий Medusa попадают в журнал рядом с тем, что записали плагины.
+- **[Интеграции](/medusa-modules/event-log/integration-events)** – каждый провайдер [Модуля интеграций](/medusa-modules/integration) пишет от имени своей интеграции, а её страница в панели администратора показывает последние события.
+- **[Хранилища](/medusa-modules/event-log/storage-providers)** – храните журнал в VictoriaLogs или, для разработки, в памяти сервера, либо [напишите провайдер](/medusa-modules/event-log/create-event-log-provider) для другого хранилища.
+- **[Никаких секретов в журнале](/medusa-modules/event-log/sensitive-data)** – модуль маскирует токены, пароли, ключи, адреса почты, телефоны и данные карт, прежде чем событие покинет процесс.
+
+---
+
+## Установка
+
+Модулю журнала событий нужны Medusa v2.23.0 или новее и Node.js v22.23.4 или новее (из 22.x), v24.22.1 или новее (из 24.x) либо v26.12.1 или новее. Установите его в приложение Medusa:
+
+<CodeTabs>
+  <CodeTab label="yarn" value="yarn">
+    ```bash
+    yarn add @gorgo/medusa-event-log
+    ```
+  </CodeTab>
+  <CodeTab label="npm" value="npm">
+    ```bash
+    npm install @gorgo/medusa-event-log
+    ```
+  </CodeTab>
+</CodeTabs>
+
+Затем зарегистрируйте его как плагин в `medusa-config.ts` вместе с хранилищем, в котором будет храниться журнал:
+
+```ts title="medusa-config.ts"
+module.exports = defineConfig({
+  // ...
+  plugins: [
+    {
+      resolve: "@gorgo/medusa-event-log",
+      options: {
+        providers: [
+          {
+            resolve: "@gorgo/medusa-event-log/providers/event-log-victorialogs",
+            id: "victorialogs",
+            options: {
+              url: process.env.VICTORIALOGS_URL,
+            },
+          },
+        ],
+      },
+    },
+  ],
+})
+```
+
+Каждое событие уходит в каждое хранилище из `providers`, а панель администратора читает одно из них. Чтобы посмотреть на журнал без VictoriaLogs, используйте `@gorgo/medusa-event-log/providers/event-log-local`, который хранит журнал в памяти сервера. О `providers` и других параметрах читайте в разделе [Параметры модуля журнала событий](/medusa-modules/event-log/module-options).
+
+Модуль хранит сведения о каждом источнике событий в собственной таблице. Выполните миграции после установки или обновления:
+
+<CodeTabs>
+  <CodeTab label="yarn" value="yarn">
+    ```bash
+    yarn medusa db:migrate
+    ```
+  </CodeTab>
+  <CodeTab label="npx" value="npx">
+    ```bash
+    npx medusa db:migrate
+    ```
+  </CodeTab>
+</CodeTabs>
+
+Когда миграции выполнены, перезапустите сервер. В панели администратора появится страница **Настройки → Журнал событий**, а на странице заказа его история.
+
+---
+
+## Как использовать модуль журнала событий
+
+Установленные интеграции, которые поддерживают журнал, начинают писать в него сразу. Вашему собственному коду нужно два шага.
+
+### Описание событий
+
+Опишите события, которые пишет ваш код, в каталоге, с ключами i18n для названий и сообщений и типом каждого атрибута:
+
+```ts title="src/event-log/catalog.ts"
+import { defineEvents } from "@gorgo/medusa-event-log"
+
+export const orderEvents = defineEvents({
+  "order.review.required": {
+    label: "store.eventLog.orderReviewRequired.label",
+    message: "store.eventLog.orderReviewRequired.message",
+    level: "warn",
+    attributes: {
+      order_id: { type: "entity", entity: "order", facet: true },
+      reason: { type: "code", facet: true },
+    },
+  },
+})
+```
+
+`defineEvents` проверяет каталог при загрузке файла, поэтому неверное имя события или атрибута останавливает запуск. Атрибут `order_id` с типом `entity` панель администратора показывает ссылкой на заказ, а `facet: true` добавляет по нему фильтр. Все типы атрибутов перечислены в справочнике [Каталог событий](/medusa-modules/event-log/event-catalog).
+
+### Запись события
+
+В коде, который знает, что произошло, например в подписчике, получите логгер через `getEventLogger` и запишите событие по имени:
+
+```ts title="src/subscribers/order-placed.ts"
+import type { SubscriberArgs, SubscriberConfig } from "@medusajs/framework"
+import { getEventLogger } from "@gorgo/medusa-event-log"
+import { orderEvents } from "../event-log/catalog"
+
+export default async function orderPlaced({ event, container }: SubscriberArgs<{ id: string }>) {
+  const log = getEventLogger(container, { app: "orders", events: orderEvents })
+
+  await log.event(
+    "order.review.required",
+    { order_id: event.data.id, reason: "high_total" },
+    { level: "warn" }
+  )
+}
+
+export const config: SubscriberConfig = {
+  event: "order.placed",
+}
+```
+
+Событие записывается от имени источника `app:orders`, а атрибуты типизирует каталог. Запись только ставит событие в очередь, поэтому недоступное хранилище никогда не ломает подписчик. Об источниках, запусках и записи из кода других видов читайте в руководстве [Запись событий в журнал](/medusa-modules/event-log/write-events).
+
+После этого событие появится в **Настройки → Журнал событий** и в истории на странице заказа, как описано в руководстве [Просмотр журнала событий в панели администратора Medusa](/medusa-modules/event-log/view-event-log).
+
+---
+
+## 💬 Поддержка и сообщество
+
+Есть вопросы по модулю или идеи? Пишите в чат поддержки в Telegram [@gorgojs_chat](https://t.me/gorgojs_chat)
+
+Общайтесь с другими разработчиками Medusa в Telegram [@medusajs_chat](https://t.me/medusajs_chat)
+
+Как мы тестируем, обновляем и исправляем модуль, читайте на странице [Сопровождение](/resources/maintenance).
+
+## Дальнейшие шаги
+
+<CardList items={[
+  {
+    title: "Параметры модуля журнала событий",
+    href: "/medusa-modules/event-log/module-options"
+  }
+]}/>
+
+### Концепции
+
+<CardList items={[
+  {
+    title: "Основные концепции журнала событий",
+    href: "/medusa-modules/event-log/concepts"
+  },
+  {
+    title: "История заказа",
+    href: "/medusa-modules/event-log/order-history"
+  },
+  {
+    title: "Что журнал событий никогда не хранит",
+    href: "/medusa-modules/event-log/sensitive-data"
+  }
+]}/>
+
+### Руководства по бэкенду
+
+<CardList items={[
+  {
+    title: "Запись событий в журнал",
+    href: "/medusa-modules/event-log/write-events"
+  },
+  {
+    title: "Запись событий Medusa в журнал",
+    href: "/medusa-modules/event-log/medusa-events"
+  },
+  {
+    title: "Запись событий интеграции",
+    href: "/medusa-modules/event-log/integration-events"
+  },
+  {
+    title: "Локальный запуск VictoriaLogs в Docker",
+    href: "/medusa-modules/event-log/victorialogs-docker"
+  },
+  {
+    title: "Как создать провайдер хранилища журнала событий",
+    href: "/medusa-modules/event-log/create-event-log-provider"
+  }
+]}/>
+
+### Руководства администратора
+
+<CardList items={[
+  {
+    title: "Просмотр журнала событий в панели администратора Medusa",
+    href: "/medusa-modules/event-log/view-event-log"
+  },
+  {
+    title: "Просмотр истории заказа в панели администратора Medusa",
+    href: "/medusa-modules/event-log/view-order-history"
+  }
+]}/>
+
+### Справочник
+
+<CardList items={[
+  {
+    title: "Каталог событий",
+    href: "/medusa-modules/event-log/event-catalog"
+  },
+  {
+    title: "Логгер событий",
+    href: "/medusa-modules/event-log/event-logger"
+  },
+  {
+    title: "Провайдеры хранилищ журнала событий",
+    href: "/medusa-modules/event-log/storage-providers"
+  },
+  {
+    title: "API-роуты Admin",
+    href: "/medusa-modules/event-log/admin-api"
+  },
+  {
+    title: "Сервис модуля журнала событий",
+    href: "/medusa-modules/event-log/service"
+  },
+  {
+    title: "Модели данных модуля журнала событий",
+    href: "/medusa-modules/event-log/data-models"
+  },
+  {
+    title: "История изменений @gorgo/medusa-event-log",
+    href: "/medusa-modules/event-log/changelog"
+  }
+]}/>
