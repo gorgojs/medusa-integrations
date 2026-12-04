@@ -2,6 +2,7 @@ import { z } from "@medusajs/deps/zod"
 import type { I18nKey } from "./meta"
 import type { OptionDef, Settings } from "./option"
 import { optionToZod } from "./build-zod"
+import { defineEvents, type EventCatalog, type EventTranslations } from "@gorgo/event-logger"
 import type { IntegrationLayouts, CategoryKind, TestConnectionContext, TestConnectionResult } from "../../../types"
 
 export { z }
@@ -34,6 +35,17 @@ type DescriptorBase = {
   icon?: string
   docsUrl?: string
   preferredLayoutId?: IntegrationLayouts
+  /**
+   * The events the integration writes to its journal, so Admin can name them, translate their
+   * messages, render their attributes and filter on the ones marked `facet`. Optional: an event
+   * missing here is still stored and shown as written. Read by `@gorgo/medusa-event-log` when installed.
+   */
+  events?: EventCatalog
+  /**
+   * Texts the catalog's keys point at, `{ en: {...}, ru: {...} }` as in Admin's i18n JSON, for
+   * readers outside Admin such as Gorgo's cloud. Registered with the catalog when the module loads.
+   */
+  translations?: EventTranslations
 }
 
 type CrossSectionRules = {
@@ -108,6 +120,7 @@ export function defineIntegration<const O extends Record<string, OptionDef>>(
       )
     }
   }
+  if (input.events) defineEvents(input.events)
   const shape: Record<string, z.ZodType> = {}
   for (const [id, def] of Object.entries(input.options)) shape[id] = optionToZod(def)
   const optionsSchema = z.object(shape) as unknown as z.ZodType<Settings<O>>

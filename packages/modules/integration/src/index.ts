@@ -59,6 +59,28 @@ export {
 } from "./modules/integration/utils"
 export type { ParsedIntegrationProviderKey } from "./modules/integration/utils"
 
+// ── Integration journal ──────────────────────────────────────────────────────
+// How a provider writes its journal: `getEventLogger(container, { integration: "<identifier>" })`
+// of `@gorgo/event-logger`. stdout as before, plus named events, `warn`, `error` and `debug` to
+// `@gorgo/medusa-event-log` when the merchant installed it. The catalog a descriptor declares in `events`.
+export { defineEvents, getEventLogger, packageInfo, registerEventSource } from "@gorgo/event-logger"
+export type {
+  EventAttributeDef,
+  EventAttributes,
+  EventAttributeType,
+  EventCatalog,
+  EventDef,
+  EventEntityKind,
+  EventLogDetails,
+  EventLogger,
+  EventLoggerOptions,
+  EventPackage,
+  EventRun,
+  EventTranslations,
+  LogLevel,
+  LogRunStatus,
+} from "@gorgo/event-logger"
+
 // ── For consumers of the integration module ──────────────────────────────────
 export { INTEGRATION_MODULE } from "./modules/integration"
 export { default as IntegrationModuleService } from "./modules/integration/services/integration-module"

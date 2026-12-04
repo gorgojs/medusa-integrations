@@ -23,6 +23,7 @@ import { IntegrationFieldValue } from "../../../../components/integration-form/f
 import { EditSectionDrawer } from "../../../../components/integration-form/edit-section-drawer"
 import { isFieldVisible } from "../../../../components/integration-form/visibility"
 import { LicenseSummary } from "../../../../components/license-summary"
+import { IntegrationEventLogSection } from "../../../../components/integration-event-log-section"
 import { useLicenseStatus } from "../../../../lib/license"
 import { invalidateChanges } from "../../../../lib/changes"
 import { IntegrationHistorySection } from "../../../../components/history/history-section"
@@ -237,6 +238,19 @@ const EditPage = () => {
     </LayoutComposer.Entry>
   )
 
+  // The journal goes to the side column where the layout has one, else under the main sections.
+  const logs = (
+    <LayoutComposer.Entry id="logs">
+      <IntegrationEventLogSection
+        identifier={descriptor.identifier}
+        instanceId={descriptor.instanceId ?? null}
+        name={t(descriptor.displayName)}
+        docsUrl={descriptor.docsUrl}
+      />
+    </LayoutComposer.Entry>
+  )
+  const eventLogInSide = descriptor.preferredLayoutId === "core:two-column"
+
   const main = (
     <>
       {/* Identity / overview card */}
@@ -333,6 +347,7 @@ const EditPage = () => {
 
       {/* Main-column descriptor sections */}
       {mainSections.map(renderSection)}
+      {!eventLogInSide && logs}
       {!historyInSide && history}
 
       {/* Metadata, then the stored record as the API returns it, last in `main` like on Medusa's own
@@ -377,6 +392,7 @@ const EditPage = () => {
   const side = (
     <>
       {sideSections.map(renderSection)}
+      {eventLogInSide && logs}
       {historyInSide && history}
     </>
   )

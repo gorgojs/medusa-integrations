@@ -35,6 +35,7 @@ import type {
   RecordIntegrationChangeInput,
 } from "../../../types/integration/history"
 import { diffFields } from "../descriptor/diff"
+import type { EventCatalog } from "@gorgo/event-logger"
 
 type InjectedDependencies = {
   logger?: Logger
@@ -121,6 +122,19 @@ export default class IntegrationModuleService extends MedusaService({
     return this.providerService_.listRegistrations().map((r) =>
       introspectDescriptor({ ...r.provider.descriptor, identifier: r.identifier, instanceId: r.instanceId })
     )
+  }
+
+  /**
+   * Each integration's event catalog by journal source, `integration:<identifier>`. Instances of one
+   * provider share a catalog. `@gorgo/medusa-event-log` asks for it by name to show integration events.
+   */
+  listEventCatalogs(): Record<string, EventCatalog> {
+    const catalogs: Record<string, EventCatalog> = {}
+    for (const r of this.providerService_.listRegistrations()) {
+      const events = r.provider.descriptor.events
+      if (events && Object.keys(events).length) catalogs[`integration:${r.identifier}`] = events
+    }
+    return catalogs
   }
 
   /** Stamped descriptor (schema + identifier/instanceId) for one `provider_id`. */
