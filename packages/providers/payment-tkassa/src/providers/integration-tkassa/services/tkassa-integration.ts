@@ -4,6 +4,7 @@ import { TKassa } from "t-kassa-api"
 import { TKASSA_ICON } from "../icon"
 import { TAX, requiredWhenReceipt } from "../utils"
 import { ProviderKeys } from "../../../types"
+import { tkassaEvents, tkassaTranslations } from "../../payment-tkassa/journal-events"
 
 const VAT_CODE_LABELS = {
   none: "tkassa.vatCodes.none",
@@ -24,6 +25,8 @@ const descriptor = defineIntegration({
   description: "tkassa.description",
   icon: TKASSA_ICON,
   preferredLayoutId: "core:two-column",
+  events: tkassaEvents,
+  translations: tkassaTranslations,
 
   // Flat catalog — single source of truth for every option.
   options: {

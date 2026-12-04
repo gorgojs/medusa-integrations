@@ -1,0 +1,54 @@
+{
+  "tkassa": {
+    "eventLog": {
+      "events": {
+        "paymentCreated": {
+          "label": "Платёж создан",
+          "message": "Платёж {{vendor_payment_id}} создан на сумму {{amount}} ₽"
+        },
+        "paymentCaptured": {
+          "label": "Платёж списан",
+          "message": "Платёж {{vendor_payment_id}} списан, статус {{status}}"
+        },
+        "paymentCanceled": {
+          "label": "Платёж отменён",
+          "message": "Платёж {{vendor_payment_id}} отменён, статус {{status}}"
+        },
+        "paymentRefunded": {
+          "label": "Возврат",
+          "message": "По платежу {{vendor_payment_id}} возвращено {{amount}} ₽"
+        },
+        "webhookReceived": {
+          "label": "Уведомление получено",
+          "message": "Уведомление по платежу {{vendor_payment_id}}: {{status}}"
+        },
+        "webhookRejected": {
+          "label": "Уведомление отклонено",
+          "message": "Уведомление по платежу {{vendor_payment_id}} отклонено ({{reason}})"
+        },
+        "requestFailed": {
+          "label": "Ошибка запроса к Т-Кассе",
+          "message": "Запрос {{operation}} к Т-Кассе завершился ошибкой. {{error}}"
+        }
+      },
+      "attributes": {
+        "vendor_payment_id": "Платёж в Т-Кассе",
+        "payment_session_id": "Платёжная сессия",
+        "amount": "Сумма, ₽",
+        "status": "Статус в Т-Кассе",
+        "receipt": "С чеком",
+        "action": "Действие в Medusa",
+        "reason": "Причина",
+        "operation": "Операция",
+        "error_code": "Код ошибки",
+        "error": "Ошибка"
+      },
+      "values": {
+        "reason": {
+          "incomplete": "нет обязательных полей",
+          "bad_token": "подпись не совпала"
+        }
+      }
+    }
+  }
+}
