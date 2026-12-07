@@ -21,7 +21,7 @@ import type {
  * the `providers` of `@gorgo/medusa-event-log`. Options come in snake case, as for Medusa providers.
  */
 export abstract class AbstractEventLogProvider<TOptions = Record<string, unknown>> {
-  /** `logs-<name>`, e.g. `event-log-victorialogs`. */
+  /** `event-log-<name>`, such as `event-log-victorialogs`. */
   static identifier: string
 
   protected readonly options_: TOptions
