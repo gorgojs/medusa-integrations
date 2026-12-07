@@ -3,7 +3,7 @@ Gorgo Event Log for Medusa
 </h1>
 
 <p align="center">
-  The journal of what your plugins did — exchanges, imports, webhooks and errors — in Medusa Admin.
+  The journal of what your plugins did in Medusa Admin: exchanges, imports, webhooks and errors.
   <br/>
   <a href="https://github.com/gorgojs/medusa-integrations/blob/HEAD/packages/modules/event-log/README-ru.md">Читать README на русском ↗</a>
 </p>
@@ -14,7 +14,7 @@ Gorgo Event Log for Medusa
 
 Plugins and your own code write named events through `getEventLogger` from `@gorgo/event-logger`, a
 package without dependencies. `@gorgo/medusa-event-log` masks them, queues them and sends them to the storages
-you list. Admin gets **Settings → Event log**: a table with filters, a card per event, every event of one
+you list. Admin gets **Settings → Event Log**: a table with filters, a card per event, every event of one
 run, and a status block showing where the journal goes. The order's page gets the order's history:
 its own events and those of its cart, payment sessions, payments, fulfillments and returns, whoever
 wrote them.
@@ -121,7 +121,7 @@ them on for one source while you look for a problem:
 ```ts
 options: {
   level: "info",                          // the lowest level kept from any source
-  levels: { "integration:1c": "debug" },  // per source, over `level`
+  levels: { "app:orders": "debug" },      // per source, over `level`
   providers: [/* ... */],
 }
 ```
