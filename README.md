@@ -63,6 +63,15 @@
 
 <br clear="left"/>
 
+## Event Log Module
+
+<p>
+  <strong><a href="./packages/modules/event-log">Event Log Module</a></strong><br/>
+  Keeps a journal of what plugins, integrations, Medusa's event bus and your store's code did: exchanges, payments, webhooks and errors, with secrets masked. Store admins read it under <strong>Settings → Event Log</strong>, on an order's page and on an integration's page. Plugins write through the dependency-free <a href="./packages/utils/event-logger"><code>@gorgo/event-logger</code></a>, and the log is kept in VictoriaLogs or in memory for development.<br/>
+  <a href="https://docs.gorgojs.com/medusa-modules/event-log">docs</a> |
+  <a href="./examples/event-log">example</a>
+</p>
+
 ## Integrations
 
 The plugins require Medusa 2.23.0 or later. A [daily workflow](.github/workflows/update-medusa-version.yml) runs their tests against every new Medusa release, and each plugin's README shows the newest version they passed on.
@@ -247,7 +256,7 @@ This is a Yarn workspaces monorepo with shared dependencies and tooling.
 
 ```text
 ├── packages/
-│   ├── modules/        # the Integration Module
+│   ├── modules/        # the Integration Module and the Event Log Module
 │   ├── providers/      # one package per integration
 │   └── utils/          # helpers shared by the plugins
 ├── examples/           # an example app per integration
