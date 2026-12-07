@@ -62,6 +62,12 @@ export type LicenseState = {
   environment?: { id: string; name: string } | null
   subscription?: LicenseSubscription
   latestAllowedVersion?: string | null
+  /**
+   * Whether the subscription is in force now. An ended subscription still allows the versions
+   * published before its cutoff, so `state: "ok"` alone does not say this. Gorgo services for the
+   * package, such as its logs, end with the subscription. Absent when the platform does not say.
+   */
+  active?: boolean
 }
 
 export type LicenseLogger = { warn(message: string): void; info(message: string): void }
@@ -93,7 +99,14 @@ export type RegisterLicensedPackageInput = {
 }
 
 type PackageVerdict =
-  | { ok: true; cutoff: string | null; endsAt: string | null; renews?: boolean; latestAllowedVersion: string | null }
+  | {
+      ok: true
+      cutoff: string | null
+      endsAt: string | null
+      renews?: boolean
+      active?: boolean
+      latestAllowedVersion: string | null
+    }
   | { ok: false; reason: LicenseFailReason; cutoff: string | null; latestAllowedVersion: string | null }
 
 type Verdict =
@@ -115,6 +128,13 @@ const KNOWN_REASONS: ReadonlySet<string> = new Set<LicenseFailReason>([
   "invalid_token",
   "no_subscription",
   "domain_not_allowed",
+  "version_after_cutoff",
+  "version_unverifiable",
+])
+
+/** Refusals that mean the subscription is over, so the package is not `active` either. */
+const ENDED_REASONS: ReadonlySet<LicenseFailReason> = new Set<LicenseFailReason>([
+  "no_subscription",
   "version_after_cutoff",
   "version_unverifiable",
 ])
@@ -263,6 +283,7 @@ function parseVerdict(raw: unknown): Verdict | null {
             cutoff: textOrNull(item.cutoff),
             endsAt: textOrNull(item.ends_at),
             ...(typeof item.renews === "boolean" ? { renews: item.renews } : {}),
+            ...(typeof item.active === "boolean" ? { active: item.active } : {}),
             latestAllowedVersion: textOrNull(item.latest_allowed_version),
           }
         : {
@@ -330,6 +351,7 @@ function refusal(entry: PackageVerdict | undefined, checkedAt: number, host: str
     host,
     ...(entry.cutoff ? { subscription: { ends_at: null, cutoff: entry.cutoff } } : {}),
     ...(entry.latestAllowedVersion ? { latestAllowedVersion: entry.latestAllowedVersion } : {}),
+    ...(ENDED_REASONS.has(entry.reason) ? { active: false } : {}),
   }
 }
 
@@ -358,6 +380,7 @@ function apply(names: string[], verdict: Verdict, checkedAt: number, host: strin
               ...(entry.renews !== undefined ? { renews: entry.renews } : {}),
             },
             latestAllowedVersion: entry.latestAllowedVersion,
+            ...(entry.active !== undefined ? { active: entry.active } : {}),
           }
         : { ...refusal(entry, checkedAt, host), ...context },
     )
