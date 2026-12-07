@@ -17,7 +17,7 @@ export type ConformanceOptions = {
  * continue without gaps or repeats, and an event is found by its id. Run it from a jest spec:
  *
  * ```ts
- * runEventLogProviderConformance("logs-acme", () => new AcmeEventLogProvider({}, { url }))
+ * runEventLogProviderConformance("event-log-acme", () => new AcmeEventLogProvider({}, { url }))
  * ```
  */
 export function runEventLogProviderConformance(
