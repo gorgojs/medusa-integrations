@@ -38,9 +38,9 @@ export const GET = async (req: AuthenticatedMedusaRequest, res: MedusaResponse) 
 
 | Method | Returns | Description |
 | --- | --- | --- |
-| `emit(event)` | `string \| undefined` | Queues an event for every storage and returns its id. Never throws, never waits for the network. Returns `undefined` when the event's level isn't kept. |
+| `emit(event)` | `string \| undefined` | Queues an event for every storage and returns its id. Never throws, never waits for the network. Returns `undefined` when the event's level isn't kept or it has no name or source. |
 | `registerCatalog(source, catalog, meta?)` | `void` | Declares a source's catalog, with its `label`, `translations` and `package` in `meta`. |
-| `flush()` | `Promise<void>` | Sends every queued event to its storages. |
+| `flush()` | `Promise<void>` | Sends every queued event to its storages and finishes saving the sources. |
 
 `emit` takes the event's `name`, `source`, `level`, `message`, `time`, `instanceId`, `runId`, `status`, `durationMs` and `attributes`. The module adds the id and masks the attributes, as it does for `getEventLogger`.
 
@@ -56,10 +56,10 @@ Each reading method takes an optional `storageId` as its last argument, to read 
 | `get(id, storageId?)` | `Promise<LogEvent \| null>` | One event by its id. |
 | `count(query, storageId?)` | `Promise<number \| null>` | How many events match, or `null` when the storage can't count. |
 | `histogram(query, storageId?)` | `Promise<LogHistogramBucket[] \| null>` | Events per level in slices of `query.stepMs`, or `null` when the storage can't tell. |
-| `subscribe(listener)` | `(() => void) \| undefined` | Calls `listener` with every event this process writes from now on. Returns the function that stops it, or `undefined` past 100 listeners. |
-| `schema()` | `Promise<LogSchema>` | The catalogs, facets and names of every source. |
+| `subscribe(listener)` | `(() => void) \| undefined` | Calls `listener` with the `LogRecord` of every event this process writes to a storage from now on, so never while no storage is set up. Returns the function that stops it, or `undefined` past 100 listeners. |
+| `schema(extra?)` | `Promise<LogSchema>` | The catalogs, facets and names of every source, merged with the catalogs in `extra`. The integrations' catalogs aren't included. The Admin route adds them from the Integration Module. |
 
-`LogQuery` takes `from`, `to`, `level`, `source`, `event`, `runId`, `instance`, `finished`, `text`, `facets`, `limit` (1 to 100), `cursor`, `order` and `offset`, the same filters as [`GET /admin/event-log`](/medusa-modules/event-log/admin-api#list-events).
+`LogQuery` takes `from`, `to`, `level`, `source`, `event`, `runId`, `instance`, `finished`, `text`, `facets`, `anyFacets`, which matches an event that fits at least one of its filters, `limit` (1 to 100), `cursor`, `order` and `offset`, the same filters as [`GET /admin/event-log`](/medusa-modules/event-log/admin-api#list-events).
 
 ---
 

@@ -65,7 +65,7 @@ The bridge of [Medusa's events](/medusa-modules/event-log/medusa-events) never w
 
 ## What Your Code Still Decides
 
-Masking works on keys. A value under a key the module doesn't know, such as an address under `shipping`, a name under `note` or a token in a URL, goes to the log as written.
+Masking works on keys. An event's message is only cut to 2,000 characters and never masked, so keep tokens and emails out of it. A value under a key the module doesn't know, such as an address under `shipping`, a name under `note` or a token in a URL, goes to the log as written.
 
 <Note type="warning">
 

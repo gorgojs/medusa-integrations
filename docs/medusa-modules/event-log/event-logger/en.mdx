@@ -124,11 +124,11 @@ Every method prints its line to the server output. Writing to the log only queue
 | `stdout.debug` … `stdout.error` | Never | A line to the server output only. |
 | `currentRun` | – | The run in progress, or `null`. |
 
-`details` of `debug`, `info`, `warn` and `error` holds `event`, the event's name, and `attributes`. A `warn` or an `error` without `event` is written as `log.written`.
+`details` of `debug`, `info`, `warn` and `error` holds `event`, the event's name, and `attributes`. A `debug`, a `warn` or an `error` without `event` is written as `log.written`. An `info` without `event` goes to the server output only.
 
 ### Runs
 
-`startRun` gives the run a new id and writes every later event of the writer with it. `finishRun` writes the closing event with the run's `status`, its duration and `problems`, the number of `warn` and `error` lines written while the run was open, at a level that follows the status:
+`startRun` gives the run a new id and writes every later event of the writer with it. `finishRun` writes the closing event with the run's `status`, its duration and `problems`, the number of events at `warn` and `error` written while the run was open, at a level that follows the status:
 
 | Status | When | Level of `<name>.finished` |
 | --- | --- | --- |

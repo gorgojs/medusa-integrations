@@ -84,7 +84,9 @@ export default {
 }
 ```
 
-Те же JSON-файлы передаются в `translations` дескриптора, поэтому сервер и панель администратора читают один набор текстов. Без записи `translation` панель администратора показывает вместо имён ключи каталога.
+Те же JSON-файлы передаются в `translations` дескриптора, поэтому сервер и панель администратора читают один набор текстов. Без записи `translation` панель администратора показывает вместо переведённых текстов имя события, например `payment.captured`, и сообщение, которое передал логгер.
+
+Панель администратора загружает i18n пакета, только если пакет указан в `plugins` в `medusa-config.ts`. Платёжному провайдеру, который подключён только в `providers` модуля платежей, тоже нужна запись в `plugins`, как в [примере](#пример).
 
 ---
 
@@ -118,7 +120,7 @@ export default class AcmePaymentProvider extends AbstractPaymentProvider {
   async capturePayment(input: CapturePaymentInput): Promise<CapturePaymentOutput> {
     const payment = await this.capture(input) // ваш вызов API Acme
     await this.log_.event("payment.captured", {
-      payment_session_id: input.data?.session_id,
+      payment_session_id: input.data?.session_id as string | undefined,
       amount: payment.amount,
       status: payment.status,
     })

@@ -38,9 +38,9 @@ export const GET = async (req: AuthenticatedMedusaRequest, res: MedusaResponse) 
 
 | Метод | Возвращает | Описание |
 | --- | --- | --- |
-| `emit(event)` | `string \| undefined` | Ставит событие в очередь каждого хранилища и возвращает его id. Никогда не бросает ошибок и не ждёт сети. Возвращает `undefined`, если уровень события не сохраняется. |
+| `emit(event)` | `string \| undefined` | Ставит событие в очередь каждого хранилища и возвращает его id. Никогда не бросает ошибок и не ждёт сети. Возвращает `undefined`, если уровень события не сохраняется или у события нет имени или источника. |
 | `registerCatalog(source, catalog, meta?)` | `void` | Объявляет каталог источника, с `label`, `translations` и `package` в `meta`. |
-| `flush()` | `Promise<void>` | Отправляет все события из очередей в их хранилища. |
+| `flush()` | `Promise<void>` | Отправляет все события из очередей в их хранилища и дописывает источники. |
 
 `emit` принимает `name`, `source`, `level`, `message`, `time`, `instanceId`, `runId`, `status`, `durationMs` и `attributes` события. Модуль добавляет id и маскирует атрибуты так же, как для `getEventLogger`.
 
@@ -56,10 +56,10 @@ export const GET = async (req: AuthenticatedMedusaRequest, res: MedusaResponse) 
 | `get(id, storageId?)` | `Promise<LogEvent \| null>` | Одно событие по id. |
 | `count(query, storageId?)` | `Promise<number \| null>` | Сколько событий подходит, или `null`, если хранилище не умеет считать. |
 | `histogram(query, storageId?)` | `Promise<LogHistogramBucket[] \| null>` | События по уровням в интервалах длиной `query.stepMs`, или `null`, если хранилище этого не умеет. |
-| `subscribe(listener)` | `(() => void) \| undefined` | Вызывает `listener` для каждого события, которое этот процесс запишет дальше. Возвращает функцию, которая отменяет подписку, или `undefined`, если слушателей уже 100. |
-| `schema()` | `Promise<LogSchema>` | Каталоги, фильтры и названия всех источников. |
+| `subscribe(listener)` | `(() => void) \| undefined` | Вызывает `listener` с `LogRecord` каждого события, которое этот процесс дальше запишет в хранилище, поэтому без хранилища не вызывает его никогда. Возвращает функцию, которая отменяет подписку, или `undefined`, если слушателей уже 100. |
+| `schema(extra?)` | `Promise<LogSchema>` | Каталоги, фильтры и названия всех источников вместе с каталогами из `extra`. Каталогов интеграций здесь нет, их добавляет роут панели администратора из Модуля интеграций. |
 
-`LogQuery` принимает `from`, `to`, `level`, `source`, `event`, `runId`, `instance`, `finished`, `text`, `facets`, `limit` (от 1 до 100), `cursor`, `order` и `offset`, те же фильтры, что и [`GET /admin/event-log`](/medusa-modules/event-log/admin-api#список-событий).
+`LogQuery` принимает `from`, `to`, `level`, `source`, `event`, `runId`, `instance`, `finished`, `text`, `facets`, `anyFacets`, которому подходит событие, совпавшее хотя бы с одним из его фильтров, `limit` (от 1 до 100), `cursor`, `order` и `offset`, те же фильтры, что и [`GET /admin/event-log`](/medusa-modules/event-log/admin-api#список-событий).
 
 ---
 

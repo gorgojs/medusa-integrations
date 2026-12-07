@@ -84,7 +84,9 @@ export default {
 }
 ```
 
-The same JSON files feed the descriptor's `translations`, so the server and the Admin read one set of texts. Without the `translation` entry, the Admin shows the catalog's keys instead of the names.
+The same JSON files feed the descriptor's `translations`, so the server and the Admin read one set of texts. Without the `translation` entry, the Admin shows the event's name, such as `payment.captured`, and the message the writer gave instead of the translated texts.
+
+The Admin loads a package's i18n only when the package is in `plugins` in `medusa-config.ts`. A payment provider registered only under the Payment Module's `providers` needs a `plugins` entry too, as the [example](#example) has.
 
 ---
 
@@ -118,7 +120,7 @@ export default class AcmePaymentProvider extends AbstractPaymentProvider {
   async capturePayment(input: CapturePaymentInput): Promise<CapturePaymentOutput> {
     const payment = await this.capture(input) // your call to Acme's API
     await this.log_.event("payment.captured", {
-      payment_session_id: input.data?.session_id,
+      payment_session_id: input.data?.session_id as string | undefined,
       amount: payment.amount,
       status: payment.status,
     })

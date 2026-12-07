@@ -52,7 +52,7 @@ The source and level menus in the bar keep the events of the sources and levels 
 
 Click **Add filter** to add one of these:
 
-- **Event** – events with one name;
+- **Event** – events with the names you pick, or with one name you type when no catalog lists the names;
 - **Run** – the events of one run;
 - **Order history** – the [history of an order](/medusa-modules/event-log/view-order-history) by its id;
 - **Instance** – the events of one instance of an integration;
@@ -72,7 +72,7 @@ From the details you can:
 
 - go to the **Newer event** or the **Older event** in the table;
 - **Show all such events**, **Show all events of this source** or **Show all events of this instance**;
-- open the events **Around this event**, a minute before and after it;
+- see the events of the same source **Around this event**, two before and two after it, and click **Show in table** to see a minute before and after it in the table;
 - **Copy link to this event**.
 
 ![Details of a YooKassa payment event with its message, source, attributes and the events around it](/static/event-log/en/event-details.webp)
@@ -88,7 +88,7 @@ To see every event of a run:
 1. Open any event of the run.
 2. Click **Show all events of this run**.
 
-The table shows the run's events, and the period follows the run until you remove the **Run** filter.
+The table shows the run's events, and the period follows the run until you remove the **Run** filter. While the filter is on, the chart is hidden and **Live** is off.
 
 ![Event Log filtered by one run, with the events of a loyalty recalculation that finished with warnings](/static/event-log/en/run-events.webp)
 
@@ -120,7 +120,7 @@ To check a storage:
 
 The check writes a test event, `event_log.test_sent`, straight to the storage and looks for it by its id. The result lists three steps, which are whether the storage is reachable, whether the test event was written, and whether it was found. A storage the Admin can't read stops after the write.
 
-Each card also shows the storage's **Address**, which levels it **Keeps**, how many events were **Sent** and when, and the **Queue** of events waiting for it and dropped. When several storages can be read from, the button's menu picks the one the page reads.
+Each card also shows the storage's **Address**, which levels it **Keeps**, how many events were **Sent** and when, and the **Queue** of events waiting for it and dropped. `event-log-local` has no queue, and a disabled storage shows nothing sent. When several storages can be read from, the button's menu picks the one the page reads.
 
 ![Storages drawer after a check, with the VictoriaLogs storage reachable, the test event written and found](/static/event-log/en/storages.webp)
 
@@ -128,11 +128,17 @@ Each card also shows the storage's **Address**, which levels it **Keeps**, how m
 
 ## Messages on the Page
 
-The page shows a banner when something stops the log from working:
+When the page can't show events, a message takes the place of the table:
 
-- **The event log isn't set up** – the module has no storage, and events go to the server output only. Add a storage to `medusa-config.ts`, as [Event Log Module Options](/medusa-modules/event-log/module-options#providers) describes.
+- **Nowhere to write events** – the module has no storage, and events go to the server output only. The message counts the events lost since the last restart and shows the config to add to `medusa-config.ts`, as [Event Log Module Options](/medusa-modules/event-log/module-options#providers) describes.
+- **No storage to read from** – events are written, but no storage can be read from the Admin.
+- **Can't read events** – the storage refused the request or didn't answer. Click **Retry**, read another storage with **Read …**, or open **Storages** to check it. While the storage doesn't answer, each batch of events is retried for about half a minute and then dropped, so events written meanwhile are lost.
+- **No events yet** – the storage works and holds no events in the period. Click **Send test event** to write one.
+
+A banner above the table warns about a storage that works but needs attention:
+
 - **The event log is kept in the server's memory** – the storage is `event-log-local` in production. The log is lost on every restart. Use `event-log-victorialogs` instead.
-- **The event log storage is unavailable** – the storage refused the request or didn't answer. New events wait in the queue while it's down, and the oldest are dropped past its limit.
+- a notice that a storage provider reports about itself, for example that it doesn't accept the key it was given.
 
 ## References
 

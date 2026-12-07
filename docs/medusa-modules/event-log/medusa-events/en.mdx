@@ -73,7 +73,7 @@ The module then adds what a store admin asks first and the data doesn't say:
 - for an event with a `fulfillment_id`, the `order_id` and `display_id` of its order;
 - for an event with an `order_id`, the order's `display_id`.
 
-That takes one query per event. When it fails, the event is written without these attributes.
+That takes one or two queries per event. When the order's number isn't found, `display_id` holds the order's id. When a query fails, the event is written without these attributes.
 
 ---
 

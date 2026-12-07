@@ -67,7 +67,7 @@ Without `providers`, the module keeps nothing. Writers still print their lines t
 
 The `level` option is the lowest level the log keeps from any source. Events have one of four levels, `debug`, `info`, `warn` and `error`. By default the log keeps `info` and above, so `debug` events reach the module and are dropped.
 
-The `levels` option sets the lowest level for one [source](/medusa-modules/event-log/concepts#sources) and wins over `level`. Use it to turn `debug` on for one integration while you look for a problem:
+The `levels` option sets the lowest level for one [source](/medusa-modules/event-log/concepts#sources) and wins over `level`. Use it to turn `debug` on for one source while you look for a problem. The key is the exact source, such as `app:orders` or `integration:yookassa`, and `app` doesn't cover `app:orders`:
 
 ```ts title="medusa-config.ts"
 module.exports = defineConfig({
@@ -78,7 +78,7 @@ module.exports = defineConfig({
       options: {
         level: "info",
         levels: {
-          "integration:yookassa": "debug",
+          "app:orders": "debug",
         },
         providers: [
           // ...
@@ -89,7 +89,7 @@ module.exports = defineConfig({
 })
 ```
 
-With this configuration, the log keeps every event of the YooKassa integration and `info` and above from every other source. A dropped event costs nothing, because the module checks the level before it does anything else with the event. A level other than the four above stops the start with an error.
+With this configuration, the log keeps every event your `app:orders` code writes, `debug` included, and `info` and above from every other source. A dropped event costs nothing, because the module checks the level before it does anything else with the event. A level other than the four above stops the start with an error.
 
 ---
 
@@ -122,6 +122,8 @@ module.exports = defineConfig({
 ```
 
 The module never writes authentication, user, invite and payment webhook events, whatever the list says, and skips an entry it can't use with a warning in the server output instead of failing the start. Refer to [Write Medusa's Events to the Event Log](/medusa-modules/event-log/medusa-events) for the default list and what each event carries.
+
+`<area>.*` covers the core events of Medusa 2.22.1. List an event that a later Medusa version added by its name. The module reads `events` before Medusa loads it, from the plugin entry whose `resolve` is exactly `@gorgo/medusa-event-log`. Registered by a path or an alias, the plugin writes the default list.
 
 ## References
 
