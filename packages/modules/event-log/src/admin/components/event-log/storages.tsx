@@ -1,9 +1,8 @@
-import { Alert, CodeBlock, Text } from "@medusajs/ui"
+import { Alert, Text } from "@medusajs/ui"
 import { useTranslation } from "react-i18next"
 import { NoticeBanner } from "./notice-banner"
 import { useLogStorages } from "../../lib/event-log"
 import type { LogNotice } from "../../../types"
-import type { AdminEventLogState } from "../../../types/http"
 
 export const EXAMPLE_CONFIG = `plugins: [
   {
@@ -29,37 +28,18 @@ function noticeDescription(t: ReturnType<typeof useTranslation>["t"], notice: Lo
 }
 
 /**
- * What stands between the merchant and a working journal, said once at the top of the page: no
- * storage at all, a storage in this process's memory in production, or a storage that did not answer.
+ * What needs the merchant's attention while the journal works, at the top of the page: a storage in
+ * this process's memory in production, and what a storage reports about itself. No storage, no
+ * reader and a storage that does not answer replace the table instead (`empty-states.tsx`).
  */
-export const EventLogBanners = ({ state }: { state: AdminEventLogState | undefined }) => {
+export const EventLogBanners = () => {
   const { t } = useTranslation()
   const { data } = useLogStorages()
   if (!data) return null
 
-  if (!data.storages.length) {
-    return (
-      <div className="flex flex-col gap-y-3 px-6 py-4">
-        <Alert variant="info">
-          <Text size="small" weight="plus">
-            {t("eventLog.banners.notConfigured.title")}
-          </Text>
-          <Text size="small" className="text-ui-fg-subtle">
-            {t("eventLog.banners.notConfigured.description", { count: data.unstored })}
-          </Text>
-        </Alert>
-        <CodeBlock snippets={[{ label: "medusa-config.ts", language: "tsx", code: EXAMPLE_CONFIG, hideLineNumbers: true }]}>
-          <CodeBlock.Body />
-        </CodeBlock>
-      </div>
-    )
-  }
-
   const inMemory = data.storages.find((s) => s.provider === "event-log-local" && s.detail)
-  const unavailable = state === "rejected" || state === "unreachable"
-  const noReader = state === "not_configured"
   const notices = data.storages.flatMap((s) => s.notices ?? [])
-  if (!inMemory && !unavailable && !noReader && !notices.length) return null
+  if (!inMemory && !notices.length) return null
 
   return (
     <div className="flex flex-col gap-y-2 px-6 py-4">
@@ -70,16 +50,6 @@ export const EventLogBanners = ({ state }: { state: AdminEventLogState | undefin
           </Text>
           <Text size="small" className="text-ui-fg-subtle">
             {t("eventLog.banners.inMemory.description")}
-          </Text>
-        </Alert>
-      )}
-      {unavailable && (
-        <Alert variant="error">
-          <Text size="small" weight="plus">
-            {t("eventLog.banners.unavailable.title")}
-          </Text>
-          <Text size="small" className="text-ui-fg-subtle">
-            {t(`eventLog.banners.unavailable.${state}`)}
           </Text>
         </Alert>
       )}
@@ -97,11 +67,6 @@ export const EventLogBanners = ({ state }: { state: AdminEventLogState | undefin
           }
         />
       ))}
-      {noReader && (
-        <Alert variant="info">
-          <Text size="small">{t("eventLog.banners.noReader")}</Text>
-        </Alert>
-      )}
     </div>
   )
 }

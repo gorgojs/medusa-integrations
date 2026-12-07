@@ -716,7 +716,7 @@ const EventLogPage = () => {
           </div>
         </div>
 
-        {!noStorages && <EventLogBanners state={undefined} />}
+        {!noStorages && <EventLogBanners />}
 
         {!noStorages && !unavailable && state !== "not_configured" && !runView && (
           <LogHistogram
