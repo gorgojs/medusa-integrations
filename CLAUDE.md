@@ -10,6 +10,7 @@ This repository is organized as a Yarn v4 monorepo with shared workspaces for pl
 ├── examples/
 │   ├── all-integrations/
 │   ├── erp-1c/
+│   ├── event-log/
 │   ├── feed-yandex/
 │   ├── fulfillment-apiship/
 │   ├── payment-robokassa/
@@ -17,6 +18,7 @@ This repository is organized as a Yarn v4 monorepo with shared workspaces for pl
 │   └── payment-yookassa/
 ├── integration-tests/
 │   ├── erp-1c/
+│   ├── event-log/
 │   ├── feed-yandex/
 │   ├── fulfillment-apiship/
 │   ├── integration/
@@ -25,6 +27,7 @@ This repository is organized as a Yarn v4 monorepo with shared workspaces for pl
 │   └── payment-yookassa/
 ├── packages/
 │   ├── modules/
+│   │   ├── event-log/
 │   │   └── integration/
 │   ├── providers/
 │   │   ├── erp-1c/
@@ -34,6 +37,7 @@ This repository is organized as a Yarn v4 monorepo with shared workspaces for pl
 │   │   ├── payment-tkassa/
 │   │   └── payment-yookassa/
 │   └── utils/
+│       ├── event-logger/
 │       ├── license/
 │       └── telemetry/
 ├── scripts/
@@ -107,6 +111,7 @@ Commits must follow [Conventional Commits](https://www.conventionalcommits.org/)
 
 - Package scope from `packages/modules/` and `packages/providers/` (folder name as-is):
   - `integration`
+  - `event-log`
   - `erp-1c`
   - `feed-yandex`
   - `fulfillment-apiship`
@@ -114,6 +119,7 @@ Commits must follow [Conventional Commits](https://www.conventionalcommits.org/)
   - `payment-tkassa`
   - `payment-yookassa`
 - Package scope from `packages/utils/` (folder name as-is):
+  - `event-logger`
   - `license`
   - `telemetry`
 - Repo-level:
