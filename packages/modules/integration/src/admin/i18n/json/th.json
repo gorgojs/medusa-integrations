@@ -272,6 +272,19 @@
           }
         },
         "setup": "Set up Event Log"
+      },
+      "open": "Open Event Log",
+      "setup": {
+        "title": "Set up Event Log",
+        "intro": "Event Log keeps a journal of what your integrations do: every exchange with {{name}}, every payment status change, every error with its reason.",
+        "explain": "Once it's installed, this page shows the latest events of {{name}} and their counts for the last 24 hours. Every event opens with its details, the events of the same run and the raw JSON.",
+        "free": "Event Log is free. Keep events in memory while you develop, or in your own VictoriaLogs in production.",
+        "howTo": "How to set it up",
+        "install": "Install the package in your Medusa project.",
+        "configure": "Add the module to medusa-config.ts and choose where to keep events.",
+        "restart": "Restart Medusa. {{name}} starts writing events right away.",
+        "guide": "Open setup guide",
+        "close": "Close"
       }
     }
   }
