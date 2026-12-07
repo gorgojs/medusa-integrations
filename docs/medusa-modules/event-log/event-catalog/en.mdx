@@ -35,7 +35,7 @@ export const loyaltyEvents = defineEvents({
 })
 ```
 
-`translations` holds the texts of the keys, which the writer's `translations` option takes. `defineEvents` returns the catalog with its literal types, so a writer made with it takes only declared attribute keys with values of the declared types, and still takes undeclared ones. It also checks the catalog when the file loads and throws on a mistake, so a typo fails at startup rather than as a blank cell in the Admin.
+`translations` holds the texts of the keys, which the writer's `translations` option takes. `defineEvents` returns the catalog with its literal types, so a writer made with it checks the declared attribute keys against their declared types and still takes undeclared keys. It also checks the catalog when the file loads and throws on a mistake, so a typo fails at startup rather than as a blank cell in the Admin.
 
 Pass the catalog to `getEventLogger` as `events`, or to an Integration Module descriptor as `events`.
 
@@ -66,7 +66,7 @@ Each event of the catalog accepts these fields:
     name: "message",
     type: "string",
     optional: true,
-    description: "The i18n key of the event's message. The Admin interpolates the event's attributes into it (`{{customers}}`), and falls back to the message the writer gave.",
+    description: "The i18n key of the event's message. The Admin interpolates the event's attributes into it (`{{customers}}`), and falls back to the message the writer gave when the key or a variable it needs is missing.",
     expandable: false,
     children: []
   },

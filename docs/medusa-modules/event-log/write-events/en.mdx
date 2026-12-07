@@ -82,7 +82,7 @@ await log.event(
 )
 ```
 
-The writer also prints the message to the server output, prefixed with `[app:orders]`. Without `message`, the event's name is the message, and the Admin shows the catalog's translated message when the catalog has one. An event that isn't in the catalog is still written. A catalog grows after the code that writes the event, so the writer never refuses one.
+The writer also prints the message to the server output, prefixed with `[app:orders]`. Without `message`, the event's name is the message, and the Admin shows the catalog's translated message when the catalog has one and its key is in your Admin i18n, as [Event Catalog](/medusa-modules/event-log/event-catalog#event-fields) describes. An event that isn't in the catalog is still written. A catalog grows after the code that writes the event, so the writer never refuses one.
 
 `event` returns a promise that resolves at once. Writing only queues the event and never throws, so you can `await` it or not, and a storage that is down never fails your code.
 
