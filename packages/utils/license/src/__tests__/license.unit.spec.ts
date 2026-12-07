@@ -686,3 +686,38 @@ describe("licenseStates", () => {
     expect(Object.keys(licenseStates()).sort()).toEqual([ONEC, TKASSA])
   })
 })
+
+describe("active", () => {
+  it("keeps whether the subscription is in force next to an ok verdict", async () => {
+    mockFetch([okReply([okPackage(TKASSA, { active: false, cutoff: "2026-10-01T00:00:00.000Z" }), okPackage(ONEC, { active: true })])])
+    setup()
+    registerLicensedPackage({ packageName: TKASSA })
+    registerLicensedPackage({ packageName: ONEC })
+    await flush(2_000)
+    expect(licenseState(TKASSA)).toMatchObject({ state: "ok", active: false })
+    expect(licenseState(ONEC)).toMatchObject({ state: "ok", active: true })
+  })
+
+  it("leaves it out when the platform does not send it", async () => {
+    mockFetch([okReply([okPackage(TKASSA)])])
+    setup()
+    registerLicensedPackage({ packageName: TKASSA })
+    await flush(2_000)
+    expect(licenseState(TKASSA)).not.toHaveProperty("active")
+  })
+
+  it("is false after a refusal that means the subscription ended, and absent after a domain refusal", async () => {
+    mockFetch([
+      okReply([
+        { name: TKASSA, ok: false, reason: "no_subscription", cutoff: null, latest_allowed_version: null },
+        { name: ONEC, ok: false, reason: "domain_not_allowed", cutoff: null, latest_allowed_version: null },
+      ]),
+    ])
+    setup()
+    registerLicensedPackage({ packageName: TKASSA })
+    registerLicensedPackage({ packageName: ONEC })
+    await flush(2_000)
+    expect(licenseState(TKASSA)).toMatchObject({ state: "failed", active: false })
+    expect(licenseState(ONEC)).not.toHaveProperty("active")
+  })
+})
