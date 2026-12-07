@@ -48,7 +48,7 @@ const { events, next, state } = await sdk.client.fetch<AdminLogListResponse>("/a
   { name: "finished", type: "\"true\" | \"false\"", description: "С `true` только события, которые закрывают запуск.", optional: true, expandable: false, children: [] },
   { name: "q", type: "string", description: "Слова сообщения или часть имени события без учёта регистра либо точный id события или запуска.", optional: true, expandable: false, children: [] },
   { name: "related", type: "string", description: "`order:<id>`, [история заказа](/medusa-modules/event-log/order-history).", optional: true, expandable: false, children: [] },
-  { name: "attr", type: "object", description: "Фильтры по атрибутам, которые каталоги отметили как `facet`, например `attr[status]=succeeded`, `attr[reason][0]=a&attr[reason][1]=b` или диапазон по числовому атрибуту `attr[amount][gte]=1000`. Любой другой ключ отклоняется с ответом `400`.", optional: true, expandable: false, children: [] },
+  { name: "attr", type: "object", description: "Фильтры по атрибутам, которые каталоги отметили как `facet`, например `attr[status]=succeeded`, `attr[reason][0]=a&attr[reason][1]=b` или диапазон по числовому атрибуту через `gt`, `gte`, `lt` и `lte`, `attr[amount][gte]=1000`. Любой другой ключ, как и диапазон по нечисловому атрибуту, отклоняется с ответом `400`.", optional: true, expandable: false, children: [] },
   { name: "start", type: "string", description: "Начало периода, дата в ISO 8601 с часовым поясом.", optional: true, expandable: false, children: [] },
   { name: "end", type: "string", description: "Конец периода.", optional: true, expandable: false, children: [] },
   { name: "order", type: "string", description: "`time`, `source`, `level` или `event`, с `-` впереди для сортировки по убыванию.", optional: true, defaultValue: "-time", expandable: false, children: [] },
@@ -63,7 +63,7 @@ const { events, next, state } = await sdk.client.fetch<AdminLogListResponse>("/a
 `state` говорит, ответило ли хранилище:
 
 - `ok` – хранилище ответило;
-- `not_configured` – хранилище, из которого можно читать, не настроено;
+- `not_configured` – хранилище, из которого можно читать, не настроено, или `storage` указывает на хранилище, из которого читать нельзя;
 - `rejected` – хранилище отклонило запрос, например из-за неверного ключа;
 - `unreachable` – хранилище не ответило.
 
@@ -75,7 +75,7 @@ const { events, next, state } = await sdk.client.fetch<AdminLogListResponse>("/a
 
 ### Подсчёт событий по интервалам
 
-`GET /admin/event-log/histogram` принимает фильтры списка и возвращает `{ buckets, step_ms, start, end, state }`. Без `start` период равен последним 24 часам. Роут выбирает круглую длину интервала, при которой в период помещается около 60 интервалов, и каждый элемент `buckets` содержит свой `time` и `counts` по уровням. Если хранилище не умеет считать, `state` равен `unsupported`, а `buckets` пуст. Остальные состояния те же, что у списка.
+`GET /admin/event-log/histogram` принимает фильтры списка и возвращает `{ buckets, step_ms, start, end, state }`. Без `start` период равен 24 часам до `end`. Роут выбирает круглую длину интервала, при которой в период помещается около 60 интервалов, и каждый элемент `buckets` содержит свой `time` и `counts` по уровням. Если у хранилища нет метода `histogram`, `state` равен `unsupported`, а `buckets` пуст. Остальные состояния те же, что у списка.
 
 ### Поток новых событий
 

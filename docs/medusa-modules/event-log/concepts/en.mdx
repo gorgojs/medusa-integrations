@@ -11,7 +11,7 @@ In this document, you'll learn what the Event Log Module records, who writes to 
 
 Four parts work together:
 
-- **Writers** – plugins, integrations, Medusa's event bus and your own code. Each one gets a writer with `getEventLogger` from `@gorgo/event-logger` and writes events.
+- **Writers** – plugins, integrations and your own code. Each one gets a writer with `getEventLogger` and writes events. The module itself writes the events of [Medusa's event bus](/medusa-modules/event-log/medusa-events).
 - **The module** – `@gorgo/medusa-event-log`. It checks the level of each event, masks secrets, queues the event and sends it to every storage.
 - **Storages** – where the log is kept, such as VictoriaLogs. Each one is a [storage provider](/medusa-modules/event-log/storage-providers) listed in the module's options.
 - **The Admin** – reads the log back from the default storage on **Settings → Event Log**, on the order's page and on an integration's page.
