@@ -104,18 +104,12 @@
     },
     "banners": {
       "notConfigured": {
-        "title": "The event log isn't set up",
         "description_one": "Plugins write their events to the server output only. {{count}} event since the last restart wasn't kept. Add a storage to medusa-config.ts:",
         "description_other": "Plugins write their events to the server output only. {{count}} events since the last restart weren't kept. Add a storage to medusa-config.ts:"
       },
       "inMemory": {
         "title": "The event log is kept in the server's memory",
         "description": "event-log-local is meant for development. In production the event log is lost on every restart, and with separate server and worker processes you only see one of them. Use event-log-victorialogs."
-      },
-      "unavailable": {
-        "title": "The event log storage is unavailable",
-        "rejected": "The storage refused the request. Check its key or address in medusa-config.ts.",
-        "unreachable": "The storage didn't answer. Each batch of events is retried for about half a minute and then dropped, so events are lost until it's back."
       },
       "noReader": "Events are being written, but none of the storages can be read from Admin."
     },
@@ -191,7 +185,7 @@
         "seconds": "{{s}} s",
         "answeredIn": "Answered in {{ms}} ms",
         "foundHint": "Admin reads what the storage writes.",
-        "queueWaits": "Events wait in the queue and are sent when the storage is back. Past its limit the oldest are dropped.",
+        "queueWaits": "While the storage doesn't answer, each batch of events is retried for about half a minute and then dropped.",
         "notReadable": "Admin can't read this storage, so the event isn't looked for.",
         "works": "The storage works",
         "broken": "The storage check failed",
@@ -258,8 +252,8 @@
       },
       "unavailable": {
         "title": "Can't read events",
-        "rejected": "{{storage}} refused the request. New events still wait in the queue.",
-        "unreachable": "{{storage}} doesn't answer. New events wait in the queue and are sent when it's back.",
+        "rejected": "{{storage}} refused the request. Check its address and key in medusa-config.ts.",
+        "unreachable": "{{storage}} doesn't answer. Each batch of new events is retried for about half a minute and then dropped.",
         "description": "Check that the storage is running and its address in medusa-config.ts.",
         "withFallback": "Read {{fallback}} meanwhile, or check the storage.",
         "retry": "Retry",
@@ -299,7 +293,7 @@
       },
       "storageDown": {
         "title": "Can't read events",
-        "unreachable": "{{storage}} does not answer. Events from {{name}} wait in the queue and are sent when it is back.",
+        "unreachable": "{{storage}} does not answer. Events from {{name}} are retried for about half a minute and then dropped.",
         "rejected": "{{storage}} refused the request. Check its address and key in medusa-config.ts.",
         "storageAt": "{{name}} at {{address}}",
         "unknownStorage": "The storage",
