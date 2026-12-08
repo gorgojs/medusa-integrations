@@ -1,6 +1,6 @@
 ---
 title: "Event Log Storage Providers"
-description: "Reference of the storage providers that ship with the Event Log Module, event-log-victorialogs and event-log-local, and their options."
+description: "Reference of the storage providers that ship with the Event Log Module, event-log-victorialogs, event-log-gorgo and event-log-local, and their options."
 ---
 
 # {frontmatter.title}
@@ -12,6 +12,7 @@ You register a storage in the `providers` option of the module. Every event goes
 | Provider | Keeps the log in | Readable in the Admin | For |
 | --- | --- | --- | --- |
 | [`event-log-victorialogs`](#event-log-victorialogs) | Your VictoriaLogs | Yes | Production and development |
+| [`event-log-gorgo`](#event-log-gorgo) | Gorgo | Yes | Projects with a paid Gorgo plugin |
 | [`event-log-local`](#event-log-local) | The memory of the Medusa process | Yes | Development and tests |
 
 ---
@@ -64,6 +65,46 @@ The `headers` here are for a proxy with authentication in front of VictoriaLogs,
 ]}/>
 
 A write that VictoriaLogs answers with `408`, `429` or a `5xx` status, or doesn't answer, is retried. Any other error status drops the batch at once, since it would fail the same way again. The Admin shows the storage's address without a user, a password or a query string.
+
+---
+
+## event-log-gorgo
+
+Gorgo keeps the log for you, and the Admin reads it back. Gorgo keeps the events of a paid Gorgo plugin, such as 1C, while the project's subscription to that plugin is active. Events of other sources are not kept at Gorgo.
+
+```ts title="medusa-config.ts"
+{
+  resolve: "@gorgo/medusa-event-log/providers/event-log-gorgo",
+  id: "gorgo",
+}
+```
+
+The provider needs no options. It sends the log with the project key from `GORGO_LICENSE`, the same key the paid plugins use. Without the key, the storage stays off, and the Admin says why.
+
+<MedusaTypeList sectionTitle="options" types={[
+  {
+    name: "license",
+    type: "string",
+    description: "The project key.",
+    optional: true,
+    defaultValue: "process.env.GORGO_LICENSE",
+    expandable: false,
+    children: []
+  },
+  {
+    name: "timeout_ms",
+    type: "number",
+    description: "The timeout of each request, in milliseconds.",
+    optional: true,
+    defaultValue: "5000 for writes, 10000 for reads",
+    expandable: false,
+    children: []
+  }
+]}/>
+
+The provider doesn't send what Gorgo wouldn't keep. When Gorgo refuses the project key or a source, the Admin shows a banner with the reason and a link to the Gorgo dashboard, and the provider asks Gorgo again five minutes later. A subscription bought in the meantime takes effect without a restart.
+
+Events go to Gorgo with their names and English text. So that the Gorgo dashboard can translate them, the provider also sends the event catalog of each paid plugin's source to the Gorgo API in the background: its name, label, package and a hash first, and the catalog itself only when Gorgo doesn't have it yet. No event data goes this way.
 
 ---
 
