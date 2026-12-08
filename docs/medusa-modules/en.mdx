@@ -1,0 +1,31 @@
+---
+title: "Medusa Modules by Gorgo"
+description: "Gorgo modules for Medusa: the Integration Module gives plugins settings in Admin, and the Event Log Module records what plugins, integrations and your own code did."
+---
+
+# {frontmatter.title}
+
+Modules add capabilities to a Medusa application that Gorgo plugins and your own code build on. Each module is installed from npm on its own and works without the others.
+
+<CardList itemsPerRow={2} items={[
+  {
+    title: "Integration Module",
+    text: "A plugin describes its options, and a store admin configures them in Admin, without editing medusa-config and without a redeploy.",
+    href: "/medusa-modules/integration"
+  },
+  {
+    title: "Event Log Module",
+    text: "Plugins, integrations and your own code write events, and the module stores them and shows them in Admin and on the order page.",
+    href: "/medusa-modules/event-log"
+  }
+]}/>
+
+## How the Modules Work Together
+
+An integration managed by the Integration Module writes to the event log under its own source, and its page in Admin shows its latest events. See [Write an Integration's Events](/medusa-modules/event-log/integration-events).
+
+---
+
+## 💬 Support & Community
+
+Questions about the modules? Ask in the Telegram support chat – [@gorgojs_chat](https://t.me/gorgojs_chat).
