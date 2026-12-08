@@ -212,9 +212,12 @@ export default class EventLogModuleService extends MedusaService({ EventLogSourc
     try {
       const infos = (await this.storedSources()).infos
       for (const info of infos) {
-        if (info.hash) continue
-        // A row kept before the hash existed: the hash comes from its content and is written back.
-        info.hash = sourceHash(info)
+        // The hash names the content, so it is taken from the content: a row kept before the hash
+        // existed, or by a build that hashed differently, gets the right one and writes it back.
+        // A storage that hands the content on under a stale hash would be refused.
+        const hash = sourceHash(info)
+        if (info.hash === hash) continue
+        info.hash = hash
         this.keepSource(info)
       }
       this.providers_.rememberStored(infos)
