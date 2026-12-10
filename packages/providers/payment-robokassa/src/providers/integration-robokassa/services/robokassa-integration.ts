@@ -6,6 +6,7 @@ import { ROBOKASSA_ICON } from "../icon"
 import { requiredWhenReceipt } from "../utils"
 import { createSignature } from "../../payment-robokassa/utils"
 import { ProviderKeys } from "../../../types"
+import { robokassaEvents, robokassaTranslations } from "../../payment-robokassa/journal-events"
 
 const VAT_CODE_LABELS = {
   none: "robokassa.vatCodes.none",
@@ -26,6 +27,8 @@ const descriptor = defineIntegration({
   description: "robokassa.description",
   icon: ROBOKASSA_ICON,
   preferredLayoutId: "core:two-column",
+  events: robokassaEvents,
+  translations: robokassaTranslations,
 
   options: {
     merchantLogin: {
@@ -61,6 +64,13 @@ const descriptor = defineIntegration({
       control: "secret",
       label: "robokassa.fields.password2",
       hint: "robokassa.hints.password2",
+    },
+    password3: {
+      type: "string",
+      secret: true,
+      control: "secret",
+      label: "robokassa.fields.password3",
+      hint: "robokassa.hints.password3",
     },
     capture: {
       type: "boolean",
@@ -138,7 +148,7 @@ const descriptor = defineIntegration({
   },
 
   sections: [
-    { id: "credentials", title: "robokassa.sections.credentials", options: ["merchantLogin", "hashAlgorithm", "password1", "password2"] },
+    { id: "credentials", title: "robokassa.sections.credentials", options: ["merchantLogin", "hashAlgorithm", "password1", "password2", "password3"] },
     { id: "behavior", title: "robokassa.sections.behavior", column: "side", options: ["capture", "isTest", "testPassword1", "testPassword2"] },
     { id: "receipt", title: "robokassa.sections.receipt", options: ["useReceipt", "taxation", "taxItemDefault", "taxShippingDefault"] },
   ],

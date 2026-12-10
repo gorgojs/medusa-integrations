@@ -1,0 +1,89 @@
+{
+  "robokassa": {
+    "eventLog": {
+      "events": {
+        "paymentCreated": {
+          "label": "Payment created",
+          "message": "Payment {{vendor_payment_id}} created for {{amount}} {{currency}}"
+        },
+        "paymentStatusChecked": {
+          "label": "Payment status checked",
+          "message": "Payment {{vendor_payment_id}} is in state {{state}}, Medusa status {{status}}"
+        },
+        "paymentStatusUnexpected": {
+          "label": "Unknown payment state",
+          "message": "Robokassa returned state {{state}} for payment {{vendor_payment_id}}, which the provider does not know"
+        },
+        "paymentAuthorized": {
+          "label": "Payment authorized",
+          "message": "Payment {{vendor_payment_id}} authorized, status {{status}}"
+        },
+        "paymentCaptured": {
+          "label": "Payment captured",
+          "message": "Payment {{vendor_payment_id}} captured for {{amount}}"
+        },
+        "paymentRefundRequested": {
+          "label": "Refund requested",
+          "message": "Refund of {{amount}} for payment {{vendor_payment_id}} sent to Robokassa, request {{refund_request_id}}"
+        },
+        "paymentRefundWithoutReceipt": {
+          "label": "Refund without receipt",
+          "message": "Partial refund of {{amount}} for payment {{vendor_payment_id}} was sent without a refund receipt. Issue the receipt in the Robokassa account"
+        },
+        "paymentCanceled": {
+          "label": "Payment canceled",
+          "message": "Hold on payment {{vendor_payment_id}} canceled at Robokassa"
+        },
+        "operationNotSupported": {
+          "label": "Not sent to Robokassa",
+          "message": "{{operation}} for payment {{vendor_payment_id}} is not sent to Robokassa ({{reason}}). Complete it in the Robokassa account"
+        },
+        "webhookReceived": {
+          "label": "Notification received",
+          "message": "Robokassa confirmed payment {{vendor_payment_id}} for {{amount}}"
+        },
+        "webhookRejected": {
+          "label": "Notification rejected",
+          "message": "Notification for payment {{vendor_payment_id}} rejected ({{reason}})"
+        },
+        "requestFailed": {
+          "label": "Robokassa request failed",
+          "message": "The {{operation}} request to Robokassa failed. {{error}}"
+        }
+      },
+      "attributes": {
+        "vendor_payment_id": "Robokassa invoice",
+        "payment_session_id": "Payment session",
+        "amount": "Amount",
+        "currency": "Currency",
+        "receipt": "With receipt",
+        "two_step": "Two-step payment",
+        "test_mode": "Test mode",
+        "state": "Robokassa state",
+        "status": "Medusa status",
+        "operation": "Operation",
+        "payment_method": "Payment method",
+        "action": "Medusa action",
+        "reason": "Reason",
+        "http_status": "HTTP status",
+        "error_code": "Error code",
+        "error": "Error",
+        "refund_request_id": "Refund request",
+        "partial": "Partial refund"
+      },
+      "values": {
+        "operation": {
+          "refundPayment": "Refund",
+          "cancelPayment": "Cancellation"
+        },
+        "reason": {
+          "incomplete": "required fields missing",
+          "bad_signature": "signature mismatch",
+          "no_password3": "password #3 is not set",
+          "test_mode": "not available in test mode",
+          "paid_without_hold": "paid without a hold, refund it instead"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "robokassa": {
+    "eventLog": {
+      "events": {
+        "paymentCreated": {
+          "label": "Платёж создан",
+          "message": "Платёж {{vendor_payment_id}} создан на сумму {{amount}} {{currency}}"
+        },
+        "paymentStatusChecked": {
+          "label": "Статус платежа проверен",
+          "message": "Платёж {{vendor_payment_id}} в состоянии {{state}}, статус в Medusa {{status}}"
+        },
+        "paymentStatusUnexpected": {
+          "label": "Неизвестное состояние платежа",
+          "message": "Робокасса вернула для платежа {{vendor_payment_id}} состояние {{state}}, которое провайдер не знает"
+        },
+        "paymentAuthorized": {
+          "label": "Платёж авторизован",
+          "message": "Платёж {{vendor_payment_id}} авторизован, статус {{status}}"
+        },
+        "paymentCaptured": {
+          "label": "Платёж списан",
+          "message": "Платёж {{vendor_payment_id}} списан на сумму {{amount}}"
+        },
+        "paymentRefundRequested": {
+          "label": "Возврат запрошен",
+          "message": "Возврат {{amount}} по платежу {{vendor_payment_id}} отправлен в Робокассу, запрос {{refund_request_id}}"
+        },
+        "paymentRefundWithoutReceipt": {
+          "label": "Возврат без чека",
+          "message": "Частичный возврат {{amount}} по платежу {{vendor_payment_id}} отправлен без чека возврата. Оформите чек в личном кабинете Робокассы"
+        },
+        "paymentCanceled": {
+          "label": "Платёж отменён",
+          "message": "Холдирование платежа {{vendor_payment_id}} отменено в Робокассе"
+        },
+        "operationNotSupported": {
+          "label": "Не отправлено в Робокассу",
+          "message": "{{operation}} по платежу {{vendor_payment_id}} не отправляется в Робокассу ({{reason}}). Проведите операцию в личном кабинете Робокассы"
+        },
+        "webhookReceived": {
+          "label": "Уведомление получено",
+          "message": "Робокасса подтвердила оплату {{vendor_payment_id}} на сумму {{amount}}"
+        },
+        "webhookRejected": {
+          "label": "Уведомление отклонено",
+          "message": "Уведомление по платежу {{vendor_payment_id}} отклонено ({{reason}})"
+        },
+        "requestFailed": {
+          "label": "Ошибка запроса к Робокассе",
+          "message": "Запрос {{operation}} к Робокассе завершился ошибкой. {{error}}"
+        }
+      },
+      "attributes": {
+        "vendor_payment_id": "Счёт в Робокассе",
+        "payment_session_id": "Платёжная сессия",
+        "amount": "Сумма",
+        "currency": "Валюта",
+        "receipt": "С чеком",
+        "two_step": "Двухстадийная оплата",
+        "test_mode": "Тестовый режим",
+        "state": "Состояние в Робокассе",
+        "status": "Статус в Medusa",
+        "operation": "Операция",
+        "payment_method": "Способ оплаты",
+        "action": "Действие в Medusa",
+        "reason": "Причина",
+        "http_status": "HTTP-статус",
+        "error_code": "Код ошибки",
+        "error": "Ошибка",
+        "refund_request_id": "Запрос на возврат",
+        "partial": "Частичный возврат"
+      },
+      "values": {
+        "operation": {
+          "refundPayment": "Возврат",
+          "cancelPayment": "Отмена"
+        },
+        "reason": {
+          "incomplete": "нет обязательных полей",
+          "bad_signature": "подпись не совпала",
+          "no_password3": "не задан пароль №3",
+          "test_mode": "недоступно в тестовом режиме",
+          "paid_without_hold": "платёж оплачен без холдирования, сделайте возврат"
+        }
+      }
+    }
+  }
+}

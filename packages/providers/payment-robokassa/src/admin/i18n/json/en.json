@@ -12,6 +12,7 @@
       "hashAlgorithm": "Hash algorithm",
       "password1": "Password #1",
       "password2": "Password #2",
+      "password3": "Password #3",
       "capture": "Auto-capture",
       "isTest": "Test mode",
       "testPassword1": "Test password #1",
@@ -24,8 +25,9 @@
     "hints": {
       "merchantLogin": "Set when you created the store in your Robokassa account.",
       "hashAlgorithm": "Computes and verifies payment signatures. Must match the algorithm in the store's technical settings in Robokassa.",
-      "password1": "Signs the payment and capture requests. From the store's technical settings in Robokassa.",
+      "password1": "Signs the payment, capture and hold cancellation requests. From the store's technical settings in Robokassa.",
       "password2": "Verifies payment notifications and signs payment status requests. From the store's technical settings in Robokassa.",
+      "password3": "Signs refund requests to the Robokassa Refund API. Generate it in the store's technical settings in Robokassa. Without it, refunds are recorded in Medusa only and must be made in the Robokassa account.",
       "capture": "When on, the payment is one-stage and the money is debited right away. When off, it is two-stage and the amount is held until you capture it.",
       "isTest": "Sends payments in the Robokassa test mode and signs them with the test passwords.",
       "testPassword1": "Used instead of password #1 while test mode is on.",

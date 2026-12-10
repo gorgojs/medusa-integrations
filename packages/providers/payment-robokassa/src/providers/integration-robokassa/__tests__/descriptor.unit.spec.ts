@@ -40,6 +40,10 @@ describe("Robokassa integration descriptor schema", () => {
       expect(schema.safeParse({ ...validBase, password2: undefined }).success).toBe(false)
     })
 
+    it("accepts options without password3, which is optional", () => {
+      expect(validationPaths(validBase)).not.toContain("password3")
+    })
+
     it("rejects an invalid hashAlgorithm", () => {
       expect(schema.safeParse({ ...validBase, hashAlgorithm: "bogus" }).success).toBe(false)
     })
