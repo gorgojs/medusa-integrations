@@ -32,6 +32,7 @@ export type {
   EventPackage,
   EventSourceMeta,
   EventTranslations,
+  EventTranslationTree,
   GorgoEventLogRegistry,
   LogEventInput,
   LogLevel,
