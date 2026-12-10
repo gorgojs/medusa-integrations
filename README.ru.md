@@ -54,7 +54,7 @@
     <img src="https://raw.githubusercontent.com/gorgojs/medusa-integrations/refs/heads/main/assets/integration-module-logo.svg" width="64" hspace="8" align="left" alt="Integration Module logo">
   </a>
   <strong><a href="./packages/modules/integration">Модуль интеграций</a></strong><br/>
-  Плагин, провайдер или модуль описывает свои параметры, и администратор магазина меняет их в разделе <strong>Настройки → Интеграции</strong> в Medusa Admin без правки <code>medusa-config</code> и повторного развёртывания. API для Admin, формы и валидацию модуль создаёт сам. Через него настраиваются все плагины ниже, кроме фида для Яндекс Маркета.<br/>
+  Плагин, провайдер или модуль описывает свои параметры, и администратор магазина меняет их в разделе <strong>Настройки → Интеграции</strong> в Medusa Admin без правки <code>medusa-config</code> и повторного развёртывания. API для Admin, формы и валидацию модуль создаёт сам. Через него настраиваются все плагины ниже, кроме фидов для Яндекс Маркета и RetailCRM.<br/>
   <a href="https://docs.gorgojs.ru/medusa-modules/integration">документация</a> |
   <a href="https://gorgojs.ru/medusa/plugins/gorgo-medusa-integration">каталог</a> |
   <a href="https://www.npmjs.com/package/@gorgo/medusa-integration">npm</a> |
@@ -237,9 +237,25 @@
 
 <br clear="left"/>
 
+<p>
+  <a href="./packages/providers/feed-retailcrm">
+    <img src="./assets/retailcrm-logo.svg" width="80" align="left" alt="RetailCRM logo">
+  </a>
+  <strong><a href="./packages/providers/feed-retailcrm">ICML-фид для RetailCRM</a></strong><br/>
+  Выгрузка каталога канала продаж в файл ICML, из которого RetailCRM загружает товары, с управлением фидами из Medusa Admin.<br/>
+  <a href="https://docs.gorgojs.ru/medusa-integrations/retailcrm-icml-feed">документация</a> |
+  <a href="https://gorgojs.ru/medusa/plugins/gorgo-medusa-feed-retailcrm">каталог</a> |
+  <a href="https://www.npmjs.com/package/@gorgo/medusa-feed-retailcrm">npm</a> |
+  <a href="./examples/feed-retailcrm">пример</a>
+</p>
+
+##
+
+<br clear="left"/>
+
 ## Запуск примера
 
-У каждого плагина есть пример с бэкендом Medusa и витриной на Next.js. В примере для 1С и в [all-integrations](examples/all-integrations), где все плагины подключены к одному магазину, есть только бэкенд. Требования, общий PostgreSQL в Docker Compose и шаги установки описаны в [examples/README.md](examples/README.md).
+У каждого плагина есть пример с бэкендом Medusa и витриной на Next.js. В примерах для 1С и фида RetailCRM и в [all-integrations](examples/all-integrations), где все плагины подключены к одному магазину, есть только бэкенд. Требования, общий PostgreSQL в Docker Compose и шаги установки описаны в [examples/README.md](examples/README.md).
 
 ## Структура репозитория
 
