@@ -104,8 +104,8 @@ describe("PayPalBase logging", () => {
     await provider.authorizePayment({ data: session, context: { idempotency_key: SESSION_ID } })
 
     const messages = logger.debug.mock.calls.map((call: unknown[]) => String(call[0]))
-    expect(messages.some((m: string) => m.startsWith("PayPalBase.authorizePayment input:"))).toBe(true)
-    expect(messages.some((m: string) => m.startsWith("PayPalBase.authorizePayment output:"))).toBe(true)
+    expect(messages.some((m: string) => m.includes("PayPalBase.authorizePayment input:"))).toBe(true)
+    expect(messages.some((m: string) => m.includes("PayPalBase.authorizePayment output:"))).toBe(true)
     expect(messages.join("\n")).not.toContain("client-secret")
   })
 })

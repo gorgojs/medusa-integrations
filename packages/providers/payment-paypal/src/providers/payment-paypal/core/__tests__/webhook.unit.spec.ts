@@ -171,12 +171,15 @@ describe("PayPalBase.getWebhookActionAndData", () => {
   it.each(["PAYMENT.CAPTURE.REFUNDED", "PAYMENT.CAPTURE.REVERSED"])(
     "does not support %s, and logs that Medusa does not record it",
     async (eventType) => {
-      const { provider, logger } = setup()
+      const { provider, logger, events } = setup()
 
       await expect(
         provider.getWebhookActionAndData(payload(event(eventType, { custom_id: SESSION_ID })))
       ).resolves.toEqual({ action: PaymentActions.NOT_SUPPORTED })
-      expect(logger.info.mock.calls[0][0]).toContain("does not record refunds and reversals")
+      // a reversal takes the money back after a dispute, so it is a warning
+      const level = eventType === "PAYMENT.CAPTURE.REVERSED" ? "warn" : "info"
+      expect(logger[level].mock.calls[0][0]).toContain("does not record refunds and reversals")
+      expect(events()).toEqual([expect.objectContaining({ name: "webhook.unrecorded", level })])
     }
   )
 

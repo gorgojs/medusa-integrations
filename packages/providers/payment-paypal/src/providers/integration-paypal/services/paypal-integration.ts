@@ -5,6 +5,7 @@ import { PayPalApiError, PayPalClient } from "../../../lib/paypal-client"
 import { PAYPAL_ICON } from "../icon"
 import { ProviderKeys } from "../../../types"
 import { REQUIRED_WEBHOOK_EVENTS } from "../../../utils/webhook"
+import { paypalEvents, paypalTranslations } from "../../payment-paypal/journal-events"
 
 const descriptor = defineIntegration({
   category: "payment",
@@ -12,6 +13,8 @@ const descriptor = defineIntegration({
   description: "paypal.description",
   icon: PAYPAL_ICON,
   preferredLayoutId: "core:two-column",
+  events: paypalEvents,
+  translations: paypalTranslations,
 
   options: {
     environment: {

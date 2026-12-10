@@ -1,0 +1,101 @@
+{
+  "paypal": {
+    "eventLog": {
+      "events": {
+        "paymentCreated": {
+          "label": "Платёж создан",
+          "message": "Заказ PayPal {{vendor_payment_id}} создан на сумму {{amount}} {{currency}}"
+        },
+        "paymentAuthorized": {
+          "label": "Платёж авторизован",
+          "message": "Заказ PayPal {{vendor_payment_id}} авторизован на сумму {{amount}} {{currency}}"
+        },
+        "paymentNotAuthorized": {
+          "label": "Платёж не авторизован",
+          "message": "Заказ PayPal {{vendor_payment_id}} ещё не оплачен: статус {{status}}"
+        },
+        "paymentDeclined": {
+          "label": "Платёж отклонён",
+          "message": "PayPal отклонил оплату заказа {{vendor_payment_id}} ({{decline_code}})"
+        },
+        "paymentCaptured": {
+          "label": "Платёж списан",
+          "message": "По заказу PayPal {{vendor_payment_id}} списано {{amount}} {{currency}}, статус {{status}}"
+        },
+        "paymentCanceled": {
+          "label": "Платёж отменён",
+          "message": "Авторизация {{authorization_id}} отменена"
+        },
+        "paymentRefunded": {
+          "label": "Возврат",
+          "message": "По списанию {{capture_id}} возвращено {{amount}} {{currency}}, статус возврата {{status}}"
+        },
+        "paymentStatusChecked": {
+          "label": "Статус платежа проверен",
+          "message": "Заказ PayPal {{vendor_payment_id}}: статус {{status}}"
+        },
+        "paymentStatusUnexpected": {
+          "label": "Неизвестный статус платежа",
+          "message": "PayPal вернул неизвестный статус {{status}} ({{object}}) для заказа {{vendor_payment_id}}"
+        },
+        "webhookReceived": {
+          "label": "Вебхук получен",
+          "message": "Вебхук {{event_type}} по заказу {{vendor_payment_id}}"
+        },
+        "webhookRejected": {
+          "label": "Вебхук отклонён",
+          "message": "Вебхук PayPal отклонён ({{reason}})"
+        },
+        "webhookIgnored": {
+          "label": "Вебхук пропущен",
+          "message": "Вебхук {{event_type}} пропущен ({{reason}})"
+        },
+        "webhookUnrecorded": {
+          "label": "Изменение в PayPal",
+          "message": "{{event_type}} для {{resource_id}}. Возвраты, отзывы платежей и отмены авторизаций, сделанные в PayPal, Medusa не учитывает"
+        },
+        "requestFailed": {
+          "label": "Ошибка запроса к PayPal",
+          "message": "Запрос {{operation}} к PayPal завершился ошибкой. {{error}}"
+        }
+      },
+      "attributes": {
+        "vendor_payment_id": "Заказ PayPal",
+        "payment_session_id": "Платёжная сессия",
+        "authorization_id": "Авторизация",
+        "capture_id": "Списание",
+        "refund_id": "Возврат",
+        "amount": "Сумма",
+        "currency": "Валюта",
+        "status": "Статус в PayPal",
+        "medusa_status": "Статус в Medusa",
+        "intent": "Тип оплаты",
+        "reused": "Взят существующий заказ",
+        "decline_code": "Код отказа",
+        "object": "Объект",
+        "operation": "Операция",
+        "event_id": "Событие PayPal",
+        "event_type": "Тип события",
+        "resource_id": "Объект PayPal",
+        "action": "Действие в Medusa",
+        "reason": "Причина",
+        "verification_status": "Результат проверки",
+        "error_code": "Код ошибки",
+        "http_status": "HTTP-статус",
+        "debug_id": "Debug ID PayPal",
+        "error": "Ошибка"
+      },
+      "values": {
+        "reason": {
+          "no_webhook_id": "не задан ID вебхука",
+          "no_signature": "нет заголовков подписи",
+          "foreign_cert": "сертификат не от PayPal",
+          "bad_body": "тело запроса не JSON",
+          "bad_signature": "подпись не прошла проверку",
+          "unhandled_type": "тип события не обрабатывается",
+          "no_session": "нет платёжной сессии Medusa"
+        }
+      }
+    }
+  }
+}

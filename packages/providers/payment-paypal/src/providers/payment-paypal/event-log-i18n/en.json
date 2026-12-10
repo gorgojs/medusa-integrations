@@ -1,0 +1,101 @@
+{
+  "paypal": {
+    "eventLog": {
+      "events": {
+        "paymentCreated": {
+          "label": "Payment created",
+          "message": "PayPal order {{vendor_payment_id}} created for {{amount}} {{currency}}"
+        },
+        "paymentAuthorized": {
+          "label": "Payment authorized",
+          "message": "PayPal order {{vendor_payment_id}} authorized for {{amount}} {{currency}}"
+        },
+        "paymentNotAuthorized": {
+          "label": "Payment not authorized",
+          "message": "PayPal order {{vendor_payment_id}} is not paid yet: status {{status}}"
+        },
+        "paymentDeclined": {
+          "label": "Payment declined",
+          "message": "PayPal declined the payment for order {{vendor_payment_id}} ({{decline_code}})"
+        },
+        "paymentCaptured": {
+          "label": "Payment captured",
+          "message": "PayPal order {{vendor_payment_id}} captured for {{amount}} {{currency}}, status {{status}}"
+        },
+        "paymentCanceled": {
+          "label": "Payment canceled",
+          "message": "Authorization {{authorization_id}} voided"
+        },
+        "paymentRefunded": {
+          "label": "Refund",
+          "message": "{{amount}} {{currency}} refunded on capture {{capture_id}}, refund status {{status}}"
+        },
+        "paymentStatusChecked": {
+          "label": "Payment status checked",
+          "message": "PayPal order {{vendor_payment_id}}: status {{status}}"
+        },
+        "paymentStatusUnexpected": {
+          "label": "Unknown payment status",
+          "message": "PayPal returned an unknown {{object}} status {{status}} for order {{vendor_payment_id}}"
+        },
+        "webhookReceived": {
+          "label": "Webhook received",
+          "message": "Webhook {{event_type}} for order {{vendor_payment_id}}"
+        },
+        "webhookRejected": {
+          "label": "Webhook rejected",
+          "message": "A PayPal webhook was rejected ({{reason}})"
+        },
+        "webhookIgnored": {
+          "label": "Webhook skipped",
+          "message": "Webhook {{event_type}} skipped ({{reason}})"
+        },
+        "webhookUnrecorded": {
+          "label": "Change made in PayPal",
+          "message": "{{event_type}} for {{resource_id}}. Medusa does not record refunds, reversals and voids made in PayPal"
+        },
+        "requestFailed": {
+          "label": "PayPal request failed",
+          "message": "The {{operation}} request to PayPal failed. {{error}}"
+        }
+      },
+      "attributes": {
+        "vendor_payment_id": "PayPal order",
+        "payment_session_id": "Payment session",
+        "authorization_id": "Authorization",
+        "capture_id": "Capture",
+        "refund_id": "Refund",
+        "amount": "Amount",
+        "currency": "Currency",
+        "status": "PayPal status",
+        "medusa_status": "Medusa status",
+        "intent": "Intent",
+        "reused": "Existing order reused",
+        "decline_code": "Decline code",
+        "object": "Object",
+        "operation": "Operation",
+        "event_id": "PayPal event",
+        "event_type": "Event type",
+        "resource_id": "PayPal resource",
+        "action": "Medusa action",
+        "reason": "Reason",
+        "verification_status": "Verification result",
+        "error_code": "Error code",
+        "http_status": "HTTP status",
+        "debug_id": "PayPal debug ID",
+        "error": "Error"
+      },
+      "values": {
+        "reason": {
+          "no_webhook_id": "no webhook ID configured",
+          "no_signature": "signature headers missing",
+          "foreign_cert": "certificate outside PayPal",
+          "bad_body": "body is not JSON",
+          "bad_signature": "signature check failed",
+          "unhandled_type": "event type not handled",
+          "no_session": "no Medusa payment session"
+        }
+      }
+    }
+  }
+}

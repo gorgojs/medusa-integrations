@@ -38,15 +38,26 @@ export function makeClient() {
 
 export type FakeClient = ReturnType<typeof makeClient>
 
+/** The journal as the provider finds it in its cradle: `emit` records every event written. */
+export function makeJournal() {
+  const emit = jest.fn((_event: any) => "id")
+  const registerCatalog = jest.fn()
+  return { emit, registerCatalog, events: () => emit.mock.calls.map(([event]) => event) }
+}
+
 export function makeProvider(options: Partial<PayPalOptions> = {}) {
   const logger = makeLogger()
   const client = makeClient()
-  const provider = new (PayPalService as any)({ logger }, { id: "paypal-1" })
+  const journal = makeJournal()
+  const provider = new (PayPalService as any)(
+    { logger, gorgoEventLog: { emit: journal.emit, registerCatalog: journal.registerCatalog } },
+    { id: "paypal-1" }
+  )
   provider.resolveOptions = async () => ({ ...DEFAULT_OPTIONS, ...options })
   provider.getClient = () => client
   provider.getPaymentCollectionId = jest.fn().mockResolvedValue(COLLECTION_ID)
   provider.getPayPalCart = jest.fn().mockResolvedValue(null)
-  return { provider, client, logger }
+  return { provider, client, logger, journal, events: journal.events }
 }
 
 /** A PayPal order as the Orders API returns it. */

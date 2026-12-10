@@ -40,7 +40,8 @@ export type PayPalClientOptions = {
   clientId: string
   clientSecret: string
   environment: PayPalEnvironment
-  logger: Logger
+  /** Only `debug` and `warn` are used: request lines and retried attempts. */
+  logger: Pick<Logger, "debug" | "warn"> | { debug: (message: string) => void; warn: (message: string) => void }
   /** Per-request timeout in milliseconds. */
   timeoutMs?: number
   /** Attempts for a retryable call, including the first one. */
@@ -176,7 +177,7 @@ type CallMeta = {
  * specs leave out: the OAuth credential, retries, error conversion and logging.
  */
 export class PayPalClient {
-  protected readonly logger_: Logger
+  protected readonly logger_: PayPalClientOptions["logger"]
   protected readonly environment: PayPalEnvironment
   protected readonly baseUrl: string
   protected readonly http: AxiosInstance
