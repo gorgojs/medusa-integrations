@@ -32,6 +32,7 @@ const LOCALE_DIRS = [
   'packages/modules/event-log/src/lib/bus-events/i18n',
   'packages/modules/integration/src/admin/i18n/json',
   'packages/providers/erp-1c-catalog/src/admin/i18n/json',
+  'packages/providers/feed-retailcrm/src/admin/i18n/json',
   'packages/providers/feed-yandex/src/admin/i18n/json',
   'packages/providers/fulfillment-apiship/src/admin/i18n/json',
   'packages/providers/payment-authorizenet/src/admin/i18n/json',
