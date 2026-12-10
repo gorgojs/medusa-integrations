@@ -1,0 +1,58 @@
+---
+title: "Тестирование генератора ICML-фида RetailCRM"
+description: "В этом руководстве вы узнаете, как запустить тесты генератора ICML-фида RetailCRM и загрузить фид из примера в RetailCRM."
+---
+
+# {frontmatter.title}
+
+В этом руководстве вы узнаете, как запустить тесты плагина и загрузить фид из примера в RetailCRM.
+
+## Запуск юнит-тестов
+
+Юнит-тесты проверяют запись ICML, сборку предложений из товаров, чтение каталога и воркфлоу. Запустите их в пакете [`packages/providers/feed-retailcrm`](https://github.com/gorgojs/medusa-integrations/tree/main/packages/providers/feed-retailcrm):
+
+```bash title="Терминал"
+cd packages/providers/feed-retailcrm
+yarn test:unit
+```
+
+---
+
+## Запуск интеграционных тестов
+
+Интеграционные тесты запускают приложение Medusa, в котором этот плагин работает вместе с плагином фида Яндекс Маркета. Они проверяют API-роуты панели администратора, генерацию, публичную ссылку на фид и сервис модуля. Перейдите в рабочее пространство [`integration-tests/feed-retailcrm`](https://github.com/gorgojs/medusa-integrations/tree/main/integration-tests/feed-retailcrm):
+
+```bash title="Терминал"
+cd integration-tests/feed-retailcrm
+```
+
+Создайте файл `.env.test` и задайте в нём `DB_USERNAME` и `DB_PASSWORD`, логин и пароль вашего сервера PostgreSQL:
+
+```bash title="Терминал"
+cp .env.test.template .env.test
+```
+
+Затем запустите тесты. Команда сначала собирает оба плагина фидов, а потом запускает HTTP-тесты и тесты модуля:
+
+```bash title="Терминал"
+yarn test
+```
+
+---
+
+## Загрузка фида из примера
+
+Приложение [`examples/feed-retailcrm`](https://github.com/gorgojs/medusa-integrations/tree/main/examples/feed-retailcrm) запускает плагин на демо-каталоге DTC-стартера Medusa. RetailCRM скачивает фид через интернет, поэтому в примере есть туннель к вашему локальному серверу.
+
+Чтобы загрузить фид из примера в RetailCRM:
+
+1. Подготовьте пример, как описано в его README, затем запустите бэкенд с туннелем:
+
+   ```bash title="Терминал"
+   cd examples/feed-retailcrm/apps/backend
+   yarn dev:tunnel
+   ```
+
+2. В Medusa Admin [создайте фид](/medusa-integrations/retailcrm-icml-feed/getting-started#создание-фида), выберите в его настройках **Default Sales Channel** и валюту и нажмите **Запустить сейчас**.
+3. Скопируйте путь из поля **Ссылка на фид** и откройте его по адресу туннеля, `https://medusa-feed-retailcrm.loca.lt/retailcrm-feeds/{FEED_ID}/{FILE_NAME}.xml`. При первом переходе localtunnel покажет страницу-предупреждение с IP-адресом хоста туннеля. Введите этот адрес в поле **IP Address** и нажмите **Continue**, и браузер покажет файл ICML. RetailCRM скачивает фид не через браузер, поэтому его запросы доходят до файла без этой страницы.
+4. Укажите эту ссылку в RetailCRM, как описано в разделе [Загрузка каталога в RetailCRM](/medusa-integrations/retailcrm-icml-feed/getting-started#загрузка-каталога-в-retailcrm).
