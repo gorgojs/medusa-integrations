@@ -1,4 +1,4 @@
-import type { EventAttributeDef, EventCatalog } from "@gorgo/event-logger"
+import type { EventAttributeDef, EventCatalog, EventTranslations } from "@gorgo/event-logger"
 import en from "./i18n/en.json"
 import ru from "./i18n/ru.json"
 
@@ -15,7 +15,7 @@ export const BUS_EVENTS_SOURCE = "medusa"
 export const BUS_EVENTS_LABEL = "eventLog.bus.source"
 
 /** Texts of the catalog, for Admin and for readers outside it. */
-export const BUS_EVENTS_TRANSLATIONS = { en, ru } as Record<string, Record<string, unknown>>
+export const BUS_EVENTS_TRANSLATIONS: EventTranslations = { en, ru }
 
 /** What a store gets without `events`: rare events a merchant asks about, a few per order. */
 export const DEFAULT_BUS_EVENTS = [

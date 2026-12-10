@@ -66,24 +66,35 @@ const LevelCount = ({ level, count, to }: { level: string; count: number; to: st
 
 /**
  * The counts of each level over the shortest period that holds the newest event: the last 24 hours
- * while the integration writes every day, 7 or 30 days when it writes rarely. The period is named, so
- * the merchant reads which one it is.
+ * while the integration writes every day, 7 or 30 days when it writes rarely. The period is named,
+ * and its tooltip says why it is this one, so the merchant reads which period the numbers cover.
+ * When the newest event is older than 30 days, the strip says so instead of counting nothing.
  */
-const PeriodStrip = ({ counts, period, scope }: { counts: LevelCounts; period: CountPeriod; scope: SourceScope }) => {
+const PeriodStrip = ({ counts, period, scope }: { counts?: LevelCounts; period?: CountPeriod; scope: SourceScope }) => {
   const { t } = useTranslation()
+  if (!period) {
+    return (
+      <div className="bg-ui-bg-subtle px-6 py-3">
+        <Text size="small" leading="compact" className="text-ui-fg-subtle">
+          {t("eventLog.widget.periods.none")}
+        </Text>
+      </div>
+    )
+  }
+  if (!counts) return null
   return (
     <div className="bg-ui-bg-subtle flex flex-wrap items-center gap-x-4 gap-y-1 px-6 py-3">
-      <Text size="small" leading="compact" className="text-ui-fg-subtle">
-        {t(`eventLog.widget.periods.${period}`)}
-      </Text>
+      <Tooltip content={t(`eventLog.widget.periodHints.${period}`)}>
+        <Text size="small" leading="compact" className="text-ui-fg-subtle cursor-default">
+          {t(`eventLog.widget.periods.${period}`)}
+        </Text>
+      </Tooltip>
       {COUNTED_LEVELS.map((level) => (
         <LevelCount key={level} level={level} count={counts[level]} to={pageLink(scope, { level, period })} />
       ))}
     </div>
   )
 }
-
-
 
 /** The storage the journal is read from, named for the empty state: "VictoriaLogs at localhost:9428". */
 function storageLabel(storage: LogStorageState | undefined, t: (key: string, options?: Record<string, unknown>) => string) {
@@ -191,7 +202,7 @@ export const IntegrationEventLogWidget = ({ identifier, instanceId, name, docsUr
 
       {hasEvents && (
         <>
-          {counts && period && <PeriodStrip counts={counts} period={period} scope={scope} />}
+          <PeriodStrip counts={counts} period={period} scope={scope} />
           <div className="flex flex-col gap-y-1 px-4 py-3">
             <Text size="xsmall" leading="compact" className="text-ui-fg-subtle px-2 pb-1">
               {t("eventLog.widget.latest")}
@@ -213,15 +224,17 @@ export const IntegrationEventLogWidget = ({ identifier, instanceId, name, docsUr
               })}
             </ul>
             {canShowMore && (
-              <Button
-                size="small"
-                variant="transparent"
-                className="text-ui-fg-subtle mt-1 w-full"
-                isLoading={query.isFetchingNextPage}
+              // As Medusa's order activity writes "Show 3 more activities": muted text, not a button.
+              <button
+                type="button"
+                className="self-start rounded-sm px-2 pt-1 text-left outline-none focus-visible:shadow-borders-focus disabled:cursor-wait"
+                disabled={query.isFetchingNextPage}
                 onClick={() => query.fetchNextPage()}
               >
-                {t("eventLog.widget.showMore", { count: PAGE })}
-              </Button>
+                <Text size="small" leading="compact" weight="plus" className="text-ui-fg-muted">
+                  {t("eventLog.widget.showMore", { count: PAGE })}
+                </Text>
+              </button>
             )}
           </div>
           <div className="flex items-center justify-between gap-x-4 px-6 py-3">

@@ -269,7 +269,13 @@
       "periods": {
         "24h": "Last 24 hours",
         "7d": "Last 7 days",
-        "30d": "Last 30 days"
+        "30d": "Last 30 days",
+        "none": "No events in the last 30 days"
+      },
+      "periodHints": {
+        "24h": "Counted over the last 24 hours, since the integration wrote events today",
+        "7d": "No events in the last 24 hours, so the counts cover the last 7 days",
+        "30d": "No events in the last 7 days, so the counts cover the last 30 days"
       },
       "countHint": "Show {{level}} events of this period in Event Log",
       "latest": "Latest events",
