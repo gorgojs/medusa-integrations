@@ -1959,6 +1959,28 @@ __metadata:
   languageName: unknown
   linkType: soft
 
+"@gorgo/it-feed-retailcrm@workspace:integration-tests/feed-retailcrm":
+  version: 0.0.0-use.local
+  resolution: "@gorgo/it-feed-retailcrm@workspace:integration-tests/feed-retailcrm"
+  dependencies:
+    "@gorgo/medusa-feed-retailcrm": "workspace:*"
+    "@gorgo/medusa-feed-yandex": "workspace:*"
+    "@medusajs/framework": "npm:2.23.2"
+    "@medusajs/medusa": "npm:2.23.2"
+    "@medusajs/test-utils": "npm:2.23.2"
+    "@swc/core": "npm:^1.7.28"
+    "@swc/jest": "npm:^0.2.36"
+    "@types/jest": "npm:^29.5.13"
+    "@types/jsonwebtoken": "npm:^9.0.5"
+    "@types/node": "npm:^22.13.11"
+    fast-xml-parser: "npm:^5.2.5"
+    jest: "npm:^29.7.0"
+    jsonwebtoken: "npm:^9.0.2"
+    pg-god: "npm:^1.0.12"
+    typescript: "npm:^5.8.2"
+  languageName: unknown
+  linkType: soft
+
 "@gorgo/it-feed-yandex@workspace:integration-tests/feed-yandex":
   version: 0.0.0-use.local
   resolution: "@gorgo/it-feed-yandex@workspace:integration-tests/feed-yandex"
