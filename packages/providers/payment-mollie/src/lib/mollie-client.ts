@@ -115,7 +115,7 @@ function medusaTypeFor(status: number): string {
  * Turns an SDK error into a `MollieApiError` with Mollie's own wording, so a merchant reads in
  * Admin what Mollie said. Anything that is not an SDK error passes through.
  */
-export function toMollieError(operation: string, error: unknown, logger?: Logger): unknown {
+export function toMollieError(operation: string, error: unknown, logger?: Pick<Logger, "warn">): unknown {
   if (error instanceof MollieApiError) {
     return error
   }
@@ -160,7 +160,7 @@ type MollieResponseLike = {
  * email.
  */
 export async function callMollie<T>(
-  logger: Logger,
+  logger: Pick<Logger, "debug" | "warn">,
   operation: string,
   ids: Record<string, string | undefined>,
   call: () => Promise<T>

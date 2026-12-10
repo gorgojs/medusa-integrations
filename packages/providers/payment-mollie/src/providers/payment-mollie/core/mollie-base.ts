@@ -19,7 +19,6 @@ import {
   GetPaymentStatusOutput,
   InitiatePaymentInput,
   InitiatePaymentOutput,
-  Logger,
   ProviderWebhookPayload,
   RefundPaymentInput,
   RefundPaymentOutput,
@@ -30,7 +29,7 @@ import {
   WebhookActionResult,
 } from "@medusajs/framework/types"
 import { createTelemetryClient } from "@gorgo/telemetry"
-import { resolveIntegrationOptions } from "@gorgo/medusa-integration"
+import { getEventLogger, packageInfo, resolveIntegrationOptions, type EventLogger } from "@gorgo/medusa-integration"
 import type { Client } from "mollie-api-typescript"
 import type { PaymentRequest, PaymentResponse } from "mollie-api-typescript/models"
 import { callMollie, getMollie, MollieApiError } from "../../../lib/mollie-client"
@@ -58,6 +57,10 @@ import { getMollieCart, type MollieCart } from "../../../workflows/get-mollie-ca
 import { getPaymentCollectionId } from "../../../workflows/get-payment-collection-id"
 import { paymentSessionExists } from "../../../workflows/payment-session-exists"
 import type { MollieOptions } from "../types"
+import { mollieEvents, mollieTranslations, type MollieEvents } from "../journal-events"
+
+/** The package's name and version, for the journal. */
+const PACKAGE = packageInfo(__dirname)
 
 /** Mollie cuts a longer description (docs: "Create payment"). */
 const MAX_DESCRIPTION_LENGTH = 255
@@ -76,9 +79,24 @@ function messageOf(error: unknown): string {
   return (error as { message?: string } | undefined)?.message ?? String(error)
 }
 
+/** The amount Medusa passed, as a number for the journal. */
+function amountOf(amount: BigNumberInput | undefined): number | undefined {
+  if (amount === undefined || amount === null) {
+    return undefined
+  }
+  try {
+    return MathBN.convert(amount).toNumber()
+  } catch {
+    return undefined
+  }
+}
+
 abstract class MollieBase extends AbstractPaymentProvider {
-  protected logger_: Logger
+  /** stdout and the integration's journal. Payment steps go there as events, request bodies stay in stdout. */
+  protected log_: EventLogger<MollieEvents>
   protected instanceId_: string | null
+  /** Failures already written to the journal as a more specific event than `request.failed`. */
+  private reported_ = new WeakSet<object>()
   private static telemetry_ = createTelemetryClient({ packageDir: __dirname })
 
   /**
@@ -88,10 +106,17 @@ abstract class MollieBase extends AbstractPaymentProvider {
     MollieBase.telemetry_.track("plugin.started")
   }
 
-  constructor(container: { logger: Logger } & Record<string, any>, options?: Record<string, unknown>) {
+  constructor(container: Record<string, any>, options?: Record<string, unknown>) {
     super(container, options)
-    this.logger_ = container.logger
     this.instanceId_ = (options?.id as string | undefined) ?? null
+    this.log_ = getEventLogger(container, {
+      integration: ProviderKeys.MOLLIE,
+      instanceId: this.instanceId_,
+      events: mollieEvents,
+      translations: mollieTranslations,
+      package: PACKAGE,
+      prefix: "[Mollie]",
+    })
   }
 
   /**
@@ -128,20 +153,34 @@ abstract class MollieBase extends AbstractPaymentProvider {
     try {
       return await this.getMollieCart(await this.getPaymentCollectionId(sessionId))
     } catch (error) {
-      this.logger_.warn(
-        `MollieBase.initiatePayment: could not read the cart of payment session ${sessionId}, creating the payment without addresses: ${messageOf(error)}`
+      void this.log_.event(
+        "cart.unreadable",
+        { payment_session_id: sessionId, error: messageOf(error) },
+        {
+          level: "warn",
+          message: `MollieBase.initiatePayment: could not read the cart of payment session ${sessionId}, creating the payment without addresses: ${messageOf(error)}`,
+        }
       )
       return null
     }
   }
 
   private call<T>(operation: string, ids: Record<string, string | undefined>, run: () => Promise<T>): Promise<T> {
-    return callMollie(this.logger_, operation, ids, run)
+    // stdout only: a schema mismatch quotes Mollie's response, addresses and email included
+    return callMollie(this.log_.stdout, operation, ids, run)
   }
 
   /** The payment as Mollie reports it now: the only status this provider trusts. */
-  protected fetchPayment(client: Client, paymentId: string): Promise<PaymentResponse> {
-    return this.call("getPayment", { payment_id: paymentId }, () => client.payments.get({ paymentId }))
+  protected async fetchPayment(client: Client, paymentId: string): Promise<PaymentResponse> {
+    const payment = await this.call("getPayment", { payment_id: paymentId }, () => client.payments.get({ paymentId }))
+    if (payment && !isKnownPaymentStatus(payment.status)) {
+      void this.log_.event(
+        "payment.status_unknown",
+        { vendor_payment_id: paymentId, status: payment.status },
+        { level: "warn", message: `Mollie payment ${paymentId} has a status this version does not know: ${payment.status}` }
+      )
+    }
+    return payment
   }
 
   /**
@@ -191,7 +230,7 @@ abstract class MollieBase extends AbstractPaymentProvider {
   async initiatePayment({ amount, currency_code, data, context }: InitiatePaymentInput): Promise<InitiatePaymentOutput> {
     const input = readSessionInput(data as Record<string, unknown> | undefined)
     const sessionId = input.sessionId ?? (context?.idempotency_key as string | undefined)
-    this.logger_.debug(
+    this.log_.stdout.debug(
       `MollieBase.initiatePayment input: ${JSON.stringify({
         amount,
         currency_code,
@@ -212,7 +251,7 @@ abstract class MollieBase extends AbstractPaymentProvider {
         )
       }
       if (input.dropped.length) {
-        this.logger_.debug(`MollieBase.initiatePayment ignores session data keys: ${input.dropped.join(", ")}`)
+        this.log_.stdout.debug(`MollieBase.initiatePayment ignores session data keys: ${input.dropped.join(", ")}`)
       }
 
       const options = await this.resolveOptions()
@@ -235,8 +274,20 @@ abstract class MollieBase extends AbstractPaymentProvider {
         status: PaymentSessionStatus.PENDING,
         data: { ...Object.fromEntries(input.dropped.map((key) => [key, null])), ...sessionData },
       }
-      this.logger_.info(`Mollie payment ${payment.id} created for payment session ${sessionId}`)
-      this.logger_.debug(`MollieBase.initiatePayment output: ${JSON.stringify(output)}`)
+      void this.log_.event(
+        "payment.created",
+        {
+          vendor_payment_id: payment.id,
+          payment_session_id: sessionId,
+          cart_id: (payment.metadata as Record<string, unknown> | null | undefined)?.cart_id as string | undefined,
+          amount: amountOf(amount),
+          currency: currency_code?.toUpperCase(),
+          status: payment.status,
+          mode: payment.mode,
+        },
+        { message: `Mollie payment ${payment.id} created for payment session ${sessionId}: ${amount} ${currency_code}` }
+      )
+      this.log_.stdout.debug(`MollieBase.initiatePayment output: ${JSON.stringify(output)}`)
       return output
     } catch (error) {
       throw this.fail("initiatePayment", error, { session_id: sessionId })
@@ -251,7 +302,7 @@ abstract class MollieBase extends AbstractPaymentProvider {
    */
   async authorizePayment({ data }: AuthorizePaymentInput): Promise<AuthorizePaymentOutput> {
     const session = (data ?? {}) as MollieSessionData
-    this.logger_.debug(`MollieBase.authorizePayment input: ${JSON.stringify({ data: session })}`)
+    this.log_.stdout.debug(`MollieBase.authorizePayment input: ${JSON.stringify({ data: session })}`)
     const paymentId = this.requirePaymentId(session, "authorizePayment")
 
     try {
@@ -261,21 +312,36 @@ abstract class MollieBase extends AbstractPaymentProvider {
 
       if (payment.status === "failed") {
         const reason = payment.details?.failureMessage || payment.details?.failureReason
-        throw new MedusaError(
+        const failure = new MedusaError(
           MedusaError.Types.PAYMENT_AUTHORIZATION_ERROR,
           `Mollie payment ${paymentId} failed${reason ? `: ${reason}` : ""}`
         )
-      }
-      if (!isKnownPaymentStatus(payment.status)) {
-        this.logger_.warn(`Mollie payment ${paymentId} has a status this version does not know: ${payment.status}`)
+        void this.log_.event(
+          "payment.failed",
+          { vendor_payment_id: paymentId, payment_session_id: session.session_id, reason: reason ?? undefined },
+          { level: "warn", message: failure.message }
+        )
+        this.reported_.add(failure)
+        throw failure
       }
 
       const status = sessionStatusFor(payment.status)
       if (status === PaymentSessionStatus.AUTHORIZED || status === PaymentSessionStatus.CAPTURED) {
-        this.logger_.info(`Mollie payment ${paymentId} is ${payment.status} for payment session ${session.session_id}`)
+        void this.log_.event(
+          "payment.authorized",
+          {
+            vendor_payment_id: paymentId,
+            payment_session_id: session.session_id,
+            status: payment.status,
+            method: payment.method ?? undefined,
+          },
+          { message: `Mollie payment ${paymentId} is ${payment.status} for payment session ${session.session_id}` }
+        )
+      } else {
+        this.statusRetrieved("authorizePayment", payment, session, status)
       }
       const output = { status, data: next as Record<string, unknown> }
-      this.logger_.debug(`MollieBase.authorizePayment output: ${JSON.stringify(output)}`)
+      this.log_.stdout.debug(`MollieBase.authorizePayment output: ${JSON.stringify(output)}`)
       return output
     } catch (error) {
       throw this.fail("authorizePayment", error, { session_id: session.session_id, payment_id: paymentId })
@@ -290,7 +356,7 @@ abstract class MollieBase extends AbstractPaymentProvider {
   async capturePayment({ data, context }: CapturePaymentInput): Promise<CapturePaymentOutput> {
     const session = (data ?? {}) as MollieSessionData
     const idempotencyKey = context?.idempotency_key as string | undefined
-    this.logger_.debug(
+    this.log_.stdout.debug(
       `MollieBase.capturePayment input: ${JSON.stringify({ data: session, idempotency_key: idempotencyKey })}`
     )
     const paymentId = this.requirePaymentId(session, "capturePayment")
@@ -318,9 +384,13 @@ abstract class MollieBase extends AbstractPaymentProvider {
         status: capture.status,
         idempotency_key: idempotencyKey,
       })
-      this.logger_.info(`Mollie capture ${capture.id} created for payment ${paymentId}`)
+      void this.log_.event(
+        "payment.captured",
+        { vendor_payment_id: paymentId, payment_session_id: session.session_id, capture_id: capture.id, status: capture.status },
+        { message: `Mollie capture ${capture.id} created for payment ${paymentId}` }
+      )
       const output = { data: { ...current, captures: [...(session.captures ?? []), record] } as Record<string, unknown> }
-      this.logger_.debug(`MollieBase.capturePayment output: ${JSON.stringify(output)}`)
+      this.log_.stdout.debug(`MollieBase.capturePayment output: ${JSON.stringify(output)}`)
       return output
     } catch (error) {
       throw this.fail("capturePayment", error, { session_id: session.session_id, payment_id: paymentId })
@@ -335,7 +405,7 @@ abstract class MollieBase extends AbstractPaymentProvider {
   async refundPayment({ data, amount, context }: RefundPaymentInput): Promise<RefundPaymentOutput> {
     const session = (data ?? {}) as MollieSessionData
     const idempotencyKey = context?.idempotency_key as string | undefined
-    this.logger_.debug(
+    this.log_.stdout.debug(
       `MollieBase.refundPayment input: ${JSON.stringify({ amount, idempotency_key: idempotencyKey, data: session })}`
     )
     const paymentId = this.requirePaymentId(session, "refundPayment")
@@ -373,15 +443,26 @@ abstract class MollieBase extends AbstractPaymentProvider {
         amount: MathBN.convert(amount).toNumber(),
         idempotency_key: idempotencyKey,
       })
+      const refunded = {
+        vendor_payment_id: paymentId,
+        payment_session_id: session.session_id,
+        refund_id: refund.id,
+        amount: Number(refundAmount.value),
+        currency: refundAmount.currency,
+        status: refund.status,
+      }
       if (LIVE_REFUND_STATUSES.has(refund.status)) {
-        this.logger_.info(
-          `Mollie refund ${refund.id} of ${refundAmount.value} ${refundAmount.currency} for payment ${paymentId} is ${refund.status}`
-        )
+        void this.log_.event("payment.refunded", refunded, {
+          message: `Mollie refund ${refund.id} of ${refundAmount.value} ${refundAmount.currency} for payment ${paymentId} is ${refund.status}`,
+        })
       } else {
-        this.logger_.warn(`Mollie refund ${refund.id} for payment ${paymentId} came back ${refund.status}`)
+        void this.log_.event("refund.failed", refunded, {
+          level: "warn",
+          message: `Mollie refund ${refund.id} for payment ${paymentId} came back ${refund.status}`,
+        })
       }
       const output = { data: { ...current, refunds: [...previous, record] } as Record<string, unknown> }
-      this.logger_.debug(`MollieBase.refundPayment output: ${JSON.stringify(output)}`)
+      this.log_.stdout.debug(`MollieBase.refundPayment output: ${JSON.stringify(output)}`)
       return output
     } catch (error) {
       throw this.fail("refundPayment", error, { session_id: session.session_id, payment_id: paymentId })
@@ -396,7 +477,7 @@ abstract class MollieBase extends AbstractPaymentProvider {
    */
   async cancelPayment({ data, context }: CancelPaymentInput): Promise<CancelPaymentOutput> {
     const session = (data ?? {}) as MollieSessionData
-    this.logger_.debug(`MollieBase.cancelPayment input: ${JSON.stringify({ data: session })}`)
+    this.log_.stdout.debug(`MollieBase.cancelPayment input: ${JSON.stringify({ data: session })}`)
     const paymentId = readPaymentId(session as Record<string, unknown>)
     if (!paymentId) {
       return { data: session as Record<string, unknown> }
@@ -407,7 +488,7 @@ abstract class MollieBase extends AbstractPaymentProvider {
       const payment = await this.fetchPayment(client, paymentId)
       const current = await this.release(client, payment, session, context?.idempotency_key as string | undefined)
       const output = { data: current as Record<string, unknown> }
-      this.logger_.debug(`MollieBase.cancelPayment output: ${JSON.stringify(output)}`)
+      this.log_.stdout.debug(`MollieBase.cancelPayment output: ${JSON.stringify(output)}`)
       return output
     } catch (error) {
       throw this.fail("cancelPayment", error, { session_id: session.session_id, payment_id: paymentId })
@@ -440,7 +521,11 @@ abstract class MollieBase extends AbstractPaymentProvider {
             idempotencyKey: idempotencyKey ?? `${paymentId}-release`,
           })
         )
-        this.logger_.info(`Mollie releases the authorization of payment ${paymentId} for payment session ${session.session_id}`)
+        void this.log_.event(
+          "authorization.released",
+          { vendor_payment_id: paymentId, payment_session_id: session.session_id },
+          { message: `Mollie releases the authorization of payment ${paymentId} for payment session ${session.session_id}` }
+        )
         return { ...current, release_requested_at: new Date().toISOString() }
       default: {
         if (payment.status !== "open" && !payment.isCancelable) {
@@ -459,14 +544,23 @@ abstract class MollieBase extends AbstractPaymentProvider {
           // cannot be cancelled"), and the provider leaves the method to Mollie's page. The payment
           // expires on its own; if the buyer pays it anyway, the webhook refunds it (settleOrphan).
           if (payment.status === "open" && error instanceof MollieApiError && error.status === 422) {
-            this.logger_.warn(
-              `Mollie keeps the open payment ${paymentId} of payment session ${session.session_id} until it expires: ${error.detail ?? error.message}. If the buyer pays it, the webhook refunds it`
+            void this.log_.event(
+              "payment.cancel_deferred",
+              { vendor_payment_id: paymentId, payment_session_id: session.session_id, error: error.detail ?? error.message },
+              {
+                level: "warn",
+                message: `Mollie keeps the open payment ${paymentId} of payment session ${session.session_id} until it expires: ${error.detail ?? error.message}. If the buyer pays it, the webhook refunds it`,
+              }
             )
             return current
           }
           throw error
         }
-        this.logger_.info(`Mollie payment ${paymentId} canceled for payment session ${session.session_id}`)
+        void this.log_.event(
+          "payment.canceled",
+          { vendor_payment_id: paymentId, payment_session_id: session.session_id },
+          { message: `Mollie payment ${paymentId} canceled for payment session ${session.session_id}` }
+        )
         return toPaymentData(canceled, current)
       }
     }
@@ -480,7 +574,7 @@ abstract class MollieBase extends AbstractPaymentProvider {
    */
   async deletePayment({ data }: DeletePaymentInput): Promise<DeletePaymentOutput> {
     const session = (data ?? {}) as MollieSessionData
-    this.logger_.debug(`MollieBase.deletePayment input: ${JSON.stringify({ data: session })}`)
+    this.log_.stdout.debug(`MollieBase.deletePayment input: ${JSON.stringify({ data: session })}`)
     const paymentId = readPaymentId(session as Record<string, unknown>)
     if (!paymentId) {
       return { data: session as Record<string, unknown> }
@@ -494,10 +588,14 @@ abstract class MollieBase extends AbstractPaymentProvider {
           ? await this.release(client, payment, session)
           : toPaymentData(payment, session)
       const output = { data: current as Record<string, unknown> }
-      this.logger_.debug(`MollieBase.deletePayment output: ${JSON.stringify(output)}`)
+      this.log_.stdout.debug(`MollieBase.deletePayment output: ${JSON.stringify(output)}`)
       return output
     } catch (error) {
-      this.logger_.warn(`MollieBase.deletePayment could not cancel Mollie payment ${paymentId}: ${messageOf(error)}`)
+      void this.log_.event(
+        "payment.cancel_failed",
+        { vendor_payment_id: paymentId, payment_session_id: session.session_id, error: messageOf(error) },
+        { level: "warn", message: `MollieBase.deletePayment could not cancel Mollie payment ${paymentId}: ${messageOf(error)}` }
+      )
       return { data: session as Record<string, unknown> }
     }
   }
@@ -509,7 +607,7 @@ abstract class MollieBase extends AbstractPaymentProvider {
    */
   async updatePayment({ amount, currency_code, data, context }: UpdatePaymentInput): Promise<UpdatePaymentOutput> {
     const session = (data ?? {}) as MollieSessionData
-    this.logger_.debug(
+    this.log_.stdout.debug(
       `MollieBase.updatePayment input: ${JSON.stringify({ amount, currency_code, data: session })}`
     )
     const paymentId = readPaymentId(session as Record<string, unknown>)
@@ -548,9 +646,19 @@ abstract class MollieBase extends AbstractPaymentProvider {
       })
       // a new payment starts with no captures and no refunds: written as null, since Medusa merges data
       const next = toPaymentData(payment, { ...session, captures: null, refunds: null, release_requested_at: null })
-      this.logger_.info(`Mollie payment ${payment.id} replaces ${paymentId} for payment session ${sessionId}`)
+      void this.log_.event(
+        "payment.replaced",
+        {
+          vendor_payment_id: payment.id,
+          previous_payment_id: paymentId,
+          payment_session_id: sessionId,
+          amount: amountOf(amount),
+          currency: currency_code.toUpperCase(),
+        },
+        { message: `Mollie payment ${payment.id} replaces ${paymentId} for payment session ${sessionId}` }
+      )
       const output = { status: PaymentSessionStatus.PENDING, data: next as Record<string, unknown> }
-      this.logger_.debug(`MollieBase.updatePayment output: ${JSON.stringify(output)}`)
+      this.log_.stdout.debug(`MollieBase.updatePayment output: ${JSON.stringify(output)}`)
       return output
     } catch (error) {
       throw this.fail("updatePayment", error, { session_id: sessionId, payment_id: paymentId })
@@ -559,7 +667,7 @@ abstract class MollieBase extends AbstractPaymentProvider {
 
   async getPaymentStatus({ data }: GetPaymentStatusInput): Promise<GetPaymentStatusOutput> {
     const session = (data ?? {}) as MollieSessionData
-    this.logger_.debug(`MollieBase.getPaymentStatus input: ${JSON.stringify({ data: session })}`)
+    this.log_.stdout.debug(`MollieBase.getPaymentStatus input: ${JSON.stringify({ data: session })}`)
     const paymentId = readPaymentId(session as Record<string, unknown>)
     if (!paymentId) {
       return { status: PaymentSessionStatus.PENDING, data: session as Record<string, unknown> }
@@ -567,7 +675,8 @@ abstract class MollieBase extends AbstractPaymentProvider {
     try {
       const payment = await this.fetchPayment(this.getClient(await this.resolveOptions()), paymentId)
       const output = { status: sessionStatusFor(payment.status), data: toPaymentData(payment, session) as Record<string, unknown> }
-      this.logger_.debug(`MollieBase.getPaymentStatus output: ${JSON.stringify(output)}`)
+      this.statusRetrieved("getPaymentStatus", payment, session, output.status)
+      this.log_.stdout.debug(`MollieBase.getPaymentStatus output: ${JSON.stringify(output)}`)
       return output
     } catch (error) {
       throw this.fail("getPaymentStatus", error, { session_id: session.session_id, payment_id: paymentId })
@@ -576,12 +685,13 @@ abstract class MollieBase extends AbstractPaymentProvider {
 
   async retrievePayment({ data }: RetrievePaymentInput): Promise<RetrievePaymentOutput> {
     const session = (data ?? {}) as MollieSessionData
-    this.logger_.debug(`MollieBase.retrievePayment input: ${JSON.stringify({ data: session })}`)
+    this.log_.stdout.debug(`MollieBase.retrievePayment input: ${JSON.stringify({ data: session })}`)
     const paymentId = this.requirePaymentId(session, "retrievePayment")
     try {
       const payment = await this.fetchPayment(this.getClient(await this.resolveOptions()), paymentId)
       const output = { data: toPaymentData(payment, session) as Record<string, unknown> }
-      this.logger_.debug(`MollieBase.retrievePayment output: ${JSON.stringify(output)}`)
+      this.statusRetrieved("retrievePayment", payment, session, sessionStatusFor(payment.status))
+      this.log_.stdout.debug(`MollieBase.retrievePayment output: ${JSON.stringify(output)}`)
       return output
     } catch (error) {
       throw this.fail("retrievePayment", error, { session_id: session.session_id, payment_id: paymentId })
@@ -597,9 +707,12 @@ abstract class MollieBase extends AbstractPaymentProvider {
   async getWebhookActionAndData(payload: ProviderWebhookPayload["payload"]): Promise<WebhookActionResult> {
     const unsupported = { action: PaymentActions.NOT_SUPPORTED }
     const paymentId = readWebhookPaymentId(payload)
-    this.logger_.debug(`MollieBase.getWebhookActionAndData input: ${JSON.stringify({ payment_id: paymentId })}`)
+    this.log_.stdout.debug(`MollieBase.getWebhookActionAndData input: ${JSON.stringify({ payment_id: paymentId })}`)
     if (!paymentId) {
-      this.logger_.debug("Mollie webhook without a payment id, ignoring it")
+      void this.log_.event("webhook.rejected", { reason: "no_payment_id" }, {
+        level: "warn",
+        message: "Mollie webhook without a payment id, ignoring it",
+      })
       return unsupported
     }
 
@@ -609,7 +722,11 @@ abstract class MollieBase extends AbstractPaymentProvider {
       payment = await this.fetchPayment(client, paymentId)
     } catch (error) {
       if (error instanceof MollieApiError && (error.status === 404 || error.status === 410)) {
-        this.logger_.debug(`Mollie webhook for payment ${paymentId}, which this account does not have, ignoring it`)
+        // Mollie's webhook is not signed: the payment read back is the check, and this one is not ours
+        void this.log_.event("webhook.rejected", { vendor_payment_id: paymentId, reason: "unknown_payment" }, {
+          level: "warn",
+          message: `Mollie webhook for payment ${paymentId}, which this account does not have, ignoring it`,
+        })
         return unsupported
       }
       // thrown, so Medusa's event bus retries the event
@@ -618,14 +735,20 @@ abstract class MollieBase extends AbstractPaymentProvider {
 
     const sessionId = readMetadataSessionId(payment.metadata)
     if (!sessionId) {
-      this.logger_.debug(`Mollie webhook for payment ${paymentId}, which names no Medusa payment session, ignoring it`)
+      void this.log_.event("webhook.ignored", { vendor_payment_id: paymentId, status: payment.status, reason: "no_session" }, {
+        message: `Mollie webhook for payment ${paymentId}, which names no Medusa payment session, ignoring it`,
+      })
       return unsupported
     }
     await this.reportFailedRefunds(client, payment, sessionId)
 
     const action = webhookActionFor(payment.status)
     if (action === PaymentActions.NOT_SUPPORTED) {
-      this.logger_.debug(`MollieBase.getWebhookActionAndData output: ${JSON.stringify(unsupported)}`)
+      void this.log_.event(
+        "webhook.ignored",
+        { vendor_payment_id: paymentId, payment_session_id: sessionId, status: payment.status, reason: "unsupported_status" },
+        { message: `Mollie webhook: payment ${paymentId} is ${payment.status} for payment session ${sessionId}, nothing for Medusa to do` }
+      )
       return unsupported
     }
     if (!(await this.paymentSessionExists(sessionId))) {
@@ -636,8 +759,12 @@ abstract class MollieBase extends AbstractPaymentProvider {
       action,
       data: { session_id: sessionId, amount: fromMollieAmount(payment.amount) ?? 0 },
     }
-    this.logger_.info(`Mollie webhook: payment ${paymentId} is ${payment.status} for payment session ${sessionId}`)
-    this.logger_.debug(`MollieBase.getWebhookActionAndData output: ${JSON.stringify(output)}`)
+    void this.log_.event(
+      "webhook.received",
+      { vendor_payment_id: paymentId, payment_session_id: sessionId, status: payment.status, action },
+      { message: `Mollie webhook: payment ${paymentId} is ${payment.status} for payment session ${sessionId}` }
+    )
+    this.log_.stdout.debug(`MollieBase.getWebhookActionAndData output: ${JSON.stringify(output)}`)
     return output
   }
 
@@ -656,8 +783,13 @@ abstract class MollieBase extends AbstractPaymentProvider {
         await this.call("releaseAuthorization", { payment_id: paymentId, session_id: sessionId }, () =>
           client.payments.releaseAuthorization({ paymentId, idempotencyKey: `${paymentId}-orphan-release` })
         )
-        this.logger_.warn(
-          `Mollie payment ${paymentId} was authorized for payment session ${sessionId}, which no longer exists in Medusa, so no order was placed. Mollie releases the held amount`
+        void this.log_.event(
+          "payment.orphan_settled",
+          { vendor_payment_id: paymentId, payment_session_id: sessionId, settlement: "released" },
+          {
+            level: "warn",
+            message: `Mollie payment ${paymentId} was authorized for payment session ${sessionId}, which no longer exists in Medusa, so no order was placed. Mollie releases the held amount`,
+          }
         )
         return
       }
@@ -666,7 +798,7 @@ abstract class MollieBase extends AbstractPaymentProvider {
         fromMollieAmount(payment.amountRemaining) ??
         (fromMollieAmount(payment.amount) ?? 0) - (fromMollieAmount(payment.amountRefunded) ?? 0)
       if (remaining <= 0) {
-        this.logger_.debug(`Mollie payment ${paymentId} of the removed payment session ${sessionId} is refunded already`)
+        this.log_.stdout.debug(`Mollie payment ${paymentId} of the removed payment session ${sessionId} is refunded already`)
         return
       }
       const amount = toMollieAmount(remaining, payment.amount.currency)
@@ -677,8 +809,20 @@ abstract class MollieBase extends AbstractPaymentProvider {
           refundRequest: { amount, metadata: { reason: "payment_session_removed", session_id: sessionId } },
         })
       )
-      this.logger_.warn(
-        `Mollie payment ${paymentId} was paid for payment session ${sessionId}, which no longer exists in Medusa, so no order was placed. Refunded ${amount.value} ${amount.currency} (refund ${refund.id}, ${refund.status})`
+      void this.log_.event(
+        "payment.orphan_settled",
+        {
+          vendor_payment_id: paymentId,
+          payment_session_id: sessionId,
+          settlement: "refunded",
+          refund_id: refund.id,
+          amount: Number(amount.value),
+          currency: amount.currency,
+        },
+        {
+          level: "warn",
+          message: `Mollie payment ${paymentId} was paid for payment session ${sessionId}, which no longer exists in Medusa, so no order was placed. Refunded ${amount.value} ${amount.currency} (refund ${refund.id}, ${refund.status})`,
+        }
       )
     } catch (error) {
       // thrown, so Medusa's event bus retries the event and the money is not left behind
@@ -700,13 +844,25 @@ abstract class MollieBase extends AbstractPaymentProvider {
       )
       for (const refund of page.result.embedded.refunds) {
         if (refund.status === "failed") {
-          this.logger_.warn(
-            `Mollie refund ${refund.id} of ${refund.amount.value} ${refund.amount.currency} for payment ${payment.id} (payment session ${sessionId}) failed. Medusa still records it as refunded`
+          void this.log_.event(
+            "refund.failed",
+            {
+              vendor_payment_id: payment.id,
+              payment_session_id: sessionId,
+              refund_id: refund.id,
+              amount: Number(refund.amount.value),
+              currency: refund.amount.currency,
+              status: refund.status,
+            },
+            {
+              level: "warn",
+              message: `Mollie refund ${refund.id} of ${refund.amount.value} ${refund.amount.currency} for payment ${payment.id} (payment session ${sessionId}) failed. Medusa still records it as refunded`,
+            }
           )
         }
       }
     } catch (error) {
-      this.logger_.debug(`Mollie webhook could not read the refunds of payment ${payment.id}: ${messageOf(error)}`)
+      this.log_.stdout.debug(`Mollie webhook could not read the refunds of payment ${payment.id}: ${messageOf(error)}`)
     }
   }
 
@@ -718,11 +874,40 @@ abstract class MollieBase extends AbstractPaymentProvider {
     return id
   }
 
-  /** Logs a failure handed back to Medusa, with Mollie's status and the Medusa ids. */
+  /** A status read that changed nothing: in the journal only where `debug` is on. */
+  private statusRetrieved(method: string, payment: PaymentResponse, session: MollieSessionData, status: PaymentSessionStatus) {
+    void this.log_.event(
+      "payment.status_retrieved",
+      { vendor_payment_id: payment.id, payment_session_id: session.session_id, status: payment.status, session_status: status },
+      { level: "debug", message: `MollieBase.${method}: payment ${payment.id} is ${payment.status} (${status})` }
+    )
+  }
+
+  /**
+   * Logs a failure handed back to Medusa, with Mollie's status and the Medusa ids, and writes it to
+   * the journal: Medusa reports it to whoever called, but only the journal keeps it where the
+   * merchant looks for it later. A failure already written as its own event goes to stdout only.
+   */
   private fail(method: string, error: unknown, ids: Record<string, string | undefined>): unknown {
     const code = error instanceof MedusaError ? error.code : undefined
-    this.logger_.error(
-      `MollieBase.${method} failed: ${messageOf(error)}${code ? ` code=${code}` : ""} ${JSON.stringify(withoutUndefined(ids))}`
+    const message = `MollieBase.${method} failed: ${messageOf(error)}${code ? ` code=${code}` : ""} ${JSON.stringify(withoutUndefined(ids))}`
+    if (error && typeof error === "object" && this.reported_.has(error)) {
+      this.log_.stdout.error(message)
+      return error
+    }
+    const api = error instanceof MollieApiError ? error : undefined
+    void this.log_.event(
+      "request.failed",
+      {
+        operation: method,
+        vendor_payment_id: ids.payment_id,
+        payment_session_id: ids.session_id,
+        http_status: api?.status !== undefined ? String(api.status) : undefined,
+        error_code: code,
+        field: api?.field,
+        error: messageOf(error),
+      },
+      { level: "error", message }
     )
     return error
   }

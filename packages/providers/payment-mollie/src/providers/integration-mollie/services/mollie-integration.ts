@@ -5,6 +5,7 @@ import { callMollie, getMollie } from "../../../lib/mollie-client"
 import { ProviderKeys } from "../../../types"
 import { WEBHOOK_PATH_PREFIX } from "../../../utils/webhook"
 import { MOLLIE_ICON } from "../icon"
+import { mollieEvents, mollieTranslations } from "../../payment-mollie/journal-events"
 
 /** Where a Mollie webhook can point: an `https://` URL on the route Medusa gives this provider. */
 export function webhookUrlProblem(value: string | undefined): string | null {
@@ -32,6 +33,8 @@ const descriptor = defineIntegration({
   description: "mollie.description",
   icon: MOLLIE_ICON,
   preferredLayoutId: "core:two-column",
+  events: mollieEvents,
+  translations: mollieTranslations,
 
   options: {
     apiKey: {

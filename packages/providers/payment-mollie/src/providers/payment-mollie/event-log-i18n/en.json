@@ -1,0 +1,118 @@
+{
+  "mollie": {
+    "eventLog": {
+      "events": {
+        "paymentCreated": {
+          "label": "Payment created",
+          "message": "Payment {{vendor_payment_id}} created for {{amount}} {{currency}}"
+        },
+        "paymentReplaced": {
+          "label": "Payment replaced",
+          "message": "Payment {{vendor_payment_id}} for {{amount}} {{currency}} replaces {{previous_payment_id}}"
+        },
+        "paymentAuthorized": {
+          "label": "Payment authorized",
+          "message": "Payment {{vendor_payment_id}} is {{status}}"
+        },
+        "paymentFailed": {
+          "label": "Payment failed",
+          "message": "Payment {{vendor_payment_id}} failed. {{reason}}"
+        },
+        "paymentStatusRetrieved": {
+          "label": "Status checked",
+          "message": "Payment {{vendor_payment_id}} is {{status}} at Mollie"
+        },
+        "paymentStatusUnknown": {
+          "label": "Unknown status",
+          "message": "Payment {{vendor_payment_id}} has a status this version does not know: {{status}}"
+        },
+        "paymentCaptured": {
+          "label": "Payment captured",
+          "message": "Capture {{capture_id}} created for payment {{vendor_payment_id}}"
+        },
+        "paymentRefunded": {
+          "label": "Refund",
+          "message": "{{amount}} {{currency}} refunded on payment {{vendor_payment_id}}, refund {{status}}"
+        },
+        "refundFailed": {
+          "label": "Refund failed",
+          "message": "Refund {{refund_id}} of {{amount}} {{currency}} on payment {{vendor_payment_id}} is {{status}}. Medusa still records it as refunded"
+        },
+        "paymentCanceled": {
+          "label": "Payment canceled",
+          "message": "Payment {{vendor_payment_id}} canceled"
+        },
+        "authorizationReleased": {
+          "label": "Authorization released",
+          "message": "Mollie releases the amount held for payment {{vendor_payment_id}}"
+        },
+        "paymentCancelDeferred": {
+          "label": "Payment left to expire",
+          "message": "Mollie did not cancel the open payment {{vendor_payment_id}}, it expires on its own. If the buyer pays it, the webhook refunds it"
+        },
+        "paymentCancelFailed": {
+          "label": "Payment not canceled",
+          "message": "Payment {{vendor_payment_id}} was not canceled when its session was deleted. {{error}}"
+        },
+        "paymentOrphanSettled": {
+          "label": "Payment without a session",
+          "message": "Payment {{vendor_payment_id}} came in for a session that no longer exists, so no order was placed. The money is {{settlement}}"
+        },
+        "cartUnreadable": {
+          "label": "Cart not read",
+          "message": "The cart of session {{payment_session_id}} could not be read, the payment is created without addresses. {{error}}"
+        },
+        "webhookReceived": {
+          "label": "Notification received",
+          "message": "Notification for payment {{vendor_payment_id}}: {{status}}"
+        },
+        "webhookRejected": {
+          "label": "Notification rejected",
+          "message": "Notification for payment {{vendor_payment_id}} rejected: {{reason}}"
+        },
+        "webhookIgnored": {
+          "label": "Notification ignored",
+          "message": "Notification for payment {{vendor_payment_id}} ignored: {{reason}}"
+        },
+        "requestFailed": {
+          "label": "Mollie request failed",
+          "message": "The {{operation}} request to Mollie failed. {{error}}"
+        }
+      },
+      "attributes": {
+        "vendor_payment_id": "Mollie payment",
+        "previous_payment_id": "Previous payment",
+        "payment_session_id": "Payment session",
+        "cart_id": "Cart",
+        "amount": "Amount",
+        "currency": "Currency",
+        "status": "Status at Mollie",
+        "session_status": "Session status",
+        "mode": "Mode",
+        "method": "Method",
+        "reason": "Reason",
+        "capture_id": "Capture",
+        "refund_id": "Refund",
+        "settlement": "Money",
+        "action": "Medusa action",
+        "operation": "Operation",
+        "http_status": "HTTP status",
+        "error_code": "Error code",
+        "field": "Field",
+        "error": "Error"
+      },
+      "values": {
+        "settlement": {
+          "refunded": "refunded",
+          "released": "released"
+        },
+        "reason": {
+          "no_payment_id": "no payment id",
+          "unknown_payment": "the account has no such payment",
+          "no_session": "names no payment session",
+          "unsupported_status": "status Medusa does not act on"
+        }
+      }
+    }
+  }
+}

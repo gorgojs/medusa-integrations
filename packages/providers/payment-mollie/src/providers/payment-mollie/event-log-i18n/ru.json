@@ -1,0 +1,118 @@
+{
+  "mollie": {
+    "eventLog": {
+      "events": {
+        "paymentCreated": {
+          "label": "Платёж создан",
+          "message": "Платёж {{vendor_payment_id}} создан на сумму {{amount}} {{currency}}"
+        },
+        "paymentReplaced": {
+          "label": "Платёж заменён",
+          "message": "Платёж {{vendor_payment_id}} на {{amount}} {{currency}} заменил {{previous_payment_id}}"
+        },
+        "paymentAuthorized": {
+          "label": "Платёж авторизован",
+          "message": "Платёж {{vendor_payment_id}} в статусе {{status}}"
+        },
+        "paymentFailed": {
+          "label": "Платёж не прошёл",
+          "message": "Платёж {{vendor_payment_id}} не прошёл. {{reason}}"
+        },
+        "paymentStatusRetrieved": {
+          "label": "Статус проверен",
+          "message": "Платёж {{vendor_payment_id}} в Mollie в статусе {{status}}"
+        },
+        "paymentStatusUnknown": {
+          "label": "Неизвестный статус",
+          "message": "У платежа {{vendor_payment_id}} статус, которого эта версия не знает: {{status}}"
+        },
+        "paymentCaptured": {
+          "label": "Платёж списан",
+          "message": "По платежу {{vendor_payment_id}} создано списание {{capture_id}}"
+        },
+        "paymentRefunded": {
+          "label": "Возврат",
+          "message": "По платежу {{vendor_payment_id}} возвращено {{amount}} {{currency}}, возврат в статусе {{status}}"
+        },
+        "refundFailed": {
+          "label": "Возврат не прошёл",
+          "message": "Возврат {{refund_id}} на {{amount}} {{currency}} по платежу {{vendor_payment_id}} в статусе {{status}}. В Medusa он всё равно записан как выполненный"
+        },
+        "paymentCanceled": {
+          "label": "Платёж отменён",
+          "message": "Платёж {{vendor_payment_id}} отменён"
+        },
+        "authorizationReleased": {
+          "label": "Авторизация снята",
+          "message": "Mollie снимает блокировку суммы по платежу {{vendor_payment_id}}"
+        },
+        "paymentCancelDeferred": {
+          "label": "Платёж истечёт сам",
+          "message": "Mollie не отменил открытый платёж {{vendor_payment_id}}, он истечёт сам. Если покупатель его оплатит, деньги вернутся по уведомлению"
+        },
+        "paymentCancelFailed": {
+          "label": "Платёж не отменён",
+          "message": "Платёж {{vendor_payment_id}} не отменён при удалении сессии. {{error}}"
+        },
+        "paymentOrphanSettled": {
+          "label": "Платёж без сессии",
+          "message": "Платёж {{vendor_payment_id}} пришёл по сессии, которой уже нет, заказ не создан. Деньги {{settlement}}"
+        },
+        "cartUnreadable": {
+          "label": "Корзина не прочитана",
+          "message": "Не удалось прочитать корзину сессии {{payment_session_id}}, платёж создан без адресов. {{error}}"
+        },
+        "webhookReceived": {
+          "label": "Уведомление получено",
+          "message": "Уведомление по платежу {{vendor_payment_id}}: {{status}}"
+        },
+        "webhookRejected": {
+          "label": "Уведомление отклонено",
+          "message": "Уведомление по платежу {{vendor_payment_id}} отклонено: {{reason}}"
+        },
+        "webhookIgnored": {
+          "label": "Уведомление пропущено",
+          "message": "Уведомление по платежу {{vendor_payment_id}} пропущено: {{reason}}"
+        },
+        "requestFailed": {
+          "label": "Ошибка запроса к Mollie",
+          "message": "Запрос {{operation}} к Mollie завершился ошибкой. {{error}}"
+        }
+      },
+      "attributes": {
+        "vendor_payment_id": "Платёж в Mollie",
+        "previous_payment_id": "Прежний платёж",
+        "payment_session_id": "Платёжная сессия",
+        "cart_id": "Корзина",
+        "amount": "Сумма",
+        "currency": "Валюта",
+        "status": "Статус в Mollie",
+        "session_status": "Статус сессии",
+        "mode": "Режим",
+        "method": "Способ оплаты",
+        "reason": "Причина",
+        "capture_id": "Списание",
+        "refund_id": "Возврат",
+        "settlement": "Деньги",
+        "action": "Действие в Medusa",
+        "operation": "Операция",
+        "http_status": "HTTP-статус",
+        "error_code": "Код ошибки",
+        "field": "Поле",
+        "error": "Ошибка"
+      },
+      "values": {
+        "settlement": {
+          "refunded": "возвращены",
+          "released": "разблокированы"
+        },
+        "reason": {
+          "no_payment_id": "нет id платежа",
+          "unknown_payment": "в аккаунте нет такого платежа",
+          "no_session": "не указана платёжная сессия",
+          "unsupported_status": "на этот статус Medusa не реагирует"
+        }
+      }
+    }
+  }
+}

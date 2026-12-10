@@ -127,7 +127,7 @@ describe("initiatePayment", () => {
     )
     expect(client.payments.create.mock.calls[0][0].paymentRequest.webhookUrl).toBe(WEBHOOK_URL)
     expect(output.data).toMatchObject({ cart: null, webhookUrl: null, checkout_url: CHECKOUT_URL })
-    expect(logger.debug).toHaveBeenCalledWith("MollieBase.initiatePayment ignores session data keys: cart, webhookUrl")
+    expect(logger.debug).toHaveBeenCalledWith("[Mollie] MollieBase.initiatePayment ignores session data keys: cart, webhookUrl")
   })
 
   it.each([undefined, "/api/payment-return", "javascript:alert(1)"])(
