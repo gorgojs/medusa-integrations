@@ -8,6 +8,7 @@ import {
 import { getApishipOptionsStep } from "./steps/get-apiship-options"
 import { validateApishipOptionsStep } from "./steps/validate-apiship-options"
 import { createApishipClient } from "../lib/client"
+import { withApishipJournal } from "../lib/journal"
 
 export type FetchApishipTariffsStepInput = {
   apishipClientConfig: {
@@ -19,15 +20,15 @@ export type FetchApishipTariffsStepInput = {
 
 export const fetchApishipTariffsStep = createStep(
   "fetch-apiship-tariffs-step",
-  async ({ apishipClientConfig, providerKey }: FetchApishipTariffsStepInput) => {
+  async ({ apishipClientConfig, providerKey }: FetchApishipTariffsStepInput, { container }) => {
     const { listsApi } = createApishipClient(apishipClientConfig)
 
-    const { data } = await listsApi.getListTariffs({
+    const { data } = await withApishipJournal(container, "getListTariffs", () => listsApi.getListTariffs({
       limit: 100,
       offset: 0,
       filter: `providerKey=${providerKey}`,
       fields: "id,providerKey,name,pickupType,deliveryType",
-    })
+    }))
 
     return new StepResponse(data.rows ?? [])
   }

@@ -8,6 +8,7 @@ import { MedusaError } from "@medusajs/framework/utils"
 import { getApishipOptionsStep } from "./steps/get-apiship-options"
 import { validateApishipOptionsStep } from "./steps/validate-apiship-options"
 import { createApishipClient } from "../lib/client"
+import { withApishipJournal } from "../lib/journal"
 
 export type FetchApishipAccountConnectionsStepInput = {
   apishipClientConfig: {
@@ -18,10 +19,10 @@ export type FetchApishipAccountConnectionsStepInput = {
 
 export const fetchApishipAccountConnectionsStep = createStep(
   "fetch-apiship-account-connections-step",
-  async ({ apishipClientConfig }: FetchApishipAccountConnectionsStepInput) => {
+  async ({ apishipClientConfig }: FetchApishipAccountConnectionsStepInput, { container }) => {
     const { connectionsApi } = createApishipClient(apishipClientConfig)
 
-    const { data } = await connectionsApi.getListConnections()
+    const { data } = await withApishipJournal(container, "getListConnections", () => connectionsApi.getListConnections())
 
     if (!data.rows) {
       throw new MedusaError(

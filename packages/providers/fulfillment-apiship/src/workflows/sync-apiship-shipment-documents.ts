@@ -11,6 +11,7 @@ import type { StoredApishipOptions } from "../types/apiship"
 import { assembleApishipOptions, assertApishipToken } from "../lib/apiship-options"
 import { createApishipClient } from "../lib/client"
 import { fetchShipmentDocuments, needsShipmentDocumentsSync } from "../lib/shipment-documents"
+import { apishipErrorDetails, apishipLog, logApishipRequestFailed } from "../lib/journal"
 
 const SYNC_LIMIT = 50
 
@@ -35,10 +36,11 @@ export const syncApishipShipmentDocumentsStep = createStep(
     const pending = fulfillments.filter(needsShipmentDocumentsSync)
 
     let updated = 0
+    let failed = 0
     for (const fulfillment of pending) {
+      const instanceId = (fulfillment.data as any)?.instanceId ?? null
+      const orderId = (fulfillment.data as any).orderId
       try {
-        const instanceId = (fulfillment.data as any)?.instanceId ?? null
-        const orderId = (fulfillment.data as any).orderId
 
         const stored = await resolveIntegrationOptions<StoredApishipOptions>({
           identifier: ProviderKeys.APISHIP,
@@ -65,10 +67,33 @@ export const syncApishipShipmentDocumentsStep = createStep(
           updated += 1
         }
       } catch (e: any) {
-        logger.debug(
-          `Apiship sync: fulfillment ${fulfillment.id} still not ready: ${e?.message ?? e}`
-        )
+        // A carrier that has not issued the tracking number yet is the usual case and is retried
+        // on the next run. An error ApiShip answered with is written to the journal as a warning,
+        // since the next run retries it too.
+        if (apishipErrorDetails(e).http_status) {
+          failed += 1
+          logApishipRequestFailed(
+            apishipLog(container, instanceId),
+            "syncShipmentDocuments",
+            e,
+            { vendor_order_id: orderId },
+            "warn"
+          )
+        } else {
+          logger.debug(
+            `Apiship sync: fulfillment ${fulfillment.id} still not ready: ${e?.message ?? e}`
+          )
+        }
       }
+    }
+
+    // Written only when something changed: the job runs every five minutes.
+    if (updated > 0 || failed > 0) {
+      void apishipLog(container).event(
+        "documents.synced",
+        { checked: pending.length, updated, failed },
+        { message: `Apiship sync: shipment documents updated for ${updated}/${pending.length} fulfillment(s), ${failed} failed` }
+      )
     }
 
     return new StepResponse({ checked: pending.length, updated })

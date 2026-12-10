@@ -23,6 +23,8 @@ async function executeWithRetry<T>({
   logger: MinimalLogger
   sleep: (ms: number) => Promise<unknown>
 }): Promise<T> {
+  // The last error ApiShip answered with, so a caller can tell an API error from "not ready yet".
+  let lastError: unknown
   for (let attempt = 1; attempt <= maxAttempts; attempt++) {
     try {
       logger.debug(
@@ -37,6 +39,7 @@ async function executeWithRetry<T>({
       if (isReady(response)) return response
       logger.debug(`${label}: not ready (attempt ${attempt}/${maxAttempts})`)
     } catch (err: any) {
+      lastError = err
       logger.debug(`${label}: error on attempt ${attempt}: ${err?.message ?? err}`)
     }
     if (attempt < maxAttempts) {
@@ -48,7 +51,9 @@ async function executeWithRetry<T>({
     }
   }
 
-  throw new Error(`${label}: data not ready after ${maxAttempts} attempts`)
+  throw Object.assign(new Error(`${label}: data not ready after ${maxAttempts} attempts`), {
+    cause: lastError,
+  })
 }
 
 export type FetchShipmentDocumentsInput = {

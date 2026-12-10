@@ -11,6 +11,7 @@ import { validateApishipOptionsStep } from "./steps/validate-apiship-options"
 import { resolveApishipProviderIdStep } from "./steps/resolve-apiship-provider-id"
 
 import { createApishipClient } from "../lib/client"
+import { withApishipJournal } from "../lib/journal"
 import { fetchApishipPointsByIds } from "../lib/points"
 
 export type FetchApishipPointsByIdsStepInput = {
@@ -31,13 +32,13 @@ export const fetchApishipPointsByIdsStep = createStep(
   ) => {
     const { listsApi } = createApishipClient(apishipClientConfig)
 
-    const points = await fetchApishipPointsByIds({
+    const points = await withApishipJournal(container, "getListPoints", () => fetchApishipPointsByIds({
       listsApi,
       cache: container.resolve(Modules.CACHE),
       providerId: provider_id,
       pointIds: point_ids,
       fields,
-    })
+    }))
 
     return new StepResponse(points)
   }

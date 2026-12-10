@@ -1,0 +1,75 @@
+{
+  "apiship": {
+    "eventLog": {
+      "events": {
+        "ratesCalculated": {
+          "label": "Rates calculated",
+          "message": "ApiShip returned {{tariffs}} tariffs, {{allowed}} of them available"
+        },
+        "ratesUnavailable": {
+          "label": "No delivery tariffs",
+          "message": "ApiShip found no available tariff for the cart ({{delivery_type}})"
+        },
+        "shipmentCreated": {
+          "label": "Shipment created",
+          "message": "Order {{vendor_order_id}} created in ApiShip with {{provider_key}}"
+        },
+        "documentsPending": {
+          "label": "Tracking number pending",
+          "message": "Order {{vendor_order_id}} was created, but its tracking number is not ready yet. {{error}}"
+        },
+        "shipmentCanceled": {
+          "label": "Shipment canceled",
+          "message": "Order {{vendor_order_id}} canceled in ApiShip"
+        },
+        "documentsRetrieved": {
+          "label": "Documents retrieved",
+          "message": "Documents for order {{vendor_order_id}} received ({{kind}})"
+        },
+        "documentsSynced": {
+          "label": "Labels synced",
+          "message": "Labels updated for {{updated}} of {{checked}} shipments"
+        },
+        "requestFailed": {
+          "label": "ApiShip request failed",
+          "message": "The {{operation}} request to ApiShip failed. {{error}}"
+        }
+      },
+      "attributes": {
+        "vendor_order_id": "ApiShip order",
+        "order_id": "Order",
+        "fulfillment_id": "Fulfillment",
+        "provider_key": "Carrier",
+        "tariff_id": "Tariff",
+        "delivery_type": "Delivery type",
+        "point_id": "Pickup point",
+        "tracking_number": "Tracking number",
+        "reused": "Existing ApiShip order reused",
+        "shipping_option_id": "Shipping option",
+        "cart_id": "Cart",
+        "tariffs": "Tariffs from ApiShip",
+        "allowed": "Available tariffs",
+        "cached": "From cache",
+        "kind": "Document",
+        "has_label": "Label ready",
+        "checked": "Checked",
+        "updated": "Updated",
+        "failed": "Failed",
+        "operation": "Operation",
+        "http_status": "HTTP status",
+        "error_code": "Error code",
+        "error": "Error"
+      },
+      "values": {
+        "delivery_type": {
+          "door": "to the door",
+          "point": "to a pickup point"
+        },
+        "kind": {
+          "label": "tracking number and label",
+          "waybill": "waybill"
+        }
+      }
+    }
+  }
+}

@@ -14,6 +14,7 @@ import { getApishipOptionsStep } from "./steps/get-apiship-options"
 import type { GetApishipOptionsMode } from "./steps/get-apiship-options"
 import { resolveApishipProviderIdStep } from "./steps/resolve-apiship-provider-id"
 import { createApishipClient } from "../lib/client"
+import { withApishipJournal } from "../lib/journal"
 import { getApishipProviderIcon } from "../lib/provider-icons"
 
 export type GetApishipProvidersFromCacheStepInput = {
@@ -44,9 +45,9 @@ export type FetchApishipProvidersStepInput = {
 
 export const fetchApishipProvidersStep = createStep(
   "fetch-apiship-providers-from-apiship-step",
-  async ({ apishipClientConfig }: FetchApishipProvidersStepInput) => {
+  async ({ apishipClientConfig }: FetchApishipProvidersStepInput, { container }) => {
     const { listsApi } = createApishipClient(apishipClientConfig)
-    const { data } = await listsApi.getListProviders({})
+    const { data } = await withApishipJournal(container, "getListProviders", () => listsApi.getListProviders({}))
 
     if (!data.rows) {
       throw new MedusaError(

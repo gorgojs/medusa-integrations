@@ -14,6 +14,7 @@ import { validateApishipOptionsStep } from "./steps/validate-apiship-options"
 import { resolveApishipProviderIdStep } from "./steps/resolve-apiship-provider-id"
 
 import { createApishipClient } from "../lib/client"
+import { withApishipJournal } from "../lib/journal"
 
 export type FetchApishipPointsStepInput = {
   apishipClientConfig: {
@@ -34,15 +35,15 @@ export const fetchApishipPointsStep = createStep(
     fields,
     limit,
     offset,
-  }: FetchApishipPointsStepInput) => {
+  }: FetchApishipPointsStepInput, { container }) => {
     const { listsApi } = createApishipClient(apishipClientConfig)
 
-    const { data } = await listsApi.getListPoints({
+    const { data } = await withApishipJournal(container, "getListPoints", () => listsApi.getListPoints({
       ...(filter !== undefined && { filter }),
       ...(fields !== undefined && { fields }),
       ...(limit !== undefined && { limit }),
       ...(offset !== undefined && { offset }),
-    })
+    }))
 
     return new StepResponse(data.rows ?? [])
   }
@@ -82,12 +83,12 @@ export const getCachedOrFetchApishipPointsStep = createStep(
 
     const { listsApi } = createApishipClient(apishipClientConfig)
 
-    const { data } = await listsApi.getListPoints({
+    const { data } = await withApishipJournal(container, "getListPoints", () => listsApi.getListPoints({
       ...(filter !== undefined && { filter }),
       ...(fields !== undefined && { fields }),
       ...(limit !== undefined && { limit }),
       ...(offset !== undefined && { offset }),
-    })
+    }))
 
     const points = data.rows ?? []
 

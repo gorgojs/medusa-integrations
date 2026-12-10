@@ -1,0 +1,75 @@
+{
+  "apiship": {
+    "eventLog": {
+      "events": {
+        "ratesCalculated": {
+          "label": "Стоимость доставки рассчитана",
+          "message": "ApiShip вернул тарифов: {{tariffs}}, из них доступно {{allowed}}"
+        },
+        "ratesUnavailable": {
+          "label": "Нет тарифов доставки",
+          "message": "ApiShip не нашёл доступного тарифа для корзины ({{delivery_type}})"
+        },
+        "shipmentCreated": {
+          "label": "Отправление создано",
+          "message": "Заказ {{vendor_order_id}} создан в ApiShip, служба доставки {{provider_key}}"
+        },
+        "documentsPending": {
+          "label": "Трек-номер ещё не готов",
+          "message": "Заказ {{vendor_order_id}} создан, но трек-номера пока нет. {{error}}"
+        },
+        "shipmentCanceled": {
+          "label": "Отправление отменено",
+          "message": "Заказ {{vendor_order_id}} отменён в ApiShip"
+        },
+        "documentsRetrieved": {
+          "label": "Документы получены",
+          "message": "Получены документы по заказу {{vendor_order_id}} ({{kind}})"
+        },
+        "documentsSynced": {
+          "label": "Этикетки обновлены",
+          "message": "Этикетки обновлены у {{updated}} из {{checked}} отправлений"
+        },
+        "requestFailed": {
+          "label": "Ошибка запроса к ApiShip",
+          "message": "Запрос {{operation}} к ApiShip завершился ошибкой. {{error}}"
+        }
+      },
+      "attributes": {
+        "vendor_order_id": "Заказ в ApiShip",
+        "order_id": "Заказ",
+        "fulfillment_id": "Отгрузка",
+        "provider_key": "Служба доставки",
+        "tariff_id": "Тариф",
+        "delivery_type": "Способ доставки",
+        "point_id": "Пункт выдачи",
+        "tracking_number": "Трек-номер",
+        "reused": "Взят уже созданный заказ ApiShip",
+        "shipping_option_id": "Способ доставки в Medusa",
+        "cart_id": "Корзина",
+        "tariffs": "Тарифов от ApiShip",
+        "allowed": "Доступно тарифов",
+        "cached": "Из кэша",
+        "kind": "Документ",
+        "has_label": "Этикетка готова",
+        "checked": "Проверено",
+        "updated": "Обновлено",
+        "failed": "С ошибкой",
+        "operation": "Операция",
+        "http_status": "HTTP-статус",
+        "error_code": "Код ошибки",
+        "error": "Ошибка"
+      },
+      "values": {
+        "delivery_type": {
+          "door": "до двери",
+          "point": "до пункта выдачи"
+        },
+        "kind": {
+          "label": "трек-номер и этикетка",
+          "waybill": "накладная"
+        }
+      }
+    }
+  }
+}
