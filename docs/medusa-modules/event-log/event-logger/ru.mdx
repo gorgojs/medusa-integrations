@@ -51,8 +51,8 @@ description: "Справочник по getEventLogger, логгеру, кото
   },
   {
     name: "translations",
-    type: "Record<string, Record<string, unknown>>",
-    description: "Тексты ключей каталога по языкам, в форме JSON переводов панели администратора, для читателей вне панели администратора.",
+    type: "EventTranslations",
+    description: "Тексты ключей каталога по языкам, в форме JSON переводов панели администратора, для читателей вне панели администратора. Подробнее в разделе [Переводы](/medusa-modules/event-log/event-catalog#переводы).",
     optional: true,
     expandable: false,
     children: []

@@ -51,8 +51,8 @@ The options are a source and these fields:
   },
   {
     name: "translations",
-    type: "Record<string, Record<string, unknown>>",
-    description: "Texts of the catalog's keys by language, in the shape of the Admin's i18n JSON, for readers outside the Admin.",
+    type: "EventTranslations",
+    description: "Texts of the catalog's keys by language, in the shape of the Admin's i18n JSON, for readers outside the Admin. Refer to [Translations](/medusa-modules/event-log/event-catalog#translations).",
     optional: true,
     expandable: false,
     children: []

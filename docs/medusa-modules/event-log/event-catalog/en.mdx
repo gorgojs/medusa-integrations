@@ -35,7 +35,7 @@ export const loyaltyEvents = defineEvents({
 })
 ```
 
-`translations` holds the texts of the keys, which the writer's `translations` option takes. `defineEvents` returns the catalog with its literal types, so a writer made with it checks the declared attribute keys against their declared types and still takes undeclared keys. It also checks the catalog when the file loads and throws on a mistake, so a typo fails at startup rather than as a blank cell in the Admin.
+`translations` holds the texts of the keys, which the writer's `translations` option takes. Refer to [Translations](#translations) for how to fill them in. `defineEvents` returns the catalog with its literal types, so a writer made with it checks the declared attribute keys against their declared types and still takes undeclared keys. It also checks the catalog when the file loads and throws on a mistake, so a typo fails at startup rather than as a blank cell in the Admin.
 
 Pass the catalog to `getEventLogger` as `events`, or to an Integration Module descriptor as `events`.
 
@@ -165,6 +165,82 @@ Each attribute accepts these fields:
 | `list` | A list of short values | No |
 | `url` | An address, shown as a link | No |
 | `json` | Anything else, shown as JSON | No |
+
+---
+
+## Translations
+
+Translations hold the text of every i18n key the catalog points at, by language. Pass them as `translations` to `getEventLogger`, to `registerEventSource` or to an Integration Module descriptor. The module keeps them in the database with the catalog and hands them to the storages, so a reader outside the Admin, such as Gorgo's cloud, shows the events with the same texts. The Admin reads these texts from its own i18n, as [Event Fields](#event-fields) describes.
+
+Their type is `EventTranslations`, which `@gorgo/event-logger`, `@gorgo/medusa-event-log` and `@gorgo/medusa-integration` export along with `EventTranslationTree`:
+
+```ts
+type EventTranslationTree = { [key: string]: string | EventTranslationTree }
+
+type EventTranslations = Record<string, EventTranslationTree>
+```
+
+Fill them in by these rules:
+
+- Use a language code as the top-level key, such as `en` or `ru`, and give each language the same keys.
+- Split each i18n key at its dots and nest the parts. The key `store.eventLog.events.customersRecalculated.label` is the path `store` → `eventLog` → `events` → `customersRecalculated` → `label`, and the string at its end is the text.
+- Give a text to every key the catalog names: each event's `label` and `message`, each attribute's `label`, each key in `values`, and the source's `label` when it is a key.
+- In a message, write `{{customers}}` where the value of the `customers` attribute goes. The Admin puts a code with `values` in as its translated label, joins a list with commas and writes an object as JSON.
+- Keep every value a string or a nested object. A number or an array doesn't fit `EventTranslationTree`, so TypeScript rejects the file.
+
+Keep each language in its own JSON file and import the files as they are. TypeScript checks them against `EventTranslations` without a cast. For the catalog in [Declaring a Catalog](#declaring-a-catalog), the files look like this:
+
+```json title="src/event-log/i18n/en.json"
+{
+  "store": {
+    "eventLog": {
+      "events": {
+        "customersRecalculated": {
+          "label": "Loyalty recalculated",
+          "message": "Recalculated loyalty for {{customers}} customers, {{skipped}} skipped"
+        }
+      },
+      "attributes": {
+        "customers": "Customers",
+        "skipped": "Skipped"
+      }
+    }
+  }
+}
+```
+
+```json title="src/event-log/i18n/ru.json"
+{
+  "store": {
+    "eventLog": {
+      "events": {
+        "customersRecalculated": {
+          "label": "Лояльность пересчитана",
+          "message": "Лояльность пересчитана для {{customers}} покупателей, пропущено {{skipped}}"
+        }
+      },
+      "attributes": {
+        "customers": "Покупатели",
+        "skipped": "Пропущено"
+      }
+    }
+  }
+}
+```
+
+The Admin needs the same files under its default `translation` namespace in the plugin's or the store's `src/admin/i18n/index.ts`:
+
+```ts title="src/admin/i18n/index.ts"
+import en from "../../event-log/i18n/en.json"
+import ru from "../../event-log/i18n/ru.json"
+
+export default {
+  en: { translation: en },
+  ru: { translation: ru },
+}
+```
+
+When a key has no text, the Admin shows the event's name instead of its `label`, the attribute's key instead of its `label`, the code as written instead of its value's label, and the message the writer gave instead of the translated one.
 
 ---
 

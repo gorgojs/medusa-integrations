@@ -1,0 +1,164 @@
+---
+title: "Gorgo Storage Provider"
+description: "Let Gorgo keep the event log of your paid Gorgo plugins with the event-log-gorgo storage provider: setup, what is kept, the Admin's banners and the options."
+---
+
+# {frontmatter.title}
+
+The Gorgo storage provider sends the event log to Gorgo, which keeps it for you, and the Admin reads it back. You run no log database yourself, and the log of a paid Gorgo plugin, such as 1C, is there when you or Gorgo's support need it.
+
+<Prerequisites items={[
+  {
+    text: "Event Log Module installed in your Medusa application",
+    link: "/medusa-modules/event-log#installation"
+  },
+  {
+    text: "A project in the Gorgo dashboard with its project key",
+    link: "https://app.gorgojs.com"
+  }
+]}/>
+
+## What Gorgo Keeps
+
+Gorgo keeps the events of a paid Gorgo plugin while the project's subscription to that plugin is active. Events of other sources, such as Medusa's own events or a free plugin, are not kept at Gorgo. To keep them too, register another storage next to Gorgo, as described in [Use Gorgo with Another Storage](#use-gorgo-with-another-storage).
+
+The provider doesn't send what Gorgo wouldn't keep, so events of other sources don't leave your server.
+
+---
+
+## Step 1: Set the Project Key
+
+The provider sends the log with the project key from the `GORGO_LICENSE` environment variable, the same key the paid plugins use. If your plugins already work, the key is set. Otherwise, copy it from the project in the Gorgo dashboard and add it to `.env`:
+
+```bash title=".env"
+GORGO_LICENSE=<your project key>
+```
+
+---
+
+## Step 2: Register the Gorgo Storage
+
+Add the provider to the `providers` option of the module. It needs no options:
+
+```ts title="medusa-config.ts"
+module.exports = defineConfig({
+  // ...
+  plugins: [
+    {
+      resolve: "@gorgo/medusa-event-log",
+      options: {
+        providers: [
+          {
+            resolve: "@gorgo/medusa-event-log/providers/event-log-gorgo",
+            id: "gorgo",
+          },
+        ],
+      },
+    },
+  ],
+})
+```
+
+Without the key, the storage stays off and the Admin says why.
+
+---
+
+## Step 3: Check the Storage
+
+Restart Medusa, then check the storage in the Admin:
+
+1. Go to **Settings → Event Log**.
+2. Click the button with the storage's name in the page's header and choose **Storages…**.
+3. Click **Check storage** on the card of the `gorgo` storage.
+
+The check writes a test event to Gorgo and looks for it. Refer to [View the Event Log](/medusa-modules/event-log/view-event-log#check-a-storage) for what each step of the result means.
+
+---
+
+## Use Gorgo with Another Storage
+
+Gorgo keeps only the events of your paid plugins. To keep every event, register your own storage too, such as [VictoriaLogs](/medusa-modules/event-log/providers/victorialogs), and mark the one the Admin reads with `is_default: true`:
+
+```ts title="medusa-config.ts"
+providers: [
+  {
+    resolve: "@gorgo/medusa-event-log/providers/event-log-victorialogs",
+    id: "victorialogs",
+    is_default: true,
+    options: {
+      url: process.env.VICTORIALOGS_URL,
+    },
+  },
+  {
+    resolve: "@gorgo/medusa-event-log/providers/event-log-gorgo",
+    id: "gorgo",
+  },
+],
+```
+
+Every event goes to both storages, and Gorgo keeps the part of it that belongs to the paid plugins.
+
+---
+
+## Messages in the Admin
+
+When Gorgo refuses the project key or some of the events, the **Event Log** page and the integration's page show a banner with the reason and a link to the Gorgo dashboard:
+
+| Banner | What it means | What to do |
+| --- | --- | --- |
+| Gorgo didn't accept the project key | Gorgo doesn't recognize `GORGO_LICENSE`, and nothing is kept. | Copy the key from the project in the Gorgo dashboard. |
+| Gorgo doesn't keep this project's events | None of the project's paid plugins has an active subscription. | Subscribe to the plugin. |
+| The plugin's subscription has ended | The events of that plugin aren't kept. The rest still are. | Renew the plugin's subscription. |
+| Events of some sources aren't kept at Gorgo | These sources don't belong to a paid plugin. | Keep them in another storage. |
+
+After a refusal, the provider asks Gorgo again five minutes later. A subscription bought or renewed in the meantime takes effect without a restart.
+
+---
+
+## Event Translations
+
+Events go to Gorgo with their names and English text. So that the Gorgo dashboard can show them in your language, the provider also sends the [event catalog](/medusa-modules/event-log/event-catalog) of each paid plugin's source to Gorgo in the background: its name, label, package and a hash first, and the catalog itself only when Gorgo doesn't have it yet. No event data goes this way.
+
+---
+
+## Options
+
+The provider works without options. These change its defaults:
+
+<MedusaTypeList sectionTitle="options" types={[
+  {
+    name: "license",
+    type: "string",
+    description: "The project key.",
+    optional: true,
+    defaultValue: "process.env.GORGO_LICENSE",
+    expandable: false,
+    children: []
+  },
+  {
+    name: "timeout_ms",
+    type: "number",
+    description: "The timeout of each request, in milliseconds.",
+    optional: true,
+    defaultValue: "5000 for writes, 10000 for reads",
+    expandable: false,
+    children: []
+  }
+]}/>
+
+## References
+
+<CardList items={[
+  {
+    title: "Event Log Storage Providers",
+    href: "/medusa-modules/event-log/providers"
+  },
+  {
+    title: "View the Event Log in Medusa Admin",
+    href: "/medusa-modules/event-log/view-event-log"
+  },
+  {
+    title: "Event Catalog",
+    href: "/medusa-modules/event-log/event-catalog"
+  }
+]}/>

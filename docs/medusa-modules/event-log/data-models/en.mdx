@@ -7,7 +7,7 @@ description: "Reference of the data model the Event Log Module keeps in the data
 
 This reference lists the data model of the Event Log Module, for developers who read what the module knows about each source of events.
 
-The events themselves aren't in the database. They're kept in the [storages](/medusa-modules/event-log/storage-providers). The database holds one model, `EventLogSource`, with each source's catalog, name, translations and package as its writers declared them. The module keeps it so the Admin knows a source after a restart, and when another process, such as the worker, wrote the events. Medusa adds `created_at`, `updated_at` and `deleted_at` to the model, which aren't listed below.
+The events themselves aren't in the database. They're kept in the [storages](/medusa-modules/event-log/providers). The database holds one model, `EventLogSource`, with each source's catalog, name, translations and package as its writers declared them. The module keeps it so the Admin knows a source after a restart, and when another process, such as the worker, wrote the events. Medusa adds `created_at`, `updated_at` and `deleted_at` to the model, which aren't listed below.
 
 <Note type="warning">
 
