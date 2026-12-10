@@ -6,6 +6,7 @@ import { ProviderKeys } from "../../../types"
 import type { AnetEnvironment } from "../../../types"
 import { REQUIRED_WEBHOOK_EVENTS, WEBHOOK_PATH_PREFIX } from "../../../utils/webhook"
 import { AUTHORIZENET_ICON } from "../icon"
+import { authorizenetEvents, authorizenetTranslations } from "../../payment-authorizenet/journal-events"
 
 const descriptor = defineIntegration({
   category: "payment",
@@ -13,6 +14,8 @@ const descriptor = defineIntegration({
   description: "authorizenet.description",
   icon: AUTHORIZENET_ICON,
   preferredLayoutId: "core:two-column",
+  events: authorizenetEvents,
+  translations: authorizenetTranslations,
 
   options: {
     environment: {

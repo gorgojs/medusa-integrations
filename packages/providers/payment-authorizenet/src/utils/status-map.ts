@@ -13,6 +13,34 @@ export const UNSETTLED_CAPTURED_STATUSES = new Set(["capturedPendingSettlement"]
 /** Settled: a refund is possible. */
 export const SETTLED_STATUSES = new Set(["settledSuccessfully"])
 
+/** Every `transactionStatus` the XSD lists. Another one means the API changed under this version. */
+export const KNOWN_TRANSACTION_STATUSES = new Set([
+  "authorizedPendingCapture",
+  "capturedPendingSettlement",
+  "communicationError",
+  "refundSettledSuccessfully",
+  "refundPendingSettlement",
+  "approvedReview",
+  "declined",
+  "couldNotVoid",
+  "expired",
+  "generalError",
+  "failedReview",
+  "settledSuccessfully",
+  "settlementError",
+  "underReview",
+  "voided",
+  "FDSPendingReview",
+  "FDSAuthorizedPendingReview",
+  "returnedItem",
+  "chargeback",
+  "chargebackReversal",
+  "authorizedPendingRelease",
+  "pendingFinalSettlement",
+  "pendingSettlement",
+  "updatingSettlement",
+])
+
 /**
  * Maps `transactionStatus` from `getTransactionDetails` (24 values in the XSD) to the session status
  * Medusa expects. Medusa treats only `authorized` and `captured` as paid.

@@ -32,7 +32,7 @@ export type AuthorizeNetClientOptions = {
   environment: AnetEnvironment
   apiLoginId: string
   transactionKey: string
-  logger: Logger
+  logger: Pick<Logger, "debug" | "warn">
   /** Per-request timeout in milliseconds. */
   timeoutMs?: number
   /** Attempts for a read, including the first one. A transaction is never repeated. */
@@ -159,7 +159,7 @@ type RequestMeta = {
  * repeats for reads, error conversion and logs.
  */
 export class AuthorizeNetClient {
-  protected readonly logger_: Logger
+  protected readonly logger_: Pick<Logger, "debug" | "warn">
   protected readonly endpoints: { api: string; rest: string }
   protected readonly timeoutMs: number
   protected readonly attempts: number

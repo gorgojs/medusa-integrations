@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs"
 import { join } from "node:path"
 import { PaymentSessionStatus } from "@medusajs/framework/utils"
-import { mapTransactionStatus, statusFromResponseCode, transactionStatusAfter } from "../status-map"
+import { KNOWN_TRANSACTION_STATUSES, mapTransactionStatus, statusFromResponseCode, transactionStatusAfter } from "../status-map"
 
 describe("mapTransactionStatus", () => {
   it.each([
@@ -63,7 +63,10 @@ describe("mapTransactionStatus", () => {
       "authorizedPendingRelease",
     ]
     expect(all).toHaveLength(24)
-    const source = readFileSync(join(__dirname, "../status-map.ts"), "utf8")
+    // the list of known statuses names them all; the mapping is what is checked here
+    expect([...KNOWN_TRANSACTION_STATUSES].sort()).toEqual([...all].sort())
+    const file = readFileSync(join(__dirname, "../status-map.ts"), "utf8")
+    const source = file.slice(file.indexOf("export function mapTransactionStatus"))
     const unmapped = all.filter((status) => !source.includes(`"${status}"`))
     // the ones left to the default branch are named in its comment
     expect(unmapped.sort()).toEqual(

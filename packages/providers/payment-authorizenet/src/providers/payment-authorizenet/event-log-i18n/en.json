@@ -1,0 +1,103 @@
+{
+  "authorizenet": {
+    "eventLog": {
+      "events": {
+        "paymentInitiated": {
+          "label": "Payment started",
+          "message": "Payment of {{amount}} {{currency}} started for session {{payment_session_id}}"
+        },
+        "paymentAuthorized": {
+          "label": "Payment authorized",
+          "message": "Transaction {{vendor_payment_id}} for {{amount}} {{currency}} is {{status}}"
+        },
+        "paymentHeld": {
+          "label": "Held for review",
+          "message": "Transaction {{vendor_payment_id}} is held for review. The order waits for a decision in the Merchant Interface"
+        },
+        "paymentStatusRetrieved": {
+          "label": "Status checked",
+          "message": "Transaction {{vendor_payment_id}} is {{status}} at Authorize.net"
+        },
+        "paymentStatusUnknown": {
+          "label": "Unknown status",
+          "message": "Transaction {{vendor_payment_id}} has a status this version does not know: {{status}}"
+        },
+        "paymentCaptured": {
+          "label": "Payment captured",
+          "message": "Transaction {{vendor_payment_id}} captured"
+        },
+        "paymentRefunded": {
+          "label": "Refund",
+          "message": "{{amount}} {{currency}} refunded on transaction {{vendor_payment_id}}"
+        },
+        "paymentCanceled": {
+          "label": "Payment voided",
+          "message": "Transaction {{vendor_payment_id}} voided"
+        },
+        "paymentCancelFailed": {
+          "label": "Payment not voided",
+          "message": "Transaction {{vendor_payment_id}} was not voided when its session was deleted. {{error}}"
+        },
+        "paymentReviewDeclined": {
+          "label": "Declined after review",
+          "message": "Authorize.net declined the held transaction {{vendor_payment_id}}. Cancel the order that waits for it"
+        },
+        "cartUnreadable": {
+          "label": "Cart not read",
+          "message": "The cart of session {{payment_session_id}} could not be read, the transaction goes without addresses. {{error}}"
+        },
+        "webhookReceived": {
+          "label": "Notification received",
+          "message": "Notification {{event_type}} for transaction {{vendor_payment_id}}"
+        },
+        "webhookRejected": {
+          "label": "Notification rejected",
+          "message": "Notification rejected: {{reason}}"
+        },
+        "webhookIgnored": {
+          "label": "Notification ignored",
+          "message": "Notification {{event_type}} for transaction {{vendor_payment_id}} ignored: {{reason}}"
+        },
+        "requestFailed": {
+          "label": "Authorize.net request failed",
+          "message": "The {{operation}} request to Authorize.net failed. {{error}}"
+        }
+      },
+      "attributes": {
+        "vendor_payment_id": "Authorize.net transaction",
+        "payment_session_id": "Payment session",
+        "amount": "Amount",
+        "currency": "Currency",
+        "status": "Status",
+        "session_status": "Session status",
+        "express": "Express checkout",
+        "transaction_type": "Transaction type",
+        "refund_transaction_id": "Refund transaction",
+        "voided": "Voided before settlement",
+        "event_type": "Event",
+        "notification_id": "Notification",
+        "action": "Medusa action",
+        "reason": "Reason",
+        "operation": "Operation",
+        "error_code": "Error code",
+        "response_code": "Response code",
+        "http_status": "HTTP status",
+        "error": "Error"
+      },
+      "values": {
+        "reason": {
+          "no_signature_key": "no Signature Key configured",
+          "no_signature": "no X-ANET-Signature header",
+          "no_raw_body": "no raw request body",
+          "bad_signature": "signature does not match",
+          "no_event": "signed body carries no event",
+          "not_recorded": "Medusa does not record refunds and voids made in the Merchant Interface",
+          "own_transaction": "Medusa recorded this transaction already",
+          "not_handled": "event Medusa does not act on",
+          "no_session": "names no payment session",
+          "lookup_failed": "transaction could not be read"
+        }
+      }
+    }
+  }
+}

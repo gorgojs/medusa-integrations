@@ -145,7 +145,7 @@ describe("authorizePayment with a token", () => {
       card_last4: "1111",
       opaque_data: null,
     })
-    expect(logger.info).toHaveBeenCalledWith(`Authorize.net transaction ${TRANS_ID} captured for payment session ${SESSION_ID}`)
+    expect(logger.info).toHaveBeenCalledWith(`[Authorize.net] Authorize.net transaction ${TRANS_ID} captured for payment session ${SESSION_ID}`)
   })
 
   it("only authorizes with authOnlyTransaction when the merchant captures by hand (regression В1)", async () => {

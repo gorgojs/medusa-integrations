@@ -18,7 +18,6 @@ import {
   GetPaymentStatusOutput,
   InitiatePaymentInput,
   InitiatePaymentOutput,
-  Logger,
   ProviderWebhookPayload,
   RefundPaymentInput,
   RefundPaymentOutput,
@@ -29,7 +28,7 @@ import {
   WebhookActionResult,
 } from "@medusajs/framework/types"
 import { createTelemetryClient } from "@gorgo/telemetry"
-import { resolveIntegrationOptions } from "@gorgo/medusa-integration"
+import { getEventLogger, packageInfo, resolveIntegrationOptions, type EventLogger } from "@gorgo/medusa-integration"
 import { AuthorizeNetApiError, AuthorizeNetClient } from "../../../lib/authorizenet-client"
 import { buildTransactionRequest, toAnetBillTo, toAnetCustomer, toAnetShipTo } from "../../../lib/requests"
 import { AnetTransactionDetails, AnetTransactionType, ProviderKeys } from "../../../types"
@@ -46,6 +45,7 @@ import {
 import {
   AUTHORIZED_STATUSES,
   HELD_STATUSES,
+  KNOWN_TRANSACTION_STATUSES,
   mapTransactionStatus,
   SETTLED_STATUSES,
   statusFromResponseCode,
@@ -66,6 +66,10 @@ import {
 import { getAuthorizeNetCart, type AuthorizeNetCart } from "../../../workflows/get-authorizenet-cart"
 import { getPaymentCollectionId } from "../../../workflows/get-payment-collection-id"
 import type { AuthorizeNetOptions } from "../types"
+import { authorizenetEvents, authorizenetTranslations, type AuthorizenetEvents } from "../journal-events"
+
+/** The package's name and version, for the journal. */
+const PACKAGE = packageInfo(__dirname)
 
 /** The keys a storefront may put in the session data. Everything else is dropped. */
 const SESSION_DATA_KEYS = new Set(["session_id", "opaque_data", "express"])
@@ -107,8 +111,14 @@ function currencyOf(session: AuthorizeNetSessionData): string | undefined {
   return session.currency_code ?? (typeof legacy === "string" ? legacy : undefined)
 }
 
+function messageOf(error: unknown): string {
+  // workflow failures arrive as plain objects, not Error instances
+  return (error as { message?: string } | undefined)?.message ?? String(error)
+}
+
 abstract class AuthorizeNetBase extends AbstractPaymentProvider {
-  protected logger_: Logger
+  /** stdout and the integration's journal. Payment steps go there as events, request bodies stay in stdout. */
+  protected log_: EventLogger<AuthorizenetEvents>
   protected instanceId_: string | null
   private static telemetry_ = createTelemetryClient({ packageDir: __dirname })
 
@@ -119,10 +129,17 @@ abstract class AuthorizeNetBase extends AbstractPaymentProvider {
     AuthorizeNetBase.telemetry_.track("plugin.started")
   }
 
-  constructor(container: { logger: Logger } & Record<string, any>, options?: Record<string, unknown>) {
+  constructor(container: Record<string, any>, options?: Record<string, unknown>) {
     super(container, options)
-    this.logger_ = container.logger
     this.instanceId_ = (options?.id as string | undefined) ?? null
+    this.log_ = getEventLogger(container, {
+      integration: ProviderKeys.AUTHORIZENET,
+      instanceId: this.instanceId_,
+      events: authorizenetEvents,
+      translations: authorizenetTranslations,
+      package: PACKAGE,
+      prefix: "[Authorize.net]",
+    })
   }
 
   /**
@@ -140,7 +157,11 @@ abstract class AuthorizeNetBase extends AbstractPaymentProvider {
       environment: options.environment ?? "sandbox",
       apiLoginId: options.apiLoginId,
       transactionKey: options.transactionKey,
-      logger: this.logger_,
+      // the client's request and response summaries stay in stdout; a retried read is a warning
+      logger: {
+        debug: (message: string) => this.log_.stdout.debug(message),
+        warn: (message: string) => void this.log_.warn(message),
+      },
     })
   }
 
@@ -163,10 +184,13 @@ abstract class AuthorizeNetBase extends AbstractPaymentProvider {
     try {
       return await this.getAuthorizeNetCart(await this.getPaymentCollectionId(sessionId))
     } catch (error) {
-      this.logger_.warn(
-        `AuthorizeNetBase.authorizePayment: could not read the cart of payment session ${sessionId}, sending the transaction without addresses: ${
-          (error as { message?: string })?.message ?? String(error)
-        }`
+      void this.log_.event(
+        "cart.unreadable",
+        { payment_session_id: sessionId, error: messageOf(error) },
+        {
+          level: "warn",
+          message: `AuthorizeNetBase.authorizePayment: could not read the cart of payment session ${sessionId}, sending the transaction without addresses: ${messageOf(error)}`,
+        }
       )
       return null
     }
@@ -180,7 +204,7 @@ abstract class AuthorizeNetBase extends AbstractPaymentProvider {
   async initiatePayment({ amount, currency_code, data, context }: InitiatePaymentInput): Promise<InitiatePaymentOutput> {
     const input = (data ?? {}) as Record<string, unknown>
     const sessionId = input.session_id as string | undefined
-    this.logger_.debug(
+    this.log_.stdout.debug(
       `AuthorizeNetBase.initiatePayment input: ${JSON.stringify({
         amount,
         currency_code,
@@ -203,7 +227,7 @@ abstract class AuthorizeNetBase extends AbstractPaymentProvider {
       }
       const dropped = Object.keys(input).filter((key) => !SESSION_DATA_KEYS.has(key))
       if (dropped.length) {
-        this.logger_.debug(`AuthorizeNetBase.initiatePayment ignores session data keys: ${dropped.join(", ")}`)
+        this.log_.stdout.debug(`AuthorizeNetBase.initiatePayment ignores session data keys: ${dropped.join(", ")}`)
       }
 
       const sessionData: AuthorizeNetSessionData = withoutEmpty({
@@ -219,7 +243,17 @@ abstract class AuthorizeNetBase extends AbstractPaymentProvider {
         status: PaymentSessionStatus.PENDING,
         data: { ...Object.fromEntries(dropped.map((key) => [key, null])), ...sessionData },
       }
-      this.logger_.debug(`AuthorizeNetBase.initiatePayment output: ${JSON.stringify({ ...output, data: forLog(output.data) })}`)
+      void this.log_.event(
+        "payment.initiated",
+        {
+          payment_session_id: sessionId,
+          amount: sessionData.amount,
+          currency: currency_code.toUpperCase(),
+          express: sessionData.express === true,
+        },
+        { message: `Authorize.net payment of ${sessionData.amount} ${currency_code.toUpperCase()} started for payment session ${sessionId}` }
+      )
+      this.log_.stdout.debug(`AuthorizeNetBase.initiatePayment output: ${JSON.stringify({ ...output, data: forLog(output.data) })}`)
       return output
     } catch (error) {
       throw this.fail("initiatePayment", error, { session_id: sessionId })
@@ -234,7 +268,7 @@ abstract class AuthorizeNetBase extends AbstractPaymentProvider {
    */
   async authorizePayment({ data, context }: AuthorizePaymentInput): Promise<AuthorizePaymentOutput> {
     const session = (data ?? {}) as AuthorizeNetSessionData
-    this.logger_.debug(`AuthorizeNetBase.authorizePayment input: ${JSON.stringify({ data: forLog(session) })}`)
+    this.log_.stdout.debug(`AuthorizeNetBase.authorizePayment input: ${JSON.stringify({ data: forLog(session) })}`)
     const sessionId = session.session_id ?? (context?.idempotency_key as string | undefined)
     const transId = readTransId(session as Record<string, unknown>)
 
@@ -248,7 +282,8 @@ abstract class AuthorizeNetBase extends AbstractPaymentProvider {
           status: mapTransactionStatus(details.transactionStatus),
           data: scrubbed(fromTransactionDetails(session, details), data),
         }
-        this.logger_.debug(`AuthorizeNetBase.authorizePayment output: ${JSON.stringify(output)}`)
+        this.statusRetrieved("authorizePayment", transId, session.session_id, details.transactionStatus, output.status)
+        this.log_.stdout.debug(`AuthorizeNetBase.authorizePayment output: ${JSON.stringify(output)}`)
         return output
       }
 
@@ -290,14 +325,24 @@ abstract class AuthorizeNetBase extends AbstractPaymentProvider {
       })
       const output = { status, data: scrubbed(next, data) }
 
+      const amounts = { amount: session.amount, currency: currency.toUpperCase() }
       if (held) {
-        this.logger_.warn(
-          `Authorize.net held transaction ${next.transId} for review for payment session ${sessionId}: the order waits for a decision in the Merchant Interface`
+        void this.log_.event(
+          "payment.held",
+          { vendor_payment_id: next.transId, payment_session_id: sessionId, ...amounts },
+          {
+            level: "warn",
+            message: `Authorize.net held transaction ${next.transId} for review for payment session ${sessionId}: the order waits for a decision in the Merchant Interface`,
+          }
         )
       } else {
-        this.logger_.info(`Authorize.net transaction ${next.transId} ${status} for payment session ${sessionId}`)
+        void this.log_.event(
+          "payment.authorized",
+          { vendor_payment_id: next.transId, payment_session_id: sessionId, ...amounts, status, transaction_type: transactionType },
+          { message: `Authorize.net transaction ${next.transId} ${status} for payment session ${sessionId}` }
+        )
       }
-      this.logger_.debug(`AuthorizeNetBase.authorizePayment output: ${JSON.stringify(output)}`)
+      this.log_.stdout.debug(`AuthorizeNetBase.authorizePayment output: ${JSON.stringify(output)}`)
       return output
     } catch (error) {
       throw this.fail("authorizePayment", error, { session_id: sessionId, trans_id: transId })
@@ -310,7 +355,7 @@ abstract class AuthorizeNetBase extends AbstractPaymentProvider {
    */
   async capturePayment({ data, context }: CapturePaymentInput): Promise<CapturePaymentOutput> {
     const session = (data ?? {}) as AuthorizeNetSessionData
-    this.logger_.debug(
+    this.log_.stdout.debug(
       `AuthorizeNetBase.capturePayment input: ${JSON.stringify({ data: forLog(session), idempotency_key: context?.idempotency_key })}`
     )
     const transId = this.requireTransId(session, "capturePayment")
@@ -356,9 +401,18 @@ abstract class AuthorizeNetBase extends AbstractPaymentProvider {
         next = fromTransactionDetails(current, after)
       }
 
-      this.logger_.info(`Authorize.net transaction ${transId} captured for payment session ${session.session_id}`)
+      void this.log_.event(
+        "payment.captured",
+        {
+          vendor_payment_id: transId,
+          payment_session_id: session.session_id,
+          amount: fromAnetAmount(details.settleAmount ?? details.authAmount),
+          currency: currencyOf(session)?.toUpperCase(),
+        },
+        { message: `Authorize.net transaction ${transId} captured for payment session ${session.session_id}` }
+      )
       const output = { data: scrubbed(next, data) }
-      this.logger_.debug(`AuthorizeNetBase.capturePayment output: ${JSON.stringify(output)}`)
+      this.log_.stdout.debug(`AuthorizeNetBase.capturePayment output: ${JSON.stringify(output)}`)
       return output
     } catch (error) {
       throw this.fail("capturePayment", error, { session_id: session.session_id, trans_id: transId })
@@ -373,7 +427,7 @@ abstract class AuthorizeNetBase extends AbstractPaymentProvider {
   async refundPayment({ data, amount, context }: RefundPaymentInput): Promise<RefundPaymentOutput> {
     const session = (data ?? {}) as AuthorizeNetSessionData
     const idempotencyKey = context?.idempotency_key
-    this.logger_.debug(
+    this.log_.stdout.debug(
       `AuthorizeNetBase.refundPayment input: ${JSON.stringify({ amount, idempotency_key: idempotencyKey, data: forLog(session) })}`
     )
     const transId = this.requireTransId(session, "refundPayment")
@@ -426,11 +480,22 @@ abstract class AuthorizeNetBase extends AbstractPaymentProvider {
         )
       }
 
-      this.logger_.info(
-        `Authorize.net ${record.voided ? "void" : `refund ${record.transId}`} of ${refundAmount}${currency ? ` ${currency.toUpperCase()}` : ""} for transaction ${transId}`
+      void this.log_.event(
+        "payment.refunded",
+        {
+          vendor_payment_id: transId,
+          payment_session_id: session.session_id,
+          refund_transaction_id: record.transId,
+          amount: Number(refundAmount),
+          currency: currency?.toUpperCase(),
+          voided: !!record.voided,
+        },
+        {
+          message: `Authorize.net ${record.voided ? "void" : `refund ${record.transId}`} of ${refundAmount}${currency ? ` ${currency.toUpperCase()}` : ""} for transaction ${transId}`,
+        }
       )
       const output = { data: scrubbed({ ...current, transId, refunds: [...previous, record] }, data) }
-      this.logger_.debug(`AuthorizeNetBase.refundPayment output: ${JSON.stringify(output)}`)
+      this.log_.stdout.debug(`AuthorizeNetBase.refundPayment output: ${JSON.stringify(output)}`)
       return output
     } catch (error) {
       throw this.fail("refundPayment", error, { session_id: session.session_id, trans_id: transId })
@@ -482,7 +547,7 @@ abstract class AuthorizeNetBase extends AbstractPaymentProvider {
    */
   async cancelPayment({ data, context }: CancelPaymentInput): Promise<CancelPaymentOutput> {
     const session = (data ?? {}) as AuthorizeNetSessionData
-    this.logger_.debug(`AuthorizeNetBase.cancelPayment input: ${JSON.stringify({ data: forLog(session) })}`)
+    this.log_.stdout.debug(`AuthorizeNetBase.cancelPayment input: ${JSON.stringify({ data: forLog(session) })}`)
     const transId = readTransId(session as Record<string, unknown>)
     if (!transId) {
       return { data: scrubbed(session, data) }
@@ -506,10 +571,14 @@ abstract class AuthorizeNetBase extends AbstractPaymentProvider {
           toRefId(context?.idempotency_key)
         )
         current.transactionStatus = "voided"
-        this.logger_.info(`Authorize.net transaction ${transId} voided for payment session ${session.session_id}`)
+        void this.log_.event(
+          "payment.canceled",
+          { vendor_payment_id: transId, payment_session_id: session.session_id, status: "voided" },
+          { message: `Authorize.net transaction ${transId} voided for payment session ${session.session_id}` }
+        )
       }
       const output = { data: scrubbed(current, data) }
-      this.logger_.debug(`AuthorizeNetBase.cancelPayment output: ${JSON.stringify(output)}`)
+      this.log_.stdout.debug(`AuthorizeNetBase.cancelPayment output: ${JSON.stringify(output)}`)
       return output
     } catch (error) {
       throw this.fail("cancelPayment", error, { session_id: session.session_id, trans_id: transId })
@@ -524,7 +593,7 @@ abstract class AuthorizeNetBase extends AbstractPaymentProvider {
    */
   async deletePayment({ data }: DeletePaymentInput): Promise<DeletePaymentOutput> {
     const session = (data ?? {}) as AuthorizeNetSessionData
-    this.logger_.debug(`AuthorizeNetBase.deletePayment input: ${JSON.stringify({ data: forLog(session) })}`)
+    this.log_.stdout.debug(`AuthorizeNetBase.deletePayment input: ${JSON.stringify({ data: forLog(session) })}`)
     const transId = readTransId(session as Record<string, unknown>)
     if (!transId) {
       return { data: scrubbed(session, data) }
@@ -537,13 +606,20 @@ abstract class AuthorizeNetBase extends AbstractPaymentProvider {
       if (AUTHORIZED_STATUSES.has(details.transactionStatus) || HELD_STATUSES.has(details.transactionStatus)) {
         await client.createTransaction(buildTransactionRequest({ transactionType: "voidTransaction", refTransId: transId }))
         current.transactionStatus = "voided"
+        void this.log_.event(
+          "payment.canceled",
+          { vendor_payment_id: transId, payment_session_id: session.session_id, status: "voided" },
+          { message: `Authorize.net transaction ${transId} voided: payment session ${session.session_id} was deleted` }
+        )
       }
       const output = { data: scrubbed(current, data) }
-      this.logger_.debug(`AuthorizeNetBase.deletePayment output: ${JSON.stringify(output)}`)
+      this.log_.stdout.debug(`AuthorizeNetBase.deletePayment output: ${JSON.stringify(output)}`)
       return output
     } catch (error) {
-      this.logger_.warn(
-        `AuthorizeNetBase.deletePayment could not void transaction ${transId}: ${(error as Error)?.message ?? String(error)}`
+      void this.log_.event(
+        "payment.cancel_failed",
+        { vendor_payment_id: transId, payment_session_id: session.session_id, error: messageOf(error) },
+        { level: "warn", message: `AuthorizeNetBase.deletePayment could not void transaction ${transId}: ${messageOf(error)}` }
       )
       return { data: scrubbed(session, data) }
     }
@@ -551,13 +627,13 @@ abstract class AuthorizeNetBase extends AbstractPaymentProvider {
 
   /** Medusa never calls this: it replaces the session instead. */
   async updatePayment({ data }: UpdatePaymentInput): Promise<UpdatePaymentOutput> {
-    this.logger_.debug(`AuthorizeNetBase.updatePayment input: ${JSON.stringify({ data: forLog(data) })}`)
+    this.log_.stdout.debug(`AuthorizeNetBase.updatePayment input: ${JSON.stringify({ data: forLog(data) })}`)
     return { data: (data ?? {}) as Record<string, unknown> }
   }
 
   async getPaymentStatus({ data }: GetPaymentStatusInput): Promise<GetPaymentStatusOutput> {
     const session = (data ?? {}) as AuthorizeNetSessionData
-    this.logger_.debug(`AuthorizeNetBase.getPaymentStatus input: ${JSON.stringify({ data: forLog(session) })}`)
+    this.log_.stdout.debug(`AuthorizeNetBase.getPaymentStatus input: ${JSON.stringify({ data: forLog(session) })}`)
     const transId = readTransId(session as Record<string, unknown>)
     if (!transId) {
       return { status: PaymentSessionStatus.PENDING, data: session as Record<string, unknown> }
@@ -568,7 +644,8 @@ abstract class AuthorizeNetBase extends AbstractPaymentProvider {
         status: mapTransactionStatus(details.transactionStatus),
         data: scrubbed(fromTransactionDetails(session, details), data),
       }
-      this.logger_.debug(`AuthorizeNetBase.getPaymentStatus output: ${JSON.stringify(output)}`)
+      this.statusRetrieved("getPaymentStatus", transId, session.session_id, details.transactionStatus, output.status)
+      this.log_.stdout.debug(`AuthorizeNetBase.getPaymentStatus output: ${JSON.stringify(output)}`)
       return output
     } catch (error) {
       throw this.fail("getPaymentStatus", error, { session_id: session.session_id, trans_id: transId })
@@ -577,12 +654,19 @@ abstract class AuthorizeNetBase extends AbstractPaymentProvider {
 
   async retrievePayment({ data }: RetrievePaymentInput): Promise<RetrievePaymentOutput> {
     const session = (data ?? {}) as AuthorizeNetSessionData
-    this.logger_.debug(`AuthorizeNetBase.retrievePayment input: ${JSON.stringify({ data: forLog(session) })}`)
+    this.log_.stdout.debug(`AuthorizeNetBase.retrievePayment input: ${JSON.stringify({ data: forLog(session) })}`)
     const transId = this.requireTransId(session, "retrievePayment")
     try {
       const details = await this.details(this.getClient(await this.resolveOptions()), transId)
       const output = { data: scrubbed(fromTransactionDetails(session, details), data) }
-      this.logger_.debug(`AuthorizeNetBase.retrievePayment output: ${JSON.stringify(output)}`)
+      this.statusRetrieved(
+        "retrievePayment",
+        transId,
+        session.session_id,
+        details.transactionStatus,
+        mapTransactionStatus(details.transactionStatus)
+      )
+      this.log_.stdout.debug(`AuthorizeNetBase.retrievePayment output: ${JSON.stringify(output)}`)
       return output
     } catch (error) {
       throw this.fail("retrievePayment", error, { session_id: session.session_id, trans_id: transId })
@@ -599,7 +683,7 @@ abstract class AuthorizeNetBase extends AbstractPaymentProvider {
     const verified = await this.constructWebhookEvent(payload)
     const event = verified?.event
     const transId = event?.payload?.id
-    this.logger_.debug(
+    this.log_.stdout.debug(
       `AuthorizeNetBase.getWebhookActionAndData input: ${JSON.stringify({
         notification_id: event?.notificationId,
         event_type: event?.eventType,
@@ -611,28 +695,38 @@ abstract class AuthorizeNetBase extends AbstractPaymentProvider {
     }
 
     const type = event.eventType
+    const about = { vendor_payment_id: transId, event_type: type, notification_id: event.notificationId }
     if (UNRECORDED_WEBHOOK_EVENTS.has(type)) {
-      this.logger_.info(
-        `Authorize.net webhook ${event.notificationId}: ${type} for transaction ${transId}. Medusa does not record refunds and voids made in the Merchant Interface`
-      )
+      void this.log_.event("webhook.ignored", { ...about, reason: "not_recorded" }, {
+        message: `Authorize.net webhook ${event.notificationId}: ${type} for transaction ${transId}. Medusa does not record refunds and voids made in the Merchant Interface`,
+      })
       return unsupported
     }
     const action = WEBHOOK_ACTIONS[type]
     if (!action || SYNCHRONOUS_WEBHOOK_EVENTS.has(type)) {
-      this.logger_.debug(`AuthorizeNetBase.getWebhookActionAndData output: ${JSON.stringify(unsupported)}`)
+      // the echo of a transaction the provider made itself, or an event the webhook need not send
+      void this.log_.event("webhook.ignored", { ...about, reason: SYNCHRONOUS_WEBHOOK_EVENTS.has(type) ? "own_transaction" : "not_handled" }, {
+        level: "debug",
+        message: `Authorize.net webhook ${event.notificationId}: ${type} for transaction ${transId}, nothing for Medusa to do`,
+      })
       return unsupported
     }
 
     const sessionId = await this.webhookSessionId(event, verified.options)
     if (!sessionId) {
-      this.logger_.debug(
-        `Authorize.net webhook ${event.notificationId} (${type}) names no Medusa payment session, ignoring it`
-      )
+      void this.log_.event("webhook.ignored", { ...about, reason: "no_session" }, {
+        message: `Authorize.net webhook ${event.notificationId} (${type}) names no Medusa payment session, ignoring it`,
+      })
       return unsupported
     }
     if (action === PaymentActions.FAILED) {
-      this.logger_.warn(
-        `Authorize.net declined held transaction ${transId} for payment session ${sessionId}. Cancel the order that waits for it in Medusa`
+      void this.log_.event(
+        "payment.review_declined",
+        { vendor_payment_id: transId, payment_session_id: sessionId, notification_id: event.notificationId },
+        {
+          level: "warn",
+          message: `Authorize.net declined held transaction ${transId} for payment session ${sessionId}. Cancel the order that waits for it in Medusa`,
+        }
       )
     }
 
@@ -640,7 +734,10 @@ abstract class AuthorizeNetBase extends AbstractPaymentProvider {
       action,
       data: { session_id: sessionId, amount: fromAnetAmount(event.payload?.authAmount) ?? 0 },
     }
-    this.logger_.debug(`AuthorizeNetBase.getWebhookActionAndData output: ${JSON.stringify(output)}`)
+    void this.log_.event("webhook.received", { ...about, payment_session_id: sessionId, action }, {
+      message: `Authorize.net webhook ${event.notificationId}: ${type} for transaction ${transId}, payment session ${sessionId} -> ${action}`,
+    })
+    this.log_.stdout.debug(`AuthorizeNetBase.getWebhookActionAndData output: ${JSON.stringify(output)}`)
     return output
   }
 
@@ -662,8 +759,16 @@ abstract class AuthorizeNetBase extends AbstractPaymentProvider {
       const response = await this.getClient(options).getTransactionDetails(transId)
       return isSessionId(response.transrefId) ? response.transrefId : null
     } catch (error) {
-      this.logger_.warn(
-        `Authorize.net webhook ${event.notificationId}: could not read transaction ${transId}: ${(error as Error)?.message ?? String(error)}`
+      void this.log_.event(
+        "webhook.ignored",
+        {
+          vendor_payment_id: transId,
+          event_type: event.eventType,
+          notification_id: event.notificationId,
+          reason: "lookup_failed",
+          error: messageOf(error),
+        },
+        { level: "warn", message: `Authorize.net webhook ${event.notificationId}: could not read transaction ${transId}: ${messageOf(error)}` }
       )
       return null
     }
@@ -678,26 +783,30 @@ abstract class AuthorizeNetBase extends AbstractPaymentProvider {
     payload: ProviderWebhookPayload["payload"]
   ): Promise<{ event: AnetWebhookEvent; options: AuthorizeNetOptions } | null> {
     const options = await this.resolveOptions()
+    const reject = (reason: "no_signature_key" | "no_signature" | "no_raw_body" | "bad_signature" | "no_event", message: string) => {
+      void this.log_.event("webhook.rejected", { reason }, { level: "warn", message })
+      return null
+    }
     if (!options.signatureKey) {
-      this.logger_.warn(
+      return reject(
+        "no_signature_key",
         "Authorize.net webhook received, but no Signature Key is configured, so it cannot be verified and is ignored"
       )
-      return null
     }
     const signature = readSignature(payload.headers as Record<string, unknown>)
     const body = readRawBody(payload.rawData)
     if (!signature || !body) {
-      this.logger_.warn(`Authorize.net webhook without ${signature ? "a raw body" : "an X-ANET-Signature header"}, ignoring it`)
-      return null
+      return reject(
+        signature ? "no_raw_body" : "no_signature",
+        `Authorize.net webhook without ${signature ? "a raw body" : "an X-ANET-Signature header"}, ignoring it`
+      )
     }
     if (!verifyAnetSignature(body, signature, options.signatureKey)) {
-      this.logger_.warn("Authorize.net webhook failed the signature check, ignoring it")
-      return null
+      return reject("bad_signature", "Authorize.net webhook failed the signature check, ignoring it")
     }
     const event = parseWebhookEvent(body)
     if (!event) {
-      this.logger_.warn("Authorize.net webhook passed the signature check but carries no event, ignoring it")
-      return null
+      return reject("no_event", "Authorize.net webhook passed the signature check but carries no event, ignoring it")
     }
     return { event, options }
   }
@@ -711,6 +820,14 @@ abstract class AuthorizeNetBase extends AbstractPaymentProvider {
         `Authorize.net returned no status for transaction ${transId}`
       )
     }
+    const status = response.transaction.transactionStatus
+    if (!KNOWN_TRANSACTION_STATUSES.has(status)) {
+      void this.log_.event(
+        "payment.status_unknown",
+        { vendor_payment_id: transId, status },
+        { level: "warn", message: `Authorize.net transaction ${transId} has a status this version does not know: ${status}` }
+      )
+    }
     return response.transaction
   }
 
@@ -722,14 +839,45 @@ abstract class AuthorizeNetBase extends AbstractPaymentProvider {
     return id
   }
 
-  /** Logs a failure handed back to Medusa, with the gateway's code and the Medusa ids. */
+  /** A status read that changed nothing: in the journal only where `debug` is on. */
+  private statusRetrieved(
+    method: string,
+    transId: string,
+    sessionId: string | undefined,
+    status: string,
+    sessionStatus: PaymentSessionStatus
+  ) {
+    void this.log_.event(
+      "payment.status_retrieved",
+      { vendor_payment_id: transId, payment_session_id: sessionId, status, session_status: sessionStatus },
+      { level: "debug", message: `AuthorizeNetBase.${method}: transaction ${transId} is ${status} (${sessionStatus})` }
+    )
+  }
+
+  /**
+   * Logs a failure handed back to Medusa, with the gateway's code and the Medusa ids, and writes it
+   * to the journal: Medusa reports it to whoever called, but only the journal keeps it where the
+   * merchant looks for it later.
+   */
   private fail(method: string, error: unknown, ids: Record<string, string | undefined>): unknown {
-    const code =
-      error instanceof AuthorizeNetApiError ? error.anetCode : error instanceof MedusaError ? error.code : undefined
-    // workflow failures arrive as plain objects, not Error instances
-    const message = (error as { message?: string } | undefined)?.message ?? String(error)
-    this.logger_.error(
-      `AuthorizeNetBase.${method} failed: ${message}${code ? ` code=${code}` : ""} ${JSON.stringify(withoutEmpty(ids))}`
+    const api = error instanceof AuthorizeNetApiError ? error : undefined
+    const code = api ? api.anetCode : error instanceof MedusaError ? error.code : undefined
+    const message = messageOf(error)
+    void this.log_.event(
+      "request.failed",
+      {
+        operation: method,
+        vendor_payment_id: ids.trans_id,
+        payment_session_id: ids.session_id,
+        error_code: code,
+        response_code: api?.responseCode,
+        http_status: api?.httpStatus !== undefined ? String(api.httpStatus) : undefined,
+        error: message,
+      },
+      {
+        level: "error",
+        message: `AuthorizeNetBase.${method} failed: ${message}${code ? ` code=${code}` : ""} ${JSON.stringify(withoutEmpty(ids))}`,
+      }
     )
     return error
   }

@@ -1,0 +1,103 @@
+{
+  "authorizenet": {
+    "eventLog": {
+      "events": {
+        "paymentInitiated": {
+          "label": "Оплата начата",
+          "message": "Начата оплата {{amount}} {{currency}} по сессии {{payment_session_id}}"
+        },
+        "paymentAuthorized": {
+          "label": "Платёж авторизован",
+          "message": "Транзакция {{vendor_payment_id}} на {{amount}} {{currency}} в статусе {{status}}"
+        },
+        "paymentHeld": {
+          "label": "На проверке",
+          "message": "Транзакция {{vendor_payment_id}} отложена на проверку. Заказ ждёт решения в Merchant Interface"
+        },
+        "paymentStatusRetrieved": {
+          "label": "Статус проверен",
+          "message": "Транзакция {{vendor_payment_id}} в Authorize.net в статусе {{status}}"
+        },
+        "paymentStatusUnknown": {
+          "label": "Неизвестный статус",
+          "message": "У транзакции {{vendor_payment_id}} статус, которого эта версия не знает: {{status}}"
+        },
+        "paymentCaptured": {
+          "label": "Платёж списан",
+          "message": "Транзакция {{vendor_payment_id}} списана"
+        },
+        "paymentRefunded": {
+          "label": "Возврат",
+          "message": "По транзакции {{vendor_payment_id}} возвращено {{amount}} {{currency}}"
+        },
+        "paymentCanceled": {
+          "label": "Платёж аннулирован",
+          "message": "Транзакция {{vendor_payment_id}} аннулирована"
+        },
+        "paymentCancelFailed": {
+          "label": "Платёж не аннулирован",
+          "message": "Транзакция {{vendor_payment_id}} не аннулирована при удалении сессии. {{error}}"
+        },
+        "paymentReviewDeclined": {
+          "label": "Отклонён после проверки",
+          "message": "Authorize.net отклонил отложенную транзакцию {{vendor_payment_id}}. Отмените заказ, который её ждёт"
+        },
+        "cartUnreadable": {
+          "label": "Корзина не прочитана",
+          "message": "Не удалось прочитать корзину сессии {{payment_session_id}}, транзакция уходит без адресов. {{error}}"
+        },
+        "webhookReceived": {
+          "label": "Уведомление получено",
+          "message": "Уведомление {{event_type}} по транзакции {{vendor_payment_id}}"
+        },
+        "webhookRejected": {
+          "label": "Уведомление отклонено",
+          "message": "Уведомление отклонено: {{reason}}"
+        },
+        "webhookIgnored": {
+          "label": "Уведомление пропущено",
+          "message": "Уведомление {{event_type}} по транзакции {{vendor_payment_id}} пропущено: {{reason}}"
+        },
+        "requestFailed": {
+          "label": "Ошибка запроса к Authorize.net",
+          "message": "Запрос {{operation}} к Authorize.net завершился ошибкой. {{error}}"
+        }
+      },
+      "attributes": {
+        "vendor_payment_id": "Транзакция в Authorize.net",
+        "payment_session_id": "Платёжная сессия",
+        "amount": "Сумма",
+        "currency": "Валюта",
+        "status": "Статус",
+        "session_status": "Статус сессии",
+        "express": "Экспресс-оплата",
+        "transaction_type": "Тип транзакции",
+        "refund_transaction_id": "Транзакция возврата",
+        "voided": "Аннулирован до расчёта",
+        "event_type": "Событие",
+        "notification_id": "Уведомление",
+        "action": "Действие в Medusa",
+        "reason": "Причина",
+        "operation": "Операция",
+        "error_code": "Код ошибки",
+        "response_code": "Код ответа",
+        "http_status": "HTTP-статус",
+        "error": "Ошибка"
+      },
+      "values": {
+        "reason": {
+          "no_signature_key": "не задан Signature Key",
+          "no_signature": "нет заголовка X-ANET-Signature",
+          "no_raw_body": "нет исходного тела запроса",
+          "bad_signature": "подпись не совпала",
+          "no_event": "в подписанном теле нет события",
+          "not_recorded": "Medusa не записывает возвраты и аннулирования из Merchant Interface",
+          "own_transaction": "Medusa уже записала эту транзакцию",
+          "not_handled": "на это событие Medusa не реагирует",
+          "no_session": "не указана платёжная сессия",
+          "lookup_failed": "не удалось прочитать транзакцию"
+        }
+      }
+    }
+  }
+}

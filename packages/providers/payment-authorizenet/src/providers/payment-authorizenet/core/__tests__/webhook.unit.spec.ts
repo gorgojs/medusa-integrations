@@ -122,7 +122,7 @@ describe("getWebhookActionAndData", () => {
         signedWebhook("net.authorize.payment.fraud.approved", {}, { key: "other-key" })
       )
       expect(output).toEqual({ action: PaymentActions.NOT_SUPPORTED })
-      expect(logger.warn).toHaveBeenCalledWith("Authorize.net webhook failed the signature check, ignoring it")
+      expect(logger.warn).toHaveBeenCalledWith("[Authorize.net] Authorize.net webhook failed the signature check, ignoring it")
     })
 
     it("ignores a body changed after signing", async () => {
