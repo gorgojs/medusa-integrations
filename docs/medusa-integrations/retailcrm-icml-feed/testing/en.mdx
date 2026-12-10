@@ -1,0 +1,58 @@
+---
+title: "Testing RetailCRM ICML Feed Generator"
+description: "In this guide, you'll learn how to run the tests of the RetailCRM ICML Feed Generator and load a feed from the example application into RetailCRM."
+---
+
+# {frontmatter.title}
+
+In this guide, you'll learn how to run the plugin's tests and load a feed from the example application into RetailCRM.
+
+## Run the Unit Tests
+
+The unit tests cover the ICML writer, the offers built from products, the catalog reading and the workflows. Run them in the [`packages/providers/feed-retailcrm`](https://github.com/gorgojs/medusa-integrations/tree/main/packages/providers/feed-retailcrm) package:
+
+```bash title="Terminal"
+cd packages/providers/feed-retailcrm
+yarn test:unit
+```
+
+---
+
+## Run the Integration Tests
+
+The integration tests start a Medusa application with this plugin and the Yandex Market feed plugin together. They cover the Admin API routes, the generation, the public feed link and the module's service. Go to the [`integration-tests/feed-retailcrm`](https://github.com/gorgojs/medusa-integrations/tree/main/integration-tests/feed-retailcrm) workspace:
+
+```bash title="Terminal"
+cd integration-tests/feed-retailcrm
+```
+
+Create the `.env.test` file and set `DB_USERNAME` and `DB_PASSWORD` in it to the credentials of your PostgreSQL server:
+
+```bash title="Terminal"
+cp .env.test.template .env.test
+```
+
+Then, run the tests. The command builds both feed plugins first, then runs the HTTP and the module tests:
+
+```bash title="Terminal"
+yarn test
+```
+
+---
+
+## Load a Feed from the Example
+
+The [`examples/feed-retailcrm`](https://github.com/gorgojs/medusa-integrations/tree/main/examples/feed-retailcrm) application runs the plugin on the demo catalog of the Medusa DTC Starter. RetailCRM downloads the feed over the internet, so the example comes with a tunnel to your local server.
+
+To load a feed from the example into RetailCRM:
+
+1. Set up the example as its README describes, then start the backend with the tunnel:
+
+   ```bash title="Terminal"
+   cd examples/feed-retailcrm/apps/backend
+   yarn dev:tunnel
+   ```
+
+2. In Medusa Admin, [create a feed](/medusa-integrations/retailcrm-icml-feed/getting-started#create-a-feed), choose the **Default Sales Channel** and a currency in its settings, and click **Launch now**.
+3. Copy the path of the **Feed link** and open it at the tunnel address, `https://medusa-feed-retailcrm.loca.lt/retailcrm-feeds/{FEED_ID}/{FILE_NAME}.xml`. On the first visit, localtunnel shows a warning page with the IP address of the tunnel host. Enter that address in the **IP Address** field and click **Continue** to see the ICML file. RetailCRM doesn't download the feed through a browser, so its requests reach the file without this page.
+4. Give that link to RetailCRM as described in [Load the Catalog into RetailCRM](/medusa-integrations/retailcrm-icml-feed/getting-started#load-the-catalog-into-retailcrm).
