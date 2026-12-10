@@ -1,0 +1,115 @@
+{
+  "feedRetailcrm": {
+    "general": {
+      "active": "Active",
+      "inactive": "Inactive",
+      "success": "Success",
+      "error": "Error",
+      "warning": "Warning"
+    },
+    "actions": {
+      "create": "Create",
+      "edit": "Edit",
+      "delete": "Delete",
+      "deleteFile": "Delete file",
+      "save": "Save",
+      "cancel": "Cancel",
+      "launchNow": "Launch now"
+    },
+    "dateTime": {
+      "days": "d",
+      "hours": "h",
+      "minutes": "min"
+    },
+    "feeds": {
+      "domain": "RetailCRM feeds",
+      "create": {
+        "title": "Create feed",
+        "description": "The feed writes your catalog to an ICML file for RetailCRM."
+      },
+      "edit": {
+        "title": "Edit feed"
+      },
+      "general": {
+        "title": "General"
+      },
+      "fields": {
+        "id": "ID",
+        "title": "Title",
+        "fileName": "File name",
+        "feedUrl": "Feed link",
+        "lastExport": "Last generation",
+        "lastError": "Last error",
+        "status": "Status",
+        "schedule": "Schedule"
+      },
+      "notGenerated": "Not generated yet",
+      "hints": {
+        "fileName": "Use lowercase Latin letters, digits, hyphens and underscores."
+      },
+      "toasts": {
+        "created": "The feed was created",
+        "saved": "Changes saved",
+        "launched": "The feed was generated",
+        "launchBusy": "The feed is already being generated. Try again in a minute.",
+        "fileDeleted": "The feed file was deleted",
+        "deleted": "The feed was deleted"
+      },
+      "prompts": {
+        "deleteFeed": {
+          "title": "Are you sure?",
+          "description": "You are about to delete the feed and its file. This action cannot be undone."
+        },
+        "deleteFeedFile": {
+          "title": "Are you sure?",
+          "description": "You are about to delete the feed file. The link will not work until the next generation."
+        }
+      },
+      "tooltips": {
+        "schedule": "How often the feed file is generated again"
+      },
+      "activityContainer": {
+        "title": "Activity",
+        "subtitle": "An inactive feed is not generated on schedule."
+      }
+    },
+    "settings": {
+      "title": "Settings",
+      "subtitle": "What goes into the feed file",
+      "notReady": "Choose a sales channel and a currency to generate the feed.",
+      "edit": {
+        "title": "Edit settings"
+      },
+      "fields": {
+        "shopName": "Shop name",
+        "company": "Company",
+        "salesChannel": "Sales channel",
+        "currency": "Currency",
+        "productUrlTemplate": "Product link template",
+        "weightUnit": "Weight unit",
+        "dimensionUnit": "Dimension unit"
+      },
+      "hints": {
+        "shopName": "The shop name in the feed file. The feed title is used if empty.",
+        "company": "The name of the company that owns the shop.",
+        "salesChannel": "Only products from this sales channel go into the feed.",
+        "currency": "Prices in the feed are calculated in this currency.",
+        "productUrlTemplate": "The link to a product page. Put {handle} where the product handle goes.",
+        "weightUnit": "The unit in which your products store weight.",
+        "dimensionUnit": "The unit in which your products store length, width and height."
+      },
+      "placeholders": {
+        "salesChannel": "Select a sales channel",
+        "currency": "Select a currency",
+        "productUrlTemplate": "https://shop.example.com/products/{handle}"
+      },
+      "units": {
+        "g": "Grams",
+        "kg": "Kilograms",
+        "mm": "Millimeters",
+        "cm": "Centimeters",
+        "m": "Meters"
+      }
+    }
+  }
+}
