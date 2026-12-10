@@ -166,6 +166,8 @@ describe("runFeedsWorkflow", () => {
           '<offer id="prod_sneaker">',
           "<name>Runner Sneaker</name>",
           "<categoryId>pcat_shoes</categoryId>",
+          "<price>1000</price>",
+          "<currencyId>RUB</currencyId>",
           "<picture>https://cdn.example.com/sneaker.jpg</picture>",
           "<description>",
           "<![CDATA[Light running shoe]]>",
@@ -182,6 +184,8 @@ describe("runFeedsWorkflow", () => {
           '<offer id="prod_chelsea">',
           "<name>Chelsea Boot</name>",
           "<categoryId>pcat_boots</categoryId>",
+          "<price>1000</price>",
+          "<currencyId>RUB</currencyId>",
           "</offer>",
           "</offers>",
         ].join("\n")
@@ -217,10 +221,71 @@ describe("runFeedsWorkflow", () => {
       ])
 
       expect(offerBlocks(xml)).toEqual([
-        ['<offer id="prod_bare">', "<name>Bare Boot</name>", "<categoryId>pcat_boots</categoryId>", "</offer>"].join(
-          "\n"
-        ),
+        [
+          '<offer id="prod_bare">',
+          "<name>Bare Boot</name>",
+          "<categoryId>pcat_boots</categoryId>",
+          "<price>1000</price>",
+          "<currencyId>RUB</currencyId>",
+          "</offer>",
+        ].join("\n"),
       ])
+    })
+
+    it("writes the lowest base price among the variants in the store's default currency", async () => {
+      const { xml } = await generate([
+        makeProduct({
+          id: "prod_priced",
+          title: "Priced Boot",
+          category_ids: ["pcat_boots"],
+          variants: [
+            {
+              prices: [
+                { amount: 5000, currency_code: "rub" },
+                { amount: 60, currency_code: "eur" },
+                // Not base prices: a price list, a rule and a bulk tier are cheaper and ignored.
+                { amount: 100, currency_code: "rub", price_list_id: "plist_sale" },
+                { amount: 200, currency_code: "rub", rules_count: 1 },
+                { amount: 300, currency_code: "rub", min_quantity: 10 },
+              ],
+            },
+            { prices: [{ amount: 4500, currency_code: "rub" }] },
+          ],
+        }),
+      ])
+
+      expect(section(xml, "currencies")).toBe(['<currencies>', '<currency id="RUB" rate="1"/>', "</currencies>"].join("\n"))
+      expect(xml).toContain("<price>4500</price>")
+      expect(xml).toContain("<currencyId>RUB</currencyId>")
+    })
+
+    it("leaves out a product without a price in the feed's currency", async () => {
+      const { xml } = await generate([
+        makeProduct({ id: "prod_priced", title: "Priced Boot", category_ids: ["pcat_boots"] }),
+        makeProduct({
+          id: "prod_euro",
+          title: "Euro Boot",
+          category_ids: ["pcat_boots"],
+          variants: [{ prices: [{ amount: 60, currency_code: "eur" }] }],
+        }),
+      ])
+
+      expect(xml).toContain("prod_priced")
+      expect(xml).not.toContain("prod_euro")
+    })
+
+    it("writes offers without prices when the store has no currency a feed accepts", async () => {
+      const deps = makeContainer({
+        feeds: [makeFeed({ id: "feed_shoes", file_name: "shoes", settings: shoeShopSettings })],
+        products: [chelseaBoot],
+        currencies: [{ currency_code: "gbp", is_default: true }],
+      })
+      await runFeedsWorkflow(deps.container).run({ input: { ids: ["feed_shoes"] } })
+      const xml = readFeedXml(onlyFile(deps.fileService))
+
+      expect(xml).toContain("prod_chelsea")
+      expect(xml).not.toContain("<price>")
+      expect(xml).not.toContain("<currencies>")
     })
 
     it("handles a product without metadata", async () => {

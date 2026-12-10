@@ -1,0 +1,60 @@
+{
+  "feedYandex": {
+    "eventLog": {
+      "source": "Yandex YML feed",
+      "events": {
+        "exportStarted": {
+          "label": "Feed generation started",
+          "message": "Generating feed {{feed_title}} from {{categories}} categories"
+        },
+        "exportFinished": {
+          "label": "Feed generation finished",
+          "message": "Feed {{feed_id}} generated: {{offers}} offers from {{products}} products"
+        },
+        "categoryEmpty": {
+          "label": "Category without products",
+          "message": "Category {{category_name}} has no published products, the feed has no offers from it"
+        },
+        "offerDuplicated": {
+          "label": "Duplicate offer",
+          "message": "Product {{product_id}} is in several categories of the feed and was written once per category with the same offer id"
+        },
+        "offersWithoutPrice": {
+          "label": "Products without a price",
+          "message": "{{products}} products have no {{currency}} price and were left out of the feed: Yandex rejects an offer without a price"
+        },
+        "currencyUnsupported": {
+          "label": "No feed currency",
+          "message": "The store sells in {{currencies}}, and a YML feed accepts none of them. Offers were written without prices"
+        },
+        "feedEmpty": {
+          "label": "Feed without offers",
+          "message": "Feed {{feed_title}} has no offers. Check its categories and that their products are published"
+        },
+        "feedNotFound": {
+          "label": "Feed not found",
+          "message": "Feed {{feed_id}} was requested but does not exist"
+        }
+      },
+      "attributes": {
+        "feed_id": "Feed",
+        "feed_title": "Feed title",
+        "file_name": "File name",
+        "categories": "Categories",
+        "offers": "Offers",
+        "products": "Products",
+        "bytes": "File size",
+        "file_url": "File",
+        "problems": "Problems",
+        "error": "Error",
+        "category_id": "Category",
+        "category_name": "Category name",
+        "product_id": "Product",
+        "category_ids": "Categories",
+        "currency": "Currency",
+        "product_ids": "Products",
+        "currencies": "Store currencies"
+      }
+    }
+  }
+}

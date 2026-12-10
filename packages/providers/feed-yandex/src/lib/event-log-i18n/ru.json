@@ -1,0 +1,60 @@
+{
+  "feedYandex": {
+    "eventLog": {
+      "source": "YML-фид для Яндекса",
+      "events": {
+        "exportStarted": {
+          "label": "Генерация фида началась",
+          "message": "Генерируем фид {{feed_title}} из категорий: {{categories}}"
+        },
+        "exportFinished": {
+          "label": "Генерация фида завершена",
+          "message": "Фид {{feed_id}} сгенерирован: предложений {{offers}}, товаров {{products}}"
+        },
+        "categoryEmpty": {
+          "label": "Категория без товаров",
+          "message": "В категории {{category_name}} нет опубликованных товаров, предложений из неё в фиде нет"
+        },
+        "offerDuplicated": {
+          "label": "Повторяющееся предложение",
+          "message": "Товар {{product_id}} входит в несколько категорий фида и записан в каждой с одним и тем же id предложения"
+        },
+        "offersWithoutPrice": {
+          "label": "Товары без цены",
+          "message": "У {{products}} товаров нет цены в {{currency}}, они не попали в фид: Яндекс отклоняет предложения без цены"
+        },
+        "currencyUnsupported": {
+          "label": "Нет валюты для фида",
+          "message": "Магазин продаёт в {{currencies}}, а YML-фид не принимает ни одну из них. Предложения записаны без цен"
+        },
+        "feedEmpty": {
+          "label": "Фид без предложений",
+          "message": "В фиде {{feed_title}} нет предложений. Проверьте его категории и опубликованы ли в них товары"
+        },
+        "feedNotFound": {
+          "label": "Фид не найден",
+          "message": "Запрошен фид {{feed_id}}, но его нет"
+        }
+      },
+      "attributes": {
+        "feed_id": "Фид",
+        "feed_title": "Название фида",
+        "file_name": "Имя файла",
+        "categories": "Категории",
+        "offers": "Предложения",
+        "products": "Товары",
+        "bytes": "Размер файла",
+        "file_url": "Файл",
+        "problems": "Проблемы",
+        "error": "Ошибка",
+        "category_id": "Категория",
+        "category_name": "Название категории",
+        "product_id": "Товар",
+        "category_ids": "Категории",
+        "currency": "Валюта",
+        "product_ids": "Товары",
+        "currencies": "Валюты магазина"
+      }
+    }
+  }
+}

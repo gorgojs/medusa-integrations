@@ -35,7 +35,18 @@ export type ProductRecord = {
   height?: string | null
   origin_country?: string | null
   metadata?: Record<string, unknown> | null
+  variants?: { id?: string; prices: PriceRecord[] }[]
 }
+
+export type PriceRecord = {
+  amount: number
+  currency_code: string
+  rules_count?: number
+  min_quantity?: number | null
+  price_list_id?: string | null
+}
+
+export type StoreCurrencyRecord = { currency_code: string; is_default?: boolean }
 
 export type StoredFile = {
   id: string
@@ -69,6 +80,7 @@ export function makeProduct(overrides: Partial<ProductRecord> = {}): ProductReco
     title: "Product",
     status: "published",
     category_ids: [],
+    variants: [{ prices: [{ amount: 1000, currency_code: "rub" }] }],
     ...overrides,
   }
 }
@@ -170,18 +182,32 @@ export function makeProductService(products: ProductRecord[] = []) {
           (product) =>
             !categoryIds || product.category_ids.some((id) => categoryIds.includes(id))
         )
-        .map(({ category_ids, ...product }) => ({ ...product }))
+        .map(({ category_ids, variants, ...product }) => ({ ...product }))
     }),
   }
 }
 
-export function makeQuery(feedService: ReturnType<typeof makeFeedService>) {
+export function makeQuery(
+  feedService: ReturnType<typeof makeFeedService>,
+  products: ProductRecord[] = [],
+  currencies: StoreCurrencyRecord[] = [{ currency_code: "rub", is_default: true }]
+) {
   return {
     graph: jest.fn(
       async (
         config: { entity: string; filters?: Record<string, unknown>; pagination?: { take?: number; skip?: number } },
         options?: { throwIfKeyNotFound?: boolean }
       ) => {
+        if (config.entity === "store") {
+          return { data: [{ supported_currencies: currencies }], metadata: { count: 1 } }
+        }
+        if (config.entity === "product") {
+          const ids = (config.filters?.id as string[]) ?? []
+          const data = products
+            .filter((product) => ids.includes(product.id))
+            .map(({ id, variants }) => ({ id, variants: variants ?? [] }))
+          return { data, metadata: { count: data.length } }
+        }
         const data = await feedService.listFeeds(config.filters ?? {})
         if (options?.throwIfKeyNotFound && data.length === 0) {
           throw new Error(`${config.entity} was not found`)
@@ -202,11 +228,12 @@ export function makeQuery(feedService: ReturnType<typeof makeFeedService>) {
 export function makeContainer({
   feeds = [],
   products = [],
-}: { feeds?: FeedRecord[]; products?: ProductRecord[] } = {}) {
+  currencies,
+}: { feeds?: FeedRecord[]; products?: ProductRecord[]; currencies?: StoreCurrencyRecord[] } = {}) {
   const feedService = makeFeedService(feeds)
   const fileService = makeFileService()
   const productService = makeProductService(products)
-  const query = makeQuery(feedService)
+  const query = makeQuery(feedService, products, currencies)
   const logger = { info: jest.fn(), warn: jest.fn(), error: jest.fn(), debug: jest.fn() }
 
   const container = createMedusaContainer()
