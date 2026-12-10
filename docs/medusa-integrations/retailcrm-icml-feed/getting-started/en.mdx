@@ -1,0 +1,138 @@
+---
+title: "Getting Started with RetailCRM ICML Feed Generator for Medusa"
+description: "In this guide, you'll learn how to install the RetailCRM ICML Feed Generator for Medusa, create a feed and load it into RetailCRM."
+---
+
+# {frontmatter.title}
+
+In this guide, you'll learn how to install the RetailCRM ICML Feed Generator for Medusa, create a feed and load the catalog from it into RetailCRM.
+
+## Requirements
+
+- Medusa server v2.23.0 or later
+- Node.js v22.23.4, v24.22.1, v26.12.1 or later
+- A RetailCRM account where you can edit the store's settings
+- A public address of your Medusa application, so RetailCRM can download the file
+
+---
+
+## Installation
+
+<CodeTabs>
+  <CodeTab label="yarn" value="yarn">
+    ```bash
+    yarn add @gorgo/medusa-feed-retailcrm
+    ```
+  </CodeTab>
+  <CodeTab label="npm" value="npm">
+    ```bash
+    npm install @gorgo/medusa-feed-retailcrm
+    ```
+  </CodeTab>
+</CodeTabs>
+
+---
+
+## Configuration
+
+Add the plugin and its module to `medusa-config.ts`:
+
+```ts title="medusa-config.ts"
+module.exports = defineConfig({
+  // ...
+  modules: [
+    {
+      resolve: "@gorgo/medusa-feed-retailcrm/modules/retailcrm-feed",
+    },
+  ],
+  plugins: [
+    {
+      resolve: "@gorgo/medusa-feed-retailcrm",
+      options: {},
+    },
+  ],
+})
+```
+
+The `retailcrm-feed` module stores the feeds. The plugin entry adds the Admin pages, the API routes and the scheduled job that generates the feeds. The plugin takes no options and needs no environment variables.
+
+The plugin writes each file through Medusa's File Module and serves it from your Medusa application. When your configuration doesn't register the File Module, Medusa registers it with the local file provider, which is enough for development. In production, register the provider you keep files in, such as S3. The plugin writes and reads the file as a stream, which both the local and the S3 providers support.
+
+---
+
+## Migration
+
+Run the following command to apply the plugin's database migrations:
+
+<CodeTabs>
+  <CodeTab label="yarn" value="yarn">
+    ```bash
+    yarn db:migrate
+    ```
+  </CodeTab>
+  <CodeTab label="npx" value="npx">
+    ```bash
+    npx medusa db:migrate
+    ```
+  </CodeTab>
+</CodeTabs>
+
+---
+
+## Create a Feed
+
+To create a feed and generate its file:
+
+1. In Medusa Admin, go to **Settings → RetailCRM feeds** and click **Create**.
+2. Enter a **Title** and a **File name**, choose a **Schedule**, turn on **Active** and click **Save**.
+3. Open the feed. In the **Settings** section, click the menu icon and choose **Edit**.
+4. Choose a **Sales channel** and a **Currency**, and click **Save**. Pick the currency of RetailCRM's base price type, because the file carries no currency and RetailCRM reads every price in that currency.
+5. Click **Launch now**. When the file is ready, the **Feed link** row shows its public link.
+
+The link has the following format:
+
+```text title="Feed link"
+https://{YOUR_MEDUSA_DOMAIN}/retailcrm-feeds/{FEED_ID}/{FILE_NAME}.xml
+```
+
+Refer to [Manage RetailCRM Feeds in Medusa Admin](/medusa-integrations/retailcrm-icml-feed/settings) for every field of a feed.
+
+---
+
+## Load the Catalog into RetailCRM
+
+RetailCRM loads the catalog from the feed link. You set the link in the settings of the store that the catalog is for.
+
+To connect the feed:
+
+1. In RetailCRM, open the settings of the store and go to the **Catalogue** tab.
+2. Choose **Load from ICML** and paste the feed link.
+3. To load the catalog right away, check **Upload catalog from ICML now**.
+4. Save the store's settings.
+
+RetailCRM downloads the file every 3 hours, and on Sundays only at 17:00, 20:00 and 23:00 UTC+3. It skips a download when the file hasn't changed since the last one, and ignores a manual upload that comes less than 5 minutes after the previous one. A catalog of 3,000 products takes about a minute to load, and 100,000 products take about twenty minutes.
+
+<Note type="warning">
+
+On every load, RetailCRM replaces the catalog data entered by hand with the data from the file. It also loads the stock from the file only when stock editing is turned off in its main warehouse settings.
+
+</Note>
+
+An offer with a value RetailCRM rejects isn't saved, and the rest of the catalog still loads. The **Catalogue** tab shows the errors of the last load, and its log names the offer and the field each error is in.
+
+Refer to [Uploading a catalogue](https://docs.simla.com/users/administration/stores/add-new-store/catalogue-uploading/) in the RetailCRM documentation for the other options of that tab.
+
+---
+
+## Next Steps
+
+<CardList items={[
+  {
+    title: "Manage RetailCRM Feeds in Medusa Admin",
+    href: "/medusa-integrations/retailcrm-icml-feed/settings"
+  },
+  {
+    title: "How the RetailCRM Feed Builds Offers",
+    href: "/medusa-integrations/retailcrm-icml-feed/usage"
+  }
+]}/>

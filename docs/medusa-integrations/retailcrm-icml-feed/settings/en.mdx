@@ -1,0 +1,115 @@
+---
+title: "Manage RetailCRM Feeds in Medusa Admin"
+description: "In this guide, you'll learn how to create, set up, generate and delete RetailCRM feeds in Medusa Admin."
+---
+
+# {frontmatter.title}
+
+In this guide, you'll learn how to create, set up, generate and delete RetailCRM feeds in Medusa Admin.
+
+## View RetailCRM Feeds
+
+To view the feeds:
+
+1. Open Medusa Admin and go to **Settings**.
+2. In the **Extensions** group, click **RetailCRM feeds**.
+
+![RetailCRM feeds page in Medusa Admin settings with a generated feed](/static/retailcrm-icml-feed/en/settings-overview.webp)
+
+The list shows each feed's **Title**, **File name**, **Feed link**, **Last generation**, **Status** and **Schedule**. Click a feed to open it.
+
+---
+
+## Create a Feed
+
+To create a feed:
+
+1. On the **RetailCRM feeds** page, click **Create**.
+2. Enter the **Title** of the feed.
+3. Enter the **File name** in lowercase Latin letters, digits, hyphens and underscores. The plugin adds `.xml` to it in the feed link.
+4. Choose the **Schedule**, how often the file is generated again, from 10 minutes to 1 day.
+5. Turn on **Active** to generate the feed on schedule. A new feed is inactive unless you turn it on.
+6. Click **Save**.
+
+![Create feed form with the title, file name, schedule and Active switch filled in](/static/retailcrm-icml-feed/en/create-feed.webp)
+
+A new feed has no file yet. It can be generated only after you choose a sales channel and a currency in its [settings](#edit-the-feed-settings).
+
+---
+
+## Edit the Feed's General Details
+
+The **General** section of a feed shows its **Title**, **ID**, **File name**, **Feed link**, **Schedule** and **Last generation**, and the **Last error** when the last generation failed.
+
+![Feed page with the General and Settings sections](/static/retailcrm-icml-feed/en/feed-general.webp)
+
+To change the title, the file name, the schedule or whether the feed is active:
+
+1. Open the feed. In the **General** section, click the menu icon and choose **Edit**.
+2. Change the fields you need.
+3. Click **Save**.
+
+The feed link follows the file name, so a new file name changes the link at once. Update the link in RetailCRM after you rename the file.
+
+---
+
+## Edit the Feed Settings
+
+The **Settings** section holds what goes into the file. Until it has a sales channel and a currency, the section says so and the feed isn't generated.
+
+To edit the settings:
+
+1. Open the feed. In the **Settings** section, click the menu icon and choose **Edit**.
+2. Fill in the fields described below.
+3. Click **Save**.
+
+![Edit settings drawer with every feed setting filled in](/static/retailcrm-icml-feed/en/edit-settings.webp)
+
+| Field | What it sets |
+|---|---|
+| **Shop name** | The shop name in the file, up to 255 characters. When it's empty, the file uses the feed's title. |
+| **Company** | The name of the company that owns the shop, up to 255 characters. |
+| **Sales channel** | Needed to generate the feed. Only products from this sales channel go into the file, and their stock counts in the stock locations of this channel. |
+| **Currency** | Needed to generate the feed. The plugin calculates the prices in the file in this currency. The list holds the currencies your store supports. Choose the currency of RetailCRM's base price type, because RetailCRM reads every price in it. |
+| **Product link template** | The link to a product page, with `{handle}` where the product's handle goes, for example `https://shop.example.com/products/{handle}`. It starts with `http://` or `https://`. Without it, offers have no link. |
+| **Weight unit** | The unit your products store weight in, **Grams** or **Kilograms**. Grams by default. The file gives weight in kilograms. |
+| **Dimension unit** | The unit your products store length, width and height in, **Millimeters**, **Centimeters** or **Meters**. Centimeters by default. The file gives dimensions in centimeters. |
+
+Refer to [How the RetailCRM Feed Builds Offers](/medusa-integrations/retailcrm-icml-feed/usage) for what the file takes from each product.
+
+---
+
+## Generate the Feed Now
+
+A scheduled job checks the feeds every minute. It generates each active feed whose schedule interval has passed since its last generation or its last failed one.
+
+To generate a feed without waiting:
+
+1. Open the feed.
+2. Click **Launch now**.
+
+**Launch now** generates the feed even when it's inactive. When another generation of the same feed is still running, the Admin shows a warning and you can try again a minute later.
+
+A failed generation keeps the previous file, so the feed link still serves it. The error shows in **Last error** of the **General** section until the next generation succeeds.
+
+---
+
+## Delete the Feed File
+
+To delete the file and keep the feed:
+
+1. Open the feed. In the **General** section, click the menu icon and choose **Delete file**.
+2. Confirm the deletion.
+
+The feed link stops working until the next generation. An active feed is generated again at the next run of the scheduled job, within a minute. If the feed shows a **Last error**, it waits for its schedule interval instead.
+
+---
+
+## Delete a Feed
+
+To delete a feed with its file:
+
+1. Open the feed. In the **General** section, click the menu icon and choose **Delete**.
+2. Confirm the deletion.
+
+The feed link stops working, so turn off loading from it in RetailCRM too.

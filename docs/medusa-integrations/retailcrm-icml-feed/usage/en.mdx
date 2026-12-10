@@ -1,0 +1,134 @@
+---
+title: "How the RetailCRM Feed Builds Offers"
+description: "In this guide, you'll learn what the RetailCRM feed writes into the ICML file, how it keeps values within RetailCRM's limits and how to change offers with the setOffers hook."
+---
+
+# {frontmatter.title}
+
+In this guide, you'll learn what the plugin writes into the ICML file, how it keeps the values within RetailCRM's limits, and how to change the offers with the `setOffers` hook.
+
+## Shop and Categories
+
+The file opens with the time of the generation in UTC, the **Shop name** and the **Company** from the feed's settings. When **Shop name** is empty, the file uses the feed's title.
+
+The file lists every product category of the store, each with its parent. The plugin writes inactive and internal categories too, because a product in one of them still sells. It moves a category whose parent is missing from the store to the top level and logs a warning.
+
+---
+
+## Offers
+
+The plugin reads the products of the feed's sales channel 100 at a time and writes one offer per variant. A product without variants gets no offer. A product in any status goes into the file, and one that isn't published gets `productActivity` set to `N`, which turns the product off in RetailCRM.
+
+| ICML element | Value from Medusa |
+|---|---|
+| `offer@id` | The variant ID |
+| `offer@productId` | The product ID |
+| `offer@quantity` | The quantity available in the stock locations of the sales channel, rounded down and never below 0. Left out for a variant with **Manage inventory** turned off or without inventory items |
+| `productActivity` | `N` for a product that isn't published |
+| `url` | The **Product link template** with the product's handle. Left out without a template |
+| `price` | The variant's calculated price in the feed's currency, with no region or customer in the context |
+| `categoryId` | One per category of the product |
+| `picture` | The product's thumbnail, then its images in their order |
+| `name` | The product title, followed by the variant title when the product has more than one variant |
+| `productName` | The product title |
+| `xmlId` | The variant's SKU |
+| `param` | The SKU as `article`, named `Article`, and one param per option of the variant |
+| `weight` | The variant's weight, or the product's when the variant has none, in kilograms |
+| `dimensions` | The length, width and height in centimeters, each from the variant or, when the variant has none, from the product. Written only when all three are set |
+| `barcode` | The variant's barcode, or its EAN, or its UPC, whichever comes first |
+
+The offer ID is the variant ID, so an order item that reaches RetailCRM with the variant ID as the offer's external ID binds to the offer from the feed.
+
+An option's param code comes from its title. **Color**, **Colour** and **Цвет** become `color`, and **Size** and **Размер** become `size`, which RetailCRM shows in its own color and size fields. The plugin transliterates any other title to Latin letters, digits and underscores, up to 50 characters. The codes `article`, `weight`, `description` and `barcode` mean something special to RetailCRM, so an option with one of those titles gets a suffix, as in `weight_2`. All variants of a product get the same code for the same option.
+
+The plugin doesn't write `vendor`, `vatRate`, `purchasePrice`, `unit`, `markingProvider` or `activity`, because Medusa has no field for them. Add them with the [setOffers hook](#change-offers-in-a-workflow-hook).
+
+---
+
+## RetailCRM's Limits
+
+RetailCRM doesn't save an offer with a value outside its limits, so the plugin checks every value before it writes the offer:
+
+- It cuts text over 255 characters, such as a name, to 255. It cuts a param value to 500 characters.
+- It leaves out a link or a picture that isn't an absolute `http` or `https` URL or is longer than 2000 characters.
+- It leaves out a price, quantity, weight or dimension out of RetailCRM's range.
+- It leaves out a barcode with characters other than Latin letters and digits, and a `vatRate`, `unit` or `markingProvider` in a format RetailCRM doesn't accept.
+- It skips an offer with an empty ID, an ID over 255 characters or no name. It also skips a second offer with the same ID.
+- It leaves out a `categoryId` that doesn't point to a category in the file.
+
+The plugin logs each cut and each skipped value or offer as a warning that starts with `IcmlWriter:` and names the offer, so your server logs show which product to fix. It logs a left-out `categoryId` at the debug level.
+
+---
+
+## Change Offers in a Workflow Hook
+
+The plugin builds the offers of each page of 100 products in `buildRetailcrmFeedOffersWorkflow`. Its `setOffers` hook runs between building the offers and writing them, so a handler can change, add or drop offers before they reach the file.
+
+The hook receives the following input:
+
+<MedusaTypeList
+  sectionTitle="setOffers input"
+  types={[
+    {
+      name: "feed_id",
+      type: "string",
+      description: "The ID of the feed being generated.",
+      optional: false,
+      expandable: false,
+      children: []
+    },
+    {
+      name: "settings",
+      type: "RetailcrmFeedSettings",
+      description: "The feed's settings, with `sales_channel_id` and `currency_code` set.",
+      optional: false,
+      expandable: false,
+      children: []
+    },
+    {
+      name: "products",
+      type: "CatalogProduct[]",
+      description: "The page of products, with the fields the plugin reads.",
+      optional: false,
+      expandable: false,
+      children: []
+    },
+    {
+      name: "offers",
+      type: "IcmlOffer[]",
+      description: "The offers built from those products.",
+      optional: false,
+      expandable: false,
+      children: []
+    }
+  ]}
+/>
+
+For example, create the following file to set a vendor and a VAT rate on every offer:
+
+![Directory structure in the Medusa application after creating the hook file](/static/retailcrm-icml-feed/application/src-workflows-hooks-retailcrm-feed-offers.webp)
+
+```ts title="src/workflows/hooks/retailcrm-feed-offers.ts"
+import { StepResponse } from "@medusajs/framework/workflows-sdk"
+import { buildRetailcrmFeedOffersWorkflow } from "@gorgo/medusa-feed-retailcrm/workflows"
+
+buildRetailcrmFeedOffersWorkflow.hooks.setOffers(async ({ offers }) => {
+  return new StepResponse({
+    offers: offers.map((offer) => ({
+      ...offer,
+      vendor: "Acme",
+      vatRate: "20",
+    })),
+  })
+})
+```
+
+The handler returns `new StepResponse({ offers })` with the offers to write. Medusa loads the file with the rest of your project's `src/workflows` at startup. The handler also gets `{ container }` as its second argument, so it can resolve Query or a module to read more data. The types `IcmlOffer`, `CatalogProduct` and `RetailcrmFeedSettings` are exported from `@gorgo/medusa-feed-retailcrm/workflows`.
+
+Keep these rules in mind when you write the handler:
+
+- Medusa allows one handler per hook in an application.
+- The offers the handler returns go through the same [limits](#retailcrms-limits) as the plugin's own.
+- Every offer needs a string `id` and `productId`. A result without an `offers` array, or with an offer missing either, fails the generation.
+- Keep `productActivity` the same on every offer of a product, because RetailCRM applies it to the whole product.
+- An error the handler throws fails the generation. The previous file stays, and the error shows in **Last error** of the feed.
