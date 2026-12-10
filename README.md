@@ -54,7 +54,7 @@
     <img src="https://raw.githubusercontent.com/gorgojs/medusa-integrations/refs/heads/main/assets/integration-module-logo.svg" width="64" hspace="8" align="left" alt="Integration Module logo">
   </a>
   <strong><a href="./packages/modules/integration">Integration Module</a></strong><br/>
-  Lets any plugin, provider or module declare its options, so store admins configure them under <strong>Settings → Integrations</strong> in the Medusa Admin without editing <code>medusa-config</code> or redeploying. It generates the Admin API, forms and validation for you. Every plugin below except the Yandex Market feed is configured through it.<br/>
+  Lets any plugin, provider or module declare its options, so store admins configure them under <strong>Settings → Integrations</strong> in the Medusa Admin without editing <code>medusa-config</code> or redeploying. It generates the Admin API, forms and validation for you. Every plugin below except the Yandex Market and RetailCRM feeds is configured through it.<br/>
   <a href="https://docs.gorgojs.com/medusa-modules/integration">docs</a> |
   <a href="https://gorgojs.com/medusa/plugins/gorgo-medusa-integration">catalog</a> |
   <a href="https://www.npmjs.com/package/@gorgo/medusa-integration">npm</a> |
@@ -246,9 +246,25 @@ The paid [1C:Enterprise](https://docs.gorgojs.com/medusa-integrations/1c-enterpr
 
 <br clear="left"/>
 
+<p>
+  <a href="./packages/providers/feed-retailcrm">
+    <img src="./assets/retailcrm-logo.svg" width="80" align="left" alt="RetailCRM logo">
+  </a>
+  <strong><a href="./packages/providers/feed-retailcrm">RetailCRM ICML Feed</a></strong><br/>
+  Feed generator that exports a sales channel's catalog to an ICML file RetailCRM loads its products from, with feed management through Medusa Admin.<br/>
+  <a href="https://docs.gorgojs.com/medusa-integrations/retailcrm-icml-feed">docs</a> |
+  <a href="https://gorgojs.com/medusa/plugins/gorgo-medusa-feed-retailcrm">catalog</a> |
+  <a href="https://www.npmjs.com/package/@gorgo/medusa-feed-retailcrm">npm</a> |
+  <a href="./examples/feed-retailcrm">example</a>
+</p>
+
+##
+
+<br clear="left"/>
+
 ## Run an Example
 
-Each plugin has an example app with a Medusa backend and a Next.js storefront. The ERP example and [all-integrations](examples/all-integrations), which loads every plugin into one store, have a backend only. [examples/README.md](examples/README.md) covers the prerequisites, the shared PostgreSQL in Docker Compose and the install steps.
+Each plugin has an example app with a Medusa backend and a Next.js storefront. The ERP and RetailCRM feed examples and [all-integrations](examples/all-integrations), which loads every plugin into one store, have a backend only. [examples/README.md](examples/README.md) covers the prerequisites, the shared PostgreSQL in Docker Compose and the install steps.
 
 ## Repository Structure
 
