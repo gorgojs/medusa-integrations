@@ -48,6 +48,26 @@ const redisModules = [
   },
 ];
 
+// The feeds are generated into the file store, so a development run needs a file
+// provider even though S3 only turns on in production. `MEDUSA_BACKEND_URL` is
+// the public address of the backend, so it has to be the tunnel address when the
+// backend runs behind a tunnel.
+const localFileModule = {
+  resolve: "@medusajs/medusa/file",
+  options: {
+    providers: [
+      {
+        resolve: "@medusajs/medusa/file-local",
+        id: "local",
+        options: {
+          upload_dir: "static",
+          backend_url: `${process.env.MEDUSA_BACKEND_URL || "http://localhost:9000"}/static`,
+        },
+      },
+    ],
+  },
+};
+
 const s3Module = {
   resolve: "@medusajs/medusa/file",
   options: {
@@ -94,6 +114,16 @@ module.exports = defineConfig({
       secure: process.env.COOKIE_SECURE === "true",
     },
   },
+  admin: {
+    vite: () => {
+      return {
+        // Used only during testing, do not enable in production
+        server: {
+          allowedHosts: true,
+        },
+      };
+    },
+  },
   featureFlags: {
     translation: true,
   },
@@ -108,9 +138,18 @@ module.exports = defineConfig({
         providers: [],
       },
     },
+    // Registered as a plugin (not just referenced from `modules` below) so the admin
+    // build discovers its admin extensions, the feed management UI and its i18n bundle.
+    // Without this entry the feed module still works, but the Admin never gets a page
+    // to manage feeds from.
+    {
+      resolve: "@gorgo/medusa-feed-retailcrm",
+      options: {},
+    },
   ],
   modules: [
     { resolve: "@medusajs/medusa/translation" },
+    { resolve: "@gorgo/medusa-feed-retailcrm/modules/retailcrm-feed" },
     {
       resolve: "@medusajs/medusa/notification",
       options: {
@@ -128,6 +167,6 @@ module.exports = defineConfig({
       },
     },
     ...(useRedis ? redisModules : []),
-    ...(useS3 ? [s3Module] : []),
+    useS3 ? s3Module : localFileModule,
   ],
 });
