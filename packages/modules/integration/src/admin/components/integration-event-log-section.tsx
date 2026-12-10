@@ -11,7 +11,7 @@ const INSTALL_COMMAND = "npm install @gorgo/medusa-event-log"
 
 /** The level as coloured monospace text, as Settings → Event Log shows it. */
 const LevelText = ({ level }: { level: string }) => {
-  const { t } = useTranslation()
+  const { t } = useTranslation("gorgo")
   return (
     <span className={clx("txt-compact-xsmall-plus shrink-0 font-mono leading-5", LEVEL_TEXT[level] ?? "text-ui-fg-subtle")}>
       {t(`integration.eventLog.levels.${level}`, { defaultValue: level })}
@@ -41,7 +41,7 @@ const SampleRow = ({ label, time, level, message }: { label: string; time: strin
 
 /** What the section would show: two sample events of the integration. */
 const SampleEvents = () => {
-  const { t } = useTranslation()
+  const { t } = useTranslation("gorgo")
   const timestamp = useJournalTimestamp()
   return (
     <ul className="flex flex-col gap-y-3">
@@ -79,7 +79,7 @@ const Step = ({ n, children }: { n: number; children: ReactNode }) => (
  * and the guide.
  */
 const SetupEventLogDrawer = ({ open, onOpenChange, name }: { open: boolean; onOpenChange: (open: boolean) => void; name: string }) => {
-  const { t } = useTranslation()
+  const { t } = useTranslation("gorgo")
   const k = "integration.eventLog.setup"
   return (
     <Drawer open={open} onOpenChange={onOpenChange}>
@@ -146,7 +146,7 @@ const SetupEventLogDrawer = ({ open, onOpenChange, name }: { open: boolean; onOp
 
 /** The plugin is not installed: what the section would show, faded, the pitch and the way to set it up. */
 const NotInstalled = ({ name }: { name: string }) => {
-  const { t } = useTranslation()
+  const { t } = useTranslation("gorgo")
   const [open, setOpen] = useState(false)
   return (
     <Container className="divide-y p-0">
@@ -187,7 +187,7 @@ const NotInstalled = ({ name }: { name: string }) => {
 
 /** A version of the plugin without the section: the way to its page, narrowed to this integration. */
 const OpenEventLog = ({ identifier, instanceId }: { identifier: string; instanceId: string | null }) => {
-  const { t } = useTranslation()
+  const { t } = useTranslation("gorgo")
   const query = new URLSearchParams({ source: `integration:${identifier}`, instance: instanceId ?? "" })
   return (
     <Container className="flex items-center justify-between gap-x-4 px-6 py-4">
@@ -204,9 +204,12 @@ const OpenEventLog = ({ identifier, instanceId }: { identifier: string; instance
  * module draws only what it can without the plugin: the pitch and the setup while the plugin is not
  * installed, and a link to its page for a version without the slot.
  */
-export const IntegrationEventLogSection = (props: EventLogSlotProps) => {
+export const IntegrationEventLogSection = ({ instanceId: given, ...rest }: EventLogSlotProps) => {
   const slot = readEventLogSlot()
   const installed = useEventLogInstalled(!slot)
+  // The descriptor names a registration without an `id` the instance `default` (`DEFAULT_INSTANCE_ID`),
+  // but its events are written without an instance, and the journal reads them that way.
+  const props = { ...rest, instanceId: given === "default" ? null : given }
   if (slot) return <slot.Component {...props} />
   if (installed === undefined) return null
   return installed ? <OpenEventLog identifier={props.identifier} instanceId={props.instanceId} /> : <NotInstalled name={props.name} />
