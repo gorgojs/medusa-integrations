@@ -23,6 +23,14 @@ Selecting a feed opens a detailed view where you can edit metadata, adjust expor
 
 The feed shown in the screenshot above exports all product from all categories every 30 minutes to a file named `example1.xml`. It sets `Example shop name`, `Example company name`, `https://www.example.com/`, and `Medusa` as values for the corresponding XML properties. It is accessible via the link `http://localhost:9000/feeds/01JWTC5VDW8EAGHWRDQG2GKAQJ/example1.xml`, while the actual file is stored in gzip-compressed format at `http://localhost:9000/static/1748937061705-example1.xml.gz`.
 
+## Prices
+
+Every offer carries the product's price in one currency, the store's default one, when a YML feed accepts it: `RUB`, `UAH`, `BYN`, `KZT`, `USD` or `EUR`. When it doesn't, the feed takes `RUB` if the store sells in it. The price is the lowest base price among the product's variants: prices from price lists, prices with rules and prices for a larger quantity don't count.
+
+Yandex rejects an offer without a price, so a product without a price in that currency stays out of the feed, and the event log warns about it once per generation. When the store sells in no currency a feed accepts, the offers go without prices, with a warning too.
+
+---
+
 ## Example YML File
 
 Below is an example of a generated YML-file:
@@ -35,6 +43,9 @@ Below is an example of a generated YML-file:
     <company>Example company name</company>
     <url>https://www.example.com/</url>
     <platform>Medusa</platform>
+    <currencies>
+      <currency id="EUR" rate="1"/>
+    </currencies>
     <categories>
       <category id="pcat_01JWBFYPTZNKZT0BRWECQF84J9" value="Shirts"/>
       <category id="pcat_01JWBFYPV0KQV6VY4HKW4W6JTN" value="Sweatshirts"/>
@@ -45,6 +56,8 @@ Below is an example of a generated YML-file:
       <offer id="prod_01JWBFYPVZ21W4XQRSPAVW3QBN">
         <name>Medusa T-Shirt</name>
         <categoryId>pcat_01JWBFYPTZNKZT0BRWECQF84J9</categoryId>
+        <price>15</price>
+        <currencyId>EUR</currencyId>
         <picture>https://medusa-public-images.s3.eu-west-1.amazonaws.com/tee-black-front.png</picture>
         <description>
           <![CDATA[Reimagine the feeling of a classic T-shirt. With our cotton T-shirts, everyday essentials no longer have to be ordinary.]]>
@@ -54,6 +67,8 @@ Below is an example of a generated YML-file:
       <offer id="prod_01JWBFYPVZFHDPM6RF1DFAX4RZ">
         <name>Medusa Sweatshirt</name>
         <categoryId>pcat_01JWBFYPV0KQV6VY4HKW4W6JTN</categoryId>
+        <price>20</price>
+        <currencyId>EUR</currencyId>
         <picture>https://medusa-public-images.s3.eu-west-1.amazonaws.com/sweatshirt-vintage-front.png</picture>
         <description>
           <![CDATA[Reimagine the feeling of a classic sweatshirt. With our cotton sweatshirt, everyday essentials no longer have to be ordinary.]]>
@@ -63,6 +78,8 @@ Below is an example of a generated YML-file:
       <offer id="prod_01JWBFYPVZJQH2KABER77PSEMG">
         <name>Medusa Sweatpants</name>
         <categoryId>pcat_01JWBFYPV16CG0MN8TF1EM4T4N</categoryId>
+        <price>15</price>
+        <currencyId>EUR</currencyId>
         <picture>https://medusa-public-images.s3.eu-west-1.amazonaws.com/sweatpants-gray-front.png</picture>
         <description>
           <![CDATA[Reimagine the feeling of classic sweatpants. With our cotton sweatpants, everyday essentials no longer have to be ordinary.]]>
@@ -72,6 +89,8 @@ Below is an example of a generated YML-file:
       <offer id="prod_01JWBFYPVZ2E5D5CSB0F53XX3W">
         <name>Medusa Shorts</name>
         <categoryId>pcat_01JWBFYPV1CTZAK4JBKV0R2JZW</categoryId>
+        <price>10</price>
+        <currencyId>EUR</currencyId>
         <picture>https://medusa-public-images.s3.eu-west-1.amazonaws.com/shorts-vintage-front.png</picture>
         <description>
           <![CDATA[Reimagine the feeling of classic shorts. With our cotton shorts, everyday essentials no longer have to be ordinary.]]>

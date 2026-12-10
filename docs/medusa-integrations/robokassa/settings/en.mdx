@@ -16,13 +16,13 @@ To view the Robokassa details:
 
 This opens the Robokassa settings page where you can review the credential details, receipt generation and behavior payment parameters.
 
-![Robokassa settings overview](/static/robokassa/en/settings-overview.png)
+![Robokassa settings overview](/static/robokassa/en/settings-overview.webp)
 
 ---
 
 ## Edit Robokassa Credential Parameters
 
-You can update the shop login, hashing algorithm, and two passwords from the first section on the Robokassa settings page.
+You can update the shop login, hashing algorithm, and passwords from the first section on the Robokassa settings page. Password #1 and password #2 are required. Password #3 is optional and lets Medusa send refunds to Robokassa, see [Refunds and Cancellations](#refunds-and-cancellations).
 
 To edit the credential parameters:
 
@@ -32,7 +32,7 @@ To edit the credential parameters:
 4. In the side panel that opens, update the shop login, hashing algorithm, and passwords.
 5. Click **Save**.
 
-![Edit Robokassa credential details](/static/robokassa/en/edit-credential.png)
+![Edit Robokassa credential details](/static/robokassa/en/edit-credential.webp)
 
 ---
 
@@ -48,7 +48,7 @@ To edit the receipt details:
 4. In the side panel that opens, update the tax system type and default VAT rates for products and shipping.
 5. Click **Save**.
 
-![Edit receipt details](/static/robokassa/en/edit-receipt.png)
+![Edit receipt details](/static/robokassa/en/edit-receipt.webp)
 
 ---
 
@@ -66,7 +66,38 @@ To edit the payment and VAT settings:
 4. In the side panel that opens, update the auto-capture setting and payment processing mode.
 5. Click **Save**.
 
-![Edit behavior tsype](/static/robokassa/en/edit-behavior.png)
+![Edit behavior tsype](/static/robokassa/en/edit-behavior.webp)
+
+---
+
+## Refunds and Cancellations
+
+When you refund or cancel a Robokassa payment in Medusa Admin, the plugin sends it to Robokassa where Robokassa's API allows it. What it can't send, you complete in your Robokassa account, and the [Event Log](/medusa-modules/event-log) shows a **Not sent to Robokassa** warning with the reason.
+
+### Enable Refunds Through the API
+
+Robokassa accepts refunds through its Refund API, signed with password #3. To enable it:
+
+1. In your Robokassa account, connect the Refund API for your store and generate password #3 in the store's technical settings.
+2. Go to **Settings → Integrations → Robokassa**.
+3. In the **Credentials** section, click the action menu in the section's header and choose **Edit**.
+4. Enter the password in **Password #3**.
+5. Click **Save**.
+
+Without password #3, or while test mode is on, a refund is recorded in Medusa only, and you return the money in your Robokassa account.
+
+### How Refunds Work
+
+- **Full refund:** the plugin refunds the whole amount and sends the payment's receipt items, so Robokassa issues a refund receipt.
+- **Partial refund:** the plugin refunds the amount you enter, without receipt items, since it can't tell which items are returned. When receipts are on, the Event Log shows a **Refund without receipt** warning, and you issue the refund receipt in your Robokassa account.
+
+The Event Log records each refund sent as **Refund requested** with Robokassa's request ID. The plugin doesn't track the refund's final state; check it in your Robokassa account.
+
+### How Cancellations Work
+
+- **Held payment:** with auto-capture off, cancelling an order releases the held amount in Robokassa. Robokassa doesn't cancel holds in test mode.
+- **Unpaid payment:** there is nothing to cancel in Robokassa, so the plugin only cancels it in Medusa.
+- **Paid one-step payment:** Robokassa can't cancel it through the API. Refund it instead.
 
 ---
 
@@ -79,6 +110,6 @@ To add a payment providers displayed in the Storefront for Robokassa:
 3. In the first section, click the action menu in the section's header.
 4. Choose **Edit**.
 5. In the modal that opens:
-![Add payment provider](/static/robokassa/en/add-payment-provider.png)
+![Add payment provider](/static/robokassa/en/add-payment-provider.webp)
    - Add **Robokassa** to Payment Providers.
 6. Click **Save**.

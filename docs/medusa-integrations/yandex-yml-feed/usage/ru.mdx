@@ -23,6 +23,14 @@ http://{YOUR_MEDUSA_DOMAIN}/feeds/{ID}/{FILE_NAME}.xml
 
 Фид, показанный на скриншоте выше, экспортирует все товары из всех категорий каждые 30 минут в файл с именем `example1.xml`. Он устанавливает `Example shop name`, `Example company name`, `https://www.example.com/` и `Medusa` в качестве значений соответствующих XML-свойств. К нему можно получить доступ по ссылке `http://localhost:9000/feeds/01JWTC5VDW8EAGHWRDQG2GKAQJ/example1.xml`, а фактический файл хранится в формате gzip-сжатия по адресу `http://localhost:9000/static/1748937061705-example1.xml.gz`.
 
+## Цены
+
+Каждое предложение несёт цену товара в одной валюте: в валюте магазина по умолчанию, если YML-фид её принимает (`RUB`, `UAH`, `BYN`, `KZT`, `USD` или `EUR`). Если не принимает, фид берёт `RUB`, когда магазин в нём продаёт. Фид берёт самую низкую базовую цену среди вариантов товара и не учитывает цены из прайс-листов, цены с правилами и цены от нескольких штук.
+
+Яндекс отклоняет предложение без цены, поэтому товар без цены в этой валюте не попадает в фид, а журнал событий один раз за генерацию предупреждает об этом. Если магазин не продаёт ни в одной валюте, которую принимает фид, фид записывает предложения без цен и тоже предупреждает об этом.
+
+---
+
 ## Пример файла YML
 
 Ниже приведен пример сгенерированного файла YML:
@@ -35,6 +43,9 @@ http://{YOUR_MEDUSA_DOMAIN}/feeds/{ID}/{FILE_NAME}.xml
     <company>Пример названия компании</company>
     <url>https://www.example.com/</url>
     <platform>Medusa</platform>
+    <currencies>
+      <currency id="EUR" rate="1"/>
+    </currencies>
     <categories>
       <category id="pcat_01JWBFYPTZNKZT0BRWECQF84J9" value="Футболки"/>
       <category id="pcat_01JWBFYPV0KQV6VY4HKW4W6JTN" value="Свитшоты"/>
@@ -45,6 +56,8 @@ http://{YOUR_MEDUSA_DOMAIN}/feeds/{ID}/{FILE_NAME}.xml
       <offer id="prod_01JWBFYPVZ21W4XQRSPAVW3QBN">
         <name>Футболка Medusa</name>
         <categoryId>pcat_01JWBFYPTZNKZT0BRWECQF84J9</categoryId>
+        <price>15</price>
+        <currencyId>EUR</currencyId>
         <picture>https://medusa-public-images.s3.eu-west-1.amazonaws.com/tee-black-front.png</picture>
         <description>
           <![CDATA[Переосмыслите ощущение от классической футболки. С нашими хлопковыми футболками повседневные вещи больше не будут обычными.]]>
@@ -54,6 +67,8 @@ http://{YOUR_MEDUSA_DOMAIN}/feeds/{ID}/{FILE_NAME}.xml
       <offer id="prod_01JWBFYPVZFHDPM6RF1DFAX4RZ">
         <name>Свитшот Medusa</name>
         <categoryId>pcat_01JWBFYPV0KQV6VY4HKW4W6JTN</categoryId>
+        <price>20</price>
+        <currencyId>EUR</currencyId>
         <picture>https://medusa-public-images.s3.eu-west-1.amazonaws.com/sweatshirt-vintage-front.png</picture>
         <description>
           <![CDATA[Переосмыслите ощущение от классического свитшота. С нашими хлопковыми свитшотами повседневные вещи больше не будут обычными.]]>
@@ -63,6 +78,8 @@ http://{YOUR_MEDUSA_DOMAIN}/feeds/{ID}/{FILE_NAME}.xml
       <offer id="prod_01JWBFYPVZJQH2KABER77PSEMG">
         <name>Спортивные брюки Medusa</name>
         <categoryId>pcat_01JWBFYPV16CG0MN8TF1EM4T4N</categoryId>
+        <price>15</price>
+        <currencyId>EUR</currencyId>
         <picture>https://medusa-public-images.s3.eu-west-1.amazonaws.com/sweatpants-gray-front.png</picture>
         <description>
           <![CDATA[Переосмыслите ощущение от классических спортивных брюк. С нашими хлопковыми брюками повседневные вещи больше не будут обычными.]]>
@@ -72,6 +89,8 @@ http://{YOUR_MEDUSA_DOMAIN}/feeds/{ID}/{FILE_NAME}.xml
       <offer id="prod_01JWBFYPVZ2E5D5CSB0F53XX3W">
         <name>Шорты Medusa</name>
         <categoryId>pcat_01JWBFYPV1CTZAK4JBKV0R2JZW</categoryId>
+        <price>10</price>
+        <currencyId>EUR</currencyId>
         <picture>https://medusa-public-images.s3.eu-west-1.amazonaws.com/shorts-vintage-front.png</picture>
         <description>
           <![CDATA[Переосмыслите ощущение от классических шорт. С нашими хлопковыми шортами повседневные вещи больше не будут обычными.]]>
