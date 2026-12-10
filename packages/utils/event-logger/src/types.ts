@@ -32,10 +32,18 @@ export type LogEventInput = {
 }
 
 /**
- * Translations of a source's catalog: language → nested keys, the same shape as Admin's i18n JSON,
- * e.g. `{ en: { onec: { journal: { … } } }, ru: { … } }`.
+ * One language's texts: keys nested down to strings, the shape of Admin's i18n JSON. A catalog key
+ * `onec.journal.events.imported.label` is the path `onec` → `journal` → `events` → `imported` →
+ * `label`, and the string at its end is the text. A message may hold `{{attribute}}` placeholders.
  */
-export type EventTranslations = Record<string, Record<string, unknown>>
+export type EventTranslationTree = { [key: string]: string | EventTranslationTree }
+
+/**
+ * Translations of a source's catalog: language code → that language's texts,
+ * e.g. `{ en: { onec: { journal: { … } } }, ru: { … } }`. Usually the source's i18n JSON files,
+ * imported as they are.
+ */
+export type EventTranslations = Record<string, EventTranslationTree>
 
 /** The npm package a source ships in. */
 export type EventPackage = { name: string; version: string }
