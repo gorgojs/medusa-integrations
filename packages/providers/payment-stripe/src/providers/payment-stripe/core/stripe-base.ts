@@ -26,7 +26,6 @@ import {
   InitiatePaymentOutput,
   ListPaymentMethodsInput,
   ListPaymentMethodsOutput,
-  Logger,
   PaymentCustomerDTO,
   ProviderWebhookPayload,
   RefundPaymentInput,
@@ -42,7 +41,7 @@ import {
   WebhookActionResult,
 } from "@medusajs/framework/types"
 import { createTelemetryClient } from "@gorgo/telemetry"
-import { resolveIntegrationOptions } from "@gorgo/medusa-integration"
+import { getEventLogger, packageInfo, resolveIntegrationOptions, type EventLogger } from "@gorgo/medusa-integration"
 import { callStripe, getStripe, StripeApiError } from "../../../lib/stripe-client"
 import { ProviderKeys } from "../../../types"
 import { fromStripeAmount, toStripeAmount } from "../../../utils/amounts"
@@ -58,6 +57,21 @@ import {
 import { getPaymentCollectionId } from "../../../workflows/get-payment-collection-id"
 import { getStripeCart, type StripeCart, type StripeCartAddress } from "../../../workflows/get-stripe-cart"
 import type { StripeOptions, StripeSessionData } from "../types"
+import { stripeEvents, stripeTranslations, type StripeEvents } from "../journal-events"
+
+/** The package's name and version, for the journal. */
+const PACKAGE = packageInfo(__dirname)
+
+/** Every PaymentIntent status this provider knows how to map. Any other is written as unexpected. */
+const KNOWN_INTENT_STATUSES = new Set([
+  "requires_payment_method",
+  "requires_confirmation",
+  "requires_action",
+  "processing",
+  "requires_capture",
+  "succeeded",
+  "canceled",
+])
 
 /** Refund statuses that mean the money did not go back. `pending` and `requires_action` settle later. */
 const FAILED_REFUND_STATUSES = new Set(["failed", "canceled"])
@@ -143,7 +157,8 @@ function isUnexpectedState(error: unknown): error is StripeApiError {
 }
 
 abstract class StripeBase extends AbstractPaymentProvider {
-  protected logger_: Logger
+  /** stdout and the integration's journal. Payment steps go there as events, request details stay in stdout. */
+  protected log_: EventLogger<StripeEvents>
   protected instanceId_: string | null
   private static telemetry_ = createTelemetryClient({ packageDir: __dirname })
 
@@ -154,10 +169,17 @@ abstract class StripeBase extends AbstractPaymentProvider {
     StripeBase.telemetry_.track("plugin.started")
   }
 
-  constructor(container: { logger: Logger } & Record<string, any>, options?: Record<string, unknown>) {
+  constructor(container: Record<string, any>, options?: Record<string, unknown>) {
     super(container, options)
-    this.logger_ = container.logger
     this.instanceId_ = (options?.id as string | undefined) ?? null
+    this.log_ = getEventLogger(container, {
+      integration: ProviderKeys.STRIPE,
+      instanceId: this.instanceId_,
+      events: stripeEvents,
+      translations: stripeTranslations,
+      package: PACKAGE,
+      prefix: "[Stripe]",
+    })
   }
 
   /**
@@ -183,7 +205,7 @@ abstract class StripeBase extends AbstractPaymentProvider {
   }
 
   private call<T>(operation: string, ids: Record<string, string | undefined>, request: () => Promise<T>) {
-    return callStripe(this.logger_, operation, ids, request)
+    return callStripe(this.log_.stdout, operation, ids, request)
   }
 
   /**
@@ -194,10 +216,14 @@ abstract class StripeBase extends AbstractPaymentProvider {
     try {
       return await this.getStripeCart(collectionId)
     } catch (error) {
-      this.logger_.warn(
-        `StripeBase.initiatePayment: could not read the cart of payment collection ${collectionId}, creating the PaymentIntent without a delivery address: ${
-          error instanceof Error ? error.message : String(error)
-        }`
+      const message = error instanceof Error ? error.message : String(error)
+      void this.log_.event(
+        "request.failed",
+        { operation: "readCart", error: message },
+        {
+          level: "warn",
+          message: `StripeBase.initiatePayment: could not read the cart of payment collection ${collectionId}, creating the PaymentIntent without a delivery address: ${message}`,
+        }
       )
       return null
     }
@@ -238,7 +264,7 @@ abstract class StripeBase extends AbstractPaymentProvider {
   async initiatePayment({ amount, currency_code, data, context }: InitiatePaymentInput): Promise<InitiatePaymentOutput> {
     const input = (data ?? {}) as Record<string, unknown>
     const sessionId = input.session_id as string | undefined
-    this.logger_.debug(
+    this.log_.stdout.debug(
       `StripeBase.initiatePayment input: ${JSON.stringify({
         amount,
         currency_code,
@@ -259,7 +285,7 @@ abstract class StripeBase extends AbstractPaymentProvider {
       const customerId = context?.account_holder?.data?.id as string | undefined
       const { params, dropped } = this.sessionParams(input, customerId)
       if (dropped.length) {
-        this.logger_.debug(`StripeBase.initiatePayment ignores session data keys: ${dropped.join(", ")}`)
+        this.log_.stdout.debug(`StripeBase.initiatePayment ignores session data keys: ${dropped.join(", ")}`)
       }
 
       const request: Stripe.PaymentIntentCreateParams = withoutEmpty({
@@ -286,7 +312,20 @@ abstract class StripeBase extends AbstractPaymentProvider {
         status: mapIntentStatus(intent),
         data: toSessionData(intent, { session_id: sessionId }, { keepClientSecret: true }),
       }
-      this.logger_.debug(`StripeBase.initiatePayment output: ${JSON.stringify({ ...output, data: forLog(output.data) })}`)
+      this.log_.stdout.debug(`StripeBase.initiatePayment output: ${JSON.stringify({ ...output, data: forLog(output.data) })}`)
+      this.checkStatus("initiatePayment", intent, sessionId)
+      const money = this.money(intent.amount ?? request.amount, intent.currency ?? request.currency)
+      void this.log_.event(
+        "payment.created",
+        {
+          vendor_payment_id: intent.id,
+          payment_session_id: sessionId,
+          ...money,
+          status: intent.status,
+          capture_method: intent.capture_method ?? request.capture_method,
+        },
+        { message: `Stripe PaymentIntent ${intent.id} created for ${money.amount} ${money.currency}, payment session ${sessionId}` }
+      )
       return output
     } catch (error) {
       throw this.fail("initiatePayment", error, { session_id: sessionId })
@@ -299,7 +338,7 @@ abstract class StripeBase extends AbstractPaymentProvider {
    */
   async authorizePayment({ data }: AuthorizePaymentInput): Promise<AuthorizePaymentOutput> {
     const session = normalizeSessionData(data)
-    this.logger_.debug(`StripeBase.authorizePayment input: ${JSON.stringify({ data: forLog(session) })}`)
+    this.log_.stdout.debug(`StripeBase.authorizePayment input: ${JSON.stringify({ data: forLog(session) })}`)
     const intentId = this.requireIntentId(session, "authorizePayment")
 
     try {
@@ -314,10 +353,24 @@ abstract class StripeBase extends AbstractPaymentProvider {
 
       const status = mapIntentStatus(intent)
       const output = { status, data: scrubbed(this.sessionData(intent, session), data) }
+      this.checkStatus("authorizePayment", intent, session.session_id)
       if (status === PaymentSessionStatus.AUTHORIZED || status === PaymentSessionStatus.CAPTURED) {
-        this.logger_.info(`Stripe PaymentIntent ${intent.id} ${intent.status} for payment session ${session.session_id}`)
+        void this.log_.event(
+          "payment.authorized",
+          { vendor_payment_id: intent.id, payment_session_id: session.session_id, ...this.money(intent.amount, intent.currency), status: intent.status },
+          { message: `Stripe PaymentIntent ${intent.id} ${intent.status} for payment session ${session.session_id}` }
+        )
+      } else {
+        void this.log_.event(
+          "payment.not_authorized",
+          { vendor_payment_id: intent.id, payment_session_id: session.session_id, status: intent.status, medusa_status: status },
+          {
+            level: "warn",
+            message: `Stripe PaymentIntent ${intent.id} is ${intent.status} for payment session ${session.session_id}, Medusa status ${status}`,
+          }
+        )
       }
-      this.logger_.debug(`StripeBase.authorizePayment output: ${JSON.stringify({ ...output, data: forLog(output.data) })}`)
+      this.log_.stdout.debug(`StripeBase.authorizePayment output: ${JSON.stringify({ ...output, data: forLog(output.data) })}`)
       return output
     } catch (error) {
       throw this.fail("authorizePayment", error, { session_id: session.session_id, payment_intent: intentId })
@@ -330,12 +383,12 @@ abstract class StripeBase extends AbstractPaymentProvider {
    */
   async capturePayment({ data, context }: CapturePaymentInput): Promise<CapturePaymentOutput> {
     const session = normalizeSessionData(data)
-    this.logger_.debug(
+    this.log_.stdout.debug(
       `StripeBase.capturePayment input: ${JSON.stringify({ data: forLog(session), idempotency_key: context?.idempotency_key })}`
     )
     const intentId = this.requireIntentId(session, "capturePayment")
     if (session.status === "succeeded") {
-      this.logger_.debug(`StripeBase.capturePayment output: ${JSON.stringify({ data: forLog(session) })}`)
+      this.log_.stdout.debug(`StripeBase.capturePayment output: ${JSON.stringify({ data: forLog(session) })}`)
       return { data: scrubbed(session, data) }
     }
 
@@ -360,8 +413,17 @@ abstract class StripeBase extends AbstractPaymentProvider {
       }
 
       const output = { data: scrubbed(toSessionData(intent, session), data) }
-      this.logger_.info(`Stripe PaymentIntent ${intent.id} captured for payment session ${session.session_id}`)
-      this.logger_.debug(`StripeBase.capturePayment output: ${JSON.stringify(output)}`)
+      void this.log_.event(
+        "payment.captured",
+        {
+          vendor_payment_id: intent.id,
+          payment_session_id: session.session_id,
+          ...this.money(intent.amount_received || intent.amount, intent.currency),
+          status: intent.status,
+        },
+        { message: `Stripe PaymentIntent ${intent.id} captured for payment session ${session.session_id}` }
+      )
+      this.log_.stdout.debug(`StripeBase.capturePayment output: ${JSON.stringify(output)}`)
       return output
     } catch (error) {
       throw this.fail("capturePayment", error, { session_id: session.session_id, payment_intent: intentId })
@@ -375,7 +437,7 @@ abstract class StripeBase extends AbstractPaymentProvider {
    */
   async refundPayment({ amount, data, context }: RefundPaymentInput): Promise<RefundPaymentOutput> {
     const session = normalizeSessionData(data)
-    this.logger_.debug(
+    this.log_.stdout.debug(
       `StripeBase.refundPayment input: ${JSON.stringify({ amount, data: forLog(session), idempotency_key: context?.idempotency_key })}`
     )
     const intentId = this.requireIntentId(session, "refundPayment")
@@ -427,8 +489,18 @@ abstract class StripeBase extends AbstractPaymentProvider {
           data
         ),
       }
-      this.logger_.info(`Stripe refund ${refund.id} ${refund.status} for PaymentIntent ${intentId}`)
-      this.logger_.debug(`StripeBase.refundPayment output: ${JSON.stringify(output)}`)
+      void this.log_.event(
+        "payment.refunded",
+        {
+          vendor_payment_id: intentId,
+          payment_session_id: session.session_id,
+          refund_id: refund.id,
+          ...this.money(refund.amount ?? minor, refund.currency ?? session.currency),
+          status: refund.status ?? undefined,
+        },
+        { message: `Stripe refund ${refund.id} ${refund.status} for PaymentIntent ${intentId}` }
+      )
+      this.log_.stdout.debug(`StripeBase.refundPayment output: ${JSON.stringify(output)}`)
       return output
     } catch (error) {
       throw this.fail("refundPayment", error, { session_id: session.session_id, payment_intent: intentId })
@@ -441,14 +513,14 @@ abstract class StripeBase extends AbstractPaymentProvider {
    */
   async cancelPayment({ data, context }: CancelPaymentInput): Promise<CancelPaymentOutput> {
     const session = normalizeSessionData(data)
-    this.logger_.debug(`StripeBase.cancelPayment input: ${JSON.stringify({ data: forLog(session) })}`)
+    this.log_.stdout.debug(`StripeBase.cancelPayment input: ${JSON.stringify({ data: forLog(session) })}`)
     const intentId = readIntentId(session as Record<string, unknown>)
 
     if (session.status === "succeeded") {
       throw new MedusaError(MedusaError.Types.NOT_ALLOWED, "A captured Stripe payment cannot be canceled. Refund it instead.")
     }
     if (!intentId || session.status === "canceled") {
-      this.logger_.debug(`StripeBase.cancelPayment output: ${JSON.stringify({ data: forLog(session) })}`)
+      this.log_.stdout.debug(`StripeBase.cancelPayment output: ${JSON.stringify({ data: forLog(session) })}`)
       return { data: scrubbed(session, data) }
     }
 
@@ -458,7 +530,8 @@ abstract class StripeBase extends AbstractPaymentProvider {
         throw new MedusaError(MedusaError.Types.NOT_ALLOWED, "A captured Stripe payment cannot be canceled. Refund it instead.")
       }
       const output = { data: scrubbed(toSessionData(intent, session), data) }
-      this.logger_.debug(`StripeBase.cancelPayment output: ${JSON.stringify(output)}`)
+      this.log_.stdout.debug(`StripeBase.cancelPayment output: ${JSON.stringify(output)}`)
+      this.canceled("cancelPayment", intent, session.session_id)
       return output
     } catch (error) {
       throw this.fail("cancelPayment", error, { session_id: session.session_id, payment_intent: intentId })
@@ -472,7 +545,7 @@ abstract class StripeBase extends AbstractPaymentProvider {
    */
   async deletePayment({ data }: DeletePaymentInput): Promise<DeletePaymentOutput> {
     const session = normalizeSessionData(data)
-    this.logger_.debug(`StripeBase.deletePayment input: ${JSON.stringify({ data: forLog(session) })}`)
+    this.log_.stdout.debug(`StripeBase.deletePayment input: ${JSON.stringify({ data: forLog(session) })}`)
     const intentId = readIntentId(session as Record<string, unknown>)
     if (!intentId || session.status === "canceled" || session.status === "succeeded") {
       return { data: scrubbed(session, data) }
@@ -481,11 +554,18 @@ abstract class StripeBase extends AbstractPaymentProvider {
     try {
       const intent = await this.cancelIntent(this.getStripe(await this.resolveOptions()), intentId)
       const output = { data: scrubbed(toSessionData(intent, session), data) }
-      this.logger_.debug(`StripeBase.deletePayment output: ${JSON.stringify(output)}`)
+      this.log_.stdout.debug(`StripeBase.deletePayment output: ${JSON.stringify(output)}`)
+      this.canceled("deletePayment", intent, session.session_id)
       return output
     } catch (error) {
-      this.logger_.warn(
-        `StripeBase.deletePayment could not cancel PaymentIntent ${intentId}: ${(error as Error)?.message ?? String(error)}`
+      // Deleting a session never fails because of Stripe: the failure is a warning, not an error.
+      void this.log_.event(
+        "request.failed",
+        { operation: "deletePayment", vendor_payment_id: intentId, payment_session_id: session.session_id, ...this.errorAttributes(error) },
+        {
+          level: "warn",
+          message: `StripeBase.deletePayment could not cancel PaymentIntent ${intentId}: ${(error as Error)?.message ?? String(error)}`,
+        }
       )
       return { data: scrubbed(session, data) }
     }
@@ -497,7 +577,7 @@ abstract class StripeBase extends AbstractPaymentProvider {
    */
   async updatePayment({ amount, currency_code, data }: UpdatePaymentInput): Promise<UpdatePaymentOutput> {
     const session = normalizeSessionData(data)
-    this.logger_.debug(`StripeBase.updatePayment input: ${JSON.stringify({ amount, currency_code, data: forLog(session) })}`)
+    this.log_.stdout.debug(`StripeBase.updatePayment input: ${JSON.stringify({ amount, currency_code, data: forLog(session) })}`)
     const intentId = readIntentId(session as Record<string, unknown>)
     if (!intentId) {
       return { data: scrubbed(session, data) }
@@ -520,7 +600,7 @@ abstract class StripeBase extends AbstractPaymentProvider {
         )
       )
       const output = { data: scrubbed(this.sessionData(intent, session), data) }
-      this.logger_.debug(`StripeBase.updatePayment output: ${JSON.stringify({ data: forLog(output.data) })}`)
+      this.log_.stdout.debug(`StripeBase.updatePayment output: ${JSON.stringify({ data: forLog(output.data) })}`)
       return output
     } catch (error) {
       throw this.fail("updatePayment", error, { session_id: session.session_id, payment_intent: intentId })
@@ -529,7 +609,7 @@ abstract class StripeBase extends AbstractPaymentProvider {
 
   async getPaymentStatus({ data }: GetPaymentStatusInput): Promise<GetPaymentStatusOutput> {
     const session = normalizeSessionData(data)
-    this.logger_.debug(`StripeBase.getPaymentStatus input: ${JSON.stringify({ data: forLog(session) })}`)
+    this.log_.stdout.debug(`StripeBase.getPaymentStatus input: ${JSON.stringify({ data: forLog(session) })}`)
     const intentId = readIntentId(session as Record<string, unknown>)
     if (!intentId) {
       return { status: PaymentSessionStatus.PENDING, data: session }
@@ -538,7 +618,13 @@ abstract class StripeBase extends AbstractPaymentProvider {
     try {
       const intent = await this.retrieveIntent(this.getStripe(await this.resolveOptions()), intentId)
       const output = { status: mapIntentStatus(intent), data: scrubbed(this.sessionData(intent, session), data) }
-      this.logger_.debug(`StripeBase.getPaymentStatus output: ${JSON.stringify({ ...output, data: forLog(output.data) })}`)
+      this.log_.stdout.debug(`StripeBase.getPaymentStatus output: ${JSON.stringify({ ...output, data: forLog(output.data) })}`)
+      this.checkStatus("getPaymentStatus", intent, session.session_id)
+      void this.log_.event(
+        "payment.status_checked",
+        { vendor_payment_id: intent.id, payment_session_id: session.session_id, status: intent.status, medusa_status: output.status },
+        { level: "debug", message: `StripeBase.getPaymentStatus: PaymentIntent ${intent.id} is ${intent.status} (${output.status})` }
+      )
       return output
     } catch (error) {
       throw this.fail("getPaymentStatus", error, { session_id: session.session_id, payment_intent: intentId })
@@ -548,13 +634,13 @@ abstract class StripeBase extends AbstractPaymentProvider {
   /** The PaymentIntent's current state, with amounts in minor units like everywhere else. */
   async retrievePayment({ data }: RetrievePaymentInput): Promise<RetrievePaymentOutput> {
     const session = normalizeSessionData(data)
-    this.logger_.debug(`StripeBase.retrievePayment input: ${JSON.stringify({ data: forLog(session) })}`)
+    this.log_.stdout.debug(`StripeBase.retrievePayment input: ${JSON.stringify({ data: forLog(session) })}`)
     const intentId = this.requireIntentId(session, "retrievePayment")
 
     try {
       const intent = await this.retrieveIntent(this.getStripe(await this.resolveOptions()), intentId)
       const output = { data: scrubbed(this.sessionData(intent, session), data) }
-      this.logger_.debug(`StripeBase.retrievePayment output: ${JSON.stringify({ data: forLog(output.data) })}`)
+      this.log_.stdout.debug(`StripeBase.retrievePayment output: ${JSON.stringify({ data: forLog(output.data) })}`)
       return output
     } catch (error) {
       throw this.fail("retrievePayment", error, { session_id: session.session_id, payment_intent: intentId })
@@ -563,7 +649,7 @@ abstract class StripeBase extends AbstractPaymentProvider {
 
   async createAccountHolder({ context }: CreateAccountHolderInput): Promise<CreateAccountHolderOutput> {
     const { account_holder, customer, idempotency_key } = context
-    this.logger_.debug(`StripeBase.createAccountHolder input: ${JSON.stringify({ customer_id: customer?.id, account_holder: account_holder?.data?.id })}`)
+    this.log_.stdout.debug(`StripeBase.createAccountHolder input: ${JSON.stringify({ customer_id: customer?.id, account_holder: account_holder?.data?.id })}`)
     if (account_holder?.data?.id) {
       return { id: account_holder.data.id as string }
     }
@@ -580,7 +666,7 @@ abstract class StripeBase extends AbstractPaymentProvider {
         )
       )
       const output = { id: created.id, data: withoutEmpty({ id: created.id, email: created.email }) }
-      this.logger_.debug(`StripeBase.createAccountHolder output: ${JSON.stringify({ id: output.id })}`)
+      this.log_.stdout.debug(`StripeBase.createAccountHolder output: ${JSON.stringify({ id: output.id })}`)
       return output
     } catch (error) {
       throw this.fail("createAccountHolder", error, { customer_id: customer.id })
@@ -590,7 +676,7 @@ abstract class StripeBase extends AbstractPaymentProvider {
   async updateAccountHolder({ context }: UpdateAccountHolderInput): Promise<UpdateAccountHolderOutput> {
     const { account_holder, customer, idempotency_key } = context
     const customerId = account_holder?.data?.id as string | undefined
-    this.logger_.debug(`StripeBase.updateAccountHolder input: ${JSON.stringify({ customer_id: customer?.id, account_holder: customerId })}`)
+    this.log_.stdout.debug(`StripeBase.updateAccountHolder input: ${JSON.stringify({ customer_id: customer?.id, account_holder: customerId })}`)
     if (!customerId) {
       throw new MedusaError(MedusaError.Types.INVALID_DATA, "Stripe updateAccountHolder needs an account holder")
     }
@@ -612,7 +698,7 @@ abstract class StripeBase extends AbstractPaymentProvider {
 
   async deleteAccountHolder({ context }: DeleteAccountHolderInput): Promise<DeleteAccountHolderOutput> {
     const customerId = context.account_holder?.data?.id as string | undefined
-    this.logger_.debug(`StripeBase.deleteAccountHolder input: ${JSON.stringify({ account_holder: customerId })}`)
+    this.log_.stdout.debug(`StripeBase.deleteAccountHolder input: ${JSON.stringify({ account_holder: customerId })}`)
     if (!customerId) {
       throw new MedusaError(MedusaError.Types.INVALID_DATA, "Stripe deleteAccountHolder needs an account holder")
     }
@@ -628,7 +714,7 @@ abstract class StripeBase extends AbstractPaymentProvider {
 
   async listPaymentMethods({ context }: ListPaymentMethodsInput): Promise<ListPaymentMethodsOutput> {
     const customerId = context?.account_holder?.data?.id as string | undefined
-    this.logger_.debug(`StripeBase.listPaymentMethods input: ${JSON.stringify({ account_holder: customerId })}`)
+    this.log_.stdout.debug(`StripeBase.listPaymentMethods input: ${JSON.stringify({ account_holder: customerId })}`)
     if (!customerId) {
       return []
     }
@@ -662,7 +748,7 @@ abstract class StripeBase extends AbstractPaymentProvider {
    */
   async savePaymentMethod({ context, data }: SavePaymentMethodInput): Promise<SavePaymentMethodOutput> {
     const customerId = context?.account_holder?.data?.id as string | undefined
-    this.logger_.debug(`StripeBase.savePaymentMethod input: ${JSON.stringify({ account_holder: customerId, data_keys: Object.keys(data ?? {}) })}`)
+    this.log_.stdout.debug(`StripeBase.savePaymentMethod input: ${JSON.stringify({ account_holder: customerId, data_keys: Object.keys(data ?? {}) })}`)
     if (!customerId) {
       throw new MedusaError(MedusaError.Types.INVALID_DATA, "Stripe savePaymentMethod needs an account holder")
     }
@@ -694,7 +780,7 @@ abstract class StripeBase extends AbstractPaymentProvider {
   async deletePaymentMethod({ context, data }: DeletePaymentMethodInput): Promise<DeletePaymentMethodOutput> {
     const methodId = data?.id
     const customerId = context?.account_holder?.data?.id as string | undefined
-    this.logger_.debug(`StripeBase.deletePaymentMethod input: ${JSON.stringify({ payment_method: methodId, account_holder: customerId })}`)
+    this.log_.stdout.debug(`StripeBase.deletePaymentMethod input: ${JSON.stringify({ payment_method: methodId, account_holder: customerId })}`)
     if (!methodId) {
       throw new MedusaError(MedusaError.Types.INVALID_DATA, "Stripe deletePaymentMethod needs the payment method id")
     }
@@ -726,7 +812,7 @@ abstract class StripeBase extends AbstractPaymentProvider {
     const unsupported = { action: PaymentActions.NOT_SUPPORTED }
     const event = await this.constructWebhookEvent(payload)
     const object = (event?.data?.object ?? {}) as Partial<Stripe.PaymentIntent> & { id?: string }
-    this.logger_.debug(
+    this.log_.stdout.debug(
       `StripeBase.getWebhookActionAndData input: ${JSON.stringify({ id: event?.id, type: event?.type, object: object.id })}`
     )
     if (!event) {
@@ -739,12 +825,21 @@ abstract class StripeBase extends AbstractPaymentProvider {
     }
     const mapping = WEBHOOK_ACTIONS[event.type]
     if (!mapping) {
-      this.logger_.debug(`StripeBase.getWebhookActionAndData output: ${JSON.stringify(unsupported)}`)
+      this.log_.stdout.debug(`StripeBase.getWebhookActionAndData output: ${JSON.stringify(unsupported)}`)
+      void this.log_.event(
+        "webhook.ignored",
+        { event_id: event.id, event_type: event.type, reason: "unhandled_type" },
+        { message: `Stripe webhook ${event.id} (${event.type}) is not an event the provider handles, ignoring it` }
+      )
       return unsupported
     }
     const sessionId = object.metadata?.session_id
     if (!sessionId) {
-      this.logger_.debug(`Stripe webhook ${event.id} (${event.type}) names no Medusa payment session, ignoring it`)
+      void this.log_.event(
+        "webhook.ignored",
+        { event_id: event.id, event_type: event.type, vendor_payment_id: object.id, reason: "no_session" },
+        { message: `Stripe webhook ${event.id} (${event.type}) names no Medusa payment session, ignoring it` }
+      )
       return unsupported
     }
 
@@ -753,7 +848,20 @@ abstract class StripeBase extends AbstractPaymentProvider {
       action: mapping.action,
       data: { session_id: sessionId, amount: object.currency ? fromStripeAmount(minor, object.currency) : 0 },
     }
-    this.logger_.debug(`StripeBase.getWebhookActionAndData output: ${JSON.stringify(output)}`)
+    this.log_.stdout.debug(`StripeBase.getWebhookActionAndData output: ${JSON.stringify(output)}`)
+    void this.log_.event(
+      "webhook.received",
+      {
+        event_id: event.id,
+        event_type: event.type,
+        vendor_payment_id: object.id,
+        payment_session_id: sessionId,
+        amount: output.data.amount,
+        currency: object.currency?.toUpperCase(),
+        action: mapping.action,
+      },
+      { message: `Stripe webhook ${event.id}: ${event.type} for PaymentIntent ${object.id} -> ${mapping.action}` }
+    )
     return output
   }
 
@@ -765,20 +873,37 @@ abstract class StripeBase extends AbstractPaymentProvider {
   private logUnrecordedEvent(event: Stripe.Event) {
     const object = event.data.object as { id?: string; metadata?: Stripe.Metadata | null; payment_intent?: unknown }
     const medusaRefundId = event.type.startsWith("refund.") ? object.metadata?.[MEDUSA_REFUND_METADATA_KEY] : undefined
+    const intentId = typeof object.payment_intent === "string" ? object.payment_intent : undefined
     if (medusaRefundId && event.type === "refund.created") {
-      this.logger_.debug(`Stripe webhook ${event.id}: refund ${object.id} was made from Medusa refund ${medusaRefundId}`)
-      return
-    }
-    if (medusaRefundId && event.type === "refund.failed") {
-      const intent = typeof object.payment_intent === "string" ? ` for PaymentIntent ${object.payment_intent}` : ""
-      this.logger_.warn(
-        `Stripe refund ${object.id}${intent} failed after Medusa recorded it as refund ${medusaRefundId}. ` +
-          "The order counts the money as returned, so refund the buyer again in the Stripe Dashboard"
+      void this.log_.event(
+        "webhook.ignored",
+        { event_id: event.id, event_type: event.type, vendor_payment_id: intentId, reason: "medusa_refund" },
+        { level: "debug", message: `Stripe webhook ${event.id}: refund ${object.id} was made from Medusa refund ${medusaRefundId}` }
       )
       return
     }
-    this.logger_.info(
-      `Stripe webhook ${event.id}: ${event.type} for ${object.id}. Medusa does not record refunds and disputes made in Stripe`
+    if (medusaRefundId && event.type === "refund.failed") {
+      const intent = intentId ? ` for PaymentIntent ${intentId}` : ""
+      void this.log_.event(
+        "refund.failed",
+        { event_id: event.id, refund_id: object.id, vendor_payment_id: intentId, medusa_refund_id: String(medusaRefundId) },
+        {
+          level: "error",
+          message:
+            `Stripe refund ${object.id}${intent} failed after Medusa recorded it as refund ${medusaRefundId}. ` +
+            "The order counts the money as returned, so refund the buyer again in the Stripe Dashboard",
+        }
+      )
+      return
+    }
+    void this.log_.event(
+      "webhook.unrecorded",
+      { event_id: event.id, event_type: event.type, object_id: object.id, vendor_payment_id: intentId },
+      {
+        // a dispute takes the money back and has a deadline to answer
+        level: event.type === "charge.dispute.created" ? "warn" : "info",
+        message: `Stripe webhook ${event.id}: ${event.type} for ${object.id}. Medusa does not record refunds and disputes made in Stripe`,
+      }
     )
   }
 
@@ -790,22 +915,30 @@ abstract class StripeBase extends AbstractPaymentProvider {
   protected async constructWebhookEvent(payload: ProviderWebhookPayload["payload"]): Promise<Stripe.Event | null> {
     const options = await this.resolveOptions()
     if (!options.webhookSecret) {
-      this.logger_.warn("Stripe webhook received, but no webhook signing key is configured, so it cannot be verified and is ignored")
+      this.rejectWebhook("no_secret", "Stripe webhook received, but no webhook signing key is configured, so it cannot be verified and is ignored")
       return null
     }
     const signature = readSignature(payload.headers as Record<string, unknown>)
     const body = readRawBody(payload.rawData)
     if (!signature || !body) {
-      this.logger_.warn(`Stripe webhook without ${signature ? "a raw body" : "a Stripe-Signature header"}, ignoring it`)
+      this.rejectWebhook(
+        signature ? "no_body" : "no_signature",
+        `Stripe webhook without ${signature ? "a raw body" : "a Stripe-Signature header"}, ignoring it`
+      )
       return null
     }
 
     try {
       return this.getStripe(options).webhooks.constructEvent(body, signature, options.webhookSecret)
     } catch (error) {
-      this.logger_.warn(`Stripe webhook failed the signature check: ${(error as Error)?.message ?? String(error)}`)
+      const message = (error as Error)?.message ?? String(error)
+      this.rejectWebhook("bad_signature", `Stripe webhook failed the signature check: ${message}`, message)
       return null
     }
+  }
+
+  private rejectWebhook(reason: "no_secret" | "no_signature" | "no_body" | "bad_signature", message: string, error?: string) {
+    void this.log_.event("webhook.rejected", { reason, error }, { level: "warn", message })
   }
 
   private retrieveIntent(stripe: Stripe, intentId: string): Promise<Stripe.PaymentIntent> {
@@ -841,13 +974,68 @@ abstract class StripeBase extends AbstractPaymentProvider {
     return id
   }
 
-  /** Logs a failure handed back to Medusa, with Stripe's error code and the Medusa ids. */
+  /**
+   * Writes a failure handed back to Medusa to the journal, with Stripe's error type, code, decline
+   * code and request id and the Medusa ids: Medusa reports it to whoever called, but only the journal
+   * keeps it where the merchant looks for it later.
+   */
   private fail(method: string, error: unknown, ids: Record<string, string | undefined>): unknown {
+    const attributes = this.errorAttributes(error)
+    const code = attributes.error_code
+    void this.log_.event(
+      "request.failed",
+      { operation: method, vendor_payment_id: ids.payment_intent, payment_session_id: ids.session_id, ...attributes },
+      {
+        level: "error",
+        message: `StripeBase.${method} failed: ${attributes.error}${code ? ` code=${code}` : ""} ${JSON.stringify(withoutEmpty(ids))}`,
+      }
+    )
+    return error
+  }
+
+  /** What the journal keeps of an error: Stripe's fields when it is a Stripe error, Medusa's type otherwise. */
+  private errorAttributes(error: unknown) {
     const code = error instanceof StripeApiError ? error.stripeCode : error instanceof MedusaError ? error.code : undefined
     // workflow failures arrive as plain objects, not Error instances
     const message = (error as { message?: string } | undefined)?.message ?? String(error)
-    this.logger_.error(`StripeBase.${method} failed: ${message}${code ? ` code=${code}` : ""} ${JSON.stringify(withoutEmpty(ids))}`)
-    return error
+    return withoutEmpty({
+      error_type: error instanceof StripeApiError ? error.stripeType : error instanceof MedusaError ? error.type : undefined,
+      error_code: code,
+      decline_code: error instanceof StripeApiError ? error.declineCode : undefined,
+      request_id: error instanceof StripeApiError ? error.requestId : undefined,
+      error: message,
+    }) as { error_type?: string; error_code?: string; decline_code?: string; request_id?: string; error: string }
+  }
+
+  /** A PaymentIntent's major-unit amount and upper-case currency, as the journal shows them. */
+  private money(minor: number | null | undefined, currency: string | null | undefined) {
+    if (minor == null || !currency) {
+      return { currency: currency?.toUpperCase() }
+    }
+    return { amount: fromStripeAmount(minor, currency), currency: currency.toUpperCase() }
+  }
+
+  /** Writes a PaymentIntent status the provider does not know: Stripe added one, and it maps to `pending`. */
+  private checkStatus(operation: string, intent: Pick<Stripe.PaymentIntent, "id" | "status">, sessionId?: string) {
+    if (intent.status && KNOWN_INTENT_STATUSES.has(intent.status)) {
+      return
+    }
+    void this.log_.event(
+      "payment.status_unexpected",
+      { vendor_payment_id: intent.id, payment_session_id: sessionId, status: String(intent.status), operation },
+      { level: "warn", message: `StripeBase.${operation}: PaymentIntent ${intent.id} has an unknown status ${intent.status}` }
+    )
+  }
+
+  private canceled(operation: "cancelPayment" | "deletePayment", intent: Stripe.PaymentIntent, sessionId?: string) {
+    if (intent.status !== "canceled") {
+      return
+    }
+    void this.log_.event(
+      "payment.canceled",
+      { vendor_payment_id: intent.id, payment_session_id: sessionId, status: intent.status, operation },
+      { message: `Stripe PaymentIntent ${intent.id} canceled for payment session ${sessionId} (${operation})` }
+    )
   }
 }
 

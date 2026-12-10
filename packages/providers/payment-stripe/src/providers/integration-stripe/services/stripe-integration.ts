@@ -6,6 +6,7 @@ import { STRIPE_ICON } from "../icon"
 import { ProviderKeys } from "../../../types"
 import { statementDescriptorSuffixError } from "../../../utils/descriptor"
 import { REQUIRED_WEBHOOK_EVENTS, WEBHOOK_PATH_PREFIX } from "../../../utils/webhook"
+import { stripeEvents, stripeTranslations } from "../../payment-stripe/journal-events"
 
 /** `test` or `live`, read from a key's prefix (`sk_test_…`, `rk_live_…`, `pk_test_…`). */
 function keyMode(key: unknown): "test" | "live" | undefined {
@@ -19,6 +20,8 @@ const descriptor = defineIntegration({
   description: "stripe.description",
   icon: STRIPE_ICON,
   preferredLayoutId: "core:two-column",
+  events: stripeEvents,
+  translations: stripeTranslations,
 
   options: {
     secretKey: {

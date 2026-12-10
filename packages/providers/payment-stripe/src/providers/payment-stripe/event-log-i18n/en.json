@@ -1,0 +1,97 @@
+{
+  "stripe": {
+    "eventLog": {
+      "events": {
+        "paymentCreated": {
+          "label": "Payment created",
+          "message": "PaymentIntent {{vendor_payment_id}} created for {{amount}} {{currency}}"
+        },
+        "paymentAuthorized": {
+          "label": "Payment authorized",
+          "message": "PaymentIntent {{vendor_payment_id}} authorized for {{amount}} {{currency}}, status {{status}}"
+        },
+        "paymentNotAuthorized": {
+          "label": "Payment not authorized",
+          "message": "PaymentIntent {{vendor_payment_id}} is not paid yet: status {{status}}"
+        },
+        "paymentCaptured": {
+          "label": "Payment captured",
+          "message": "PaymentIntent {{vendor_payment_id}} captured for {{amount}} {{currency}}"
+        },
+        "paymentCanceled": {
+          "label": "Payment canceled",
+          "message": "PaymentIntent {{vendor_payment_id}} canceled"
+        },
+        "paymentRefunded": {
+          "label": "Refund",
+          "message": "{{amount}} {{currency}} refunded on PaymentIntent {{vendor_payment_id}}, refund status {{status}}"
+        },
+        "paymentStatusChecked": {
+          "label": "Payment status checked",
+          "message": "PaymentIntent {{vendor_payment_id}}: status {{status}}"
+        },
+        "paymentStatusUnexpected": {
+          "label": "Unknown payment status",
+          "message": "Stripe returned an unknown status {{status}} for PaymentIntent {{vendor_payment_id}}"
+        },
+        "webhookReceived": {
+          "label": "Webhook received",
+          "message": "Webhook {{event_type}} for PaymentIntent {{vendor_payment_id}}"
+        },
+        "webhookRejected": {
+          "label": "Webhook rejected",
+          "message": "A Stripe webhook was rejected ({{reason}})"
+        },
+        "webhookIgnored": {
+          "label": "Webhook skipped",
+          "message": "Webhook {{event_type}} skipped ({{reason}})"
+        },
+        "webhookUnrecorded": {
+          "label": "Change made in Stripe",
+          "message": "{{event_type}} for {{object_id}}. Medusa does not record refunds and disputes made in Stripe"
+        },
+        "refundFailed": {
+          "label": "Refund failed",
+          "message": "Refund {{refund_id}} failed after Medusa recorded it. Refund the buyer again in the Stripe Dashboard"
+        },
+        "requestFailed": {
+          "label": "Stripe request failed",
+          "message": "The {{operation}} request to Stripe failed. {{error}}"
+        }
+      },
+      "attributes": {
+        "vendor_payment_id": "PaymentIntent",
+        "payment_session_id": "Payment session",
+        "amount": "Amount",
+        "currency": "Currency",
+        "status": "Stripe status",
+        "medusa_status": "Medusa status",
+        "capture_method": "Capture method",
+        "operation": "Operation",
+        "event_id": "Stripe event",
+        "event_type": "Event type",
+        "refund_id": "Refund",
+        "medusa_refund_id": "Medusa refund",
+        "object_id": "Stripe object",
+        "action": "Medusa action",
+        "reason": "Reason",
+        "error_type": "Error type",
+        "error_code": "Error code",
+        "decline_code": "Decline code",
+        "request_id": "Stripe request",
+        "error": "Error"
+      },
+      "values": {
+        "reason": {
+          "no_secret": "no webhook signing secret configured",
+          "no_signature": "no Stripe-Signature header",
+          "no_body": "no raw request body",
+          "bad_signature": "signature check failed",
+          "unhandled_type": "event type not handled",
+          "no_session": "no Medusa payment session",
+          "medusa_refund": "refund made from Medusa"
+        }
+      }
+    }
+  }
+}

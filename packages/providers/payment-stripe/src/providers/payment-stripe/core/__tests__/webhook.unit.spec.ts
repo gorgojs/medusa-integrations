@@ -121,16 +121,17 @@ describe("StripeBase.getWebhookActionAndData", () => {
   })
 
   it.each([
-    ["a refund made in the Stripe Dashboard", refundEvent("refund.created")],
-    ["a failed refund made in the Stripe Dashboard", refundEvent("refund.failed")],
-    ["a dispute", { type: "charge.dispute.created", data: { object: { id: "du_1", object: "dispute" } } }],
-  ])("logs %s as money moved outside Medusa and ignores it", async (_, event) => {
-    const { provider, logger } = makeProvider()
+    ["a refund made in the Stripe Dashboard", refundEvent("refund.created"), "info"],
+    ["a failed refund made in the Stripe Dashboard", refundEvent("refund.failed"), "info"],
+    ["a dispute", { type: "charge.dispute.created", data: { object: { id: "du_1", object: "dispute" } } }, "warn"],
+  ])("logs %s as money moved outside Medusa and ignores it", async (_, event, level) => {
+    const { provider, logger, events } = makeProvider()
 
     const result = await provider.getWebhookActionAndData(signedWebhook(event))
 
     expect(result).toEqual({ action: PaymentActions.NOT_SUPPORTED })
-    expect(logger.info).toHaveBeenCalledWith(expect.stringContaining("Medusa does not record"))
+    expect(logger[level]).toHaveBeenCalledWith(expect.stringContaining("Medusa does not record"))
+    expect(events()).toEqual([expect.objectContaining({ name: "webhook.unrecorded", level })])
   })
 
   it("keeps a refund made from Medusa out of the info log", async () => {
@@ -145,7 +146,7 @@ describe("StripeBase.getWebhookActionAndData", () => {
     expect(logged(logger)).toContain("was made from Medusa refund ref_1")
   })
 
-  it("warns when a refund made from Medusa fails, since the order already counts it", async () => {
+  it("writes an error when a refund made from Medusa fails, since the order already counts it", async () => {
     const { provider, logger } = makeProvider()
 
     const result = await provider.getWebhookActionAndData(
@@ -153,7 +154,7 @@ describe("StripeBase.getWebhookActionAndData", () => {
     )
 
     expect(result).toEqual({ action: PaymentActions.NOT_SUPPORTED })
-    expect(logger.warn).toHaveBeenCalledWith(expect.stringMatching(/re_1 for PaymentIntent pi_1 failed .* refund ref_1/))
+    expect(logger.error).toHaveBeenCalledWith(expect.stringMatching(/re_1 for PaymentIntent pi_1 failed .* refund ref_1/))
     expect(logger.info).not.toHaveBeenCalled()
   })
 

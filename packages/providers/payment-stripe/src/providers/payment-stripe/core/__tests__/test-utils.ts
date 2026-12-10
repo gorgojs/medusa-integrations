@@ -69,15 +69,26 @@ export function signedWebhook(
 
 export type FakeStripe = ReturnType<typeof makeStripe>
 
+/** The journal as the provider finds it in its cradle: `emit` records every event written. */
+export function makeJournal() {
+  const emit = jest.fn((_event: any) => "id")
+  const registerCatalog = jest.fn()
+  return { emit, registerCatalog, events: () => emit.mock.calls.map(([event]) => event) }
+}
+
 export function makeProvider(options: Partial<StripeOptions> = {}, cart: StripeCart | null = CART) {
   const logger = makeLogger()
   const stripe = makeStripe()
-  const provider = new (StripeService as any)({ logger }, { id: "stripe-1" })
+  const journal = makeJournal()
+  const provider = new (StripeService as any)(
+    { logger, gorgoEventLog: { emit: journal.emit, registerCatalog: journal.registerCatalog } },
+    { id: "stripe-1" }
+  )
   provider.resolveOptions = async () => ({ ...DEFAULT_OPTIONS, ...options })
   provider.getStripe = () => stripe
   provider.getPaymentCollectionId = jest.fn().mockResolvedValue(COLLECTION_ID)
   provider.getStripeCart = jest.fn().mockResolvedValue(cart)
-  return { provider, stripe, logger }
+  return { provider, stripe, logger, journal, events: journal.events }
 }
 
 /** A PaymentIntent as the API returns it. */

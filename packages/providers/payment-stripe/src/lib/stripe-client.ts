@@ -147,7 +147,7 @@ type StripeResponseLike = {
  * a customer's details.
  */
 export async function callStripe<T>(
-  logger: Logger,
+  logger: Pick<Logger, "debug"> | { debug: (message: string) => void },
   operation: string,
   ids: Record<string, string | undefined>,
   call: () => Promise<T>

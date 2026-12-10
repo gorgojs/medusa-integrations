@@ -1,0 +1,97 @@
+{
+  "stripe": {
+    "eventLog": {
+      "events": {
+        "paymentCreated": {
+          "label": "Платёж создан",
+          "message": "PaymentIntent {{vendor_payment_id}} создан на сумму {{amount}} {{currency}}"
+        },
+        "paymentAuthorized": {
+          "label": "Платёж авторизован",
+          "message": "PaymentIntent {{vendor_payment_id}} авторизован на сумму {{amount}} {{currency}}, статус {{status}}"
+        },
+        "paymentNotAuthorized": {
+          "label": "Платёж не авторизован",
+          "message": "PaymentIntent {{vendor_payment_id}} ещё не оплачен: статус {{status}}"
+        },
+        "paymentCaptured": {
+          "label": "Платёж списан",
+          "message": "По PaymentIntent {{vendor_payment_id}} списано {{amount}} {{currency}}"
+        },
+        "paymentCanceled": {
+          "label": "Платёж отменён",
+          "message": "PaymentIntent {{vendor_payment_id}} отменён"
+        },
+        "paymentRefunded": {
+          "label": "Возврат",
+          "message": "По PaymentIntent {{vendor_payment_id}} возвращено {{amount}} {{currency}}, статус возврата {{status}}"
+        },
+        "paymentStatusChecked": {
+          "label": "Статус платежа проверен",
+          "message": "PaymentIntent {{vendor_payment_id}}: статус {{status}}"
+        },
+        "paymentStatusUnexpected": {
+          "label": "Неизвестный статус платежа",
+          "message": "Stripe вернул неизвестный статус {{status}} для PaymentIntent {{vendor_payment_id}}"
+        },
+        "webhookReceived": {
+          "label": "Вебхук получен",
+          "message": "Вебхук {{event_type}} по PaymentIntent {{vendor_payment_id}}"
+        },
+        "webhookRejected": {
+          "label": "Вебхук отклонён",
+          "message": "Вебхук Stripe отклонён ({{reason}})"
+        },
+        "webhookIgnored": {
+          "label": "Вебхук пропущен",
+          "message": "Вебхук {{event_type}} пропущен ({{reason}})"
+        },
+        "webhookUnrecorded": {
+          "label": "Изменение в Stripe",
+          "message": "{{event_type}} для {{object_id}}. Возвраты и споры, созданные в Stripe, Medusa не учитывает"
+        },
+        "refundFailed": {
+          "label": "Возврат не прошёл",
+          "message": "Возврат {{refund_id}} не прошёл, хотя Medusa его уже учла. Верните деньги покупателю ещё раз в Stripe Dashboard"
+        },
+        "requestFailed": {
+          "label": "Ошибка запроса к Stripe",
+          "message": "Запрос {{operation}} к Stripe завершился ошибкой. {{error}}"
+        }
+      },
+      "attributes": {
+        "vendor_payment_id": "PaymentIntent",
+        "payment_session_id": "Платёжная сессия",
+        "amount": "Сумма",
+        "currency": "Валюта",
+        "status": "Статус в Stripe",
+        "medusa_status": "Статус в Medusa",
+        "capture_method": "Способ списания",
+        "operation": "Операция",
+        "event_id": "Событие Stripe",
+        "event_type": "Тип события",
+        "refund_id": "Возврат",
+        "medusa_refund_id": "Возврат в Medusa",
+        "object_id": "Объект Stripe",
+        "action": "Действие в Medusa",
+        "reason": "Причина",
+        "error_type": "Тип ошибки",
+        "error_code": "Код ошибки",
+        "decline_code": "Код отказа",
+        "request_id": "Запрос в Stripe",
+        "error": "Ошибка"
+      },
+      "values": {
+        "reason": {
+          "no_secret": "не задан ключ подписи вебхуков",
+          "no_signature": "нет заголовка Stripe-Signature",
+          "no_body": "нет исходного тела запроса",
+          "bad_signature": "подпись не прошла проверку",
+          "unhandled_type": "тип события не обрабатывается",
+          "no_session": "нет платёжной сессии Medusa",
+          "medusa_refund": "возврат создан из Medusa"
+        }
+      }
+    }
+  }
+}
