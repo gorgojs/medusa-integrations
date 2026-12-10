@@ -24,7 +24,7 @@ The module checks the options when Medusa starts. A mistake in them, such as two
 
 ## providers
 
-The `providers` option is an array of [storage providers](/medusa-modules/event-log/storage-providers). Every event goes to each of them, and the Admin reads from one.
+The `providers` option is an array of [storage providers](/medusa-modules/event-log/providers). Every event goes to each of them, and the Admin reads from one.
 
 For example:
 
@@ -54,7 +54,7 @@ Each entry of `providers` accepts the following properties:
 
 - `resolve`: The package path of the storage provider, or a relative path to your own.
 - `id`: A string that names this storage in the Admin. Two storages can't share an `id`, and without one the provider's identifier is used.
-- `options`: The provider's own options, such as `url` for VictoriaLogs. Refer to [Event Log Storage Providers](/medusa-modules/event-log/storage-providers) for the options of each provider.
+- `options`: The provider's own options, such as `url` for VictoriaLogs. Refer to [Event Log Storage Providers](/medusa-modules/event-log/providers) for the options of each provider.
 - `is_default`: Whether the Admin reads from this storage. You need it only when more than one storage can be read from.
 
 A storage the Admin can read from is called readable. One readable storage is the default by itself. With several, mark exactly one with `is_default: true`, otherwise Medusa doesn't start. A storage that can't be read from can't be the default.
@@ -134,7 +134,7 @@ The module never writes authentication, user, invite and payment webhook events,
   },
   {
     title: "Event Log Storage Providers",
-    href: "/medusa-modules/event-log/storage-providers"
+    href: "/medusa-modules/event-log/providers"
   },
   {
     title: "Write Medusa's Events to the Event Log",

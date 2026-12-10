@@ -1,0 +1,71 @@
+---
+title: "Memory Storage Provider"
+description: "Keep the latest events in the memory of the Medusa process with the event-log-local storage provider, for development and tests."
+---
+
+# {frontmatter.title}
+
+The Memory storage provider keeps the latest events in the memory of the Medusa process, readable in the Admin with the same filters as VictoriaLogs. It needs nothing to run, which makes it the storage for a first look and for tests.
+
+<Note type="warning">
+
+Don't use the Memory storage in production. The log is lost on every restart, and with a separate server and worker, the Admin sees only the events of the server. With `NODE_ENV=production`, the provider prints a warning when it starts, and the Event Log page shows a banner.
+
+</Note>
+
+## Register the Memory Storage
+
+Add the provider to the `providers` option of the module:
+
+```ts title="medusa-config.ts"
+module.exports = defineConfig({
+  // ...
+  plugins: [
+    {
+      resolve: "@gorgo/medusa-event-log",
+      options: {
+        providers: [
+          {
+            resolve: "@gorgo/medusa-event-log/providers/event-log-local",
+            id: "local",
+            options: {
+              max_events: 5000,
+            },
+          },
+        ],
+      },
+    },
+  ],
+})
+```
+
+The provider keeps the newest `max_events` events and drops the oldest past that.
+
+---
+
+## Options
+
+<MedusaTypeList sectionTitle="options" types={[
+  {
+    name: "max_events",
+    type: "number",
+    description: "How many of the latest events are kept. A positive number.",
+    optional: true,
+    defaultValue: "5000",
+    expandable: false,
+    children: []
+  }
+]}/>
+
+## References
+
+<CardList items={[
+  {
+    title: "Event Log Storage Providers",
+    href: "/medusa-modules/event-log/providers"
+  },
+  {
+    title: "VictoriaLogs Storage Provider",
+    href: "/medusa-modules/event-log/providers/victorialogs"
+  }
+]}/>

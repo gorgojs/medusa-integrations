@@ -1,0 +1,92 @@
+---
+title: "VictoriaLogs Storage Provider"
+description: "Keep the event log in your own VictoriaLogs with the event-log-victorialogs storage provider, and its options."
+---
+
+# {frontmatter.title}
+
+The VictoriaLogs storage provider keeps the event log in [VictoriaLogs](https://docs.victoriametrics.com/victorialogs/), an open-source log database you run yourself. The log outlives restarts, and every process of the application writes to it, so a separate worker and a `medusa exec` script write to the same log the Admin reads.
+
+The provider writes events in OTLP to `<url>/insert/opentelemetry/v1/logs` and reads them with LogsQL from `<url>/select/logsql/query`.
+
+## Register the VictoriaLogs Storage
+
+Add the provider to the `providers` option of the module:
+
+```ts title="medusa-config.ts"
+module.exports = defineConfig({
+  // ...
+  plugins: [
+    {
+      resolve: "@gorgo/medusa-event-log",
+      options: {
+        providers: [
+          {
+            resolve: "@gorgo/medusa-event-log/providers/event-log-victorialogs",
+            id: "victorialogs",
+            options: {
+              url: process.env.VICTORIALOGS_URL,
+              headers: {
+                Authorization: `Bearer ${process.env.VICTORIALOGS_TOKEN}`,
+              },
+            },
+          },
+        ],
+      },
+    },
+  ],
+})
+```
+
+The `headers` here are for a proxy with authentication in front of VictoriaLogs, such as vmauth. VictoriaLogs itself keeps the log as long as its `-retentionPeriod` flag says. Refer to [Run VictoriaLogs Locally with Docker](/medusa-modules/event-log/victorialogs-docker) for a local setup.
+
+---
+
+## Options
+
+<MedusaTypeList sectionTitle="options" types={[
+  {
+    name: "url",
+    type: "string",
+    description: "The base address of VictoriaLogs, such as `http://victorialogs:9428`. Medusa doesn't start without a valid one.",
+    optional: false,
+    expandable: false,
+    children: []
+  },
+  {
+    name: "headers",
+    type: "Record<string, string>",
+    description: "Headers sent with every request.",
+    optional: true,
+    expandable: false,
+    children: []
+  },
+  {
+    name: "timeout_ms",
+    type: "number",
+    description: "The timeout of each request, in milliseconds.",
+    optional: true,
+    defaultValue: "5000 for writes, 10000 for reads",
+    expandable: false,
+    children: []
+  }
+]}/>
+
+---
+
+## Failed Writes
+
+A write that VictoriaLogs answers with `408`, `429` or a `5xx` status, or doesn't answer, is retried. Any other error status drops the batch at once, since it would fail the same way again. The Admin shows the storage's address without a user, a password or a query string.
+
+## References
+
+<CardList items={[
+  {
+    title: "Event Log Storage Providers",
+    href: "/medusa-modules/event-log/providers"
+  },
+  {
+    title: "Run VictoriaLogs Locally with Docker",
+    href: "/medusa-modules/event-log/victorialogs-docker"
+  }
+]}/>

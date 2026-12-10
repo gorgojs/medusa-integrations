@@ -1,0 +1,92 @@
+---
+title: "Провайдер хранилища VictoriaLogs"
+description: "Хранение журнала событий в своём VictoriaLogs с провайдером хранилища event-log-victorialogs и его параметры."
+---
+
+# {frontmatter.title}
+
+Провайдер хранилища VictoriaLogs хранит журнал событий в [VictoriaLogs](https://docs.victoriametrics.com/victorialogs/), открытой базе логов, которую вы запускаете сами. Журнал переживает перезапуски, и в него пишет каждый процесс приложения, поэтому отдельный воркер и скрипт `medusa exec` пишут в тот же журнал, который читает панель администратора.
+
+Провайдер пишет события в формате OTLP в `<url>/insert/opentelemetry/v1/logs` и читает их на LogsQL из `<url>/select/logsql/query`.
+
+## Регистрация хранилища VictoriaLogs
+
+Добавьте провайдер в параметр `providers` модуля:
+
+```ts title="medusa-config.ts"
+module.exports = defineConfig({
+  // ...
+  plugins: [
+    {
+      resolve: "@gorgo/medusa-event-log",
+      options: {
+        providers: [
+          {
+            resolve: "@gorgo/medusa-event-log/providers/event-log-victorialogs",
+            id: "victorialogs",
+            options: {
+              url: process.env.VICTORIALOGS_URL,
+              headers: {
+                Authorization: `Bearer ${process.env.VICTORIALOGS_TOKEN}`,
+              },
+            },
+          },
+        ],
+      },
+    },
+  ],
+})
+```
+
+Заголовки `headers` здесь нужны для прокси с аутентификацией перед VictoriaLogs, например vmauth. Сам VictoriaLogs хранит журнал столько, сколько задаёт его флаг `-retentionPeriod`. Локальная установка описана в руководстве [Локальный запуск VictoriaLogs в Docker](/medusa-modules/event-log/victorialogs-docker).
+
+---
+
+## Параметры
+
+<MedusaTypeList sectionTitle="options" types={[
+  {
+    name: "url",
+    type: "string",
+    description: "Базовый адрес VictoriaLogs, например `http://victorialogs:9428`. Без корректного адреса Medusa не запустится.",
+    optional: false,
+    expandable: false,
+    children: []
+  },
+  {
+    name: "headers",
+    type: "Record<string, string>",
+    description: "Заголовки, которые отправляются с каждым запросом.",
+    optional: true,
+    expandable: false,
+    children: []
+  },
+  {
+    name: "timeout_ms",
+    type: "number",
+    description: "Тайм-аут каждого запроса в миллисекундах.",
+    optional: true,
+    defaultValue: "5000 для записи, 10000 для чтения",
+    expandable: false,
+    children: []
+  }
+]}/>
+
+---
+
+## Неудачная запись
+
+Запись, на которую VictoriaLogs ответил статусом `408`, `429` или `5xx` либо не ответил вовсе, повторяется. При любом другом статусе ошибки порция сразу отбрасывается, потому что повтор закончится так же. Панель администратора показывает адрес хранилища без пользователя, пароля и строки запроса.
+
+## Материалы
+
+<CardList items={[
+  {
+    title: "Провайдеры хранилищ журнала событий",
+    href: "/medusa-modules/event-log/providers"
+  },
+  {
+    title: "Локальный запуск VictoriaLogs в Docker",
+    href: "/medusa-modules/event-log/victorialogs-docker"
+  }
+]}/>
