@@ -138,6 +138,14 @@ export const onecImportWorkflow = createWorkflow(
     createProductsWorkflow.runAsStep({ input: { products: productsToCreate } });
     updateProductsWorkflow.runAsStep({ input: { products: productsToUpdate } });
 
-    return new WorkflowResponse({ ok: true });
+    // For the journal: the route writes them as `exchange.catalog.imported`.
+    const result = transform({ productsToCreate, productsToUpdate }, (data) => ({
+      ok: true,
+      created: data.productsToCreate.length,
+      updated: data.productsToUpdate.length,
+      skipped: 0,
+    }));
+
+    return new WorkflowResponse(result);
   }
 );

@@ -15,6 +15,50 @@ import {
 } from "@medusajs/framework/types";
 import { onecImportWorkflow } from "../../../workflows/onec-import-workflow";
 import { onecOffersWorkflow } from "../../../workflows/onec-offers-workflow";
+import {
+  bindExchangeRun,
+  finishExchangeRun,
+  markExchangeDirection,
+  onecLog,
+  startExchangeRun,
+} from "../../../lib/exchange-run";
+import {
+  classifyExchangeFiles,
+  importCatalogFiles,
+  workflowForFilename,
+} from "../../../lib/catalog-import";
+
+/** Images 1C sends with the catalog, reported as one `exchange.file.received`. */
+const IMAGE_FILE = /\.(jpe?g|png|gif|webp|bmp)$/i;
+
+/** The files of the session directory, with their sizes, to the journal. */
+async function reportReceivedFiles(
+  log: ReturnType<typeof onecLog>,
+  dir: string
+): Promise<void> {
+  const entries = await fs.readdir(dir, { recursive: true, withFileTypes: true });
+  const images = { files: 0, bytes: 0 };
+  for (const entry of entries) {
+    if (!entry.isFile()) continue;
+    const parent = (entry as any).parentPath ?? (entry as any).path ?? dir;
+    const bytes = await fs
+      .stat(path.join(parent, entry.name))
+      .then((info) => info.size, () => 0);
+    if (IMAGE_FILE.test(entry.name)) {
+      images.files += 1;
+      images.bytes += bytes;
+      continue;
+    }
+    await log.event("exchange.file.received", { name: entry.name, bytes }, { message: `Received ${entry.name}` });
+  }
+  if (images.files) {
+    await log.event(
+      "exchange.file.received",
+      { name: "images", ...images },
+      { message: `Received ${images.files} images` }
+    );
+  }
+}
 
 function sendPlainTextResponse(
   res: MedusaResponse,
@@ -37,7 +81,6 @@ function isAuthValid(req: MedusaRequest) {
 }
 
 export async function GET(req: MedusaRequest, res: MedusaResponse) {
-  const logger = req.scope.resolve("logger");
   const integrationService: IntegrationModuleService =
     req.scope.resolve(INTEGRATION_MODULE);
 
@@ -45,7 +88,7 @@ export async function GET(req: MedusaRequest, res: MedusaResponse) {
     ProviderKeys.ONEC
   );
 
-  const { type, mode } = req.query as {
+  const { type, mode, filename } = req.query as {
     type?: string;
     mode?: string;
     filename?: string;
@@ -56,8 +99,8 @@ export async function GET(req: MedusaRequest, res: MedusaResponse) {
 
     if (mode !== "checkauth") {
       if (!sessionId || !isAuthValid(req)) {
-        logger.debug(
-          `[1C Integration] ${mode}: Authentication failed (1C session cookie missing or invalid).`
+        onecLog(req.scope, mode).debug(
+          "Authentication failed (1C session cookie missing or invalid)."
         );
         return sendPlainTextResponse(
           res,
@@ -66,10 +109,16 @@ export async function GET(req: MedusaRequest, res: MedusaResponse) {
         );
       }
 
+      // The session's exchange into the request's container before the first record: by it the
+      // events of this request and of its workflows go under the exchange's `run_id`.
+      bindExchangeRun(req.scope, sessionId);
+
       if (!resolved) {
-        logger.warn(
-          `[1C Integration] ${mode}: integration is not configured or disabled.`
-        );
+        onecLog(req.scope, mode).warn("integration is not configured or disabled.");
+        await finishExchangeRun(req.scope, sessionId, "failed", {
+          mode,
+          error: "1C integration is not configured or disabled",
+        });
         return sendPlainTextResponse(
           res,
           503,
@@ -81,6 +130,10 @@ export async function GET(req: MedusaRequest, res: MedusaResponse) {
     switch (mode) {
       case "checkauth":
         let checkAuthValid = false;
+        const authLog = onecLog(req.scope, "checkauth");
+        // Without the login and password: every admin sees the integration's journal.
+        let authFailure: "missing_credentials" | "invalid_credentials" | "error" =
+          "missing_credentials";
 
         if (req.headers.authorization) {
           const authModuleService: IAuthModuleService = req.scope.resolve(
@@ -96,6 +149,7 @@ export async function GET(req: MedusaRequest, res: MedusaResponse) {
               .split(":");
 
             if (login && password) {
+              authFailure = "invalid_credentials";
               const { success, authIdentity, error } =
                 await authModuleService.authenticate("emailpass", {
                   body: {
@@ -107,27 +161,28 @@ export async function GET(req: MedusaRequest, res: MedusaResponse) {
 
               if (success) {
                 checkAuthValid = true;
-                logger.debug(
-                  `[1C Integration] User '${login}' authenticated successfully.`
-                );
+                authLog.debug(`User '${login}' authenticated successfully.`);
               } else if (error) {
-                logger.warn(
-                  `[1C Integration] User '${login}' authentication failed: ${error}`
-                );
+                // The login goes to stdout only, the journal event does not carry it.
+                authLog.stdout.warn(`User '${login}' authentication failed: ${error}`);
                 checkAuthValid = false;
               }
             }
           } catch (error: any) {
-            logger.debug(
-              `[1C Integration] Authentication attempt failed for user: ${error.message}`
-            );
+            authFailure = "error";
+            authLog.debug(`Authentication attempt failed for user: ${error.message}`);
             checkAuthValid = false;
           }
         }
 
         if (!checkAuthValid) {
-          logger.debug(
-            "[1C Integration] Checkauth: Authentication failed (Invalid credentials or insufficient permissions)."
+          authLog.debug(
+            "Authentication failed (Invalid credentials or insufficient permissions)."
+          );
+          await authLog.event(
+            "exchange.auth_failed",
+            { reason: authFailure },
+            { level: "warn", message: `1C authentication failed (${authFailure})` }
           );
           return sendPlainTextResponse(
             res,
@@ -140,9 +195,7 @@ export async function GET(req: MedusaRequest, res: MedusaResponse) {
             .toString(36)
             .substring(2, 15)}`;
           active1CSessions.add(newCookieValue);
-          logger.debug(
-            `[1C Integration] Checkauth: New session ${newCookieName}=${newCookieValue}`
-          );
+          authLog.debug("New session started.");
           res.cookie(newCookieName, newCookieValue, {
             httpOnly: true,
             path: "/",
@@ -155,18 +208,18 @@ export async function GET(req: MedusaRequest, res: MedusaResponse) {
         }
 
       case "init":
-        logger.debug(`[1C Integration] Init`);
+        const initLog = onecLog(req.scope, "init");
+        initLog.debug(`Starting a new exchange for session ${sessionId}`);
         const sessionDir = path.join(UPLOAD_DIR, sessionId!);
         try {
           await fs.rm(sessionDir, { recursive: true, force: true });
-          logger.debug(
-            `[1C Integration] Cleaned up session directory: ${sessionDir}`
-          );
+          initLog.debug(`Cleaned up session directory: ${sessionDir}`);
         } catch (error) {
-          logger.error(
-            `[1C Integration] Failed to clean up session directory ${sessionDir}: ${error}`
+          initLog.stdout.error(
+            `Failed to clean up session directory ${sessionDir}: ${error}`
           );
         }
+        await startExchangeRun(req.scope, sessionId!, "catalog");
 
         const zipSupported = resolved!.options.useZip ? "yes" : "no";
         const fileLimit = resolved!.options.chunkSize;
@@ -178,16 +231,26 @@ export async function GET(req: MedusaRequest, res: MedusaResponse) {
 
       case "import":
         const importSessionDir = path.join(UPLOAD_DIR, sessionId!);
-        logger.debug(
-          `[1C Integration] Import: Starting import for session ${sessionId}`
-        );
+        // 1C sends an `import` per file; the first one closes the run opened on `init`, so a
+        // later one opens its own.
+        if (!bindExchangeRun(req.scope, sessionId!)) {
+          await startExchangeRun(req.scope, sessionId!, "catalog", "import");
+        }
+        markExchangeDirection(sessionId!, "import");
+        const importLog = onecLog(req.scope, "import");
+        importLog.debug(`Starting import for session ${sessionId}`);
+        // The workflow running, for the journal when it fails.
+        const importState: { workflow?: string } = {};
         try {
+          await reportReceivedFiles(importLog, importSessionDir).catch((error) =>
+            importLog.stdout.debug(`Could not list the received files: ${error}`)
+          );
           let files = await fs.readdir(importSessionDir);
 
           for (const file of files) {
             if (path.extname(file).toLowerCase() === ".zip") {
               const zipFilePath = path.join(importSessionDir, file);
-              logger.debug(`[1C Integration] Decompressing ${zipFilePath}`);
+              importLog.debug(`Decompressing ${zipFilePath}`);
               await decompressAndExtract(zipFilePath, importSessionDir);
               await fs.unlink(zipFilePath);
             }
@@ -195,51 +258,61 @@ export async function GET(req: MedusaRequest, res: MedusaResponse) {
 
           files = await fs.readdir(importSessionDir);
 
-          const importFiles = files
-            .filter((f) => f.startsWith("import") && f.endsWith(".xml"))
-            .map((f) => path.join(importSessionDir, f));
-
-          const offerFiles = files
-            .filter((f) => f.startsWith("offers") && f.endsWith(".xml"))
-            .map((f) => path.join(importSessionDir, f));
-
-          if (importFiles.length > 0) {
-            logger.info(
-              "[1C Integration] Found import.xml. Running Import Workflow."
-            );
-            const { errors } = await onecImportWorkflow(req.scope).run({
-              input: { import: importFiles },
-              throwOnError: true,
-            });
-            if (errors?.length > 0) throw errors[0].error;
-          } else if (offerFiles.length > 0) {
-            logger.info(
-              "[1C Integration] Found offers.xml. Running Offers Workflow."
-            );
-            const { errors } = await onecOffersWorkflow(req.scope).run({
-              input: { offers: offerFiles },
-              throwOnError: true,
-            });
-            if (errors?.length > 0) throw errors[0].error;
-          } else {
-            logger.warn(
-              `[1C Integration] Import: No import or offer files found to import for session ${sessionId}`
+          const found = classifyExchangeFiles(importSessionDir, files);
+          // 1C names the file of this call: `import*.xml` runs the catalog, `offers*.xml` the
+          // offers. Otherwise both go through, the catalog first, then its offers.
+          const only = workflowForFilename(filename);
+          const ran = await importCatalogFiles(importLog, found, {
+            import: async (input) => {
+              const { result, errors } = await onecImportWorkflow(req.scope).run({
+                input: { import: input },
+                throwOnError: true,
+              });
+              if (errors?.length > 0) throw errors[0].error;
+              return result;
+            },
+            offers: async (input) => {
+              const { result, errors } = await onecOffersWorkflow(req.scope).run({
+                input: { offers: input },
+                throwOnError: true,
+              });
+              if (errors?.length > 0) throw errors[0].error;
+              return result;
+            },
+          }, importState, only);
+          if (!ran.imported && !ran.offers) {
+            importLog.warn(
+              `No import or offer files found to import for session ${sessionId}`
             );
           }
 
-          logger.debug(
-            `[1C Integration] Import step completed for session ${sessionId}`
-          );
+          importLog.debug(`Import step completed for session ${sessionId}`);
+          // A catalog exchange ends here: 1C sends no `success` after it.
+          await finishExchangeRun(req.scope, sessionId!);
           return sendPlainTextResponse(res, 200, "success");
         } catch (error: any) {
-          logger.error(
-            `[1C Integration] Import: Failed for session ${sessionId}: ${error?.message ?? error}`
+          const message = error?.message ?? String(error);
+          await importLog.event(
+            "exchange.step_failed",
+            { error: message, workflow: importState.workflow },
+            { level: "error", message: `Import failed for session ${sessionId}: ${message}` }
           );
+          await finishExchangeRun(req.scope, sessionId!, "failed", {
+            mode: "import",
+            error: message,
+          });
           return sendPlainTextResponse(res, 500, `failure\n${error?.message}`);
         }
 
       case "query":
-        logger.debug(`[1C Integration] Query: Export not implemented.`);
+        // 1C reads this answer as a failed exchange, so the run ends here.
+        onecLog(req.scope, "query").warn(
+          "Export to 1C (query) is not implemented, the exchange stops here."
+        );
+        await finishExchangeRun(req.scope, sessionId!, "failed", {
+          mode: "query",
+          error: "Export to 1C is not implemented",
+        });
         return sendPlainTextResponse(
           res,
           200,
@@ -247,8 +320,9 @@ export async function GET(req: MedusaRequest, res: MedusaResponse) {
         );
 
       case "success":
-        logger.debug(
-          `[1C Integration] Success: Exchange completed for session ${sessionId}. Cleaning up.`
+        const successLog = onecLog(req.scope, "success");
+        successLog.debug(
+          `Exchange completed for session ${sessionId}. Cleaning up.`
         );
         const successSessionDir = path.join(UPLOAD_DIR, sessionId!);
         try {
@@ -257,14 +331,15 @@ export async function GET(req: MedusaRequest, res: MedusaResponse) {
             force: true,
           });
           active1CSessions.delete(sessionId!);
-          logger.debug(
-            `[1C Integration] Cleaned up session directory and session data for ${sessionId}.`
+          successLog.debug(
+            `Cleaned up session directory and session data for ${sessionId}.`
           );
         } catch (error) {
-          logger.error(
-            `[1C Integration] Failed to clean up session directory ${successSessionDir}: ${error}`
+          successLog.stdout.error(
+            `Failed to clean up session directory ${successSessionDir}: ${error}`
           );
         }
+        await finishExchangeRun(req.scope, sessionId!);
         return sendPlainTextResponse(res, 200, "success");
 
       default:
@@ -280,7 +355,6 @@ export async function GET(req: MedusaRequest, res: MedusaResponse) {
 }
 
 export async function POST(req: MedusaRequest, res: MedusaResponse) {
-  const logger = req.scope.resolve("logger");
 
   const { type, mode, filename } = req.query as {
     type?: string;
@@ -290,8 +364,8 @@ export async function POST(req: MedusaRequest, res: MedusaResponse) {
 
   const sessionId = getSessionId(req);
   if (!sessionId || !isAuthValid(req)) {
-    logger.debug(
-      "[1C Integration] File Upload (POST): Authentication failed (1C session cookie missing or invalid)."
+    onecLog(req.scope, "file").debug(
+      "Authentication failed (1C session cookie missing or invalid)."
     );
     return sendPlainTextResponse(
       res,
@@ -308,15 +382,16 @@ export async function POST(req: MedusaRequest, res: MedusaResponse) {
     );
   }
 
+  bindExchangeRun(req.scope, sessionId);
+  const logger = onecLog(req.scope, "file");
+
   logger.debug(
-    `[1C Integration] File Upload: Receiving chunk for file: ${filename} for session ${sessionId}`
+    `Receiving chunk for file: ${filename} for session ${sessionId}`
   );
 
   const body = req.body as Buffer;
   if (!body || body.length === 0) {
-    logger.debug(
-      `[1C Integration] File Upload: No file content for ${filename}.`
-    );
+    logger.debug(`No file content for ${filename}.`);
     return sendPlainTextResponse(
       res,
       400,
@@ -331,18 +406,24 @@ export async function POST(req: MedusaRequest, res: MedusaResponse) {
   try {
     const filePath = path.join(sessionDir, filename);
     await fs.appendFile(filePath, body);
-    logger.debug(`[1C Integration] File Upload: Saved chunk to ${filePath}`);
+    logger.debug(`Saved chunk to ${filePath}`);
     return sendPlainTextResponse(res, 200, "success");
   } catch (error) {
-    logger.error(
-      `[1C Integration] File upload error for ${filename}: ${error}`
-    );
     const errorMessage =
       error instanceof MedusaError
         ? error.message
         : error instanceof Error
         ? error.message
         : "Unknown file upload error";
+    await logger.event(
+      "exchange.step_failed",
+      { error: errorMessage },
+      { level: "error", message: `File upload error for ${filename}: ${errorMessage}` }
+    );
+    await finishExchangeRun(req.scope, sessionId, "failed", {
+      mode: "file",
+      error: errorMessage,
+    });
     return sendPlainTextResponse(res, 500, `failure\n${errorMessage}`);
   }
 }

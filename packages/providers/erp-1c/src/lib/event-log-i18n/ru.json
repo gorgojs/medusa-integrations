@@ -1,0 +1,83 @@
+{
+  "onec": {
+    "eventLog": {
+      "events": {
+        "started": {
+          "label": "Обмен начат",
+          "message": "Начат обмен ({{type}})"
+        },
+        "finished": {
+          "label": "Обмен завершён",
+          "message": "Обмен завершён ({{type}})"
+        },
+        "authFailed": {
+          "label": "1С не прошла авторизацию",
+          "message": "1С не прошла авторизацию ({{reason}})"
+        },
+        "fileReceived": {
+          "label": "Файл получен",
+          "message": "Получено из 1С ({{name}})"
+        },
+        "fileParsed": {
+          "label": "Файл разобран",
+          "message": "Разобран {{name}}"
+        },
+        "catalogImported": {
+          "label": "Каталог импортирован",
+          "message": "Каталог импортирован, создано {{created}}, обновлено {{updated}}, без изменений {{skipped}}"
+        },
+        "offersImported": {
+          "label": "Предложения импортированы",
+          "message": "Предложения импортированы, создано вариантов {{created}}, обновлено {{updated}}"
+        },
+        "stepFailed": {
+          "label": "Ошибка шага обмена",
+          "message": "Шаг обмена завершился ошибкой. {{error}}"
+        },
+        "offersSkipped": {
+          "label": "Предложения пропущены",
+          "message": "Пропущено предложений: {{offers}} ({{reason}})"
+        }
+      },
+      "attributes": {
+        "type": "Тип обмена",
+        "directions": "Направления",
+        "problems": "Предупреждения и ошибки",
+        "reason": "Причина",
+        "mode": "Шаг протокола",
+        "error": "Ошибка",
+        "name": "Файл",
+        "bytes": "Размер",
+        "files": "Файлы",
+        "products": "Товары",
+        "offers": "Предложения",
+        "created": "Создано",
+        "updated": "Обновлено",
+        "skipped": "Пропущено",
+        "workflow": "Воркфлоу",
+        "step": "Шаг",
+        "external_ids": "ID товаров в 1С"
+      },
+      "values": {
+        "type": {
+          "catalog": "каталог",
+          "sale": "заказы"
+        },
+        "directions": {
+          "import": "из 1С",
+          "export": "в 1С"
+        },
+        "reason": {
+          "interrupted": "прерван новым обменом",
+          "missing_credentials": "не переданы логин и пароль",
+          "invalid_credentials": "неверный логин или пароль",
+          "error": "ошибка проверки",
+          "product_not_found": "товара нет в Medusa"
+        },
+        "name": {
+          "images": "изображения"
+        }
+      }
+    }
+  }
+}

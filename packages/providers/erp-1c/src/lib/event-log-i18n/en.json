@@ -1,0 +1,83 @@
+{
+  "onec": {
+    "eventLog": {
+      "events": {
+        "started": {
+          "label": "Exchange started",
+          "message": "Exchange started ({{type}})"
+        },
+        "finished": {
+          "label": "Exchange finished",
+          "message": "Exchange finished ({{type}})"
+        },
+        "authFailed": {
+          "label": "1C sign-in failed",
+          "message": "1C couldn't sign in ({{reason}})"
+        },
+        "fileReceived": {
+          "label": "File received",
+          "message": "Received from 1C ({{name}})"
+        },
+        "fileParsed": {
+          "label": "File parsed",
+          "message": "Parsed {{name}}"
+        },
+        "catalogImported": {
+          "label": "Catalog imported",
+          "message": "Catalog imported with {{created}} created, {{updated}} updated and {{skipped}} unchanged"
+        },
+        "offersImported": {
+          "label": "Offers imported",
+          "message": "Offers imported with {{created}} variants created and {{updated}} updated"
+        },
+        "stepFailed": {
+          "label": "Exchange step failed",
+          "message": "An exchange step failed. {{error}}"
+        },
+        "offersSkipped": {
+          "label": "Offers skipped",
+          "message": "Offers skipped: {{offers}} ({{reason}})"
+        }
+      },
+      "attributes": {
+        "type": "Exchange type",
+        "directions": "Directions",
+        "problems": "Warnings and errors",
+        "reason": "Reason",
+        "mode": "Protocol step",
+        "error": "Error",
+        "name": "File",
+        "bytes": "Size",
+        "files": "Files",
+        "products": "Products",
+        "offers": "Offers",
+        "created": "Created",
+        "updated": "Updated",
+        "skipped": "Skipped",
+        "workflow": "Workflow",
+        "step": "Step",
+        "external_ids": "1C product IDs"
+      },
+      "values": {
+        "type": {
+          "catalog": "catalog",
+          "sale": "orders"
+        },
+        "directions": {
+          "import": "from 1C",
+          "export": "to 1C"
+        },
+        "reason": {
+          "interrupted": "interrupted by a new exchange",
+          "missing_credentials": "no login or password sent",
+          "invalid_credentials": "wrong login or password",
+          "error": "the check failed",
+          "product_not_found": "the product is not in Medusa"
+        },
+        "name": {
+          "images": "images"
+        }
+      }
+    }
+  }
+}

@@ -8,13 +8,13 @@ import {
 } from "commerceml-parser-core";
 import { createReadStream } from "fs";
 import { ParseFileStepInput } from "../../types";
-import { Logger } from "@medusajs/framework/types";
+import { onecLog } from "../../lib/exchange-run";
 import { BitrixCommerceMlOffersParser } from "../../utils/parsing/bitrix-offers-parser";
 
 export const parseOffersFilesStep = createStep(
   "parse-offer-files",
   async (filePaths: ParseFileStepInput, { container }) => {
-    const logger = container.resolve<Logger>("logger");
+    const logger = onecLog(container, "import");
     const offerParser = new BitrixCommerceMlOffersParser();
 
     let classifier: Classifier | undefined;
@@ -42,18 +42,22 @@ export const parseOffersFilesStep = createStep(
     try {
       if (filePaths) {
         logger.info(
-          `[1C Integration] Parsing import files: ${filePaths.join(", ")}`
+          `Parsing import files: ${filePaths.join(", ")}`
         );
         await Promise.all(
           filePaths.map((filePath) =>
             offerParser.parse(createReadStream(filePath))
           )
         );
-        logger.info(`[1C Integration] Parsed data successfully.`);
+        await logger.event(
+          "exchange.file.parsed",
+          { name: "offers.xml", files: filePaths.length, offers: offers.length },
+          { message: `offers.xml parsed: ${offers.length} offers` }
+        );
       }
     } catch (e) {
-      logger.error(
-        `[1C Integration] Failed to parse import file: ${(e as Error).message}`
+      logger.stdout.error(
+        `Failed to parse import file: ${(e as Error).message}`
       );
       throw e;
     }

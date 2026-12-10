@@ -56,7 +56,7 @@ export const onecOffersWorkflow = createWorkflow(
       filters: { external_id: externalIdsFilters },
     }).config({ name: "existing-products" });
 
-    const { productsToUpdate, optionsToSync, staleOptionsToRemove } = transform(
+    const { productsToUpdate, optionsToSync, staleOptionsToRemove, counts } = transform(
       {
         existingProducts,
         stores,
@@ -185,7 +185,31 @@ export const onecOffersWorkflow = createWorkflow(
           });
         });
 
-        return { productsToUpdate, optionsToSync, staleOptionsToRemove };
+        // For the journal: the route writes them as `exchange.offers.imported`, and offers whose
+        // product is not in Medusa as `exchange.offers.skipped`.
+        const matched = new Set(
+          data.existingProducts.map((product) => product.external_id!)
+        );
+        const skippedProductIds: string[] = [];
+        let skippedOffers = 0;
+        groupedOffers.forEach((offers, productId) => {
+          if (matched.has(productId)) return;
+          skippedProductIds.push(productId);
+          skippedOffers += offers.length;
+        });
+        const variants = productsToUpdate.flatMap(
+          (product) => (product.variants ?? []) as { id?: string }[]
+        );
+        const counts = {
+          offers: data.offersData.offers.length,
+          products: productsToUpdate.length,
+          created: variants.filter((variant) => !variant.id).length,
+          updated: variants.filter((variant) => variant.id).length,
+          skipped: skippedOffers,
+          skippedProductIds,
+        };
+
+        return { productsToUpdate, optionsToSync, staleOptionsToRemove, counts };
       }
     );
 
@@ -194,6 +218,6 @@ export const onecOffersWorkflow = createWorkflow(
 
     updateProductsWorkflow.runAsStep({ input: { products: productsToUpdate } });
 
-    return new WorkflowResponse({ ok: true });
+    return new WorkflowResponse({ ok: true, counts });
   }
 );

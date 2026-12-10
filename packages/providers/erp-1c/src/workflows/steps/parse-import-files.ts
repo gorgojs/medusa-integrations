@@ -11,12 +11,12 @@ import { createReadStream } from "fs";
 import { MedusaError } from "@medusajs/utils";
 import { INTEGRATION_MODULE, IntegrationModuleService } from "@gorgo/medusa-integration";
 import { ParseFileStepInput, ProviderKeys } from "../../types";
-import { Logger } from "@medusajs/framework/types";
+import { onecLog } from "../../lib/exchange-run";
 
 export const parseImportFilesStep = createStep(
   "parse-import-files",
   async (filePaths: ParseFileStepInput, { container }) => {
-    const logger = container.resolve<Logger>("logger");
+    const logger = onecLog(container, "import");
     const importParser = new CommerceMlImportParser();
 
     const catalogs: Catalog[] = [];
@@ -43,17 +43,21 @@ export const parseImportFilesStep = createStep(
 
     try {
       if (filePaths) {
-        logger.info(`[1C Integration] Parsing import file: ${filePaths}`);
+        logger.info(`Parsing import file: ${filePaths}`);
         await Promise.all(
           filePaths.map((filePath) =>
             importParser.parse(createReadStream(filePath))
           )
         );
-        logger.info(`[1C Integration] Parsed data successfully.`);
+        await logger.event(
+          "exchange.file.parsed",
+          { name: "import.xml", files: filePaths.length, products: products.length },
+          { message: `import.xml parsed: ${products.length} products` }
+        );
       }
     } catch (e) {
-      logger.error(
-        `[1C Integration] Failed to parse import file: ${(e as Error).message}`
+      logger.stdout.error(
+        `Failed to parse import file: ${(e as Error).message}`
       );
       throw e;
     }
