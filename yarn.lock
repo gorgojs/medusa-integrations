@@ -2210,6 +2210,54 @@ __metadata:
   languageName: unknown
   linkType: soft
 
+"@gorgo/medusa-feed-retailcrm@workspace:*, @gorgo/medusa-feed-retailcrm@workspace:packages/providers/feed-retailcrm":
+  version: 0.0.0-use.local
+  resolution: "@gorgo/medusa-feed-retailcrm@workspace:packages/providers/feed-retailcrm"
+  dependencies:
+    "@gorgo/telemetry": "npm:^1.4.1"
+    "@medusajs/admin-sdk": "npm:^2.23.0"
+    "@medusajs/cli": "npm:^2.23.0"
+    "@medusajs/framework": "npm:^2.23.0"
+    "@medusajs/icons": "npm:^2.23.0"
+    "@medusajs/medusa": "npm:^2.23.0"
+    "@medusajs/test-utils": "npm:^2.23.0"
+    "@medusajs/ui": "npm:^4.3.0"
+    "@swc/core": "npm:^1.7.28"
+    "@swc/jest": "npm:^0.2.36"
+    "@types/jest": "npm:^29.5.13"
+    "@types/node": "npm:^22.13.17"
+    "@types/react": "npm:^19.3.0"
+    "@types/react-dom": "npm:^19.3.0"
+    fast-xml-parser: "npm:^5.2.5"
+    jest: "npm:^29.7.0"
+    prop-types: "npm:^15.8.1"
+    react: "npm:^19.3.1"
+    react-dom: "npm:^19.3.1"
+    react-router-dom: "npm:^7.18.5"
+    ts-node: "npm:^10.9.2"
+    typescript: "npm:^5.8.2"
+    vite: "npm:^8.3.8"
+    yalc: "npm:^1.0.0-pre.53"
+  peerDependencies:
+    "@medusajs/admin-sdk": ^2.23.0
+    "@medusajs/cli": ^2.23.0
+    "@medusajs/framework": ^2.23.0
+    "@medusajs/icons": ^2.23.0
+    "@medusajs/js-sdk": ^2.23.0
+    "@medusajs/medusa": ^2.23.0
+    "@medusajs/test-utils": ^2.23.0
+    "@medusajs/ui": ^4.3.0
+    "@tanstack/react-query": ^5.0.0
+    date-fns: ^3.6.0
+    i18next: ^27.1.1
+    i18next-browser-languagedetector: ^7.2.0
+    i18next-http-backend: ^2.4.2
+    react-i18next: ^18.0.1
+    react-router-dom: ^6.30.4 || ^7.0.0
+    zod: ^4.0.2
+  languageName: unknown
+  linkType: soft
+
 "@gorgo/medusa-feed-yandex@workspace:*, @gorgo/medusa-feed-yandex@workspace:packages/providers/feed-yandex":
   version: 0.0.0-use.local
   resolution: "@gorgo/medusa-feed-yandex@workspace:packages/providers/feed-yandex"
