@@ -77,6 +77,7 @@ export type {
   EventPackage,
   EventRun,
   EventTranslations,
+  EventTranslationTree,
   LogLevel,
   LogRunStatus,
 } from "@gorgo/event-logger"
