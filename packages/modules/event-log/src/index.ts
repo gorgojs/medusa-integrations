@@ -30,6 +30,7 @@ export type {
   EventSource,
   EventSourceMeta,
   EventTranslations,
+  EventTranslationTree,
 } from "@gorgo/event-logger"
 
 // ── Storages ─────────────────────────────────────────────────────────────────
