@@ -1,0 +1,71 @@
+---
+title: "Провайдер хранилища в памяти"
+description: "Хранение последних событий в памяти процесса Medusa с провайдером хранилища event-log-local, для разработки и тестов."
+---
+
+# {frontmatter.title}
+
+Провайдер хранилища в памяти хранит последние события в памяти процесса Medusa, и панель администратора читает их с теми же фильтрами, что и VictoriaLogs. Ему ничего не нужно для работы, поэтому это хранилище для первого знакомства и для тестов.
+
+<Note type="warning">
+
+Не используйте хранилище в памяти в продакшене. Журнал пропадает при каждом перезапуске, а при отдельных сервере и воркере панель администратора видит только события сервера. При `NODE_ENV=production` провайдер выводит предупреждение при запуске, а страница журнала событий показывает баннер.
+
+</Note>
+
+## Регистрация хранилища в памяти
+
+Добавьте провайдер в параметр `providers` модуля:
+
+```ts title="medusa-config.ts"
+module.exports = defineConfig({
+  // ...
+  plugins: [
+    {
+      resolve: "@gorgo/medusa-event-log",
+      options: {
+        providers: [
+          {
+            resolve: "@gorgo/medusa-event-log/providers/event-log-local",
+            id: "local",
+            options: {
+              max_events: 5000,
+            },
+          },
+        ],
+      },
+    },
+  ],
+})
+```
+
+Провайдер хранит `max_events` самых новых событий и отбрасывает более старые.
+
+---
+
+## Параметры
+
+<MedusaTypeList sectionTitle="options" types={[
+  {
+    name: "max_events",
+    type: "number",
+    description: "Сколько последних событий хранится. Положительное число.",
+    optional: true,
+    defaultValue: "5000",
+    expandable: false,
+    children: []
+  }
+]}/>
+
+## Материалы
+
+<CardList items={[
+  {
+    title: "Провайдеры хранилищ журнала событий",
+    href: "/medusa-modules/event-log/providers"
+  },
+  {
+    title: "Провайдер хранилища VictoriaLogs",
+    href: "/medusa-modules/event-log/providers/victorialogs"
+  }
+]}/>

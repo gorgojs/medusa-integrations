@@ -1,146 +1,72 @@
 ---
 title: "Event Log Storage Providers"
-description: "Reference of the storage providers that ship with the Event Log Module, event-log-victorialogs, event-log-gorgo and event-log-local, and their options."
+description: "Learn what an Event Log storage provider is, which providers ship with the Event Log Module and how to use several storages at once."
 ---
 
 # {frontmatter.title}
 
-This reference lists the storage providers that ship with the Event Log Module and their options, for developers who set up where the log is kept.
+In this document, you'll learn what an Event Log storage provider is and which providers ship with the Event Log Module.
 
-You register a storage in the `providers` option of the module. Every event goes to each storage, and the Admin reads from the default one. Refer to [Event Log Module Options](/medusa-modules/event-log/module-options#providers) for how to register one and pick the default.
+## What's a Storage Provider
 
-| Provider | Keeps the log in | Readable in the Admin | For |
-| --- | --- | --- | --- |
-| [`event-log-victorialogs`](#event-log-victorialogs) | Your VictoriaLogs | Yes | Production and development |
-| [`event-log-gorgo`](#event-log-gorgo) | Gorgo | Yes | Projects with a paid Gorgo plugin |
-| [`event-log-local`](#event-log-local) | The memory of the Medusa process | Yes | Development and tests |
+A storage provider decides where the event log is kept. You register one or more of them in the `providers` option of the module, and every event goes to each of them. The Admin reads from one storage, the default one.
+
+```mermaid alt="An event goes from a writer to the Event Log Module, which sends it to every registered storage, and the Admin reads from the default storage"
+flowchart LR
+  W[Writer] --> M[Event Log Module]
+  M --> V[VictoriaLogs]
+  M --> G[Gorgo]
+  A[Admin] -. reads .-> V
+```
+
+Refer to [Event Log Module Options](/medusa-modules/event-log/module-options#providers) for every property of a `providers` entry.
 
 ---
 
-## event-log-victorialogs
+## Available Providers
 
-Keeps the log in [VictoriaLogs](https://docs.victoriametrics.com/victorialogs/). It writes events in OTLP to `<url>/insert/opentelemetry/v1/logs` and reads them with LogsQL from `<url>/select/logsql/query`. The log outlives restarts, and every process of the application writes to it.
+| Provider | Keeps the log in | For |
+| --- | --- | --- |
+| [VictoriaLogs](/medusa-modules/event-log/providers/victorialogs) | Your VictoriaLogs | Production and development |
+| [Gorgo](/medusa-modules/event-log/providers/gorgo) | Gorgo | Projects with a paid Gorgo plugin |
+| [Memory](/medusa-modules/event-log/providers/local) | The memory of the Medusa process | Development and tests |
+
+The Admin can read from all three.
+
+---
+
+## Use Several Storages
+
+Register several storages to keep the same events in more than one place, for example in your VictoriaLogs and at Gorgo. When more than one storage can be read, mark the one the Admin reads with `is_default: true`:
 
 ```ts title="medusa-config.ts"
-{
-  resolve: "@gorgo/medusa-event-log/providers/event-log-victorialogs",
-  id: "victorialogs",
-  options: {
-    url: process.env.VICTORIALOGS_URL,
-    headers: {
-      Authorization: `Bearer ${process.env.VICTORIALOGS_TOKEN}`,
+module.exports = defineConfig({
+  // ...
+  plugins: [
+    {
+      resolve: "@gorgo/medusa-event-log",
+      options: {
+        providers: [
+          {
+            resolve: "@gorgo/medusa-event-log/providers/event-log-victorialogs",
+            id: "victorialogs",
+            is_default: true,
+            options: {
+              url: process.env.VICTORIALOGS_URL,
+            },
+          },
+          {
+            resolve: "@gorgo/medusa-event-log/providers/event-log-gorgo",
+            id: "gorgo",
+          },
+        ],
+      },
     },
-  },
-}
+  ],
+})
 ```
 
-The `headers` here are for a proxy with authentication in front of VictoriaLogs, such as vmauth. VictoriaLogs itself keeps the log as long as its `-retentionPeriod` flag says. Refer to [Run VictoriaLogs Locally with Docker](/medusa-modules/event-log/victorialogs-docker) for a local setup.
-
-<MedusaTypeList sectionTitle="options" types={[
-  {
-    name: "url",
-    type: "string",
-    description: "The base address of VictoriaLogs, such as `http://victorialogs:9428`. Medusa doesn't start without a valid one.",
-    optional: false,
-    expandable: false,
-    children: []
-  },
-  {
-    name: "headers",
-    type: "Record<string, string>",
-    description: "Headers sent with every request.",
-    optional: true,
-    expandable: false,
-    children: []
-  },
-  {
-    name: "timeout_ms",
-    type: "number",
-    description: "The timeout of each request, in milliseconds.",
-    optional: true,
-    defaultValue: "5000 for writes, 10000 for reads",
-    expandable: false,
-    children: []
-  }
-]}/>
-
-A write that VictoriaLogs answers with `408`, `429` or a `5xx` status, or doesn't answer, is retried. Any other error status drops the batch at once, since it would fail the same way again. The Admin shows the storage's address without a user, a password or a query string.
-
----
-
-## event-log-gorgo
-
-Gorgo keeps the log for you, and the Admin reads it back. Gorgo keeps the events of a paid Gorgo plugin, such as 1C, while the project's subscription to that plugin is active. Events of other sources are not kept at Gorgo.
-
-```ts title="medusa-config.ts"
-{
-  resolve: "@gorgo/medusa-event-log/providers/event-log-gorgo",
-  id: "gorgo",
-}
-```
-
-The provider needs no options. It sends the log with the project key from `GORGO_LICENSE`, the same key the paid plugins use. Without the key, the storage stays off, and the Admin says why.
-
-<MedusaTypeList sectionTitle="options" types={[
-  {
-    name: "license",
-    type: "string",
-    description: "The project key.",
-    optional: true,
-    defaultValue: "process.env.GORGO_LICENSE",
-    expandable: false,
-    children: []
-  },
-  {
-    name: "timeout_ms",
-    type: "number",
-    description: "The timeout of each request, in milliseconds.",
-    optional: true,
-    defaultValue: "5000 for writes, 10000 for reads",
-    expandable: false,
-    children: []
-  }
-]}/>
-
-The provider doesn't send what Gorgo wouldn't keep. When Gorgo refuses the project key or a source, the Admin shows a banner with the reason and a link to the Gorgo dashboard, and the provider asks Gorgo again five minutes later. A subscription bought in the meantime takes effect without a restart.
-
-Events go to Gorgo with their names and English text. So that the Gorgo dashboard can translate them, the provider also sends the event catalog of each paid plugin's source to the Gorgo API in the background: its name, label, package and a hash first, and the catalog itself only when Gorgo doesn't have it yet. No event data goes this way.
-
----
-
-## event-log-local
-
-Keeps the latest events in the memory of the Medusa process, readable in the Admin with the same filters as VictoriaLogs. It needs nothing to run, which makes it the storage for a first look and for tests.
-
-```ts title="medusa-config.ts"
-{
-  resolve: "@gorgo/medusa-event-log/providers/event-log-local",
-  id: "local",
-  options: {
-    max_events: 5000,
-  },
-}
-```
-
-The provider keeps the newest `max_events` events and drops the oldest past that.
-
-<MedusaTypeList sectionTitle="options" types={[
-  {
-    name: "max_events",
-    type: "number",
-    description: "How many of the latest events are kept. A positive number.",
-    optional: true,
-    defaultValue: "5000",
-    expandable: false,
-    children: []
-  }
-]}/>
-
-<Note type="warning">
-
-Don't use `event-log-local` in production. The log is lost on every restart, and with a separate server and worker, the Admin sees only the events of the server. With `NODE_ENV=production`, the provider prints a warning when it starts, and the Event Log page shows a banner.
-
-</Note>
+A storage that fails doesn't stop the others. To read another storage in the Admin, choose it with the button with the storage's name in the header of **Settings → Event Log**. Refer to [View the Event Log](/medusa-modules/event-log/view-event-log#check-a-storage) for how to check a storage from there.
 
 ---
 
@@ -156,8 +82,16 @@ To keep the log anywhere else, write a provider that extends `AbstractEventLogPr
     href: "/medusa-modules/event-log/module-options"
   },
   {
-    title: "Run VictoriaLogs Locally with Docker",
-    href: "/medusa-modules/event-log/victorialogs-docker"
+    title: "VictoriaLogs Storage Provider",
+    href: "/medusa-modules/event-log/providers/victorialogs"
+  },
+  {
+    title: "Gorgo Storage Provider",
+    href: "/medusa-modules/event-log/providers/gorgo"
+  },
+  {
+    title: "Memory Storage Provider",
+    href: "/medusa-modules/event-log/providers/local"
   },
   {
     title: "How to Create an Event Log Storage Provider",

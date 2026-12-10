@@ -1,146 +1,72 @@
 ---
 title: "Провайдеры хранилищ журнала событий"
-description: "Справочник по провайдерам хранилищ, которые поставляются с модулем журнала событий, event-log-victorialogs, event-log-gorgo и event-log-local, и их параметрам."
+description: "Что такое провайдер хранилища журнала событий, какие провайдеры поставляются с модулем журнала событий и как пользоваться несколькими хранилищами сразу."
 ---
 
 # {frontmatter.title}
 
-В этом справочнике перечислены провайдеры хранилищ, которые поставляются с модулем журнала событий, и их параметры. Он нужен разработчикам, которые настраивают, где хранится журнал.
+В этом документе описано, что такое провайдер хранилища журнала событий и какие провайдеры поставляются с модулем журнала событий.
 
-Хранилище регистрируется в параметре `providers` модуля. Каждое событие уходит в каждое хранилище, а панель администратора читает хранилище по умолчанию. Как зарегистрировать хранилище и выбрать хранилище по умолчанию, описано в [Параметрах модуля журнала событий](/medusa-modules/event-log/module-options#providers).
+## Что такое провайдер хранилища
 
-| Провайдер | Где хранит журнал | Читается в панели администратора | Для чего |
-| --- | --- | --- | --- |
-| [`event-log-victorialogs`](#event-log-victorialogs) | Ваш VictoriaLogs | Да | Продакшен и разработка |
-| [`event-log-gorgo`](#event-log-gorgo) | Gorgo | Да | Проекты с платным плагином Gorgo |
-| [`event-log-local`](#event-log-local) | Память процесса Medusa | Да | Разработка и тесты |
+Провайдер хранилища определяет, где хранится журнал событий. Вы регистрируете один или несколько провайдеров в параметре `providers` модуля, и каждое событие уходит в каждый из них. Панель администратора читает одно хранилище, хранилище по умолчанию.
+
+```mermaid alt="Событие идёт от писателя в модуль журнала событий, модуль отправляет его в каждое зарегистрированное хранилище, а панель администратора читает хранилище по умолчанию"
+flowchart LR
+  W[Писатель] --> M[Модуль журнала событий]
+  M --> V[VictoriaLogs]
+  M --> G[Gorgo]
+  A[Панель администратора] -. читает .-> V
+```
+
+Все свойства записи в `providers` описаны в [Параметрах модуля журнала событий](/medusa-modules/event-log/module-options#providers).
 
 ---
 
-## event-log-victorialogs
+## Доступные провайдеры
 
-Хранит журнал в [VictoriaLogs](https://docs.victoriametrics.com/victorialogs/). Пишет события в формате OTLP в `<url>/insert/opentelemetry/v1/logs` и читает их на LogsQL из `<url>/select/logsql/query`. Журнал переживает перезапуски, и в него пишет каждый процесс приложения.
+| Провайдер | Где хранит журнал | Для чего |
+| --- | --- | --- |
+| [VictoriaLogs](/medusa-modules/event-log/providers/victorialogs) | Ваш VictoriaLogs | Продакшен и разработка |
+| [Gorgo](/medusa-modules/event-log/providers/gorgo) | Gorgo | Проекты с платным плагином Gorgo |
+| [Память](/medusa-modules/event-log/providers/local) | Память процесса Medusa | Разработка и тесты |
+
+Панель администратора умеет читать все три.
+
+---
+
+## Несколько хранилищ
+
+Зарегистрируйте несколько хранилищ, чтобы хранить одни и те же события в нескольких местах, например в своём VictoriaLogs и в Gorgo. Если читать можно больше одного хранилища, отметьте то, которое читает панель администратора, через `is_default: true`:
 
 ```ts title="medusa-config.ts"
-{
-  resolve: "@gorgo/medusa-event-log/providers/event-log-victorialogs",
-  id: "victorialogs",
-  options: {
-    url: process.env.VICTORIALOGS_URL,
-    headers: {
-      Authorization: `Bearer ${process.env.VICTORIALOGS_TOKEN}`,
+module.exports = defineConfig({
+  // ...
+  plugins: [
+    {
+      resolve: "@gorgo/medusa-event-log",
+      options: {
+        providers: [
+          {
+            resolve: "@gorgo/medusa-event-log/providers/event-log-victorialogs",
+            id: "victorialogs",
+            is_default: true,
+            options: {
+              url: process.env.VICTORIALOGS_URL,
+            },
+          },
+          {
+            resolve: "@gorgo/medusa-event-log/providers/event-log-gorgo",
+            id: "gorgo",
+          },
+        ],
+      },
     },
-  },
-}
+  ],
+})
 ```
 
-Заголовки `headers` здесь нужны для прокси с аутентификацией перед VictoriaLogs, например vmauth. Сам VictoriaLogs хранит журнал столько, сколько задаёт его флаг `-retentionPeriod`. Локальная установка описана в руководстве [Локальный запуск VictoriaLogs в Docker](/medusa-modules/event-log/victorialogs-docker).
-
-<MedusaTypeList sectionTitle="options" types={[
-  {
-    name: "url",
-    type: "string",
-    description: "Базовый адрес VictoriaLogs, например `http://victorialogs:9428`. Без корректного адреса Medusa не запустится.",
-    optional: false,
-    expandable: false,
-    children: []
-  },
-  {
-    name: "headers",
-    type: "Record<string, string>",
-    description: "Заголовки, которые отправляются с каждым запросом.",
-    optional: true,
-    expandable: false,
-    children: []
-  },
-  {
-    name: "timeout_ms",
-    type: "number",
-    description: "Тайм-аут каждого запроса в миллисекундах.",
-    optional: true,
-    defaultValue: "5000 для записи, 10000 для чтения",
-    expandable: false,
-    children: []
-  }
-]}/>
-
-Запись, на которую VictoriaLogs ответил статусом `408`, `429` или `5xx` либо не ответил вовсе, повторяется. При любом другом статусе ошибки порция сразу отбрасывается, потому что повтор закончится так же. Панель администратора показывает адрес хранилища без пользователя, пароля и строки запроса.
-
----
-
-## event-log-gorgo
-
-Журнал хранит Gorgo, а панель администратора читает его оттуда. Gorgo хранит события платного плагина Gorgo, например 1С, пока у проекта активна подписка на этот плагин. События других источников в Gorgo не хранятся.
-
-```ts title="medusa-config.ts"
-{
-  resolve: "@gorgo/medusa-event-log/providers/event-log-gorgo",
-  id: "gorgo",
-}
-```
-
-Провайдеру не нужны параметры. Он отправляет журнал с ключом проекта из `GORGO_LICENSE`, тем же, что и платные плагины. Без ключа хранилище выключено, и панель администратора объясняет почему.
-
-<MedusaTypeList sectionTitle="options" types={[
-  {
-    name: "license",
-    type: "string",
-    description: "Ключ проекта.",
-    optional: true,
-    defaultValue: "process.env.GORGO_LICENSE",
-    expandable: false,
-    children: []
-  },
-  {
-    name: "timeout_ms",
-    type: "number",
-    description: "Тайм-аут каждого запроса в миллисекундах.",
-    optional: true,
-    defaultValue: "5000 для записи, 10000 для чтения",
-    expandable: false,
-    children: []
-  }
-]}/>
-
-Провайдер не отправляет то, что Gorgo не стал бы хранить. Если Gorgo отклоняет ключ проекта или источник, панель администратора показывает баннер с причиной и ссылкой в кабинет Gorgo, а провайдер спрашивает Gorgo снова через пять минут. Подписка, купленная за это время, начинает действовать без перезапуска.
-
-События уходят в Gorgo с именами и английским текстом. Чтобы кабинет Gorgo мог их перевести, провайдер в фоне отправляет в API Gorgo ещё и каталог событий источника каждого платного плагина: сначала имя, название, пакет и хеш, а сам каталог только тогда, когда его у Gorgo ещё нет. Данные событий так не отправляются.
-
----
-
-## event-log-local
-
-Хранит последние события в памяти процесса Medusa, и панель администратора читает их с теми же фильтрами, что и VictoriaLogs. Ему ничего не нужно для работы, поэтому это хранилище для первого знакомства и для тестов.
-
-```ts title="medusa-config.ts"
-{
-  resolve: "@gorgo/medusa-event-log/providers/event-log-local",
-  id: "local",
-  options: {
-    max_events: 5000,
-  },
-}
-```
-
-Провайдер хранит `max_events` самых новых событий и отбрасывает более старые.
-
-<MedusaTypeList sectionTitle="options" types={[
-  {
-    name: "max_events",
-    type: "number",
-    description: "Сколько последних событий хранится. Положительное число.",
-    optional: true,
-    defaultValue: "5000",
-    expandable: false,
-    children: []
-  }
-]}/>
-
-<Note type="warning">
-
-Не используйте `event-log-local` в продакшене. Журнал пропадает при каждом перезапуске, а при отдельных сервере и воркере панель администратора видит только события сервера. При `NODE_ENV=production` провайдер выводит предупреждение при запуске, а страница журнала событий показывает баннер.
-
-</Note>
+Сбой одного хранилища не мешает остальным. Чтобы почитать другое хранилище в панели администратора, выберите его кнопкой с именем хранилища в шапке страницы **Настройки → Журнал событий**. Как оттуда проверить хранилище, описано в руководстве [Просмотр журнала событий](/medusa-modules/event-log/view-event-log#проверка-хранилища).
 
 ---
 
@@ -156,8 +82,16 @@ description: "Справочник по провайдерам хранилищ,
     href: "/medusa-modules/event-log/module-options"
   },
   {
-    title: "Локальный запуск VictoriaLogs в Docker",
-    href: "/medusa-modules/event-log/victorialogs-docker"
+    title: "Провайдер хранилища VictoriaLogs",
+    href: "/medusa-modules/event-log/providers/victorialogs"
+  },
+  {
+    title: "Провайдер хранилища Gorgo",
+    href: "/medusa-modules/event-log/providers/gorgo"
+  },
+  {
+    title: "Провайдер хранилища в памяти",
+    href: "/medusa-modules/event-log/providers/local"
   },
   {
     title: "Как создать провайдер хранилища журнала событий",

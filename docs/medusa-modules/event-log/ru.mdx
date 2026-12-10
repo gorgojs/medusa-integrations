@@ -26,7 +26,7 @@ description: "Модуль Medusa, который ведёт журнал тог
 - **[Запуски](/medusa-modules/event-log/write-events#объединение-событий-в-запуск)** – объединяйте события одного обмена или задачи в запуск с итогом, длительностью и числом проблем.
 - **[Собственные события Medusa](/medusa-modules/event-log/medusa-events)** – события заказов и платежей из шины событий Medusa попадают в журнал рядом с тем, что записали плагины.
 - **[Интеграции](/medusa-modules/event-log/integration-events)** – провайдеры [Модуля интеграций](/medusa-modules/integration), которые поддерживают журнал, пишут от имени своей интеграции, а её страница в панели администратора показывает последние события.
-- **[Хранилища](/medusa-modules/event-log/storage-providers)** – храните журнал в VictoriaLogs или, для разработки, в памяти сервера, либо [напишите провайдер](/medusa-modules/event-log/create-event-log-provider) для другого хранилища.
+- **[Хранилища](/medusa-modules/event-log/providers)** – храните журнал в [VictoriaLogs](/medusa-modules/event-log/providers/victorialogs), доверьте [Gorgo](/medusa-modules/event-log/providers/gorgo) журнал своих платных плагинов Gorgo, для разработки используйте [память сервера](/medusa-modules/event-log/providers/local) либо [напишите провайдер](/medusa-modules/event-log/create-event-log-provider) для другого хранилища.
 - **[Никаких секретов в журнале](/medusa-modules/event-log/sensitive-data)** – модуль маскирует токены, пароли, ключи, адреса почты, телефоны и данные карт, прежде чем событие покинет процесс.
 
 ---
@@ -234,7 +234,7 @@ export const config: SubscriberConfig = {
   },
   {
     title: "Провайдеры хранилищ журнала событий",
-    href: "/medusa-modules/event-log/storage-providers"
+    href: "/medusa-modules/event-log/providers"
   },
   {
     title: "API-роуты Admin",
