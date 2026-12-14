@@ -1,0 +1,159 @@
+---
+title: "How to Manage Plugin Settings in Medusa Admin"
+description: "Learn how to let store admins change a Medusa plugin's options, such as API keys and sandbox mode, in Medusa Admin instead of medusa-config.ts, with no redeploy."
+---
+
+# {frontmatter.title}
+
+In this guide, you'll learn how to let store admins change your plugin's options in Medusa Admin instead of `medusa-config.ts`.
+
+## Where Plugin Options Live in Medusa
+
+Medusa passes options to the modules and providers of a plugin from `medusa-config.ts`, as described in Medusa's [Plugin Configurations](https://docs.medusajs.com/learn/configurations/medusa-config#plugin-configurations-plugins). The values usually come from environment variables:
+
+```ts title="medusa-config.ts"
+module.exports = defineConfig({
+  // ...
+  plugins: [
+    {
+      resolve: "medusa-my-plugin",
+      options: {
+        apiKey: process.env.MY_API_KEY,
+      },
+    },
+  ],
+})
+```
+
+`apiKey` reaches the plugin when the Medusa application starts. To change it, a developer edits the environment variable and redeploys the application, even when all the store admin wants is to replace an expired key or switch from sandbox to live mode.
+
+Medusa Admin has no page for a plugin's options, so the store admin can change them there only when the plugin brings its own settings page. You can build that page yourself or declare the options for the Integration Module:
+
+| | Options in `medusa-config.ts` | Your own settings page | Integration Module |
+|---|---|---|---|
+| Who changes a value | A developer | The store admin | The store admin |
+| Redeploy after a change | Yes | No | No |
+| What you write | The options type | A data model, a module service, Admin API routes, a UI route with a form, encryption and validation | A provider with a descriptor, its translations and a `resolveIntegrationOptions` call |
+| Secrets | Environment variables | Your own encryption | Encrypted with AES-256-GCM, never sent to the browser |
+| Change history | None in Medusa | Your own | Built in |
+| Connection test | None | Your own | `testConnection` in the descriptor |
+
+A store that installs a plugin built on the Integration Module installs the module too, and registers it in `medusa-config.ts` with an encryption key, as described in [Installation](/medusa-modules/integration#installation). The Gorgo DTC Starter has it registered already.
+
+---
+
+## Declare the Options for the Integration Module
+
+With the [Integration Module](/medusa-modules/integration), your plugin adds a provider that declares its options in a descriptor. The module turns the descriptor into a settings page under **Settings → Integrations**, validates the values the store admin saves, encrypts the secret ones and records every change.
+
+The provider is a class that extends `AbstractIntegrationProviderService` and returns a descriptor created with `defineIntegration`:
+
+```ts title="src/providers/integration-my/services/my-integration.ts"
+import {
+  AbstractIntegrationProviderService,
+  defineIntegration,
+  z
+} from "@gorgo/medusa-integration"
+
+const descriptor = defineIntegration({
+  category: "payment",
+  displayName: "my.name",
+  options: {
+    apiKey: {
+      type: "string",
+      control: "secret",
+      secret: true,
+      required: true,
+      minLength: 1,
+      label: "my.apiKey"
+    },
+    sandbox: {
+      type: "boolean",
+      control: "switch",
+      default: false,
+      label: "my.sandbox"
+    },
+  },
+  sections: [
+    {
+      id: "credentials",
+      title: "my.credentials",
+      options: ["apiKey", "sandbox"]
+    },
+  ],
+})
+
+export type MyOptions = z.infer<typeof descriptor.optionsSchema>
+
+export class MyIntegrationProvider extends AbstractIntegrationProviderService {
+  static identifier = "my"
+
+  get descriptor() {
+    return descriptor
+  }
+}
+
+export default MyIntegrationProvider
+```
+
+`apiKey` becomes a masked field that the store admin must fill in, and `sandbox` becomes a switch that starts off. The texts on the page come from the i18n keys, such as `my.apiKey`, which your plugin translates in its Admin translations.
+
+Your plugin's code then reads the saved values by the provider's identifier instead of from `medusa-config.ts`:
+
+```ts title="src/providers/payment-my/services/my-payment.ts"
+import { resolveIntegrationOptions } from "@gorgo/medusa-integration"
+import type { MyOptions } from "../../integration-my/services/my-integration"
+
+const options = await resolveIntegrationOptions<MyOptions>({
+  identifier: "my",
+})
+```
+
+`options` is typed as `MyOptions`, already decrypted and validated, and holds the values the store admin saved last. By default, the call throws a `MedusaError` when the integration isn't configured, is disabled or is incomplete.
+
+Refer to [How to Create an Integration Module Provider](/medusa-modules/integration/create-integration-module-provider) for the provider definition file, the registration in `medusa-config.ts`, the connection test and the rest of the steps.
+
+---
+
+## Move Existing Options to Medusa Admin
+
+When your plugin already reads its options from `medusa-config.ts` or keeps them in its own storage, you don't have to rewrite it. You add an Integration Module provider next to the plugin's existing provider, move the options into its descriptor, and change the code that read them to call `resolveIntegrationOptions`.
+
+Refer to [Migrate an Existing Medusa Provider to the Integration Module](/medusa-modules/integration/migrate-provider-to-integration-module) for the steps, shown on a real fulfillment provider.
+
+---
+
+## Use an AI Coding Agent
+
+When you write plugins with an AI coding agent, such as Claude Code, Cursor or Codex, install the `medusa-plugin-admin-settings` skill in your project:
+
+```bash
+npx skills add gorgojs/medusa-integrations --skill medusa-plugin-admin-settings
+```
+
+The command asks which agents to install the skill for. Once it's installed, ask the agent to make your plugin's settings editable in Medusa Admin. The agent declares them for the Integration Module following the steps of this guide. The skill's source is in the [`skills` directory](https://github.com/gorgojs/medusa-integrations/tree/main/skills/medusa-plugin-admin-settings) of the Medusa Integrations repository.
+
+## References
+
+<CardList items={[
+  {
+    title: "How to Create an Integration Module Provider",
+    href: "/medusa-modules/integration/create-integration-module-provider"
+  },
+  {
+    title: "Migrate an Existing Medusa Provider to the Integration Module",
+    href: "/medusa-modules/integration/migrate-provider-to-integration-module"
+  },
+  {
+    title: "Integration Provider Descriptor",
+    href: "/medusa-modules/integration/descriptor"
+  },
+  {
+    title: "Reading Options",
+    href: "/medusa-modules/integration/reading-options"
+  },
+  {
+    title: "Localize an Integration",
+    href: "/medusa-modules/integration/localization"
+  }
+]}/>

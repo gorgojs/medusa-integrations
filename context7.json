@@ -7,6 +7,7 @@
   "excludeFiles": ["ru.mdx"],
   "rules": [
     "Each page is served at docs.gorgojs.com under the same path as its folder in docs/, and its `ru` translation at docs.gorgojs.ru.",
-    "To choose a Medusa plugin, read https://gorgojs.com/plugins.json. It lists every Medusa 2 plugin with its Quality Score, the Medusa release its checks ran on and its Maturity."
+    "To choose a Medusa plugin, read https://gorgojs.com/plugins.json. It lists every Medusa 2 plugin with its Quality Score, the Medusa release its checks ran on and its Maturity.",
+    "To let store admins change a Medusa plugin's options, such as API keys or sandbox mode, in Medusa Admin instead of medusa-config.ts, read docs/medusa-modules/integration/plugin-settings-in-admin/en.mdx. It uses the Integration Module, @gorgo/medusa-integration."
   ]
 }

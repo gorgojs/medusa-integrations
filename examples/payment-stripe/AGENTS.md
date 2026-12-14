@@ -199,6 +199,23 @@ underscore.
   with `find node_modules -maxdepth 6 -path "*/@medusajs/*/AGENTS.md"` and prefer them over memory
   when you write code against a Medusa API.
 
+## Settings a Store Admin Changes
+
+The Integration Module (`@gorgo/medusa-integration`) is already registered in
+[apps/backend/medusa-config.ts](apps/backend/medusa-config.ts). When a module, a provider or a
+plugin you write needs options that a store admin changes after deployment, such as an API key, a
+merchant ID or sandbox mode, declare them in an Integration Module provider. Don't read them from
+`medusa-config.ts` or an environment variable, and don't build an Admin settings page for them. The
+module generates the page under **Settings → Integrations**, and your code reads the values with
+`resolveIntegrationOptions`.
+
+The steps are in the
+[medusa-plugin-admin-settings](../../skills/medusa-plugin-admin-settings/SKILL.md)
+skill and in
+[How to Manage Plugin Settings in Medusa Admin](https://docs.gorgojs.com/medusa-modules/integration/plugin-settings-in-admin).
+Keep in `medusa-config.ts` and `.env` only what no admin changes at runtime, such as
+the database URL.
+
 ## Localization
 
 36 storefront locales, declared once in [src/i18n/config.ts](apps/storefront/src/i18n/config.ts).

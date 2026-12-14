@@ -175,6 +175,12 @@ If the plugin still isn't in the catalog a few days after you published it, writ
 
 </Note>
 
+### Plugin Settings in Medusa Admin
+
+If your plugin takes options that a store admin changes after deployment, such as API keys or sandbox mode, the [Integration Module](/medusa-modules/integration) gives them a settings page in Medusa Admin, so a change doesn't need an edit to `medusa-config.ts` or a redeploy. Gorgo develops the module and publishes it under the MIT license. It doesn't change the Quality Score, which runs the same checks for every plugin.
+
+Refer to [How to Manage Plugin Settings in Medusa Admin](/medusa-modules/integration/plugin-settings-in-admin) to learn how to declare the options.
+
 ### How to Get <VerifiedBadge /> 4/4 Excellent Quality
 
 A plugin listed in the catalog scores 4/4 if it passes every check listed in [Quality Score](#quality-score). We run the install checks only for the plugins we have a test configuration for. Until we add one for your plugin, the Compatibility group shows Not checked and the score stays below 4/4, so write to the [Telegram support chat](https://t.me/gorgojs_chat) to have it added.

@@ -1,0 +1,159 @@
+---
+title: "Как управлять настройками плагина в Medusa Admin"
+description: "Узнайте, как дать администратору магазина менять параметры плагина Medusa, например ключи API и тестовый режим, в Medusa Admin вместо medusa-config.ts и без повторного развёртывания."
+---
+
+# {frontmatter.title}
+
+В этом руководстве вы узнаете, как дать администратору магазина менять параметры вашего плагина в Medusa Admin, а не в `medusa-config.ts`.
+
+## Где Medusa хранит параметры плагина
+
+Medusa передаёт параметры модулям и провайдерам плагина из `medusa-config.ts`, как описано в разделе [Plugin Configurations](https://docs.medusajs.com/learn/configurations/medusa-config#plugin-configurations-plugins) документации Medusa. Значения обычно берутся из переменных окружения:
+
+```ts title="medusa-config.ts"
+module.exports = defineConfig({
+  // ...
+  plugins: [
+    {
+      resolve: "medusa-my-plugin",
+      options: {
+        apiKey: process.env.MY_API_KEY,
+      },
+    },
+  ],
+})
+```
+
+`apiKey` попадает в плагин при запуске приложения Medusa. Чтобы его поменять, разработчик правит переменную окружения и заново разворачивает приложение, даже если администратору нужно всего лишь заменить истёкший ключ или выключить тестовый режим.
+
+В Medusa Admin нет страницы с параметрами плагина, поэтому администратор может поменять их там, только если плагин принёс свою страницу настроек. Такую страницу можно написать самому или описать параметры для Модуля интеграций:
+
+| | Параметры в `medusa-config.ts` | Своя страница настроек | Модуль интеграций |
+|---|---|---|---|
+| Кто меняет значение | Разработчик | Администратор магазина | Администратор магазина |
+| Повторное развёртывание после изменения | Да | Нет | Нет |
+| Что вы пишете | Тип параметров | Модель данных, сервис модуля, Admin API-роуты, UI-роут с формой, шифрование и валидацию | Провайдер с дескриптором, переводы к нему и вызов `resolveIntegrationOptions` |
+| Секреты | Переменные окружения | Своё шифрование | Шифруются AES-256-GCM и не передаются в браузер |
+| История изменений | Нет в Medusa | Своя | Встроена |
+| Проверка соединения | Нет | Своя | `testConnection` в дескрипторе |
+
+Магазин, который ставит плагин на Модуле интеграций, ставит и сам модуль и регистрирует его в `medusa-config.ts` с ключом шифрования, как описано в разделе [Установка](/medusa-modules/integration#установка). В DTC-стартере от Gorgo модуль уже зарегистрирован.
+
+---
+
+## Опишите параметры для Модуля интеграций
+
+С [Модулем интеграций](/medusa-modules/integration) ваш плагин добавляет провайдер, который описывает свои параметры в дескрипторе. Модуль превращает дескриптор в страницу настроек в разделе **Настройки → Интеграции**, проверяет значения, которые сохраняет администратор, шифрует секретные и записывает каждое изменение.
+
+Класс провайдера наследует `AbstractIntegrationProviderService` и возвращает дескриптор, созданный через `defineIntegration`:
+
+```ts title="src/providers/integration-my/services/my-integration.ts"
+import {
+  AbstractIntegrationProviderService,
+  defineIntegration,
+  z
+} from "@gorgo/medusa-integration"
+
+const descriptor = defineIntegration({
+  category: "payment",
+  displayName: "my.name",
+  options: {
+    apiKey: {
+      type: "string",
+      control: "secret",
+      secret: true,
+      required: true,
+      minLength: 1,
+      label: "my.apiKey"
+    },
+    sandbox: {
+      type: "boolean",
+      control: "switch",
+      default: false,
+      label: "my.sandbox"
+    },
+  },
+  sections: [
+    {
+      id: "credentials",
+      title: "my.credentials",
+      options: ["apiKey", "sandbox"]
+    },
+  ],
+})
+
+export type MyOptions = z.infer<typeof descriptor.optionsSchema>
+
+export class MyIntegrationProvider extends AbstractIntegrationProviderService {
+  static identifier = "my"
+
+  get descriptor() {
+    return descriptor
+  }
+}
+
+export default MyIntegrationProvider
+```
+
+`apiKey` становится скрытым полем, которое администратор обязан заполнить, а `sandbox` становится переключателем, выключенным по умолчанию. Тексты на странице берутся по i18n-ключам, например `my.apiKey`, которые плагин переводит в своих переводах для Admin.
+
+Код плагина читает сохранённые значения по идентификатору провайдера, а не из `medusa-config.ts`:
+
+```ts title="src/providers/payment-my/services/my-payment.ts"
+import { resolveIntegrationOptions } from "@gorgo/medusa-integration"
+import type { MyOptions } from "../../integration-my/services/my-integration"
+
+const options = await resolveIntegrationOptions<MyOptions>({
+  identifier: "my",
+})
+```
+
+`options` имеет тип `MyOptions`, уже расшифрован и провалидирован и содержит значения, которые администратор сохранил последними. По умолчанию вызов выбрасывает `MedusaError`, если интеграция не настроена, выключена или заполнена не полностью.
+
+Файл определения провайдера, регистрация в `medusa-config.ts`, проверка соединения и остальные шаги описаны в руководстве [Как создать провайдер Модуля интеграций](/medusa-modules/integration/create-integration-module-provider).
+
+---
+
+## Перенесите существующие параметры в Medusa Admin
+
+Если ваш плагин уже читает параметры из `medusa-config.ts` или хранит их у себя, переписывать его не нужно. Вы добавляете провайдер Модуля интеграций рядом с уже существующим провайдером плагина, переносите параметры в его дескриптор и меняете код, который их читал, на вызов `resolveIntegrationOptions`.
+
+Шаги на примере настоящего провайдера доставки описаны в руководстве [Миграция существующего провайдера Medusa на Модуль интеграций](/medusa-modules/integration/migrate-provider-to-integration-module).
+
+---
+
+## Подключите AI-агента
+
+Если вы пишете плагины с AI-агентом, например Claude Code, Cursor или Codex, установите в проект скилл `medusa-plugin-admin-settings`:
+
+```bash
+npx skills add gorgojs/medusa-integrations --skill medusa-plugin-admin-settings
+```
+
+Команда спросит, для каких агентов установить скилл. После установки попросите агента сделать так, чтобы администратор менял настройки плагина в Medusa Admin. Агент опишет их для Модуля интеграций по шагам этого руководства. Исходник скилла находится в [папке `skills`](https://github.com/gorgojs/medusa-integrations/tree/main/skills/medusa-plugin-admin-settings) репозитория Medusa Integrations.
+
+## Материалы
+
+<CardList items={[
+  {
+    title: "Как создать провайдер Модуля интеграций",
+    href: "/medusa-modules/integration/create-integration-module-provider"
+  },
+  {
+    title: "Миграция существующего провайдера Medusa на Модуль интеграций",
+    href: "/medusa-modules/integration/migrate-provider-to-integration-module"
+  },
+  {
+    title: "Дескриптор провайдера интеграций",
+    href: "/medusa-modules/integration/descriptor"
+  },
+  {
+    title: "Чтение параметров",
+    href: "/medusa-modules/integration/reading-options"
+  },
+  {
+    title: "Локализация интеграции",
+    href: "/medusa-modules/integration/localization"
+  }
+]}/>
