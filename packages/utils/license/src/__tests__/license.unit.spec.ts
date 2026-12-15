@@ -35,9 +35,10 @@ type Reply =
   | "network"
 
 function mockFetch(replies: Reply[]) {
-  const calls: { url: string; body: any }[] = []
+  const calls: { url: string; body: any; key: string | null }[] = []
   global.fetch = jest.fn(async (url: any, init: any) => {
-    calls.push({ url: String(url), body: JSON.parse(init.body) })
+    const auth = /^Bearer (.+)$/.exec(init.headers?.authorization ?? "")
+    calls.push({ url: String(url), body: JSON.parse(init.body), key: auth?.[1] ?? null })
     const reply = replies.length > 1 ? replies.shift()! : replies[0]!
     if (reply === "network") throw new Error("ECONNREFUSED")
     return new Response(reply.raw ?? JSON.stringify(reply.body ?? {}), {
@@ -130,8 +131,9 @@ describe("registerLicensedPackage", () => {
     await flush(1)
     expect(calls).toHaveLength(1)
     expect(calls[0]!.url).toBe(VERIFY_URL)
+    expect(calls[0]!.key).toBe(TOKEN)
+    expect(calls[0]!.body).not.toHaveProperty("license")
     expect(calls[0]!.body).toMatchObject({
-      license: TOKEN,
       host: "shop.example.com",
       packages: [
         { name: TKASSA, version: "0.10.1" },
@@ -220,7 +222,7 @@ describe("the key", () => {
     setup({ license: undefined })
     registerLicensedPackage({ packageName: TKASSA, packageVersion: "0.10.1" })
     await flush(2_000)
-    expect(calls[0]!.body.license).toBe(TOKEN)
+    expect(calls[0]!.key).toBe(TOKEN)
   })
 
   it("refuses something that is not a project key", async () => {
@@ -238,7 +240,7 @@ describe("the key", () => {
     configureLicense({ license: OTHER_TOKEN })
     registerLicensedPackage({ packageName: TKASSA, packageVersion: "0.10.1" })
     await flush(2_000)
-    expect(calls[0]!.body.license).toBe(TOKEN)
+    expect(calls[0]!.key).toBe(TOKEN)
     expect(warn).toHaveBeenCalledWith(expect.stringContaining("different license key"))
   })
 })
@@ -473,13 +475,13 @@ describe("the verdict", () => {
   )
 
   it("fails every package when the key is unknown", async () => {
-    mockFetch([{ body: { ok: false, reason: "invalid_token" } }])
+    mockFetch([{ status: 401, body: { ok: false, reason: "invalid_key" } }])
     setup()
     registerLicensedPackage({ packageName: TKASSA, packageVersion: "0.10.1" })
     registerLicensedPackage({ packageName: ONEC, packageVersion: "0.2.2" })
     await flush(2_000)
-    expect(licenseState(TKASSA)).toMatchObject({ state: "failed", reason: "invalid_token" })
-    expect(licenseState(ONEC)).toMatchObject({ state: "failed", reason: "invalid_token" })
+    expect(licenseState(TKASSA)).toMatchObject({ state: "failed", reason: "invalid_key" })
+    expect(licenseState(ONEC)).toMatchObject({ state: "failed", reason: "invalid_key" })
   })
 
   it("does not blame the key when the service could not read the request", async () => {
@@ -586,7 +588,7 @@ describe("when the service does not answer", () => {
     registerLicensedPackage({ packageName: TKASSA, packageVersion: "0.10.1" })
     await flush(2_000)
     expect(calls.map((c) => c.url)).toEqual([VERIFY_URL_RU])
-    expect(calls[0]!.body.license).toBe(RU_TOKEN)
+    expect(calls[0]!.key).toBe(RU_TOKEN)
     expect(licenseState(TKASSA)).toMatchObject({ state: "ok" })
   })
 
@@ -639,7 +641,8 @@ describe("configureLicense", () => {
     const calls = mockFetch([okReply([okPackage(TKASSA)])])
     registerLicensedPackage({ packageName: TKASSA, packageVersion: "0.10.1" })
     await flush(2_000)
-    expect(calls[0]!.body).toMatchObject({ license: TOKEN, host: "api.shop.example.com" })
+    expect(calls[0]!.key).toBe(TOKEN)
+    expect(calls[0]!.body).toMatchObject({ host: "api.shop.example.com" })
   })
 })
 
