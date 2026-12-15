@@ -27,7 +27,7 @@ const RETRY_SPREAD_MS = 5 * 60 * 1000
 export type LicenseFailReason =
   | "missing"
   | "malformed"
-  | "invalid_token"
+  | "invalid_key"
   | "no_subscription"
   | "domain_not_allowed"
   | "version_after_cutoff"
@@ -125,7 +125,7 @@ type Settings = { license?: string; backendUrl?: string; workerMode?: string; lo
 
 /** `missing` and `malformed` describe the key and come only from the local check before any request. */
 const KNOWN_REASONS: ReadonlySet<string> = new Set<LicenseFailReason>([
-  "invalid_token",
+  "invalid_key",
   "no_subscription",
   "domain_not_allowed",
   "version_after_cutoff",
@@ -202,7 +202,7 @@ function hint(reason: LicenseFailReason): string {
       return "GORGO_LICENSE_KEY is not set — copy the project key from the Gorgo cabinet"
     case "malformed":
       return "GORGO_LICENSE_KEY does not look like a project key (gorgo_live_…)"
-    case "invalid_token":
+    case "invalid_key":
       return "the key is unknown or was revoked — reissue it in the Gorgo cabinet"
     case "no_subscription":
       return "the project has no subscription for this package"
@@ -322,13 +322,18 @@ async function readLimited(res: Response): Promise<string | null> {
   return Buffer.concat(chunks).toString("utf8")
 }
 
-async function send(url: string, body: unknown): Promise<Reply> {
+/** The key goes in `Authorization: Bearer`, never in the body: bodies end up in logs more often. */
+async function send(url: string, key: string, body: unknown): Promise<Reply> {
   try {
     const res = await fetch(url, {
       method: "POST",
       redirect: "error",
       signal: AbortSignal.timeout(TIMEOUT_MS),
-      headers: { "content-type": "application/json", accept: "application/json" },
+      headers: {
+        authorization: `Bearer ${key}`,
+        "content-type": "application/json",
+        accept: "application/json",
+      },
       body: JSON.stringify(body),
     })
     if (res.status === 429) return { retryAfterMs: retryAfterMs(res.headers.get("retry-after")) }
@@ -406,8 +411,7 @@ async function run(gen: number): Promise<number | undefined> {
   const host = hostOf()
   const identity = processIdentity()
   const runtime = runtimeOf({ workerMode: settings.workerMode, hostSource: host.source, startedAt: identity.started_at })
-  const reply = await send(verifyUrlFor(license), {
-    license,
+  const reply = await send(verifyUrlFor(license), license, {
     host: host.host,
     instance: identity.id,
     runtime,
