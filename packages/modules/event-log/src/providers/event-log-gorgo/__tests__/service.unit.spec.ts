@@ -69,6 +69,18 @@ describe("event-log-gorgo", () => {
     })
   })
 
+  it("reads the journal from the gateway's own path with the key", async () => {
+    process.env.GORGO_LICENSE_KEY = "gorgo_live_env"
+    const { instance, calls } = provider()
+    instance.fetch_ = async (input, init) => {
+      calls.push({ url: String(input), init: init ?? {} })
+      return new Response("", { status: 200 })
+    }
+    await instance.count({} as any)
+    expect(calls[0].url).toBe("https://i.gorgojs.com/v1/logs/query")
+    expect(calls[0].init.headers).toMatchObject({ Authorization: "Bearer gorgo_live_env" })
+  })
+
   it("prefers the key from options", async () => {
     process.env.GORGO_LICENSE_KEY = "gorgo_live_env"
     const { instance, calls } = provider({ license: "gorgo_live_option" })

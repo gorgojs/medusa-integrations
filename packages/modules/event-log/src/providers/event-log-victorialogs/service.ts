@@ -83,6 +83,10 @@ export class VictoriaLogsProvider<
     return "/insert/opentelemetry/v1/logs"
   }
 
+  protected selectPath(): string {
+    return "/select/logsql/query"
+  }
+
   protected headers(): Record<string, string> {
     return { ...(this.options_.headers ?? {}) }
   }
@@ -120,7 +124,7 @@ export class VictoriaLogsProvider<
 
     let response: Response
     try {
-      response = await this.fetch_(`${this.baseUrl()}/select/logsql/query`, {
+      response = await this.fetch_(this.baseUrl() + this.selectPath(), {
         method: "POST",
         headers: { ...this.headers(), "Content-Type": "application/x-www-form-urlencoded" },
         body,
