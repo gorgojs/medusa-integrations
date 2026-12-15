@@ -357,7 +357,7 @@ After the hook, the plugin creates price lists for new price types and marks the
 
 ## setOrders
 
-A hook of the `exportOnecOrdersWorkflow` workflow (`export-onec-orders`). It runs once per order export to 1C, before the XML is built. The export includes orders that aren't canceled, haven't been exported yet, and didn't come from 1C.
+A hook of the `exportOnecOrdersWorkflow` workflow (`export-onec-orders`). It runs once per order export to 1C, before the XML is built. The export includes the orders 1C hasn't seen yet, except canceled ones, and exported orders whose payment, fulfillment, completion or cancellation has changed since. Orders that came from 1C never go to the export. Learn more in [Order Statuses in 1C](/medusa-integrations/1c-enterprise/order-statuses#how-the-status-reaches-1c).
 
 ```ts title="src/workflows/hooks/onec-orders.ts"
 import { StepResponse } from "@medusajs/framework/workflows-sdk"
@@ -385,7 +385,7 @@ The handler receives every order together with the CommerceML document it goes t
         {
           name: "source",
           type: "MedusaOrderForExport",
-          description: "The Medusa order as the export reads it, with the `id`, `display_id`, `status`, `email`, `currency_code`, `total`, `created_at`, `metadata`, `customer`, `shipping_address` and `items` fields. Get any other order data with one query for the whole export.",
+          description: "The Medusa order as the export reads it, with the `id`, `display_id`, `status`, `canceled_at`, `payment_status`, `fulfillment_status`, `payment_collections`, `email`, `currency_code`, `total`, `created_at`, `metadata`, `customer`, `shipping_address` and `items` fields. The plugin computes `payment_status` and `fulfillment_status` the same way the Medusa Admin does on the order page. Get any other order data with one query for the whole export.",
           optional: false,
           expandable: false,
           children: []
@@ -408,7 +408,7 @@ The handler receives every order together with the CommerceML document it goes t
             {
               name: "number",
               type: "string",
-              description: "The document number, built from the prefix in the settings and the order's `display_id`.",
+              description: "The document number, built from the prefix in the settings and the order's `display_id`. An order that already went to 1C keeps its earlier number.",
               optional: false,
               expandable: false,
               children: []
@@ -440,7 +440,7 @@ The handler receives every order together with the CommerceML document it goes t
             {
               name: "requisites",
               type: "ExportRequisite[]",
-              description: "The document's `ЗначенияРеквизитов`, as `name` and `value` pairs. The plugin fills the \"Статус заказа\", \"Дата отгрузки\", \"Заказ оплачен\" and \"Отменен\" requisites.",
+              description: "The document's `ЗначенияРеквизитов`, as `name` and `value` pairs. The plugin fills the requisites the same way a 1С-Битрикс site does: \"Дата оплаты\", \"Заказ оплачен\", \"Доставка разрешена\", \"Отменен\", \"Финальный статус\", \"Статус заказа\", \"Статуса заказа ИД\", \"Дата отмены заказа\", and also \"Дата отгрузки\". [Order Statuses in 1C](/medusa-integrations/1c-enterprise/order-statuses#order-status) describes how the status is picked.",
               optional: false,
               expandable: false,
               children: []
@@ -456,7 +456,7 @@ The document also has the `date`, `time`, `operation`, `role`, `currency`, `rate
 
 Return `new StepResponse({ orders })`. The handler may edit `document` and remove orders from the export. It can't return an order that wasn't in the export, return the same order twice, or change `document.id`.
 
-After the hook, the plugin builds `orders.xml` from the documents and hands it to 1C. Orders get the exported mark only once 1C confirms it received them. An order removed from the export doesn't get the mark and goes out with the next export.
+After the hook, the plugin builds `orders.xml` from the documents and hands it to 1C. Orders get the exported mark only once 1C confirms it received them. An order removed from the export doesn't get the mark and goes out with the next export. Along with the mark, the plugin remembers the order's status. It takes the status from the order itself, not from the document's requisites, so editing the requisites in a handler doesn't make the order go to 1C at every exchange.
 
 ---
 

@@ -18,6 +18,7 @@ A paid Medusa plugin for data exchange with 1C:Enterprise ERP over the CommerceM
 - **Price Types:** Every non-retail 1C price type becomes a Medusa price list.
 - **Per-Warehouse Stock:** 1C warehouses become Medusa stock locations, with stock levels kept for each.
 - **Two-Way Order Exchange:** Medusa orders go to 1C, and orders created in 1C come into Medusa.
+- **Order Statuses in 1C:** When an order is paid, fulfilled, completed or canceled in Medusa, 1C receives its new [status](/medusa-integrations/1c-enterprise/order-statuses).
 - **Catalog Export to 1C:** Products created or changed in Medusa go to 1C.
 - **Products Missing from 1C:** After a full catalog export, you can unpublish or delete them.
 - **Large Catalogs:** The plugin is tested on a 400,000 SKU catalog and processes it in batches of 100 products.
@@ -43,7 +44,7 @@ The Integration Module lets any plugin declare its options as a schema, so a sto
 
 From 19 October to 1 November 2026 the plugin went through a closed beta. Based on its results, we confirmed the plugin's functionality and refined it. Below is the development plan with estimated dates.
 
-- **Order Statuses from 1C** *(December 2026)*: When an order is paid, shipped or cancelled in 1C, the Medusa order changes with it. Today only new orders go either way. The order sent to 1C will get the "paid" and "cancelled" flags, the shipping line, discounts and the payment method.
+- **Order Statuses from 1C** *(December 2026)*: When an order is paid, shipped or cancelled in 1C, the Medusa order changes with it. Medusa order statuses already go to 1C. The order sent to 1C will get the shipping line, discounts and the payment method.
 - **More 1C Data in the Hooks** *(December 2026)*: Handlers get the classifier directories and the product and offer fields the parser drops today. [Workflow hooks](/medusa-integrations/1c-enterprise/hooks) come to the remaining exchange steps too.
 - **Exchange on the Worker** *(December 2026 – January 2027)*: The worker handles the parsing while the server replies to 1C with the `progress` status, so the exchange puts no load on the store server. The exchange session survives a backend restart and runs across several instances.
 - **Exchange Log** *(December 2026 – January 2027)*: Every exchange goes to the event log. The integration page in the Medusa Admin shows what each step did and why an exchange failed. It also shows the status of the last exchange in each direction.
@@ -87,6 +88,14 @@ The [Maintenance](/resources/maintenance) page explains how we test, update and 
   {
     title: "Manage 1C:Enterprise Settings in the Medusa Admin",
     href: "/medusa-integrations/1c-enterprise/settings"
+  },
+  {
+    title: "Set Up the Exchange in 1C",
+    href: "/medusa-integrations/1c-enterprise/1c-setup"
+  },
+  {
+    title: "Order Statuses in 1C",
+    href: "/medusa-integrations/1c-enterprise/order-statuses"
   },
   {
     title: "1C:Enterprise Workflow Hooks",
