@@ -1,0 +1,99 @@
+---
+title: "Order Statuses in 1C"
+description: "Learn which order statuses and requisites the 1C:Enterprise plugin sends to 1C, and when an order goes to 1C again."
+---
+
+# {frontmatter.title}
+
+In this document, you'll learn which status of a Medusa order 1C receives, which order requisites the plugin fills in, and when an order goes to 1C again.
+
+## How the Status Reaches 1C
+
+The status goes to 1C together with the order, in the requisites of its document in `orders.xml`. The plugin sends an order at the first exchange after it's created, and then every time its payment, fulfillment, completion or cancellation changes in Medusa.
+
+```mermaid alt="Diagram showcasing how 1C picks up the orders and confirms receiving them, and how the plugin remembers the status it sent"
+sequenceDiagram
+  participant onec as 1C
+  participant plugin as Plugin
+  participant order as Medusa order
+  onec->>plugin: type=sale&mode=query
+  plugin->>order: compares the current status with metadata.onec.exported_state
+  plugin-->>onec: orders.xml with new and changed orders
+  onec->>plugin: type=sale&mode=success
+  plugin->>order: writes the status to metadata.onec.exported_state
+```
+
+The plugin remembers the status it sent only when 1C confirms receiving the file. If the exchange stops before that, the orders go to 1C again at the next exchange. The export includes:
+
+- **A new order** – goes at the first exchange after it's created. The plugin doesn't send a canceled order that 1C hasn't seen yet.
+- **An exported order** – goes again when its status, its payment, delivery or cancellation flags, or its payment or cancellation dates no longer match what 1C last received.
+
+The plugin never sends an order back to 1C that was created in 1C and came to Medusa from there.
+
+<Note type="default" title="">
+
+An order exported by a plugin version without status transfer has an export mark with no status. The plugin compares such an order with the status of a new order, `pending`. So the first exchange after the update sends 1C again every such order that is now paid, fulfilled, completed or canceled, even if it was already in that state when it was exported.
+
+</Note>
+
+---
+
+## Order Status
+
+1C receives one status per order. The plugin picks it in this order:
+
+1. The order status, if the order is canceled (`canceled`) or completed (`completed`).
+2. The fulfillment status, if anything in the order is already fulfilled, shipped or delivered.
+3. The payment status, if the payment is authorized, captured or refunded.
+4. `pending` in every other case.
+
+For example, a paid and shipped order goes with the `shipped` status, not `captured`. The plugin computes the payment and fulfillment statuses the same way the Medusa Admin does on the order page.
+
+| Status code | Name in 1C | Source |
+|---|---|---|
+| `pending` | Принят | The order isn't paid or fulfilled |
+| `partially_authorized` | Оплата частично авторизована | Payment status |
+| `authorized` | Оплата авторизована | Payment status |
+| `partially_captured` | Частично оплачен | Payment status |
+| `captured` | Оплачен | Payment status |
+| `partially_fulfilled` | Частично собран | Fulfillment status |
+| `fulfilled` | Собран | Fulfillment status |
+| `partially_shipped` | Частично отправлен | Fulfillment status |
+| `shipped` | Отправлен | Fulfillment status |
+| `partially_delivered` | Частично доставлен | Fulfillment status |
+| `delivered` | Доставлен | Fulfillment status |
+| `completed` | Выполнен | Order status |
+| `partially_refunded` | Деньги частично возвращены | Payment status |
+| `refunded` | Деньги возвращены | Payment status |
+| `canceled` | Отменен | Order status |
+
+1C loads the same codes and names into its status mapping table, where you map them to 1C order states. [Set Up the Exchange in 1C](/medusa-integrations/1c-enterprise/1c-setup#load-the-order-statuses) describes how.
+
+The status goes to 1C in the document's "Статус заказа" (order status) requisite, for example `[captured] Оплачен`, and its "Статуса заказа ИД" (order status ID) requisite, for example `captured`. 1C picks the row of its mapping table by the status and sets the order's state from it. The plugin fills the other requisites the same way a 1С-Битрикс site does, and the [`setOrders`](/medusa-integrations/1c-enterprise/hooks/reference#setorders) hook reference lists them.
+
+---
+
+## Order Number
+
+An order exported again goes under the same number as the first time, even if you've changed the **Order number prefix** since. 1C updates the order it already loaded instead of creating a new one. [Edit the Exchange Rules](/medusa-integrations/1c-enterprise/settings#edit-the-exchange-rules) describes the prefix.
+
+---
+
+## Changes from 1C
+
+Changes made in 1C don't come back to Medusa yet. When 1C sends an order that Medusa already knows, the plugin skips it, whether the order was created in Medusa or came from 1C. Order statuses from 1C are on the [roadmap](/medusa-integrations/1c-enterprise#roadmap).
+
+---
+
+## Next Steps
+
+<CardList items={[
+  {
+    title: "Set Up the Exchange in 1C",
+    href: "/medusa-integrations/1c-enterprise/1c-setup"
+  },
+  {
+    title: "1C:Enterprise Hooks Reference",
+    href: "/medusa-integrations/1c-enterprise/hooks/reference"
+  }
+]}/>

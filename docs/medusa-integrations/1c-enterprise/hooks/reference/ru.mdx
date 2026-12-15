@@ -357,7 +357,7 @@ importOnecPricesWorkflow.hooks.setPriceLists(async ({ priceLists }, { container 
 
 ## setOrders
 
-Хук воркфлоу `exportOnecOrdersWorkflow` (`export-onec-orders`). Вызывается один раз за выгрузку заказов в 1С, перед сборкой XML. В выгрузку попадают неотменённые заказы, которые ещё не выгружались и не пришли из 1С.
+Хук воркфлоу `exportOnecOrdersWorkflow` (`export-onec-orders`). Вызывается один раз за выгрузку заказов в 1С, перед сборкой XML. В выгрузку попадают заказы, которых 1С ещё не видела, кроме отменённых, и выгруженные заказы, у которых с тех пор сменились оплата, отгрузка, выполнение или отмена. Заказы, пришедшие из 1С, в неё не попадают. Подробнее на странице [Статусы заказов в 1С](/medusa-integrations/1c-enterprise/order-statuses#как-статус-попадает-в-1с).
 
 ```ts title="src/workflows/hooks/onec-orders.ts"
 import { StepResponse } from "@medusajs/framework/workflows-sdk"
@@ -385,7 +385,7 @@ exportOnecOrdersWorkflow.hooks.setOrders(async ({ orders }, { container }) => {
         {
           name: "source",
           type: "MedusaOrderForExport",
-          description: "Заказ Medusa в том виде, в каком его получила выгрузка, с полями `id`, `display_id`, `status`, `email`, `currency_code`, `total`, `created_at`, `metadata`, `customer`, `shipping_address` и `items`. Остальные данные заказов получайте одним запросом на всю выгрузку.",
+          description: "Заказ Medusa в том виде, в каком его получила выгрузка, с полями `id`, `display_id`, `status`, `canceled_at`, `payment_status`, `fulfillment_status`, `payment_collections`, `email`, `currency_code`, `total`, `created_at`, `metadata`, `customer`, `shipping_address` и `items`. `payment_status` и `fulfillment_status` плагин считает так же, как Medusa Admin на странице заказа. Остальные данные заказов получайте одним запросом на всю выгрузку.",
           optional: false,
           expandable: false,
           children: []
@@ -408,7 +408,7 @@ exportOnecOrdersWorkflow.hooks.setOrders(async ({ orders }, { container }) => {
             {
               name: "number",
               type: "string",
-              description: "Номер документа, собранный из префикса в настройках и `display_id` заказа.",
+              description: "Номер документа, собранный из префикса в настройках и `display_id` заказа. Заказ, который уже уходил в 1С, сохраняет прежний номер.",
               optional: false,
               expandable: false,
               children: []
@@ -440,7 +440,7 @@ exportOnecOrdersWorkflow.hooks.setOrders(async ({ orders }, { container }) => {
             {
               name: "requisites",
               type: "ExportRequisite[]",
-              description: "`ЗначенияРеквизитов` документа, пары `name` и `value`. Плагин заполняет реквизиты «Статус заказа», «Дата отгрузки», «Заказ оплачен» и «Отменен».",
+              description: "`ЗначенияРеквизитов` документа, пары `name` и `value`. Плагин заполняет реквизиты так же, как сайт на 1С-Битрикс: «Дата оплаты», «Заказ оплачен», «Доставка разрешена», «Отменен», «Финальный статус», «Статус заказа», «Статуса заказа ИД», «Дата отмены заказа», а также «Дата отгрузки». Как выбирается статус, описано на странице [Статусы заказов в 1С](/medusa-integrations/1c-enterprise/order-statuses#статус-заказа).",
               optional: false,
               expandable: false,
               children: []
@@ -456,7 +456,7 @@ exportOnecOrdersWorkflow.hooks.setOrders(async ({ orders }, { container }) => {
 
 Верните `new StepResponse({ orders })`. Обработчик может менять `document` и убирать заказы из выгрузки. Нельзя возвращать заказ, которого не было в выгрузке, возвращать один заказ дважды и менять `document.id`.
 
-После хука плагин собирает из документов `orders.xml` и отдаёт его 1С. Заказы получают отметку о выгрузке, только когда 1С подтвердит приём. Заказ, убранный из выгрузки, отметку не получит и попадёт в следующую выгрузку.
+После хука плагин собирает из документов `orders.xml` и отдаёт его 1С. Заказы получают отметку о выгрузке, только когда 1С подтвердит приём. Заказ, убранный из выгрузки, отметку не получит и попадёт в следующую выгрузку. Вместе с отметкой плагин запоминает статус заказа. Статус плагин берёт из самого заказа, а не из реквизитов документа, поэтому правка реквизитов в обработчике не заставит заказ уходить в 1С при каждом обмене.
 
 ---
 

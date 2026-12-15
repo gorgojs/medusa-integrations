@@ -157,16 +157,13 @@ The Integration Module keeps settings in its own tables. Run the following comma
 - **Site address** – `https://<your Medusa backend URL>/hooks/erp/1c`
 - **User** – the email of a Medusa Admin user
 - **Password** – that user's password
+- **Site type** – "1С-Битрикс", if your configuration offers a choice. Only with this type does 1C load the order statuses from the site
 
 The plugin checks the login and password the same way the Medusa Admin does on sign-in. Create a separate user for the exchange. That way 1C doesn't store an employee's password, and you can delete that user or change its password without affecting anyone else.
 
+[Set Up the Exchange in 1C](/medusa-integrations/1c-enterprise/1c-setup) walks through the setup in "1C:Управление нашей фирмой" step by step, including loading the order statuses and mapping them to 1C order states.
+
 You don't need to configure compression or file chunk size. The plugin tells 1C itself that it accepts zip archives and file chunks of up to 1 MB. From the received files, it imports the catalog (`import*.xml`) first, then the offers (`offers*.xml`) and the orders (`orders*.xml`).
-
-<Note type="warning">
-
-The plugin keeps the exchange session in the memory of the Medusa process. If the server restarts in the middle of an exchange, the exchange is interrupted and you have to run it again. If your backend runs as several instances, route every request to `/hooks/erp/1c` to the same one. Otherwise a request that lands on another instance gets an authorization failure, even though the login and password are correct.
-
-</Note>
 
 <Note type="warning">
 
@@ -216,6 +213,10 @@ When the exchange fails, 1C receives a `failure` response with the reason, and t
 ## Next Steps
 
 <CardList items={[
+  {
+    title: "Set Up the Exchange in 1C",
+    href: "/medusa-integrations/1c-enterprise/1c-setup"
+  },
   {
     title: "Manage 1C:Enterprise Settings in the Medusa Admin",
     href: "/medusa-integrations/1c-enterprise/settings"

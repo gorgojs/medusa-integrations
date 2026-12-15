@@ -1,0 +1,120 @@
+---
+title: "Set Up the Exchange in 1C"
+description: "Learn how to connect 1C to Medusa, load the order statuses from the site and map them to 1C order states."
+---
+
+# {frontmatter.title}
+
+In this guide, you'll learn how to connect 1C to the 1C:Enterprise plugin, load the Medusa order statuses into 1C and map them to 1C order states. The guide uses the "1C:Управление нашей фирмой" (UNF) configuration and quotes its labels as 1C shows them, with a short English gloss on first mention. Other 1C configurations set up the site exchange in their own forms, with different field names.
+
+<Prerequisites items={[
+  {
+    text: "The 1C:Enterprise plugin, installed and connected to your Medusa application",
+    link: "/medusa-integrations/1c-enterprise/getting-started"
+  },
+  {
+    text: "A separate Medusa Admin user for the exchange",
+    link: "/medusa-integrations/1c-enterprise/getting-started#set-up-the-exchange-in-1c"
+  }
+]}/>
+
+## Connect 1C to Medusa
+
+In UNF, you set up the site exchange in an online store integration. Choose "1С-Битрикс" as the site type. Only with this type does UNF load the order statuses from the site. With the "Другой" (other) type, loading the statuses fails with "Не удалось загрузить список платежных систем с сайта!" (failed to load the list of payment systems from the site), and the request never reaches Medusa.
+
+To connect 1C to Medusa:
+
+1. Go to **CRM → Интернет-магазин** (online store).
+2. On the **Авторизация** (authorization) step, choose "1С-Битрикс" in the **Тип сайта** (site type) field.
+3. Enter `https://<your Medusa backend URL>/hooks/erp/1c` in the **Адрес сайта** (site address) field.
+4. Enter the email and password of the Medusa Admin user in the **Логин** (login) and **Пароль** (password) fields.
+5. Click **Проверить соединение** (check connection).
+
+![Connecting 1C to Medusa on the authorization step](/static/1c-enterprise/en/1c-setup-authorization.webp)
+
+1C sends the catalog and the orders to the address from the settings, but requests the order statuses at the Bitrix path `/bitrix/admin/1c_exchange.php` on the same host. The plugin answers 1C on both paths.
+
+<Note type="warning">
+
+If a proxy in front of Medusa only passes `/hooks/erp/1c` to the backend, open the `/bitrix/admin/1c_exchange.php` path in it too. Otherwise the connection check passes, but loading the order statuses fails with a connection error.
+
+</Note>
+
+---
+
+## Load the Order Statuses
+
+1C has a table that maps the order statuses on the site to 1C order states. 1C loads the Medusa statuses into it itself, with a request to the plugin.
+
+To load the order statuses:
+
+1. Go to the **Статусы** (statuses) step.
+2. Turn on **Обмениваться статусами заказа** (exchange order statuses).
+3. Click **Загрузить статусы заказов с сайта** (load order statuses from the site).
+
+![Medusa order statuses loaded into 1C](/static/1c-enterprise/en/1c-setup-statuses-loaded.webp)
+
+The table now lists 15 Medusa statuses. The **Статус заказа на сайте** (order status on the site) column holds the status name, for example "Оплачен" (paid), and the **Код статуса** (status code) column holds its code, for example `captured`. [Order Statuses in 1C](/medusa-integrations/1c-enterprise/order-statuses#order-status) explains when an order gets each status.
+
+<Note type="default" title="">
+
+The plugin answers the directory request with the order statuses only. It doesn't send payment systems or delivery services to 1C yet.
+
+</Note>
+
+---
+
+## Map the Statuses to Order States
+
+The **Состояние документа** (document state) column stays empty after loading, because the exchange protocol has no field the site could fill it from. Fill it in yourself. When 1C receives an order from Medusa, it sets the order's state from the row of its status.
+
+To map the statuses to order states:
+
+1. On the **Статусы** step, choose a 1C order state in the **Состояние документа** column of every row.
+2. Click **Записать и закрыть** (save and close).
+
+![Order statuses mapped to 1C order states](/static/1c-enterprise/en/1c-setup-statuses-mapped.webp)
+
+For example, for the states "Не обработан" (not processed), "В работе" (in progress), "Выставлен счет" (invoiced), "На выполнении" (in fulfillment) and "Завершен" (completed), this mapping works:
+
+| Status code | Document state |
+|---|---|
+| `pending` | Не обработан |
+| `partially_authorized`, `authorized`, `partially_captured`, `captured`, `partially_refunded` | В работе |
+| `partially_fulfilled`, `fulfilled`, `partially_shipped`, `shipped`, `partially_delivered` | На выполнении |
+| `delivered`, `completed`, `refunded`, `canceled` | Завершен |
+
+No Medusa status corresponds to "Выставлен счет". The **Резервировать** (reserve) and **Склад (резерв)** (reserve warehouse) columns set the status at which 1C reserves the order's goods, and the warehouse it reserves them in. The plugin doesn't affect them.
+
+<Note type="warning">
+
+An order goes to 1C again only when its payment, fulfillment, completion or cancellation changes in Medusa. An order exported before you filled in the table gets its state in 1C only at the next such change. So map the statuses before the first order exchange.
+
+</Note>
+
+---
+
+## Test It Out
+
+To check that the order state reaches 1C:
+
+1. Capture the payment of an order in the Medusa Admin, so that its payment status becomes `captured`.
+2. Run the site exchange in 1C.
+3. Open that order in 1C.
+
+The order's **Состояние** (state) field shows the state you mapped to the `captured` status.
+
+---
+
+## Next Steps
+
+<CardList items={[
+  {
+    title: "Order Statuses in 1C",
+    href: "/medusa-integrations/1c-enterprise/order-statuses"
+  },
+  {
+    title: "Manage 1C:Enterprise Settings in the Medusa Admin",
+    href: "/medusa-integrations/1c-enterprise/settings"
+  }
+]}/>
