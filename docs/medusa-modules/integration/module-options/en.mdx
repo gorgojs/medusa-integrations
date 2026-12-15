@@ -15,7 +15,7 @@ The options are typed as `IntegrationModuleOptions`, which `@gorgo/medusa-integr
 | --- | --- | --- | --- |
 | [`encryptionKey`](#encryptionkey) | A passphrase the module turns into the key that encrypts `secret: true` options. | When a provider has a `secret: true` option | – |
 | [`providers`](#providers) | The Integration Module providers to register. | No | `[]` |
-| [`license`](#license) | The project key that paid Gorgo integrations are licensed with. | No | The `GORGO_LICENSE` environment variable |
+| [`license`](#license) | The project key that paid Gorgo integrations are licensed with. | No | The `GORGO_LICENSE_KEY` environment variable |
 
 ---
 
@@ -93,15 +93,15 @@ The `providers` option is an array of objects that accept the following properti
 
 The `license` option is the project key from the [Gorgo dashboard](https://app.gorgojs.com). The module checks the license of every installed paid Gorgo integration against it, in the background after startup and then once a day. A free integration is never checked, and without a paid integration installed the module never contacts the license service.
 
-Without the option, the module reads the key from the `GORGO_LICENSE` environment variable, so most projects only set the variable:
+Without the option, the module reads the key from the `GORGO_LICENSE_KEY` environment variable, so most projects only set the variable:
 
 ```text title=".env"
-GORGO_LICENSE=gorgo_live_...
+GORGO_LICENSE_KEY=gorgo_live_...
 ```
 
 The check never blocks the server from starting. Its result shows next to each paid integration in the Admin.
 
-The module runs the check in each process that loads it, so the server and the worker both need the key. When you use `GORGO_LICENSE`, set the variable in the environment of both. If the key is missing, or doesn't look like a project key (`gorgo_live_…`), the module sends no request to the license service, and the Admin shows **License key not set** or **License key has the wrong format**. If the license service can't be reached, the module asks again after about 15 minutes instead of waiting for the next daily check, and the Admin shows **License not checked** in the meantime.
+The module runs the check in each process that loads it, so the server and the worker both need the key. When you use `GORGO_LICENSE_KEY`, set the variable in the environment of both. If the key is missing, or doesn't look like a project key (`gorgo_live_…`), the module sends no request to the license service, and the Admin shows **License key not set** or **License key has the wrong format**. If the license service can't be reached, the module asks again after about 15 minutes instead of waiting for the next daily check, and the Admin shows **License not checked** in the meantime.
 
 Refer to [Paid Plugin Licensing](/licensing) to learn how to get a key.
 

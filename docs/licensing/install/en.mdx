@@ -24,10 +24,10 @@ The dashboard shows the key only once, so save it right away. A lost key has to 
 
 </Note>
 
-Plugins and package managers read the key from the `GORGO_LICENSE` environment variable. Set it everywhere dependencies are installed and the store runs, that is, on your machine, in CI/CD and in the backend's environments. This way the key never ends up in the project repository.
+Plugins and package managers read the key from the `GORGO_LICENSE_KEY` environment variable. Set it everywhere dependencies are installed and the store runs, that is, on your machine, in CI/CD and in the backend's environments. This way the key never ends up in the project repository.
 
 ```bash title=".env"
-GORGO_LICENSE=gorgo_live_...
+GORGO_LICENSE_KEY=gorgo_live_...
 ```
 
 ---
@@ -42,7 +42,7 @@ Paid plugins are published not to the public npm registry but to `registry.gorgo
     npmScopes:
       gorgo-store:
         npmRegistryServer: "https://registry.gorgojs.com"
-        npmAuthToken: "${GORGO_LICENSE}"
+        npmAuthToken: "${GORGO_LICENSE_KEY}"
     ```
   </CodeTab>
   <CodeTab label="pnpm" value="pnpm">
@@ -53,7 +53,7 @@ Paid plugins are published not to the public npm registry but to `registry.gorgo
   <CodeTab label="npm" value="npm">
     ```text title=".npmrc"
     @gorgo-store:registry=https://registry.gorgojs.com/
-    //registry.gorgojs.com/:_authToken=${GORGO_LICENSE}
+    //registry.gorgojs.com/:_authToken=${GORGO_LICENSE_KEY}
     ```
   </CodeTab>
 </CodeTabs>
@@ -67,7 +67,7 @@ Since version 11.5.3, pnpm doesn't substitute environment variables into auth to
 For pnpm, run this command on your machine and in CI before installing dependencies:
 
 ```bash
-pnpm config set //registry.gorgojs.com/:_authToken "$GORGO_LICENSE"
+pnpm config set //registry.gorgojs.com/:_authToken "$GORGO_LICENSE_KEY"
 ```
 
 ---
@@ -113,7 +113,7 @@ On `localhost` and `127.0.0.1` the check always passes. In production and stagin
 ## Troubleshooting
 
 - **403 on install** – the project has no subscription to this package, or the subscription ended before this version was released. The **Key** tab of the project lists the paid packages.
-- **401 on install** – the key wasn't substituted or has been revoked. Check `.npmrc` or `.yarnrc.yml` and the value of `GORGO_LICENSE`.
+- **401 on install** – the key wasn't substituted or has been revoked. Check `.npmrc` or `.yarnrc.yml` and the value of `GORGO_LICENSE_KEY`.
 - **Domain refused** – the backend domain isn't in the project's environments. Add it in the environment settings, and the plugin picks it up after a store restart or at its next daily check.
 
 If you can't find the answer here, contact us as described on the [Support](/resources/support) page.

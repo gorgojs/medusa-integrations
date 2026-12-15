@@ -24,10 +24,10 @@ draft: true
 
 </Note>
 
-Плагины и менеджеры пакетов берут ключ из переменной окружения `GORGO_LICENSE`. Задайте её везде, где ставятся зависимости и работает магазин, то есть на своей машине, в CI/CD и в окружениях бэкенда. В репозиторий проекта ключ при этом не попадает.
+Плагины и менеджеры пакетов берут ключ из переменной окружения `GORGO_LICENSE_KEY`. Задайте её везде, где ставятся зависимости и работает магазин, то есть на своей машине, в CI/CD и в окружениях бэкенда. В репозиторий проекта ключ при этом не попадает.
 
 ```bash title=".env"
-GORGO_LICENSE=gorgo_live_...
+GORGO_LICENSE_KEY=gorgo_live_...
 ```
 
 ---
@@ -42,7 +42,7 @@ GORGO_LICENSE=gorgo_live_...
     npmScopes:
       gorgo-store:
         npmRegistryServer: "https://registry.gorgojs.com"
-        npmAuthToken: "${GORGO_LICENSE}"
+        npmAuthToken: "${GORGO_LICENSE_KEY}"
     ```
   </CodeTab>
   <CodeTab label="pnpm" value="pnpm">
@@ -53,7 +53,7 @@ GORGO_LICENSE=gorgo_live_...
   <CodeTab label="npm" value="npm">
     ```text title=".npmrc"
     @gorgo-store:registry=https://registry.gorgojs.com/
-    //registry.gorgojs.com/:_authToken=${GORGO_LICENSE}
+    //registry.gorgojs.com/:_authToken=${GORGO_LICENSE_KEY}
     ```
   </CodeTab>
 </CodeTabs>
@@ -67,7 +67,7 @@ GORGO_LICENSE=gorgo_live_...
 Для pnpm выполните эту команду на своей машине и в CI до установки зависимостей:
 
 ```bash
-pnpm config set //registry.gorgojs.com/:_authToken "$GORGO_LICENSE"
+pnpm config set //registry.gorgojs.com/:_authToken "$GORGO_LICENSE_KEY"
 ```
 
 ---
@@ -113,7 +113,7 @@ pnpm config set //registry.gorgojs.com/:_authToken "$GORGO_LICENSE"
 ## Если что-то не работает
 
 - **403 при установке** – у проекта нет подписки на этот пакет, или подписка закончилась раньше, чем вышла эта версия. Оплаченные пакеты перечислены на вкладке **Ключ** проекта.
-- **401 при установке** – ключ не подставился или отозван. Проверьте `.npmrc` или `.yarnrc.yml` и значение `GORGO_LICENSE`.
+- **401 при установке** – ключ не подставился или отозван. Проверьте `.npmrc` или `.yarnrc.yml` и значение `GORGO_LICENSE_KEY`.
 - **Отказ по домену** – домена бэкенда нет в окружениях проекта. Добавьте его в настройках окружения, и плагин увидит его после перезапуска магазина или при следующей суточной проверке.
 
 Если ответа здесь нет, напишите нам, как описано на странице [Поддержка](/resources/support).
