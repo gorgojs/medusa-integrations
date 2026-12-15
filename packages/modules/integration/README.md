@@ -214,7 +214,7 @@ Once the migrations run, restart the server. Each registered integration appears
 ## Environment Variables
 
 - **`INTEGRATION_ENCRYPTION_KEY`** – the passphrase you pass as the `encryptionKey` option. The module derives the key that encrypts options marked `secret: true` from it. Set it to a long random string, for example the output of `openssl rand -hex 32`. A provider with a secret option doesn't work without it.
-- **`GORGO_LICENSE`** – the project key from the Gorgo dashboard. Only paid Gorgo plugins need it. The module checks their licenses in the background and never blocks server startup. See [Install a Paid Plugin](https://docs.gorgojs.com/licensing/install).
+- **`GORGO_LICENSE_KEY`** – the project key from the Gorgo dashboard. Only paid Gorgo plugins need it. The module checks their licenses in the background and never blocks server startup. See [Install a Paid Plugin](https://docs.gorgojs.com/licensing/install).
 
 ## Documentation
 
