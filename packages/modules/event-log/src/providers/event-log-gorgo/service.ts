@@ -73,6 +73,11 @@ export class GorgoEventLogProvider extends VictoriaLogsProvider<GorgoEventLogOpt
     return "/v1/logs"
   }
 
+  /** Reads take the same LogsQL form, on the gateway's own path rather than VictoriaLogs'. */
+  protected selectPath(): string {
+    return "/v1/logs/query"
+  }
+
   protected headers(): Record<string, string> {
     return { Authorization: `Bearer ${this.license()}` }
   }
