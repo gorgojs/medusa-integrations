@@ -50,7 +50,7 @@ export type BlockReason = "key_rejected" | "subscription_required" | "quota_exce
 export type SubscriptionLogger = { warn(message: string): void }
 
 const BLOCK_MESSAGE: Record<BlockReason, string> = {
-  key_rejected: "Gorgo did not accept the project key; events are not kept. Check GORGO_LICENSE.",
+  key_rejected: "Gorgo did not accept the project key; events are not kept. Check GORGO_LICENSE_KEY.",
   subscription_required: "Gorgo keeps no events of this project: none of its paid packages has an active subscription.",
   quota_exceeded: "The Gorgo Logs quota is used up; events are not kept.",
 }

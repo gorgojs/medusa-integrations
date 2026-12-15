@@ -37,7 +37,7 @@ function provider(options: { license?: string } = {}) {
 describe("event-log-gorgo", () => {
   const env = { ...process.env }
   beforeEach(() => {
-    delete process.env.GORGO_LICENSE
+    delete process.env.GORGO_LICENSE_KEY
     delete process.env.GORGO_EVENTS_URL
     licenseStates.mockReturnValue({})
   })
@@ -51,13 +51,13 @@ describe("event-log-gorgo", () => {
 
   it("is off without a key and says why, without calling Gorgo", async () => {
     const { instance, calls } = provider()
-    expect(instance.enabled()).toEqual({ ok: false, detail: expect.stringContaining("GORGO_LICENSE") })
+    expect(instance.enabled()).toEqual({ ok: false, detail: expect.stringContaining("GORGO_LICENSE_KEY") })
     expect(await instance.check()).toEqual(instance.enabled())
     expect(calls).toHaveLength(0)
   })
 
-  it("sends OTLP to the gateway with the key from GORGO_LICENSE", async () => {
-    process.env.GORGO_LICENSE = " gorgo_live_env "
+  it("sends OTLP to the gateway with the key from GORGO_LICENSE_KEY", async () => {
+    process.env.GORGO_LICENSE_KEY = " gorgo_live_env "
     const { instance, calls } = provider()
     expect(instance.enabled()).toEqual({ ok: true })
     await instance.export([record], { "service.name": "medusa" })
@@ -70,7 +70,7 @@ describe("event-log-gorgo", () => {
   })
 
   it("prefers the key from options", async () => {
-    process.env.GORGO_LICENSE = "gorgo_live_env"
+    process.env.GORGO_LICENSE_KEY = "gorgo_live_env"
     const { instance, calls } = provider({ license: "gorgo_live_option" })
     await instance.export([record], {})
     expect(calls[0].init.headers).toMatchObject({ Authorization: "Bearer gorgo_live_option" })
@@ -145,7 +145,7 @@ describe("event-log-gorgo: catalogs", () => {
   const env = { ...process.env }
   beforeEach(() => {
     jest.useFakeTimers()
-    delete process.env.GORGO_LICENSE
+    delete process.env.GORGO_LICENSE_KEY
     delete process.env.GORGO_API_URL
   })
   afterEach(() => {
@@ -277,7 +277,7 @@ describe("event-log-gorgo: catalogs", () => {
     await jest.advanceTimersByTimeAsync(600_000)
     expect(calls).toHaveLength(1)
     expect(warn).toHaveBeenCalledTimes(1)
-    expect(warn.mock.calls[0][0]).toContain("GORGO_LICENSE")
+    expect(warn.mock.calls[0][0]).toContain("GORGO_LICENSE_KEY")
   })
 
   it("drops a batch Gorgo finds too large and warns with its size", async () => {
