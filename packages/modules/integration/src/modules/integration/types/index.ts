@@ -58,6 +58,6 @@ export type IntegrationModuleOptions = {
   encryptionKey?: string
   /** Integration-providers, each `{ resolve, id?, options? }` — like payment/fulfillment. */
   providers?: ModuleProvider[]
-  /** Project license key. Defaults to `GORGO_LICENSE`. */
+  /** Project license key. Defaults to `GORGO_LICENSE_KEY`. */
   license?: string
 }
