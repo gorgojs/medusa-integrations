@@ -145,7 +145,7 @@ function uploader(replies: Reply[] = [], options: { license?: string } = { licen
     calls.push({ url: String(input), init: init ?? {}, body: JSON.parse(String(init?.body)) })
     const reply = replies.shift() ?? {}
     if (reply instanceof Error) throw reply
-    return new Response(JSON.stringify({ ok: true, missing: reply.missing ?? [] }), {
+    return new Response(JSON.stringify({ missing: reply.missing ?? [] }), {
       status: reply.status ?? 200,
       headers: reply.headers,
     })
@@ -337,7 +337,7 @@ function gateway(replies: GatewayReply[] = [], license = "gorgo_test_key") {
   const instance = new GorgoEventLogProvider({ logger: { warn } }, { license })
   instance.fetch_ = async (input, init) => {
     if (String(input).endsWith("/v1/event-log/sources")) {
-      return new Response(JSON.stringify({ ok: true, missing: [] }), { status: 200 })
+      return new Response(JSON.stringify({ missing: [] }), { status: 200 })
     }
     calls.push(Buffer.from(init?.body as Uint8Array).toString("latin1"))
     const reply = replies.shift() ?? {}
@@ -361,7 +361,7 @@ describe("event-log-gorgo: subscription", () => {
 
   it("drops batches for five minutes after a 402, warning once, then asks again", async () => {
     const { instance, calls, warn } = gateway([
-      { status: 402, body: JSON.stringify({ ok: false, reason: "event_log_subscription_required" }) },
+      { status: 402, body: JSON.stringify({ code: "event_log_subscription_required" }) },
     ])
     await expect(instance.export([record], {})).rejects.toThrow("no events of this project")
     await expect(instance.export([record], {})).rejects.toThrow("no events of this project")
@@ -387,7 +387,7 @@ describe("event-log-gorgo: subscription", () => {
     await expect(rejected.instance.export([record], {})).rejects.toThrow()
     expect(await rejected.instance.check()).toEqual({ ok: false, detail: expect.stringContaining("project key") })
 
-    const full = gateway([{ status: 402, body: JSON.stringify({ ok: false, reason: "quota_exceeded" }) }])
+    const full = gateway([{ status: 402, body: JSON.stringify({ code: "quota_exceeded" }) }])
     await expect(full.instance.export([record], {})).rejects.toThrow("quota")
     expect(full.instance.notices()).toEqual([expect.objectContaining({ code: "quota_exceeded", action: expect.objectContaining({ code: "upgrade" }) })])
   })
@@ -453,7 +453,7 @@ describe("event-log-gorgo: subscription", () => {
   })
 
   it("points the notices to the cabinet of the key's domain", async () => {
-    const { instance } = gateway([{ status: 402, body: JSON.stringify({ ok: false, reason: "event_log_subscription_required" }) }], `gorgo_live_ru_${"a".repeat(48)}`)
+    const { instance } = gateway([{ status: 402, body: JSON.stringify({ code: "event_log_subscription_required" }) }], `gorgo_live_ru_${"a".repeat(48)}`)
     await expect(instance.export([record], {})).rejects.toThrow()
     expect(instance.notices()).toEqual([
       expect.objectContaining({ code: "subscription_required", action: { code: "subscribe", href: "https://app.gorgojs.ru" } }),
