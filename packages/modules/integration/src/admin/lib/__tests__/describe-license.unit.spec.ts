@@ -116,10 +116,10 @@ describe("describeLicense", () => {
     })
   })
 
-  it.each<["missing" | "malformed" | "invalid_token", string]>([
+  it.each<["missing" | "malformed" | "invalid_key", string]>([
     ["missing", "action.getKey"],
     ["malformed", "action.getKey"],
-    ["invalid_token", "action.reissueKey"],
+    ["invalid_key", "action.reissueKey"],
   ])("failed with %s: red, the key page of the cabinet", (reason, action) => {
     expect(describeAt(entry({ state: "failed", reason, project: null, subscription: null }))).toMatchObject({
       tone: "red",
