@@ -80,7 +80,7 @@ export type LicenseChangeListener = (
 ) => void
 
 export type ConfigureLicenseInput = {
-  /** Defaults to `GORGO_LICENSE`. */
+  /** Defaults to `GORGO_LICENSE_KEY`. */
   license?: string
   /** `configModule.admin.backendUrl`. `MEDUSA_BACKEND_URL` wins over it. */
   backendUrl?: string
@@ -184,7 +184,7 @@ function hostOf(): { host: string; source: HostSource } {
 }
 
 function licenseKey(): string {
-  return (settings.license ?? process.env.GORGO_LICENSE ?? "").trim()
+  return (settings.license ?? process.env.GORGO_LICENSE_KEY ?? "").trim()
 }
 
 /** What a check depends on besides the packages, to tell whether new settings call for another. */
@@ -199,9 +199,9 @@ function spread(baseMs: number, rangeMs: number): number {
 function hint(reason: LicenseFailReason): string {
   switch (reason) {
     case "missing":
-      return "GORGO_LICENSE is not set — copy the project key from the Gorgo cabinet"
+      return "GORGO_LICENSE_KEY is not set — copy the project key from the Gorgo cabinet"
     case "malformed":
-      return "GORGO_LICENSE does not look like a project key (gorgo_live_…)"
+      return "GORGO_LICENSE_KEY does not look like a project key (gorgo_live_…)"
     case "invalid_token":
       return "the key is unknown or was revoked — reissue it in the Gorgo cabinet"
     case "no_subscription":
