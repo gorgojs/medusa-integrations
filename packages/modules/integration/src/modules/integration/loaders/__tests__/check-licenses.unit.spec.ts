@@ -88,7 +88,7 @@ describe("checkLicenses loader", () => {
     )
   })
 
-  it("leaves the key to GORGO_LICENSE when the module options have none", async () => {
+  it("leaves the key to GORGO_LICENSE_KEY when the module options have none", async () => {
     await run(makeContainer({ [`${PREFIX}onec`]: "onec" }, { onec: { name: PAID, license: "required" } }))
     expect((configureLicense.mock.calls[0]![0] as { license?: string }).license).toBeUndefined()
   })
@@ -149,7 +149,7 @@ describe("with the real @gorgo/license", () => {
     jest.resetModules()
     jest.dontMock("@gorgo/license")
     jest.useFakeTimers()
-    process.env.GORGO_LICENSE = TOKEN
+    process.env.GORGO_LICENSE_KEY = TOKEN
     fetchMock = jest.fn<AnyFn>(async (_url: unknown, init: { body: string }) => {
       const { packages } = JSON.parse(init.body) as { packages: { name: string }[] }
       return new Response(
@@ -166,7 +166,7 @@ describe("with the real @gorgo/license", () => {
 
   afterEach(() => {
     jest.useRealTimers()
-    delete process.env.GORGO_LICENSE
+    delete process.env.GORGO_LICENSE_KEY
   })
 
   it("does not reach the network when no package is paid, so stores with free plugins send nothing", async () => {
