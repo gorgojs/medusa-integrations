@@ -123,9 +123,9 @@ export function describeLicense(
             hint: text(`hint.${entry.reason}`),
             action: action("action.getKey", GORGO_TOKENS_URL),
           })
-        case "invalid_token":
-          return view("red", text("title.invalid_token"), {
-            hint: text("hint.invalid_token"),
+        case "invalid_key":
+          return view("red", text("title.invalid_key"), {
+            hint: text("hint.invalid_key"),
             action: action("action.reissueKey", GORGO_TOKENS_URL),
           })
         case "no_subscription":
