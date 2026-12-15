@@ -177,7 +177,7 @@ export class SourceUploader {
       this.pending.clear()
       this.warnOnce(
         "refused",
-        `[gorgo-event-log] Gorgo refused the project key (${failure.status}), so event catalogs are not sent; check GORGO_LICENSE`
+        `[gorgo-event-log] Gorgo refused the project key (${failure.status}), so event catalogs are not sent; check GORGO_LICENSE_KEY`
       )
       return
     }

@@ -6,7 +6,7 @@ import { SourceUploader, type UploadLogger } from "./source-upload"
 import { Subscription } from "./subscription"
 
 export type GorgoEventLogOptions = Omit<VictoriaLogsOptions, "url" | "headers"> & {
-  /** Project key. Defaults to `GORGO_LICENSE`. */
+  /** Project key. Defaults to `GORGO_LICENSE_KEY`. */
   license?: string
 }
 
@@ -18,7 +18,7 @@ const gorgoUrl = (part: "i" | "api" | "app", license: string): string => {
 
 /**
  * The journal stored by Gorgo: VictoriaLogs behind Gorgo's gateway, one tenant per project. The project
- * key from `GORGO_LICENSE` is the only credential; the gateway maps it to the project, so nothing in
+ * key from `GORGO_LICENSE_KEY` is the only credential; the gateway maps it to the project, so nothing in
  * an event says whose it is. Needs no options. Without a key the provider is off and says why.
  *
  * The events carry only their names and English text. The catalogs that translate them go to
@@ -52,7 +52,7 @@ export class GorgoEventLogProvider extends VictoriaLogsProvider<GorgoEventLogOpt
   }
 
   private license(): string {
-    return (this.options_.license ?? process.env.GORGO_LICENSE ?? "").trim()
+    return (this.options_.license ?? process.env.GORGO_LICENSE_KEY ?? "").trim()
   }
 
   protected baseUrl(): string {
@@ -111,7 +111,7 @@ export class GorgoEventLogProvider extends VictoriaLogsProvider<GorgoEventLogOpt
   enabled(): LogCheckResult {
     return this.license()
       ? { ok: true }
-      : { ok: false, detail: "GORGO_LICENSE is not set, so the journal is not sent to Gorgo." }
+      : { ok: false, detail: "GORGO_LICENSE_KEY is not set, so the journal is not sent to Gorgo." }
   }
 
   async check(): Promise<LogCheckResult> {
