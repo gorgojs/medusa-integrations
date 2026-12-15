@@ -35,7 +35,7 @@ description: "Узнайте, как установить плагин 1С:Пр�
     npmScopes:
       gorgo-store:
         npmRegistryServer: "https://registry.gorgojs.ru"
-        npmAuthToken: "${GORGO_LICENSE}"
+        npmAuthToken: "${GORGO_LICENSE_KEY}"
     ```
   </CodeTab>
   <CodeTab label="pnpm" value="pnpm">
@@ -46,17 +46,17 @@ description: "Узнайте, как установить плагин 1С:Пр�
   <CodeTab label="npm" value="npm">
     ```text title=".npmrc"
     @gorgo-store:registry=https://registry.gorgojs.ru/
-    //registry.gorgojs.ru/:_authToken=${GORGO_LICENSE}
+    //registry.gorgojs.ru/:_authToken=${GORGO_LICENSE_KEY}
     ```
   </CodeTab>
 </CodeTabs>
 
-Для Yarn и npm ключ берётся из переменной окружения `GORGO_LICENSE`, поэтому сам ключ не попадает в репозиторий проекта. Задайте эту переменную на своей машине и в CI, то есть везде, где устанавливаются зависимости.
+Для Yarn и npm ключ берётся из переменной окружения `GORGO_LICENSE_KEY`, поэтому сам ключ не попадает в репозиторий проекта. Задайте эту переменную на своей машине и в CI, то есть везде, где устанавливаются зависимости.
 
 Начиная с версии 11.5.3, pnpm не подставляет переменные окружения в адреса реестров и ключи из `.npmrc` проекта. Поэтому в `.npmrc` для pnpm указан только адрес реестра, а ключ сохраните в пользовательских настройках pnpm. Выполните эту команду на своей машине и в CI до установки зависимостей:
 
 ```bash
-pnpm config set //registry.gorgojs.ru/:_authToken "$GORGO_LICENSE"
+pnpm config set //registry.gorgojs.ru/:_authToken "$GORGO_LICENSE_KEY"
 ```
 
 Команда записывает ключ в настройки pnpm вашего пользователя, а не в проект, так что в репозиторий он тоже не попадает.
