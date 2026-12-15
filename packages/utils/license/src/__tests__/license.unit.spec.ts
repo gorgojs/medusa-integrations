@@ -100,7 +100,7 @@ beforeEach(() => {
     savedCiVars[name] = process.env[name]
     delete process.env[name]
   }
-  delete process.env.GORGO_LICENSE
+  delete process.env.GORGO_LICENSE_KEY
   delete process.env.GORGO_LICENSE_URL
   delete process.env.MEDUSA_BACKEND_URL
   delete process.env.MEDUSA_WORKER_MODE
@@ -209,13 +209,13 @@ describe("the key", () => {
     await flush(2_000)
 
     expect(licenseState(TKASSA)).toMatchObject({ state: "failed", reason: "missing" })
-    expect(warn).toHaveBeenCalledWith(expect.stringContaining("GORGO_LICENSE is not set"))
+    expect(warn).toHaveBeenCalledWith(expect.stringContaining("GORGO_LICENSE_KEY is not set"))
     expect(onChange).toHaveBeenCalledWith(TKASSA, expect.objectContaining({ state: "failed", reason: "missing" }), { state: "pending" })
     expect(calls).toHaveLength(0)
   })
 
-  it("reads GORGO_LICENSE when no key is configured", async () => {
-    process.env.GORGO_LICENSE = TOKEN
+  it("reads GORGO_LICENSE_KEY when no key is configured", async () => {
+    process.env.GORGO_LICENSE_KEY = TOKEN
     const calls = mockFetch([okReply([okPackage(TKASSA)])])
     setup({ license: undefined })
     registerLicensedPackage({ packageName: TKASSA, packageVersion: "0.10.1" })
@@ -633,7 +633,7 @@ describe("configureLicense", () => {
   })
 
   it("checks with defaults from the environment when nobody configures it", async () => {
-    process.env.GORGO_LICENSE = TOKEN
+    process.env.GORGO_LICENSE_KEY = TOKEN
     process.env.MEDUSA_BACKEND_URL = "https://api.shop.example.com"
     jest.spyOn(console, "info").mockImplementation(() => undefined)
     const calls = mockFetch([okReply([okPackage(TKASSA)])])
