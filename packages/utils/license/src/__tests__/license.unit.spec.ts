@@ -74,7 +74,6 @@ function projectWithMedusa(version: string): string {
 function okReply(packages: Record<string, unknown>[]) {
   return {
     body: {
-      ok: true,
       project: { handle: "shop", name: "Shop" },
       environment: { id: "env_1", name: "Production" },
       packages,
@@ -83,7 +82,7 @@ function okReply(packages: Record<string, unknown>[]) {
 }
 
 function okPackage(name: string, extra: Record<string, unknown> = {}) {
-  return { name, ok: true, cutoff: null, ends_at: "2027-01-01T00:00:00.000Z", latest_allowed_version: null, ...extra }
+  return { name, allowed: true, cutoff: null, ends_at: "2027-01-01T00:00:00.000Z", latest_allowed_version: null, ...extra }
 }
 
 function setup(input: Parameters<typeof configureLicense>[0] = {}) {
@@ -435,7 +434,7 @@ describe("the verdict", () => {
   it("keeps the cutoff and the last allowed version of a version released after it", async () => {
     mockFetch([
       okReply([
-        { name: ONEC, ok: false, reason: "version_after_cutoff", cutoff: "2026-10-12T00:00:00.000Z", latest_allowed_version: "1.2.4" },
+        { name: ONEC, allowed: false, reason: "version_after_cutoff", cutoff: "2026-10-12T00:00:00.000Z", latest_allowed_version: "1.2.4" },
       ]),
     ])
     setup()
@@ -451,7 +450,7 @@ describe("the verdict", () => {
   })
 
   it("keeps a host outside the project's environments as a null environment", async () => {
-    mockFetch([{ body: { ok: true, project: { handle: "shop", name: "Shop" }, environment: null, packages: [okPackage(TKASSA)] } }])
+    mockFetch([{ body: { project: { handle: "shop", name: "Shop" }, environment: null, packages: [okPackage(TKASSA)] } }])
     setup()
     registerLicensedPackage({ packageName: TKASSA, packageVersion: "0.10.1" })
     await flush(2_000)
@@ -461,7 +460,7 @@ describe("the verdict", () => {
   it.each(["no_subscription", "domain_not_allowed", "version_after_cutoff", "version_unverifiable"])(
     "fails a package refused with %s and confirms the rest",
     async (reason) => {
-      mockFetch([okReply([okPackage(TKASSA), { name: ONEC, ok: false, reason }])])
+      mockFetch([okReply([okPackage(TKASSA), { name: ONEC, allowed: false, reason }])])
       const { warn, onChange } = setup()
       registerLicensedPackage({ packageName: TKASSA, packageVersion: "0.10.1" })
       registerLicensedPackage({ packageName: ONEC, packageVersion: "0.2.2" })
@@ -475,7 +474,7 @@ describe("the verdict", () => {
   )
 
   it("fails every package when the key is unknown", async () => {
-    mockFetch([{ status: 401, body: { ok: false, reason: "invalid_key" } }])
+    mockFetch([{ status: 401, body: { code: "invalid_key" } }])
     setup()
     registerLicensedPackage({ packageName: TKASSA, packageVersion: "0.10.1" })
     registerLicensedPackage({ packageName: ONEC, packageVersion: "0.2.2" })
@@ -485,7 +484,7 @@ describe("the verdict", () => {
   })
 
   it("does not blame the key when the service could not read the request", async () => {
-    const calls = mockFetch([{ status: 400, body: { ok: false, reason: "malformed" } }])
+    const calls = mockFetch([{ status: 400, body: { code: "malformed" } }])
     setup()
     registerLicensedPackage({ packageName: TKASSA, packageVersion: "0.10.1" })
     await flush(2_000)
@@ -494,7 +493,7 @@ describe("the verdict", () => {
   })
 
   it("maps an unknown refusal reason to unknown", async () => {
-    mockFetch([okReply([{ name: TKASSA, ok: false, reason: "made_up" }])])
+    mockFetch([okReply([{ name: TKASSA, allowed: false, reason: "made_up" }])])
     setup()
     registerLicensedPackage({ packageName: TKASSA, packageVersion: "0.10.1" })
     await flush(2_000)
@@ -563,7 +562,7 @@ describe("when the service does not answer", () => {
 
   it("waits for Retry-After on 429 and keeps the previous verdict", async () => {
     const calls = mockFetch([
-      { status: 429, body: { ok: false, reason: "rate_limited" }, headers: { "retry-after": "120" } },
+      { status: 429, body: { code: "rate_limited" }, headers: { "retry-after": "120" } },
       okReply([okPackage(TKASSA)]),
     ])
     const { warn, onChange } = setup()
@@ -624,7 +623,7 @@ describe("configureLicense", () => {
   })
 
   it("survives a listener and a logger that throw", async () => {
-    mockFetch([okReply([{ name: TKASSA, ok: false, reason: "no_subscription" }])])
+    mockFetch([okReply([{ name: TKASSA, allowed: false, reason: "no_subscription" }])])
     const boom = () => {
       throw new Error("boom")
     }
@@ -648,7 +647,7 @@ describe("configureLicense", () => {
 
 describe("recheckLicense", () => {
   it("checks right away and resolves with the fresh verdict", async () => {
-    const calls = mockFetch([okReply([{ name: TKASSA, ok: false, reason: "domain_not_allowed" }]), okReply([okPackage(TKASSA)])])
+    const calls = mockFetch([okReply([{ name: TKASSA, allowed: false, reason: "domain_not_allowed" }]), okReply([okPackage(TKASSA)])])
     setup()
     registerLicensedPackage({ packageName: TKASSA, packageVersion: "0.10.1" })
     await flush(2_000)
@@ -712,8 +711,8 @@ describe("active", () => {
   it("is false after a refusal that means the subscription ended, and absent after a domain refusal", async () => {
     mockFetch([
       okReply([
-        { name: TKASSA, ok: false, reason: "no_subscription", cutoff: null, latest_allowed_version: null },
-        { name: ONEC, ok: false, reason: "domain_not_allowed", cutoff: null, latest_allowed_version: null },
+        { name: TKASSA, allowed: false, reason: "no_subscription", cutoff: null, latest_allowed_version: null },
+        { name: ONEC, allowed: false, reason: "domain_not_allowed", cutoff: null, latest_allowed_version: null },
       ]),
     ])
     setup()

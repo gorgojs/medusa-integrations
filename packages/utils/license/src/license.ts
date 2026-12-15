@@ -264,20 +264,26 @@ function environmentOf(value: unknown): { id: string; name: string } | null | un
   return typeof v?.id === "string" && typeof v?.name === "string" ? { id: v.id, name: v.name } : undefined
 }
 
-function parseVerdict(raw: unknown): Verdict | null {
+/**
+ * The status says how the check went: 200 carries a verdict for every package, a 4xx refuses the
+ * whole request with `{ code }`. Each package's verdict carries its own `allowed` and `reason`.
+ */
+function parseVerdict(status: number, raw: unknown): Verdict | null {
   if (!raw || typeof raw !== "object") return null
   const body = raw as Record<string, unknown>
-  // The service's `malformed` means it could not read the request, which says nothing about the key.
-  if (body.ok === false && body.reason === "malformed") return null
-  if (body.ok === false) return { ok: false, reason: reasonOf(body.reason) }
-  if (body.ok !== true || !Array.isArray(body.packages)) return null
+  if (status !== 200) {
+    // The service's `malformed` means it could not read the request, which says nothing about the key.
+    if (body.code === "malformed") return null
+    return typeof body.code === "string" ? { ok: false, reason: reasonOf(body.code) } : null
+  }
+  if (!Array.isArray(body.packages)) return null
 
   const verdicts = new Map<string, PackageVerdict>()
   for (const item of body.packages as Record<string, unknown>[]) {
     if (typeof item?.name !== "string") continue
     verdicts.set(
       item.name,
-      item.ok === true
+      item.allowed === true
         ? {
             ok: true,
             cutoff: textOrNull(item.cutoff),
@@ -340,7 +346,7 @@ async function send(url: string, key: string, body: unknown): Promise<Reply> {
     if (res.status >= 500) return null
     const text = await readLimited(res)
     if (text === null) return null
-    const verdict = parseVerdict(JSON.parse(text))
+    const verdict = parseVerdict(res.status, JSON.parse(text))
     return verdict ? { verdict } : null
   } catch {
     return null
