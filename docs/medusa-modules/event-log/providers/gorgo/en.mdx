@@ -28,10 +28,10 @@ The provider doesn't send what Gorgo wouldn't keep, so events of other sources d
 
 ## Step 1: Set the Project Key
 
-The provider sends the log with the project key from the `GORGO_LICENSE` environment variable, the same key the paid plugins use. If your plugins already work, the key is set. Otherwise, copy it from the project in the Gorgo dashboard and add it to `.env`:
+The provider sends the log with the project key from the `GORGO_LICENSE_KEY` environment variable, the same key the paid plugins use. If your plugins already work, the key is set. Otherwise, copy it from the project in the Gorgo dashboard and add it to `.env`:
 
 ```bash title=".env"
-GORGO_LICENSE=<your project key>
+GORGO_LICENSE_KEY=<your project key>
 ```
 
 ---
@@ -106,7 +106,7 @@ When Gorgo refuses the project key or some of the events, the **Event Log** page
 
 | Banner | What it means | What to do |
 | --- | --- | --- |
-| Gorgo didn't accept the project key | Gorgo doesn't recognize `GORGO_LICENSE`, and nothing is kept. | Copy the key from the project in the Gorgo dashboard. |
+| Gorgo didn't accept the project key | Gorgo doesn't recognize `GORGO_LICENSE_KEY`, and nothing is kept. | Copy the key from the project in the Gorgo dashboard. |
 | Gorgo doesn't keep this project's events | None of the project's paid plugins has an active subscription. | Subscribe to the plugin. |
 | The plugin's subscription has ended | The events of that plugin aren't kept. The rest still are. | Renew the plugin's subscription. |
 | Events of some sources aren't kept at Gorgo | These sources don't belong to a paid plugin. | Keep them in another storage. |
@@ -131,7 +131,7 @@ The provider works without options. These change its defaults:
     type: "string",
     description: "The project key.",
     optional: true,
-    defaultValue: "process.env.GORGO_LICENSE",
+    defaultValue: "process.env.GORGO_LICENSE_KEY",
     expandable: false,
     children: []
   },
