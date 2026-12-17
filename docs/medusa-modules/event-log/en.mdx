@@ -19,16 +19,12 @@ Refer to [View the Event Log in Medusa Admin](/medusa-modules/event-log/view-eve
 
 ## Features
 
-- **[Event log in Admin](/medusa-modules/event-log/view-event-log)** – A **Settings → Event Log** page with a volume chart, search, filters, live updates, a card per event and export to JSON or CSV.
-- **[Order history](/medusa-modules/event-log/order-history)** – The order's page shows the events of the order and of its cart, payment sessions, payments, fulfillments and returns, whoever wrote them.
-- **[One writer for any code](/medusa-modules/event-log/write-events)** – `getEventLogger` writes from a plugin, a provider, a subscriber, a scheduled job or a workflow step, and never throws or waits for the network.
-- **[Event catalogs](/medusa-modules/event-log/event-catalog)** – Declare your events once, and the Admin shows their names and messages in the admin user's language, renders each attribute by its type and offers filters on the ones you mark.
-- **[Runs](/medusa-modules/event-log/write-events#group-events-into-a-run)** – Group the events of one exchange or job under one run with a result, a duration and a count of problems.
-- **[Medusa's own events](/medusa-modules/event-log/medusa-events)** – Order and payment events of Medusa's event bus go to the log next to what the plugins wrote.
-- **[Integrations](/medusa-modules/event-log/integration-events)** – Providers of the [Integration Module](/medusa-modules/integration) that support the log write under their integration, and its page in the Admin shows its latest events.
-- **[Storages](/medusa-modules/event-log/providers)** – Keep the log in [VictoriaLogs](/medusa-modules/event-log/providers/victorialogs), let [Gorgo](/medusa-modules/event-log/providers/gorgo) keep the log of your paid Gorgo plugins, use the [server's memory](/medusa-modules/event-log/providers/local) for development, or [write a provider](/medusa-modules/event-log/create-event-log-provider) for another storage.
-- **[No secrets in the log](/medusa-modules/event-log/sensitive-data)** – The module masks tokens, passwords, keys, emails, phone numbers and card data before an event leaves the process.
-
+- **[Event log in Admin](/medusa-modules/event-log/view-event-log)** – Search, filters, live updates, a volume chart and JSON or CSV export under **Settings → Event Log**. Each order's page shows the [history](/medusa-modules/event-log/order-history) of the order and its cart, payments, fulfillments and returns.
+- **[One writer for any code](/medusa-modules/event-log/write-events)** – `getEventLogger` writes from plugins, providers, subscribers, scheduled jobs and workflow steps, and never throws or waits on the network. The events of one exchange or job form a [run](/medusa-modules/event-log/write-events#group-events-into-a-run) with a result, a duration and a problem count, and `debug` is kept only for the sources you [turn it on for](/medusa-modules/event-log/module-options#level-and-levels).
+- **[Event catalogs](/medusa-modules/event-log/event-catalog)** – Declare events once with `defineEvents`, and the Admin shows them in the admin user's language, renders each attribute by type and filters on the ones you mark.
+- **[Events out of the box](/medusa-modules/event-log/medusa-events)** – Medusa's order and payment events go to the log by default, and the `events` option in `medusa-config.ts` picks others or turns them off. Providers of the [Integration Module](/medusa-modules/integration) that support the log [write to it](/medusa-modules/event-log/integration-events) with no code on your side, and an integration's page shows its latest events.
+- **[Security](/medusa-modules/event-log/sensitive-data)** – Before an event leaves the process, the module masks secrets, emails, phone numbers and card data, so they never reach a storage, and cuts long strings.
+- **[Storages](/medusa-modules/event-log/providers)** – Every event goes to each registered storage, and one that fails doesn't stop the others. [Gorgo Logs](/medusa-modules/event-log/providers/gorgo) needs no database of your own, is free on the Start plan and is included with every paid Gorgo plugin. You can also host [VictoriaLogs](/medusa-modules/event-log/providers/victorialogs), use the [server's memory](/medusa-modules/event-log/providers/local) in development, or [write a provider](/medusa-modules/event-log/create-event-log-provider) for any other storage or OTLP receiver, such as an OpenTelemetry Collector.
 ---
 
 ## Installation
@@ -46,9 +42,14 @@ The Event Log Module requires Medusa v2.23.0 or later and Node.js v22.23.4 or la
     npm install @gorgo/medusa-event-log
     ```
   </CodeTab>
+  <CodeTab label="pnpm" value="pnpm">
+    ```bash
+    pnpm add @gorgo/medusa-event-log
+    ```
+  </CodeTab>
 </CodeTabs>
 
-Then register it as a plugin in `medusa-config.ts`, together with the storage the log is kept in:
+Then register it as a plugin in `medusa-config.ts`, together with the storage the log is kept in, for example Gorgo Logs, which needs no log database of your own:
 
 ```ts title="medusa-config.ts"
 module.exports = defineConfig({
@@ -59,11 +60,8 @@ module.exports = defineConfig({
       options: {
         providers: [
           {
-            resolve: "@gorgo/medusa-event-log/providers/event-log-victorialogs",
-            id: "victorialogs",
-            options: {
-              url: process.env.VICTORIALOGS_URL,
-            },
+            resolve: "@gorgo/medusa-event-log/providers/event-log-gorgo",
+            id: "gorgo",
           },
         ],
       },
@@ -72,7 +70,13 @@ module.exports = defineConfig({
 })
 ```
 
-Every event goes to each storage in `providers`, and the Admin reads from one of them. For a first look without VictoriaLogs, use `@gorgo/medusa-event-log/providers/event-log-local`, which keeps the log in the server's memory. Refer to [Event Log Module Options](/medusa-modules/event-log/module-options) to learn about `providers` and the other options.
+<Note type="success" title="">
+
+Gorgo Logs is free on the Start plan and keeps the log of any Medusa store, Medusa's own events and your code's included. Create a project in the [Gorgo dashboard](https://app.gorgojs.com) and set its key in `GORGO_LICENSE_KEY`. To keep the log in your own storage instead, use [VictoriaLogs](/medusa-modules/event-log/providers/victorialogs). For a first look without a log database, use `@gorgo/medusa-event-log/providers/event-log-local`, which keeps the log in the server's memory.
+
+</Note>
+
+Every event goes to each storage in `providers`, and the Admin reads from one of them. Refer to [Event Log Module Options](/medusa-modules/event-log/module-options) to learn about `providers` and the other options.
 
 The module keeps what it knows about each source of events in its own table. Run the migrations after you install or update it:
 
@@ -85,6 +89,11 @@ The module keeps what it knows about each source of events in its own table. Run
   <CodeTab label="npx" value="npx">
     ```bash
     npx medusa db:migrate
+    ```
+  </CodeTab>
+  <CodeTab label="pnpm" value="pnpm">
+    ```bash
+    pnpm medusa db:migrate
     ```
   </CodeTab>
 </CodeTabs>
