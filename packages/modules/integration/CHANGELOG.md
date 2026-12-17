@@ -1,5 +1,32 @@
 # @gorgo/medusa-integration
 
+## 2.2.0
+
+### Features
+
+- write integrations to the event log through getEventLogger and show their latest events on the integration page by [@PoSayDone](https://github.com/PoSayDone) in [`fef223e`](https://github.com/gorgojs/medusa-integrations/commit/fef223efb227ee3dc88d5e0e33e685794c6fb1a2)
+
+### Bug Fixes
+
+- read the event log of a registration without an id and its section texts from the gorgo namespace by [@PoSayDone](https://github.com/PoSayDone) in [`f26888a`](https://github.com/gorgojs/medusa-integrations/commit/f26888a912654cfb4e010dcbd23bd769daa1391d)
+
+### Refactoring
+
+- name an unknown project key invalid_key by [@PoSayDone](https://github.com/PoSayDone) in [`f7e14ce`](https://github.com/gorgojs/medusa-integrations/commit/f7e14ce7ebb8a75dd5960d9ce378195a496e9c06)
+
+- name the project key GORGO_LICENSE_KEY in the admin and the readme by [@PoSayDone](https://github.com/PoSayDone) in [`c582908`](https://github.com/gorgojs/medusa-integrations/commit/c5829085f6625758954eb6c4a4aafbb16d6bf4ba)
+
+### Chores
+
+- add the gorgo keyword and sort the keywords by [@gorgohead](https://github.com/gorgohead) in [`9236354`](https://github.com/gorgojs/medusa-integrations/commit/92363544ab22ee98643762402088b9af8bfcefbf)
+
+- regenerate the fallback catalog by [@PoSayDone](https://github.com/PoSayDone) in [`4ccca84`](https://github.com/gorgojs/medusa-integrations/commit/4ccca84675bac8fdbadc64d3c1ee580e83c4bf61)
+
+### Dependencies
+
+- Updated dependencies:
+  - @gorgo/license@1.1.1
+
 ## 2.1.0
 
 ### Features
