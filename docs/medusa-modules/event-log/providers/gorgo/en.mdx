@@ -1,11 +1,11 @@
 ---
 title: "Gorgo Storage Provider"
-description: "Let Gorgo keep the event log of your paid Gorgo plugins with the event-log-gorgo storage provider: setup, what is kept, the Admin's banners and the options."
+description: "Keep the event log at Gorgo Logs with the event-log-gorgo storage provider: what the free Start plan keeps, setup, the Admin's banners and the options."
 ---
 
 # {frontmatter.title}
 
-The Gorgo storage provider sends the event log to Gorgo, which keeps it for you, and the Admin reads it back. You run no log database yourself, and the log of a paid Gorgo plugin, such as 1C, is there when you or Gorgo's support need it.
+The Gorgo storage provider sends the event log to Gorgo Logs, which keeps it for you, and the Admin reads it back. You run no log database yourself. The Start plan is free for any Medusa store, and the log of a paid Gorgo plugin, such as 1C, is included in the plugin's subscription.
 
 <Prerequisites items={[
   {
@@ -18,17 +18,27 @@ The Gorgo storage provider sends the event log to Gorgo, which keeps it for you,
   }
 ]}/>
 
-## What Gorgo Keeps
+## What the Start Plan Keeps
 
-Gorgo keeps the events of a paid Gorgo plugin while the project's subscription to that plugin is active. Events of other sources, such as Medusa's own events or a free plugin, are not kept at Gorgo. To keep them too, register another storage next to Gorgo, as described in [Use Gorgo with Another Storage](#use-gorgo-with-another-storage).
+Start is the free plan every project in the Gorgo dashboard begins on. On Start, Gorgo keeps the events of every source, and each group of sources has a volume of its own:
 
-The provider doesn't send what Gorgo wouldn't keep, so events of other sources don't leave your server.
+| Source | Kept for | Volume |
+| --- | --- | --- |
+| Free Gorgo plugins | 14 days | 100 MB |
+| A paid Gorgo plugin with an active subscription | 30 days | 0.5 GB per plugin, included in its subscription |
+| Medusa's own events, other plugins and your code | 14 days | 50 MB |
+
+One group doesn't crowd out another. As a group's volume runs low, Gorgo keeps only its warnings and errors, and once it runs out, Gorgo takes none of that group's events until older ones expire. A larger plan keeps the log longer and holds more.
+
+The events of a paid plugin are kept only while the project's subscription to it is active. After it ends, Gorgo takes no new events of that plugin, and the ones it has stay readable until they expire. The provider doesn't send what Gorgo wouldn't keep, so the events of such a plugin don't leave your server.
+
+Every other event goes to Gorgo after the module has masked it, as [What the Event Log Never Stores](/medusa-modules/event-log/sensitive-data) describes.
 
 ---
 
 ## Step 1: Set the Project Key
 
-The provider sends the log with the project key from the `GORGO_LICENSE_KEY` environment variable, the same key the paid plugins use. If your plugins already work, the key is set. Otherwise, copy it from the project in the Gorgo dashboard and add it to `.env`:
+The provider sends the log with the project key from the `GORGO_LICENSE_KEY` environment variable, the same key the paid plugins use. If your plugins already work, the key is set. Otherwise, create a project in the Gorgo dashboard, copy its key and add it to `.env`:
 
 ```bash title=".env"
 GORGO_LICENSE_KEY=<your project key>
@@ -77,7 +87,7 @@ The check writes a test event to Gorgo and looks for it. Refer to [View the Even
 
 ## Use Gorgo with Another Storage
 
-Gorgo keeps only the events of your paid plugins. To keep every event, register your own storage too, such as [VictoriaLogs](/medusa-modules/event-log/providers/victorialogs), and mark the one the Admin reads with `is_default: true`:
+To keep the log longer than your plan does, or to keep a copy of it in a storage of your own, register that storage next to Gorgo, such as [VictoriaLogs](/medusa-modules/event-log/providers/victorialogs), and mark the one the Admin reads with `is_default: true`:
 
 ```ts title="medusa-config.ts"
 providers: [
@@ -96,7 +106,7 @@ providers: [
 ],
 ```
 
-Every event goes to both storages, and Gorgo keeps the part of it that belongs to the paid plugins.
+Every event goes to both storages, and a storage that fails doesn't stop the other.
 
 ---
 
@@ -107,17 +117,17 @@ When Gorgo refuses the project key or some of the events, the **Event Log** page
 | Banner | What it means | What to do |
 | --- | --- | --- |
 | Gorgo didn't accept the project key | Gorgo doesn't recognize `GORGO_LICENSE_KEY`, and nothing is kept. | Copy the key from the project in the Gorgo dashboard. |
-| Gorgo doesn't keep this project's events | None of the project's paid plugins has an active subscription. | Subscribe to the plugin. |
+| The Gorgo Logs volume is almost used up | Only warnings and errors are kept. | Wait for older events to expire, or change the plan. |
+| The Gorgo Logs volume is used up | No events are kept until older ones expire. | Change the plan. |
 | The plugin's subscription has ended | The events of that plugin aren't kept. The rest still are. | Renew the plugin's subscription. |
-| Events of some sources aren't kept at Gorgo | These sources don't belong to a paid plugin. | Keep them in another storage. |
 
-After a refusal, the provider asks Gorgo again five minutes later. A subscription bought or renewed in the meantime takes effect without a restart.
+After a refusal, the provider asks Gorgo again five minutes later. A plan changed or a subscription renewed in the meantime takes effect without a restart.
 
 ---
 
 ## Event Translations
 
-Events go to Gorgo with their names and English text. So that the Gorgo dashboard can show them in your language, the provider also sends the [event catalog](/medusa-modules/event-log/event-catalog) of each paid plugin's source to Gorgo in the background: its name, label, package and a hash first, and the catalog itself only when Gorgo doesn't have it yet. No event data goes this way.
+Events go to Gorgo with their names and English text. So that the Gorgo dashboard can show them in your language, the provider also sends the [event catalog](/medusa-modules/event-log/event-catalog) of every source except Medusa's own events to Gorgo in the background: its name, label, package and a hash first, and the catalog itself only when Gorgo doesn't have it yet. No event data goes this way.
 
 ---
 
