@@ -1,5 +1,15 @@
 # @gorgo/license
 
+## 1.1.1
+
+### Refactoring
+
+- read store answers by status and code by [@PoSayDone](https://github.com/PoSayDone) in [`7013333`](https://github.com/gorgojs/medusa-integrations/commit/7013333a474002935459d25a33b5bb73c1ad5eff)
+
+- send the project key in the bearer header and name an unknown key invalid_key by [@PoSayDone](https://github.com/PoSayDone) in [`77ad0f0`](https://github.com/gorgojs/medusa-integrations/commit/77ad0f0b8d3258637f83f1407be183ff37c1760b)
+
+- read the project key from GORGO_LICENSE_KEY by [@PoSayDone](https://github.com/PoSayDone) in [`74cf38e`](https://github.com/gorgojs/medusa-integrations/commit/74cf38eacf49bfaed2ff2fe4c27af7c56e427fdf)
+
 ## 1.1.0
 
 ### Features
