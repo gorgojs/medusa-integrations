@@ -2,6 +2,12 @@
 
 ## 2.2.0
 
+### Highlights
+
+Integrations now write to the Gorgo [Event Log](https://docs.gorgojs.com/medusa-modules/event-log). A provider declares its events and their translations in the descriptor's `events` and `translations`, and the module registers them when Medusa starts. Everything the provider's package writes through `getEventLogger` with `{ integration: "<identifier>" }` goes under its integration, and the integration's page in Medusa Admin gets an **Event Log** section with the latest events and their counts for the last 24 hours.
+
+The Event Log Module stays optional. Without it, the section shows what it would display and how to set it up, and the events go to the server output. Refer to [Write an Integration's Events](https://docs.gorgojs.com/medusa-modules/event-log/integration-events) to add events to your provider.
+
 ### Features
 
 - write integrations to the event log through getEventLogger and show their latest events on the integration page by [@PoSayDone](https://github.com/PoSayDone) in [`fef223e`](https://github.com/gorgojs/medusa-integrations/commit/fef223efb227ee3dc88d5e0e33e685794c6fb1a2)
