@@ -6,8 +6,6 @@ Gorgo Event Logger
   <a href="https://docs.gorgojs.com/medusa-modules/event-log/event-logger">Documentation</a>
   <br/>
   The writer of the Gorgo event log for Medusa plugins, integrations and store code. It has no dependencies, and without the Event Log Module it writes to the server output only.
-  <br/>
-  <a href="https://github.com/gorgojs/medusa-integrations/blob/HEAD/packages/utils/event-logger/README-ru.md">Читать README на русском ↗</a>
 </p>
 
 <br/>
@@ -24,6 +22,8 @@ When the Event Log Module isn't installed, the writer prints the same lines to t
 yarn add @gorgo/event-logger
 # or
 npm install @gorgo/event-logger
+# or
+pnpm add @gorgo/event-logger
 ```
 
 ## Usage
