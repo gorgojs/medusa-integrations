@@ -13,8 +13,6 @@ Integration Module for Medusa
   <a href="https://gorgojs.com/medusa/plugins/gorgo-medusa-integration">Catalog</a>
   <br/>
   A Medusa module that lets any plugin or provider declare its options and store admins manage them in the Admin, with no <code>medusa-config</code> edits and no redeploys.
-  <br/>
-  <a href="https://github.com/gorgojs/medusa-integrations/blob/HEAD/packages/modules/integration/README-ru.md">Читать README на русском ↗</a>
 </p>
 
 <br/>

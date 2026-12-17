@@ -1,39 +1,82 @@
 <h1 align="center">
-Gorgo Event Log for Medusa
+Event Log Module for Medusa
 </h1>
 
 <p align="center">
-  The journal of what your plugins did in Medusa Admin: exchanges, imports, webhooks and errors.
+  <a href="https://docs.gorgojs.com/medusa-modules/event-log">Documentation</a>
   <br/>
-  <a href="https://github.com/gorgojs/medusa-integrations/blob/HEAD/packages/modules/event-log/README-ru.md">Читать README на русском ↗</a>
+  A Medusa module that keeps a log of what plugins, integrations and your own code did, from exchanges and payments to webhooks and errors, and shows it in Medusa Admin and on the order's page.
 </p>
 
 <br/>
 
-## What it does
+<p align="center">
+  <a href="https://medusajs.com">
+    <img src="https://img.shields.io/badge/Medusa-^2.23.0-blue?logo=medusa" alt="Medusa" />
+  </a>
+  <a href="https://github.com/gorgojs/medusa-integrations/actions/workflows/update-medusa-version.yml">
+    <img src="https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/gorgojs/medusa-integrations/main/.badges/medusa-event-log.json&logo=checkmarx" alt="Medusa" />
+  </a>
+  <a href="https://www.npmjs.com/package/@gorgo/medusa-event-log">
+    <img src="https://img.shields.io/npm/v/@gorgo/medusa-event-log.svg?logo=npm&label=npm" alt="npm version" />
+  </a>
+</p>
 
-Plugins and your own code write named events through `getEventLogger` from `@gorgo/event-logger`, a
-package without dependencies. `@gorgo/medusa-event-log` masks them, queues them and sends them to the storages
-you list. Admin gets **Settings → Event Log**: a table with filters, a card per event, every event of one
-run, and a status block showing where the journal goes. The order's page gets the order's history:
-its own events and those of its cart, payment sessions, payments, fulfillments and returns, whoever
-wrote them.
+<p align="center">
+  <a href="https://t.me/gorgojs_chat">
+    <img src="https://img.shields.io/badge/Telegram-Support_Chat-0088cc?logo=telegram&style=social" alt="Support Chat on Telegram" />
+  </a>
+</p>
 
-A writer ties an event to an order by the key it knows: `order_id`, `cart_id`, `payment_session_id`,
-`payment_id` (Medusa's payment), `fulfillment_id`, `return_id`, or `order_ids`, a list of the
-orders a batch went through. The journal finds the order's links when it is read, so a payment
-provider that only knows the payment session still shows on the order's page.
+<p align="center">
+  <a href="https://t.me/medusajs_chat">
+    <img src="https://img.shields.io/badge/Telegram-Medusa.js_Dev_Community_Chat-0088cc?logo=telegram&style=social" alt="Medusa.js Chat on Telegram" />
+  </a>
+</p>
 
-Without this plugin, plugins keep writing to the server output as before.
+## What Is the Event Log Module
 
-## Install
+The Event Log Module keeps a log of what happens in your store besides the data itself, such as a payment a provider took, a webhook it got, a catalog an ERP exchange imported or a request to a third-party service that failed. Plugins, integrations and your own code write named events, and the module sends them to the storages you configure, such as Gorgo Logs, and shows them in the Admin.
+
+The Event Log Module is useful when store admins and developers keep asking what happened to an order or whether last night's exchange ran, and the answer is buried in the server output of one of several processes. Plugins write through [`@gorgo/event-logger`](https://docs.gorgojs.com/medusa-modules/event-log/event-logger), a package without dependencies, so they don't require the module, and without it their events go to the server output as before.
+
+## Features
+
+- **Event log in Admin:** Search, filters, live updates, a volume chart and JSON or CSV export under **Settings → Event Log**. Each order's page shows the history of the order and its cart, payments, fulfillments and returns.
+- **One writer for any code:** `getEventLogger` writes from plugins, providers, subscribers, scheduled jobs and workflow steps, and never throws or waits on the network. The events of one exchange or job form a run with a result, a duration and a problem count, and `debug` is kept only for the sources you turn it on for.
+- **Event catalogs:** Declare events once with `defineEvents`, and the Admin shows them in the admin user's language, renders each attribute by type and filters on the ones you mark.
+- **Events out of the box:** Medusa's order and payment events go to the log by default, and the `events` option in `medusa-config.ts` picks others or turns them off. [Integration Module](https://docs.gorgojs.com/medusa-modules/integration) providers that support the log write to it with no code on your side, and an integration's page shows its latest events.
+- **Security:** Before an event leaves the process, the module masks secrets, emails, phone numbers and card data, so they never reach a storage, and cuts long strings.
+- **Storages:** Every event goes to each registered storage, and one that fails doesn't stop the others. [Gorgo Logs](https://docs.gorgojs.com/medusa-modules/event-log/providers/gorgo) needs no database of your own, is free on the Start plan and is included with every paid Gorgo plugin. You can also host [VictoriaLogs](https://docs.gorgojs.com/medusa-modules/event-log/providers/victorialogs), use the [server's memory](https://docs.gorgojs.com/medusa-modules/event-log/providers/local) in development, or write a [provider](https://docs.gorgojs.com/medusa-modules/event-log/create-event-log-provider) for any other storage or OTLP receiver, such as an OpenTelemetry Collector.
+
+## 💬  Support & Community
+
+Got questions or ideas? Join the Telegram support chat [@gorgojs_chat](https://t.me/gorgojs_chat)
+
+Connect with other Medusa developers on Telegram [@medusajs_chat](https://t.me/medusajs_chat)
+
+The [Maintenance](https://docs.gorgojs.com/resources/maintenance) page explains how we test, update and fix the module.
+
+## Requirements
+
+- Medusa v2.23.0 or later
+- Node.js v22.23.4 or later (22.x), v24.22.1 or later (24.x), or v26.12.1 or later
+
+## Installation
 
 ```bash
 yarn add @gorgo/medusa-event-log
+# or
+npm install @gorgo/medusa-event-log
+# or
+pnpm add @gorgo/medusa-event-log
 ```
 
+## Configuration
+
+Register the module in `medusa-config.ts` together with the storage the log is kept in, for example Gorgo Logs, which needs no log database of your own:
+
 ```ts
-// medusa-config.ts
 module.exports = defineConfig({
   plugins: [
     {
@@ -41,9 +84,8 @@ module.exports = defineConfig({
       options: {
         providers: [
           {
-            resolve: "@gorgo/medusa-event-log/providers/event-log-victorialogs",
-            id: "vl",
-            options: { url: process.env.VICTORIALOGS_URL },
+            resolve: "@gorgo/medusa-event-log/providers/event-log-gorgo",
+            id: "gorgo",
           },
         ],
       },
@@ -52,85 +94,29 @@ module.exports = defineConfig({
 })
 ```
 
-## Storages
+> [!NOTE]
+> Gorgo Logs is free on the Start plan and keeps the log of any Medusa store, Medusa's own events and your code's included. Create a project in the [Gorgo dashboard](https://app.gorgojs.com) and set its key in `GORGO_LICENSE_KEY`. To keep the log in your own storage instead, use [VictoriaLogs](https://docs.gorgojs.com/medusa-modules/event-log/providers/victorialogs). For a first look without a log database, use `@gorgo/medusa-event-log/providers/event-log-local`, which keeps the log in the server's memory.
 
-| Provider | Writes | Reads in Admin | For |
-|---|---|---|---|
-| `event-log-victorialogs` | OTLP to your VictoriaLogs (`url`, `headers`) | yes | your own storage |
-| `event-log-local` | this process's memory (`max_events`, 5000 by default) | yes | development and tests |
-
-Every event goes to every storage. With several readable storages, mark the one Admin opens with
-`is_default: true`.
-
-```ts
-providers: [
-  {
-    resolve: "@gorgo/medusa-event-log/providers/event-log-victorialogs",
-    id: "vl",
-    options: { url: process.env.VICTORIALOGS_URL, headers: { Authorization: `Bearer ${process.env.VICTORIALOGS_TOKEN}` } },
-  },
-]
-```
-
-## Writing events from your code
+The module keeps what it knows about each source of events in its own table. Run the migrations after you install or update it:
 
 ```bash
-yarn add @gorgo/event-logger
+yarn medusa db:migrate
+# or
+npx medusa db:migrate
+# or
+pnpm medusa db:migrate
 ```
 
-```ts
-import { defineEvents, getEventLogger } from "@gorgo/event-logger"
+Once the migrations run, restart the server. Medusa Admin gets the **Settings → Event Log** page, and the order's page gets its history.
 
-const acmeEvents = defineEvents({
-  "sync.finished": {
-    label: "acme.journal.syncFinished",
-    attributes: { synced: { type: "count" }, failed: { type: "count", facet: true } },
-  },
-})
+## Environment Variables
 
-const log = getEventLogger(container, { plugin: "@acme/medusa-acme", label: "Acme", events: acmeEvents })
-await log.event("sync.finished", { synced: 120, failed: 0 })
-```
+- **`GORGO_LICENSE_KEY`** – the key of your project in the Gorgo dashboard, the same key the paid Gorgo plugins use. The Gorgo storage sends the log with it and stays off without it. See [Gorgo Storage Provider](https://docs.gorgojs.com/medusa-modules/event-log/providers/gorgo).
 
-The source says who wrote the event, and Admin filters by it:
+## Documentation
 
-- `{ integration: "<identifier>" }` for a package with an integration descriptor, from anywhere in that package;
-- `{ plugin: "<package name>" }` for any other plugin;
-- `{ app: true }` for your store's code, or `{ app: "crm" }` for one part of it.
-
-`log.with({ ... })` returns the same writer adding those attributes to every event.
-
-A writer registers the source's catalog when it is made. If your package makes its writer late,
-for example on the first payment, declare the catalog when the package loads, so Admin and the
-storages know the source before anything is written:
-
-```ts
-import { registerEventSource } from "@gorgo/event-logger"
-
-registerEventSource({ plugin: "@acme/medusa-acme", label: "Acme", events: acmeEvents, translations })
-```
-
-It needs no container and never throws. An integration does not need it: the integration module
-declares the `events` and `translations` of every descriptor when Medusa starts.
-
-## Which levels are kept
-
-The journal keeps `info`, `warn` and `error`. `debug` lines reach it and are dropped, until you turn
-them on for one source while you look for a problem:
-
-```ts
-options: {
-  level: "info",                          // the lowest level kept from any source
-  levels: { "app:orders": "debug" },      // per source, over `level`
-  providers: [/* ... */],
-}
-```
-
-Never written to the journal: values under keys like `token`, `secret`, `password`, `api_key`,
-`authorization`, `signature`, `license` at any depth. Strings are cut at 2000 characters, attributes
-at 16 KB.
+The complete installation, configuration, and usage guide is available on the [Gorgo documentation website](https://docs.gorgojs.com/medusa-modules/event-log).
 
 ## License
 
-[FSL-1.1-MIT](./LICENSE.md). You may use, modify and redistribute it for anything except offering a
-competing product; every version becomes MIT two years after its release.
+Licensed under the [FSL-1.1-MIT License](LICENSE.md). You may use, modify and redistribute it for anything except offering a competing product, and every version becomes MIT two years after its release.

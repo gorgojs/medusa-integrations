@@ -297,4 +297,4 @@ The plugins send anonymous usage data, such as the plugin version and the Medusa
 
 ## License
 
-The published packages are released under the MIT License. See each package's `LICENSE` file for the exact terms.
+The published packages are released under the MIT License, except the [Event Log Module](./packages/modules/event-log), which is released under the [FSL-1.1-MIT License](./packages/modules/event-log/LICENSE.md). Each version of it becomes MIT two years after its release. See each package's license file for the exact terms.
