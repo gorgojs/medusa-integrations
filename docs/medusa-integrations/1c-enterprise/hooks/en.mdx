@@ -144,13 +144,47 @@ On a test catalog of a few products, queries per product go unnoticed. They show
 
 ### Measure It Yourself
 
-Start the server with `LOG_LEVEL=debug`. The plugin logs the duration of every catalog import step, and the hook's step is named after the hook itself:
+Medusa's built-in workflow tracing shows how long your handler takes. Turn it on in `instrumentation.ts` at the root of your Medusa application. A new project already has this file with a commented-out example. Replace its content with the following:
+
+```ts title="instrumentation.ts"
+import { registerOtel } from "@medusajs/medusa"
+
+const HOOK_STEPS = new Set([
+  "step:set_products:invoke",
+  "step:set_variants:invoke",
+  "step:set_price_lists:invoke",
+  "step:set_orders:invoke",
+  "step:set_payload:invoke",
+])
+
+export function register() {
+  registerOtel({
+    serviceName: "medusa",
+    instrument: { workflows: true },
+    exporter: {
+      export(spans, done) {
+        for (const span of spans) {
+          if (!HOOK_STEPS.has(span.name)) continue
+          const [seconds, nanoseconds] = span.duration
+          console.log(span.name, Math.round(seconds * 1000 + nanoseconds / 1e6), "ms")
+        }
+        done({ code: 0 })
+      },
+      shutdown: async () => {},
+    },
+  })
+}
+```
+
+The `register` function turns on workflow tracing with `registerOtel`. Medusa records every workflow step as a span named `step:<step>:invoke`. A hook's step is named after the hook in snake_case, for example `step:set_products:invoke`, and its time includes your handler. The `exporter` object receives the finished spans and prints only the 1C plugin's hook steps to the server output:
 
 ```
-[1C Integration] import: import-onec-products › setProducts 35 ms
+step:set_products:invoke 35 ms
 ```
 
-`setVariants` and `setPriceLists` run inside the child workflows of the offers import, so their time is part of the overall `import-onec-offers finished in … ms` line. For exports, the plugin doesn't log step durations.
+Each line is one hook call, and the plugin calls `setProducts`, `setVariants`, and `setPriceLists` once per batch. The output includes `setVariants` and `setPriceLists` even though they run inside the child workflows of the offers import.
+
+To see the whole exchange rather than the hooks alone, send the spans to Zipkin or another tracing tool. Refer to [Configure Instrumentation](https://docs.medusajs.com/learn/debugging-and-testing/instrumentation) in the Medusa documentation to set it up.
 
 ---
 

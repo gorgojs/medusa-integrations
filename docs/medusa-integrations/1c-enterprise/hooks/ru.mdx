@@ -144,13 +144,47 @@ const collectionIdByTitle = new Map(data.map((collection) => [collection.title, 
 
 ### Собственный замер
 
-Запустите сервер с `LOG_LEVEL=debug`. Плагин запишет в журнал длительность каждого шага импорта каталога, и шаг хука называется так же, как сам хук:
+Время обработчика показывает трассировка воркфлоу, встроенная в Medusa. Включите её в файле `instrumentation.ts` в корне приложения Medusa. В новом проекте этот файл уже есть, и пример в нём закомментирован. Замените его содержимое таким кодом:
+
+```ts title="instrumentation.ts"
+import { registerOtel } from "@medusajs/medusa"
+
+const HOOK_STEPS = new Set([
+  "step:set_products:invoke",
+  "step:set_variants:invoke",
+  "step:set_price_lists:invoke",
+  "step:set_orders:invoke",
+  "step:set_payload:invoke",
+])
+
+export function register() {
+  registerOtel({
+    serviceName: "medusa",
+    instrument: { workflows: true },
+    exporter: {
+      export(spans, done) {
+        for (const span of spans) {
+          if (!HOOK_STEPS.has(span.name)) continue
+          const [seconds, nanoseconds] = span.duration
+          console.log(span.name, Math.round(seconds * 1000 + nanoseconds / 1e6), "ms")
+        }
+        done({ code: 0 })
+      },
+      shutdown: async () => {},
+    },
+  })
+}
+```
+
+Функция `register` включает трассировку воркфлоу через `registerOtel`. Medusa записывает каждый шаг воркфлоу как спан `step:<шаг>:invoke`. Шаг хука называется по самому хуку в snake_case, например `step:set_products:invoke`, и в его время входит ваш обработчик. Объект `exporter` получает готовые спаны и выводит в консоль сервера только шаги хуков плагина 1С:
 
 ```
-[1C Integration] import: import-onec-products › setProducts 35 ms
+step:set_products:invoke 35 ms
 ```
 
-`setVariants` и `setPriceLists` выполняются внутри дочерних воркфлоу импорта предложений, поэтому их время входит в общую строку `import-onec-offers finished in … ms`. Для выгрузок плагин не пишет в журнал время по шагам.
+Каждая строка соответствует одному вызову хука, а `setProducts`, `setVariants` и `setPriceLists` плагин вызывает на каждую порцию. В вывод попадают и `setVariants`, и `setPriceLists`, хотя они выполняются внутри дочерних воркфлоу импорта предложений.
+
+Чтобы видеть весь обмен, а не только хуки, отправляйте спаны в Zipkin или другую систему трассировки. Как это настроить, описано на странице [Configure Instrumentation](https://docs.medusajs.com/learn/debugging-and-testing/instrumentation) документации Medusa.
 
 ---
 
