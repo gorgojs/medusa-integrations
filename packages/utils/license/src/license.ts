@@ -43,6 +43,15 @@ export type LicenseProject = {
   url?: string
 }
 
+/** The project's Gorgo plan. Its limits are listed by `GET /v1/plans` and on the pricing page. */
+export type LicensePlan = {
+  code: string
+  name: string
+  version?: string
+  /** The pricing page of the project's region, where the plans are compared. */
+  pricingUrl?: string
+}
+
 export type LicenseSubscription = {
   ends_at: string | null
   cutoff: string | null
@@ -60,6 +69,8 @@ export type LicenseState = {
   project?: LicenseProject
   /** `null` when the host is not in any of the project's environments. */
   environment?: { id: string; name: string } | null
+  /** The project's plan, the same for every package of the project. */
+  plan?: LicensePlan
   subscription?: LicenseSubscription
   latestAllowedVersion?: string | null
   /**
@@ -115,6 +126,7 @@ type Verdict =
       ok: true
       project?: LicenseProject
       environment?: { id: string; name: string } | null
+      plan?: LicensePlan
       packages: Map<string, PackageVerdict>
     }
 
@@ -258,6 +270,19 @@ function projectOf(value: unknown): LicenseProject | undefined {
     : { handle: v.handle, name: v.name }
 }
 
+function planOf(value: unknown): LicensePlan | undefined {
+  const v = value as { code?: unknown; name?: unknown; version?: unknown; pricing_url?: unknown } | null | undefined
+  if (typeof v?.code !== "string" || typeof v?.name !== "string") return undefined
+  return {
+    code: v.code,
+    name: v.name,
+    ...(typeof v.version === "string" ? { version: v.version } : {}),
+    ...(typeof v.pricing_url === "string" && v.pricing_url.startsWith("https://")
+      ? { pricingUrl: v.pricing_url }
+      : {}),
+  }
+}
+
 function environmentOf(value: unknown): { id: string; name: string } | null | undefined {
   if (value === null) return null
   const v = value as { id?: unknown; name?: unknown } | undefined
@@ -300,7 +325,13 @@ function parseVerdict(status: number, raw: unknown): Verdict | null {
           },
     )
   }
-  return { ok: true, project: projectOf(body.project), environment: environmentOf(body.environment), packages: verdicts }
+  return {
+    ok: true,
+    project: projectOf(body.project),
+    environment: environmentOf(body.environment),
+    plan: planOf(body.plan),
+    packages: verdicts,
+  }
 }
 
 function retryAfterMs(header: string | null): number {
@@ -371,8 +402,9 @@ function apply(names: string[], verdict: Verdict, checkedAt: number, host: strin
     for (const name of names) transition(name, { state: "failed", reason: verdict.reason, checkedAt, host })
     return
   }
-  const context: Pick<LicenseState, "project" | "environment"> = {
+  const context: Pick<LicenseState, "project" | "environment" | "plan"> = {
     ...(verdict.project ? { project: verdict.project } : {}),
+    ...(verdict.plan ? { plan: verdict.plan } : {}),
     ...(verdict.environment !== undefined ? { environment: verdict.environment } : {}),
   }
   for (const name of names) {

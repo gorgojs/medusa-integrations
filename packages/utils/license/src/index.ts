@@ -10,6 +10,7 @@ export type {
   LicenseChangeListener,
   LicenseFailReason,
   LicenseLogger,
+  LicensePlan,
   LicenseProject,
   LicenseState,
   LicenseStatus,
