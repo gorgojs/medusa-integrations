@@ -140,7 +140,7 @@ import { orderEvents } from "../event-log/catalog"
 export default async function orderPlaced({ event, container }: SubscriberArgs<{ id: string }>) {
   const log = getEventLogger(container, { app: "orders", events: orderEvents })
 
-  await log.event(
+  log.event(
     "order.review.required",
     { order_id: event.data.id, reason: "high_total" },
     { level: "warn" }

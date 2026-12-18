@@ -44,7 +44,7 @@ The [events of Medusa's event bus](/medusa-modules/event-log/medusa-events) carr
 Put the id your code already has under its key. A subscriber that reviews a placed order writes `order_id`:
 
 ```ts title="src/subscribers/order-placed.ts"
-await log.event("order.review.required", {
+log.event("order.review.required", {
   order_id: order.id,
   display_id: String(order.display_id),
   reason: "high_total",
@@ -56,7 +56,7 @@ The event now shows in the history of that order. Declare `order_id` in the [cat
 A job that exports several orders at once writes them as a list:
 
 ```ts title="src/jobs/export-orders.ts"
-await log.event("export.orders.sent", {
+log.event("export.orders.sent", {
   order_ids: orders.map((order) => order.id),
   sent: orders.length,
 })

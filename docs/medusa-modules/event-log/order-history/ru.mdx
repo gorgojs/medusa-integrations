@@ -44,7 +44,7 @@ description: "Узнайте, как модуль журнала событий 
 Положите идентификатор, который уже есть в вашем коде, под его ключ. Подписчик, который проверяет оформленный заказ, записывает `order_id`:
 
 ```ts title="src/subscribers/order-placed.ts"
-await log.event("order.review.required", {
+log.event("order.review.required", {
   order_id: order.id,
   display_id: String(order.display_id),
   reason: "high_total",
@@ -56,7 +56,7 @@ await log.event("order.review.required", {
 Задача, которая выгружает сразу несколько заказов, записывает их списком:
 
 ```ts title="src/jobs/export-orders.ts"
-await log.event("export.orders.sent", {
+log.event("export.orders.sent", {
   order_ids: orders.map((order) => order.id),
   sent: orders.length,
 })

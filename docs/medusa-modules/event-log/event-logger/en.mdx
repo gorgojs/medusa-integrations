@@ -108,7 +108,7 @@ It needs no container and never throws. A source declared before the module star
 
 ## Writer Methods
 
-Every method prints its line to the server output. Writing to the log only queues the event, so the promise of every method except `group` resolves at once and never rejects. `group` rejects with the error of `fn`.
+Every method prints its line to the server output. Writing to the log only queues the event, so every method except `group` is synchronous and never throws. `group` returns a promise, which rejects with the error of `fn`.
 
 | Method | Writes to the log | Description |
 | --- | --- | --- |

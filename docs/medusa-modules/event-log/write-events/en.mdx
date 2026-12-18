@@ -68,14 +68,14 @@ Without the module in `medusa-config.ts`, the writer prints its lines to the ser
 `event` writes a named event from the source's catalog, at the `info` level by default:
 
 ```ts title="src/subscribers/order-placed.ts"
-await log.event("order.review.approved", {
+log.event("order.review.approved", {
   order_id: order.id,
   display_id: String(order.display_id),
   total: Number(order.total),
   currency: order.currency_code.toUpperCase(),
 })
 
-await log.event(
+log.event(
   "order.review.required",
   { order_id: order.id, reason: "high_total" },
   { level: "warn", message: `Order #${order.display_id} needs a manual review` }
@@ -84,7 +84,7 @@ await log.event(
 
 The writer also prints the message to the server output, prefixed with `[app:orders]`. Without `message`, the event's name is the message, and the Admin shows the catalog's translated message when the catalog has one and its key is in your Admin i18n, as [Event Catalog](/medusa-modules/event-log/event-catalog#event-fields) describes. An event that isn't in the catalog is still written. A catalog grows after the code that writes the event, so the writer never refuses one.
 
-`event` returns a promise that resolves at once. Writing only queues the event and never throws, so you can `await` it or not, and a storage that is down never fails your code.
+`event` returns nothing and doesn't wait for the storage. Writing only queues the event and never throws, so a storage that is down never fails your code.
 
 ---
 
@@ -118,7 +118,7 @@ The first line stays in the server output. The second one goes to the log as the
 ```ts title="src/jobs/sync-brands.ts"
 const syncLog = log.with({ mode: "full", channel: "web" })
 
-await syncLog.event("brands.sync.finished", { synced: 120 })
+syncLog.event("brands.sync.finished", { synced: 120 })
 ```
 
 The event carries `mode`, `channel` and `synced`. An attribute given to a call wins over one given to `with`. The new writer shares its run with the writer it came from.
@@ -153,9 +153,9 @@ export default async function recalculateLoyaltyJob(container: MedusaContainer) 
       const customers = await customerService.listCustomers({}, { select: ["id", "email"] })
       const skipped = customers.filter((customer) => !customer.email).length
       if (skipped) {
-        await run.warn(`${skipped} customers have no email, skipped`, { attributes: { skipped } })
+        run.warn(`${skipped} customers have no email, skipped`, { attributes: { skipped } })
       }
-      await run.event("loyalty.customers.recalculated", {
+      run.event("loyalty.customers.recalculated", {
         customers: customers.length - skipped,
         skipped,
       })
@@ -181,14 +181,14 @@ Some work starts in one request and ends in another, such as an exchange in whic
 const SOURCE = { plugin: "@acme/medusa-erp" }
 
 // the first request of the exchange
-const started = await getEventLogger(req.scope, SOURCE).startRun("exchange.catalog", { files: 3 })
+const started = getEventLogger(req.scope, SOURCE).startRun("exchange.catalog", { files: 3 })
 await saveExchange(sessionId, { run: started })
 
 // a later request of the same exchange
 const exchange = await loadExchange(sessionId)
 const log = getEventLogger(req.scope, { ...SOURCE, run: exchange.run })
-await log.event("exchange.catalog.imported", { created: 40, updated: 12 })
-await log.finishRun()
+log.event("exchange.catalog.imported", { created: 40, updated: 12 })
+log.finishRun()
 ```
 
 `startRun` returns an `EventRun` object with the run's id, name, start time and count of problems. `saveExchange` and `loadExchange` stand for wherever your code keeps the exchange's state. Keep the run there, and pass it as `run` to the writer there. Without a status, `finishRun` closes the run as `partial` when problems were written and as `succeeded` otherwise. Pass `"failed"`, `"partial"` or `"succeeded"` to set it yourself.
@@ -210,7 +210,7 @@ import { getEventLogger } from "@gorgo/medusa-event-log"
 export const sendBrandsStep = createStep("send-brands", async (brands: { id: string }[], { container }) => {
   const log = getEventLogger(container, { app: "brands" })
   // ... send the brands
-  await log.event("brands.sent", { sent: brands.length })
+  log.event("brands.sent", { sent: brands.length })
   return new StepResponse(brands.length)
 })
 ```
@@ -227,7 +227,7 @@ import { getEventLogger } from "@gorgo/medusa-event-log"
 
 export const POST = async (req: AuthenticatedMedusaRequest, res: MedusaResponse) => {
   const log = getEventLogger(req.scope, { app: "brands" })
-  await log.event("brands.sync.requested")
+  log.event("brands.sync.requested")
   res.json({ ok: true })
 }
 ```

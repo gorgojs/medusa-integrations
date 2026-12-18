@@ -29,7 +29,7 @@ These keys are masked only as the whole key, because they're too short to look f
 For example, a writer that puts a webhook's body into an event:
 
 ```ts
-await log.event("payment.webhook.received", {
+log.event("payment.webhook.received", {
   status: "CONFIRMED",
   Pan: "430000******0777",
   Token: "f3e1…",
