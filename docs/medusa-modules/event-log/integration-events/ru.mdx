@@ -119,7 +119,7 @@ export default class AcmePaymentProvider extends AbstractPaymentProvider {
 
   async capturePayment(input: CapturePaymentInput): Promise<CapturePaymentOutput> {
     const payment = await this.capture(input) // ваш вызов API Acme
-    await this.log_.event("payment.captured", {
+    this.log_.event("payment.captured", {
       payment_session_id: input.data?.session_id as string | undefined,
       amount: payment.amount,
       status: payment.status,

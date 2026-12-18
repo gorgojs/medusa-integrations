@@ -29,7 +29,7 @@ description: "Узнайте, какие значения модуль журн�
 Например, логгер кладёт в событие тело вебхука:
 
 ```ts
-await log.event("payment.webhook.received", {
+log.event("payment.webhook.received", {
   status: "CONFIRMED",
   Pan: "430000******0777",
   Token: "f3e1…",
