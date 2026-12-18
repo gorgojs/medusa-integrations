@@ -24,7 +24,7 @@ export type LicenseView = {
   /** What is wrong and how to fix it. */
   hint?: LicenseText
   /** Where the license was confirmed, shown instead of a hint while it is fine. `null` environment is localhost. */
-  context?: { project?: string; environment?: string | null }
+  context?: { project?: string; environment?: string | null; plan?: string }
   /** When the platform last answered, formatted. */
   checked?: string
   /** The one link that fixes the problem, or the account while there is none. */
@@ -165,6 +165,7 @@ export function describeLicense(
     context: {
       ...(entry.project ? { project: entry.project.name } : {}),
       ...(entry.environment !== undefined ? { environment: entry.environment?.name ?? null } : {}),
+      ...(entry.plan ? { plan: entry.plan.name } : {}),
     },
     action: action("action.account", projectUrl),
   }
