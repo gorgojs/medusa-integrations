@@ -58,6 +58,7 @@ export function useLicenseDetails(): (view: LicenseView, options?: { withChecked
       : [
           view.context?.project,
           view.context?.environment === null ? t("integration.license.local") : view.context?.environment,
+          view.context?.plan ? t("integration.license.plan", { name: view.context.plan }) : undefined,
           checked,
         ]
     return parts.filter(Boolean).join(" · ")

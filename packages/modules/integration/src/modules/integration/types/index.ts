@@ -43,6 +43,8 @@ export type LicenseStateEntry = {
   project: { handle: string; name: string; url?: string } | null
   /** `null` when the backend's host is in none of the project's environments. Absent before the first answer. */
   environment?: { id: string; name: string } | null
+  /** The project's Gorgo plan. Absent before the first answer and from a platform that does not send it. */
+  plan?: { code: string; name: string; version?: string; pricingUrl?: string }
   /** `renews` is absent when the platform does not say. */
   subscription: { ends_at: string | null; cutoff: string | null; renews?: boolean } | null
   latest_allowed_version: string | null
