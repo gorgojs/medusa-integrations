@@ -23,14 +23,12 @@ A member's role decides which parts of the dashboard they can open.
 
 ## Projects and Environments
 
-A project corresponds to one Medusa store. By default a project has two environments, Production and Staging, and its key and subscriptions work in both. A new project is created with a Production environment, and you add Staging yourself when you need it.
+A project corresponds to one Medusa store. Its key and subscriptions work in every environment of the project, such as Production and Staging. A new project is created with a Production environment, and you add the others yourself when you need them. The number of environments and domains isn't limited and doesn't depend on the [plan](/licensing/plans).
 
-An environment has one backend domain and a list of storefront domains. The project key passes the license check on these domains.
+An environment has one backend domain and one storefront domain. The project key passes the license check on these domains.
 
-- All of a project's environments together can list up to three domains.
-- `localhost` and `127.0.0.1` always pass the check and don't count toward the limit.
-- Medusa Cloud domains on `medusajs.app` and `medusajs.site` must be added to an environment too, but they don't use up the limit.
-- One domain can't belong to two environments.
+- `localhost` and `127.0.0.1` always pass the check, so you don't add them.
+- Medusa Cloud domains on `medusajs.app` and `medusajs.site` must be added to an environment too.
 
 New domains take effect at once. The plugin in the store picks them up after a restart or at its next daily check.
 

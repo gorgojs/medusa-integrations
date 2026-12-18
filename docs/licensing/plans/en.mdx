@@ -1,0 +1,40 @@
+---
+title: "Project Plans"
+description: "What a Gorgo plan gives a project: log retention and storage, which sources write logs, and support."
+draft: true
+---
+
+# {frontmatter.title}
+
+A plan belongs to a project and covers all its environments. It sets how long Gorgo Logs keeps the project's events, how much it keeps, which sources write to it and what support answers. A project without a plan subscription is on Start, which is free.
+
+A plan doesn't include paid plugins. You subscribe to a paid plugin for a project separately, on any plan, as [Paid Plugin Licensing](/licensing) describes.
+
+---
+
+## What Each Plan Includes
+
+The table comes from the Gorgo Store of this region, so it shows the limits the Store applies and the prices of this region.
+
+<PlanTable />
+
+---
+
+## Logs of Paid Plugins
+
+A paid Gorgo plugin writes its logs while the project's subscription to it is active, on any plan. When the subscription ends, the plugin's new records aren't accepted, and the records already written stay readable until their retention period ends.
+
+Other sources, such as Medusa events, third-party plugins and your own code, write to Gorgo Logs only on a plan that includes logs of every source.
+
+## Next Steps
+
+<CardList items={[
+  {
+    title: "Gorgo Dashboard",
+    href: "/licensing/dashboard"
+  },
+  {
+    title: "Subscription FAQ",
+    href: "/licensing/faq"
+  }
+]} />
