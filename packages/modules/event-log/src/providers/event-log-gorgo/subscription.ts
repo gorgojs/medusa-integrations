@@ -12,6 +12,9 @@ const BLOCK_ACTION: Record<"key_rejected" | "subscription_required" | "quota_exc
 
 export const TARIFF_REQUIRED = "tariff_required"
 
+/** A source whose storage bucket is used up, as the gateway names it in the rejected header. */
+export const QUOTA_EXCEEDED = "quota_exceeded"
+
 export const HEADER = {
   rejected: "gorgo-event-log-rejected",
   quota: "gorgo-event-log-quota",
@@ -138,14 +141,14 @@ export class Subscription {
 
   /** Sources left out of the batches right now, by the gateway or by the license check. */
   deniedSources(): string[] {
-    return [...new Set([...this.sourcesWithEndedPlugin(), ...this.sourcesNeedingTariff()])].sort()
+    return [...new Set([...this.sourcesWithEndedPlugin(), ...this.sourcesNeedingTariff(), ...this.sourcesOverQuota()])].sort()
   }
 
   private sourcesWithEndedPlugin(): string[] {
     const now = this.now()
     const out = new Set<string>()
     for (const [source, refusal] of this.rejected) {
-      if (refusal.until > now && refusal.reason !== TARIFF_REQUIRED) out.add(source)
+      if (refusal.until > now && refusal.reason !== TARIFF_REQUIRED && refusal.reason !== QUOTA_EXCEEDED) out.add(source)
     }
     for (const [source, pkg] of this.packages) if (packageCoverage(pkg) === "ended") out.add(source)
     return [...out].sort()
@@ -159,6 +162,15 @@ export class Subscription {
     }
     for (const [source, pkg] of this.packages) if (packageCoverage(pkg) === "none") out.push(source)
     return [...new Set(out)].sort()
+  }
+
+  private sourcesOverQuota(): string[] {
+    const now = this.now()
+    const out: string[] = []
+    for (const [source, refusal] of this.rejected) {
+      if (refusal.until > now && refusal.reason === QUOTA_EXCEEDED) out.push(source)
+    }
+    return out.sort()
   }
 
   notices(): LogNotice[] {
@@ -185,6 +197,16 @@ export class Subscription {
         code: "sources_need_tariff",
         message: `Events of ${uncovered.join(", ")} are not kept at Gorgo: Gorgo keeps the logs of paid packages while their subscription is active.`,
         sources: uncovered,
+      })
+    }
+    const overQuota = this.sourcesOverQuota()
+    if (!blocked && overQuota.length) {
+      notices.push({
+        level: "warning",
+        code: "sources_over_quota",
+        message: `Events of ${overQuota.join(", ")} are not kept at Gorgo: the storage of these sources on the project's plan is used up.`,
+        sources: overQuota,
+        action: { code: "upgrade", href: this.cabinet() },
       })
     }
     if (!blocked && this.quotaLimited) {
