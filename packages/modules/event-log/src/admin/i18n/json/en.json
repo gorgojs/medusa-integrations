@@ -134,6 +134,10 @@
         "title": "The plugin's subscription has ended",
         "description": "Events of {{sources}} aren't kept at Gorgo. Everything else is. Renew the plugin's subscription to keep them again."
       },
+      "sources_over_quota": {
+        "title": "The storage of some sources is used up",
+        "description": "Events of {{sources}} aren't kept at Gorgo until older events leave the storage. Everything else is. A larger plan keeps them again."
+      },
       "sources_need_tariff": {
         "title": "Events of some sources aren't kept at Gorgo",
         "description": "Gorgo keeps the logs of paid packages while their subscription is active. Events of {{sources}} aren't kept at Gorgo."
