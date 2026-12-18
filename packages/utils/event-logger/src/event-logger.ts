@@ -68,25 +68,25 @@ type EventName<C extends EventCatalog> = string extends keyof C ? string : keyof
 
 export type EventLogger<C extends EventCatalog = EventCatalog> = {
   /** stdout; also the journal, which keeps it only where `medusa-config.ts` turned `debug` on. */
-  debug: (message: string, details?: EventLogDetails) => Promise<void>
+  debug: (message: string, details?: EventLogDetails) => void
   /** stdout; also the journal when `details.event` is set. */
-  info: (message: string, details?: EventLogDetails) => Promise<void>
+  info: (message: string, details?: EventLogDetails) => void
   /** stdout and the journal. */
-  warn: (message: string, details?: EventLogDetails) => Promise<void>
-  error: (message: string, details?: EventLogDetails) => Promise<void>
+  warn: (message: string, details?: EventLogDetails) => void
+  error: (message: string, details?: EventLogDetails) => void
   /** A named event; `message` defaults to the name, `level` to `info`. */
   event: <N extends EventName<C>>(
     name: N,
     attributes?: EventAttributes<C[N]>,
     opts?: { level?: LogLevel; message?: string }
-  ) => Promise<void>
+  ) => void
   /** Opens a run: a new run id and a `<name>.started` event. Returns the run to persist if it spans requests. */
-  startRun: (name: string, attributes?: Record<string, unknown>, opts?: { message?: string }) => Promise<EventRun>
+  startRun: (name: string, attributes?: Record<string, unknown>, opts?: { message?: string }) => EventRun
   /**
    * Closes the current run with `<name>.finished`, its status, duration and `problems`. Without a
    * status, a run with problems is `partial` and one without is `succeeded`.
    */
-  finishRun: (status?: LogRunStatus, attributes?: Record<string, unknown>, opts?: { message?: string }) => Promise<void>
+  finishRun: (status?: LogRunStatus, attributes?: Record<string, unknown>, opts?: { message?: string }) => void
   /**
    * A run around `fn`: opens it, closes it as `succeeded` or `partial` when `fn` returns, and as
    * `failed` with the error when it throws, then throws it on. For work done within one call, e.g.
@@ -271,7 +271,6 @@ export function getEventLogger<C extends EventCatalog = EventCatalog>(
       if (level !== "info" || details?.event) {
         write({ level, name: details?.event ?? LOG_WRITTEN_EVENT, message, attributes: withBound(details?.attributes) })
       }
-      return Promise.resolve()
     }
 
     const self: EventLogger<C> = {
@@ -286,7 +285,6 @@ export function getEventLogger<C extends EventCatalog = EventCatalog>(
         stdout(level, message)
         countProblem(level)
         write({ level, name, message, attributes: withBound(attributes as Record<string, unknown> | undefined) })
-        return Promise.resolve()
       },
 
       startRun(name, attributes, opts) {
@@ -294,7 +292,7 @@ export function getEventLogger<C extends EventCatalog = EventCatalog>(
         const message = opts?.message ?? `${name}.started`
         stdout("info", message)
         write({ level: "info", name: `${name}.started`, message, attributes: withBound(attributes) })
-        return Promise.resolve(state.run)
+        return state.run
       },
 
       finishRun(given, attributes, opts) {
@@ -317,17 +315,16 @@ export function getEventLogger<C extends EventCatalog = EventCatalog>(
           durationMs,
         })
         state.run = null
-        return Promise.resolve()
       },
 
       async group(name, fn, attributes) {
-        await self.startRun(name, attributes)
+        self.startRun(name, attributes)
         try {
           const result = await fn(self)
-          await self.finishRun()
+          self.finishRun()
           return result
         } catch (error) {
-          await self.finishRun("failed", { error: error instanceof Error ? error.message : String(error) })
+          self.finishRun("failed", { error: error instanceof Error ? error.message : String(error) })
           throw error
         }
       },
