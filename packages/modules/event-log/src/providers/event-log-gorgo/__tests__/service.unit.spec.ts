@@ -460,6 +460,14 @@ describe("event-log-gorgo: subscription", () => {
     ])
   })
 
+  it("leaves out the sources of a used up bucket and says so apart from ended subscriptions", async () => {
+    const { instance } = gateway([{ headers: { "Gorgo-Event-Log-Rejected": "app:demo=quota_exceeded, medusa=quota_exceeded" } }])
+    await instance.export([record], {})
+    expect(instance.notices()).toEqual([
+      expect.objectContaining({ level: "warning", code: "sources_over_quota", sources: ["app:demo", "medusa"], action: expect.objectContaining({ code: "upgrade" }) }),
+    ])
+  })
+
   it("says when the quota keeps only warnings and errors", async () => {
     const { instance } = gateway([{ headers: { "Gorgo-Event-Log-Quota": "limited" } }])
     await instance.export([record], {})
