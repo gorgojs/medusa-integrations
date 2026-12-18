@@ -69,18 +69,18 @@ async function run(scenario: Scenario, rate: number, seconds: number, maxQueue: 
     instanceId: "load_1",
   })
   const log_ = writer.with({ mode: "import" })
-  await writer.startRun("exchange.catalog")
+  writer.startRun("exchange.catalog")
 
   const total = rate * seconds
   const latencies = new Float64Array(total)
   const write = (i: number) => {
     const r = i % 100
     if (r < 90) {
-      void log_.event("exchange.product.imported", { sku: `SKU-${i}`, product_id: `prod_${i}`, price: i % 5000, variants: 3 })
+      log_.event("exchange.product.imported", { sku: `SKU-${i}`, product_id: `prod_${i}`, price: i % 5000, variants: 3 })
     } else if (r < 98) {
-      void log_.warn(`product SKU-${i} has no price, skipped`, { event: "exchange.product.skipped", attributes: { sku: `SKU-${i}`, reason: "no_price" } })
+      log_.warn(`product SKU-${i} has no price, skipped`, { event: "exchange.product.skipped", attributes: { sku: `SKU-${i}`, reason: "no_price" } })
     } else {
-      void log_.error(`product SKU-${i} failed: unique constraint`, { event: "exchange.product.failed", attributes: { sku: `SKU-${i}`, error: "duplicate key value violates unique constraint" } })
+      log_.error(`product SKU-${i} failed: unique constraint`, { event: "exchange.product.failed", attributes: { sku: `SKU-${i}`, error: "duplicate key value violates unique constraint" } })
     }
   }
 
@@ -110,7 +110,7 @@ async function run(scenario: Scenario, rate: number, seconds: number, maxQueue: 
     await yieldToLoop()
   }
   const elapsed = performance.now() - started
-  await writer.finishRun()
+  writer.finishRun()
   clearInterval(sampler)
   queuedPeak = Math.max(queuedPeak, service?.listStorages()[0]?.queued ?? 0)
   loop.disable()
