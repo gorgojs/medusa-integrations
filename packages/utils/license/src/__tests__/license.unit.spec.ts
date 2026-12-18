@@ -407,6 +407,36 @@ describe("the verdict", () => {
     expect(info).toHaveBeenCalledWith(expect.stringContaining("up to 2026-09-01"))
   })
 
+  it("keeps the project's plan and the pricing page of its region", async () => {
+    const reply = okReply([okPackage(TKASSA)])
+    ;(reply.body as Record<string, unknown>).plan = {
+      code: "pro",
+      version: "2026-12",
+      name: "Pro",
+      pricing_url: "https://gorgojs.com/pricing",
+    }
+    mockFetch([reply])
+    setup()
+    registerLicensedPackage({ packageName: TKASSA, packageVersion: "0.10.1" })
+    await flush(2_000)
+    expect(licenseState(TKASSA)?.plan).toEqual({
+      code: "pro",
+      version: "2026-12",
+      name: "Pro",
+      pricingUrl: "https://gorgojs.com/pricing",
+    })
+  })
+
+  it("drops a plan it cannot read and a pricing page that is not https", async () => {
+    const reply = okReply([okPackage(TKASSA)])
+    ;(reply.body as Record<string, unknown>).plan = { code: "start", name: "Start", pricing_url: "http://x" }
+    mockFetch([reply])
+    setup()
+    registerLicensedPackage({ packageName: TKASSA, packageVersion: "0.10.1" })
+    await flush(2_000)
+    expect(licenseState(TKASSA)?.plan).toEqual({ code: "start", name: "Start" })
+  })
+
   it("keeps the link to the project and whether the subscription renews", async () => {
     const reply = okReply([okPackage(TKASSA, { renews: true })])
     reply.body.project = { handle: "shop", name: "Shop", url: "https://app.gorgojs.com/org_1/projects/prj_1/key" } as any
