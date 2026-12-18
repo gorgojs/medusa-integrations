@@ -46,8 +46,8 @@ const acmeEvents = defineEvents({
 
 const log = getEventLogger(container, { plugin: "@acme/medusa-acme", label: "Acme", events: acmeEvents })
 
-await log.event("sync.finished", { synced: 120, failed: 0 })
-await log.warn("The Acme API answered slowly", { attributes: { ms: 4200 } })
+log.event("sync.finished", { synced: 120, failed: 0 })
+log.warn("The Acme API answered slowly", { attributes: { ms: 4200 } })
 ```
 
 The source says who wrote the event:

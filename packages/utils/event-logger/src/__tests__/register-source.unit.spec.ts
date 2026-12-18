@@ -66,7 +66,7 @@ describe("registerEventSource", () => {
     registerEventSource({ integration: "1c", events })
     const log = getEventLogger({}, { integration: "1c" })
     const journal = publishJournal()
-    await log.warn("careful")
+    log.warn("careful")
     expect(journal.emit).toHaveBeenCalledWith(expect.objectContaining({ source: "integration:1c", level: "warn" }))
   })
 })

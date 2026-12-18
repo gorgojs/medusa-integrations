@@ -38,14 +38,14 @@ describe("getEventLogger", () => {
   it("writes unnamed info to stdout only", async () => {
     const { container, logger, emit } = makeContainer()
     const log = getEventLogger(container, { integration: "1c", prefix: "[1C Integration]" })
-    await log.info("progress catalog 10%")
+    log.info("progress catalog 10%")
     expect(logger.info).toHaveBeenCalledWith("[1C Integration] progress catalog 10%")
     expect(emit).not.toHaveBeenCalled()
   })
 
   it("hands debug to the journal, which decides whether to keep it", async () => {
     const { container, logger, sent } = makeContainer()
-    await getEventLogger(container, { integration: "1c" }).debug("parsing", { attributes: { file: "import.xml" } })
+    getEventLogger(container, { integration: "1c" }).debug("parsing", { attributes: { file: "import.xml" } })
     expect(logger.debug).toHaveBeenCalledWith("[integration:1c] parsing")
     expect(sent()).toEqual([expect.objectContaining({ level: "debug", name: "log.written", attributes: { file: "import.xml" } })])
   })
@@ -53,9 +53,9 @@ describe("getEventLogger", () => {
   it("writes named events, warn and error to the journal with the source", async () => {
     const { container, logger, sent } = makeContainer()
     const log = getEventLogger(container, { integration: "1c", instanceId: "main" })
-    await log.info("catalog imported", { event: "exchange.catalog.imported", attributes: { created: 2 } })
-    await log.warn("careful")
-    await log.error("broken")
+    log.info("catalog imported", { event: "exchange.catalog.imported", attributes: { created: 2 } })
+    log.warn("careful")
+    log.error("broken")
     expect(logger.warn).toHaveBeenCalledWith("[integration:1c] careful")
     expect(sent().map((e) => [e.level, e.name, e.source, e.instanceId])).toEqual([
       ["info", "exchange.catalog.imported", "integration:1c", "main"],
@@ -66,16 +66,16 @@ describe("getEventLogger", () => {
 
   it("builds the source from its parts", async () => {
     const { container, sent } = makeContainer()
-    await getEventLogger(container, { plugin: "@gorgo/medusa-feed-yandex" }).event("feed.export.failed")
-    await getEventLogger(container, { app: true }).event("crm.order.sent")
-    await getEventLogger(container, { app: "crm" }).event("crm.order.sent")
+    getEventLogger(container, { plugin: "@gorgo/medusa-feed-yandex" }).event("feed.export.failed")
+    getEventLogger(container, { app: true }).event("crm.order.sent")
+    getEventLogger(container, { app: "crm" }).event("crm.order.sent")
     expect(sent().map((e) => e.source)).toEqual(["plugin:@gorgo/medusa-feed-yandex", "app", "app:crm"])
   })
 
   it("writes a source it cannot build as app and says so once", async () => {
     const { container, logger, sent } = makeContainer()
-    await getEventLogger(container, { plugin: "Not A Package" }).warn("one")
-    await getEventLogger(container, { plugin: "Not A Package" }).warn("two")
+    getEventLogger(container, { plugin: "Not A Package" }).warn("one")
+    getEventLogger(container, { plugin: "Not A Package" }).warn("two")
     expect(sent().map((e) => e.source)).toEqual(["app", "app"])
     expect(logger.warn.mock.calls.filter(([m]) => String(m).includes("is not a source"))).toHaveLength(1)
   })
@@ -106,8 +106,8 @@ describe("getEventLogger", () => {
   it("adds the attributes of `with` to every event, and a call's own attributes win", async () => {
     const { container, sent } = makeContainer()
     const log = getEventLogger(container, { integration: "1c" }).with({ mode: "import", step: "a" })
-    await log.event("exchange.step_failed", { step: "b" })
-    await log.warn("careful")
+    log.event("exchange.step_failed", { step: "b" })
+    log.warn("careful")
     expect(sent().map((e) => e.attributes)).toEqual([
       { mode: "import", step: "b" },
       { mode: "import", step: "a" },
@@ -117,25 +117,25 @@ describe("getEventLogger", () => {
   it("shares the run with the writers `with` made", async () => {
     const { container, sent } = makeContainer()
     const log = getEventLogger(container, { integration: "1c" })
-    const run = await log.startRun("exchange")
-    await log.with({ mode: "file" }).event("exchange.file.received")
-    await log.with({ mode: "import" }).finishRun("succeeded")
+    const run = log.startRun("exchange")
+    log.with({ mode: "file" }).event("exchange.file.received")
+    log.with({ mode: "import" }).finishRun("succeeded")
     expect(sent().map((e) => e.runId)).toEqual([run.id, run.id, run.id])
     expect(log.currentRun).toBeNull()
   })
 
   it("finds the journal the plugin published for the process when the container cannot see it", async () => {
     const { container, sent } = makeContainer({ journal: "global" })
-    await getEventLogger(container, { integration: "1c" }).event("exchange.started")
+    getEventLogger(container, { integration: "1c" }).event("exchange.started")
     expect(sent().map((e) => e.name)).toEqual(["exchange.started"])
   })
 
   it("ties a run's events together and closes it with status and duration", async () => {
     const { container, sent } = makeContainer()
     const log = getEventLogger(container, { integration: "1c" })
-    const run = await log.startRun("exchange", { type: "catalog" })
-    await log.event("exchange.catalog.imported", { created: 1 })
-    await log.finishRun("partial", { problems: 1 })
+    const run = log.startRun("exchange", { type: "catalog" })
+    log.event("exchange.catalog.imported", { created: 1 })
+    log.finishRun("partial", { problems: 1 })
     const events = sent()
     expect(run.id).toMatch(/^run_[0-9A-HJKMNP-TV-Z]{26}$/)
     expect(events.map((e) => [e.name, e.runId, e.status ?? null, e.level])).toEqual([
@@ -149,11 +149,11 @@ describe("getEventLogger", () => {
 
   it("continues a run started in an earlier request and counts its problems on the object kept", async () => {
     const { container, sent } = makeContainer()
-    const started = await getEventLogger(container, { integration: "1c" }).startRun("exchange")
+    const started = getEventLogger(container, { integration: "1c" }).startRun("exchange")
     started.startedAt = new Date(Date.now() - 5000)
-    await getEventLogger(container, { integration: "1c", run: started }).warn("odd file")
+    getEventLogger(container, { integration: "1c", run: started }).warn("odd file")
     expect(started.problems).toBe(1)
-    await getEventLogger(container, { integration: "1c", run: started }).finishRun()
+    getEventLogger(container, { integration: "1c", run: started }).finishRun()
     const finished = sent()[2]
     expect(finished).toMatchObject({ name: "exchange.finished", runId: started.id, status: "partial", level: "warn" })
     expect(finished.attributes).toMatchObject({ problems: 1 })
@@ -163,12 +163,12 @@ describe("getEventLogger", () => {
   it("closes a run without problems as succeeded and lets the caller's status win", async () => {
     const { container, sent } = makeContainer()
     const log = getEventLogger(container, { integration: "1c" })
-    await log.startRun("sync")
-    await log.debug("detail")
-    await log.finishRun()
-    await log.startRun("sync")
-    await log.error("broke")
-    await log.finishRun("failed")
+    log.startRun("sync")
+    log.debug("detail")
+    log.finishRun()
+    log.startRun("sync")
+    log.error("broke")
+    log.finishRun("failed")
     expect(sent().filter((e) => e.status).map((e) => [e.status, e.attributes?.problems])).toEqual([
       ["succeeded", 0],
       ["failed", 1],
@@ -179,7 +179,7 @@ describe("getEventLogger", () => {
     const { container, sent } = makeContainer()
     const log = getEventLogger(container, { plugin: "@acme/fulfillment" })
     const id = await log.group("shipment.create", async (l) => {
-      await l.warn("no phone, sent without it")
+      l.warn("no phone, sent without it")
       return "ship_1"
     }, { order_id: "order_1" })
     await expect(log.group("shipment.create", async () => {
@@ -212,15 +212,15 @@ describe("getEventLogger", () => {
   it("never throws when the journal breaks", async () => {
     const { container, logger } = makeContainer({ emitThrows: true })
     const log = getEventLogger(container, { integration: "1c" })
-    await expect(log.error("still logged")).resolves.toBeUndefined()
+    expect(() => log.error("still logged")).not.toThrow()
     expect(logger.error).toHaveBeenCalledWith("[integration:1c] still logged")
   })
 
   it("works without the journal: stdout only and one hint how to turn it on", async () => {
     const { container, logger } = makeContainer({ journal: "none" })
     const log = getEventLogger(container, { integration: "1c" })
-    await log.warn("one")
-    await log.warn("two")
+    log.warn("one")
+    log.warn("two")
     expect(logger.warn).toHaveBeenCalledTimes(2)
     expect(logger.info.mock.calls.filter(([m]) => String(m).includes("@gorgo/medusa-event-log"))).toHaveLength(1)
   })
@@ -229,11 +229,11 @@ describe("getEventLogger", () => {
     const { container } = makeContainer()
     const events = defineEvents({ "exchange.finished": { attributes: { problems: { type: "count", facet: true } } } })
     const log = getEventLogger(container, { integration: "1c", events })
-    await log.event("exchange.finished", { problems: 1 })
+    log.event("exchange.finished", { problems: 1 })
     // @ts-expect-error: no such event in the catalog
-    await log.event("exchange.finishd", {})
+    log.event("exchange.finishd", {})
     // @ts-expect-error: a count is a number
-    await log.event("exchange.finished", { problems: "1" })
+    log.event("exchange.finished", { problems: "1" })
   })
 })
 
@@ -262,16 +262,16 @@ describe("getEventLogger in a provider", () => {
       },
     })
     const log = getEventLogger(cradle, { integration: "yookassa", events: defineEvents({ "payment.created": {} }) })
-    await log.warn("before the journal")
+    log.warn("before the journal")
     expect(logger.warn).toHaveBeenCalledWith("[integration:yookassa] before the journal")
 
     const emit = jest.fn((_e: LogEventInput) => "id")
     const registerCatalog = jest.fn()
     ;(globalThis as Record<symbol, unknown>)[REGISTRY] = { emit, registerCatalog }
-    await log.event("payment.created")
+    log.event("payment.created")
     expect(emit.mock.calls.map(([e]) => e.name)).toEqual(["payment.created"])
     expect(registerCatalog).toHaveBeenCalledTimes(1)
-    await log.event("payment.created")
+    log.event("payment.created")
     expect(registerCatalog).toHaveBeenCalledTimes(1)
   })
 })
