@@ -26,6 +26,7 @@ export function toLicenseStateEntries(
     ...(s.host ? { host: s.host } : {}),
     project: s.project ?? null,
     ...(s.environment !== undefined ? { environment: s.environment } : {}),
+    ...(s.plan ? { plan: s.plan } : {}),
     subscription: s.subscription ?? null,
     latest_allowed_version: s.latestAllowedVersion ?? null,
     identifiers: identifiersOf(packageMeta, packageName),

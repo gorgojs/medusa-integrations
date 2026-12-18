@@ -68,6 +68,14 @@ describe("describeLicense", () => {
     })
   })
 
+  it("ok with a plan: the context names the project's plan", () => {
+    expect(describeAt(entry({ plan: { code: "pro", name: "Pro" } })).context).toEqual({
+      project: "My Shop",
+      environment: "production",
+      plan: "Pro",
+    })
+  })
+
   it("ok on localhost: the environment is null, the admin says local", () => {
     expect(describeAt(entry({ environment: null })).context).toEqual({ project: "My Shop", environment: null })
   })
