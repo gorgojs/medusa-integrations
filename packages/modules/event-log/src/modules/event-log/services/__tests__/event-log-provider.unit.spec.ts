@@ -253,10 +253,10 @@ describe("getEventLogger with the journal", () => {
     const toRecord = jest.spyOn(hub, "toRecord")
     const log = getEventLogger(container({ logger: stdout, gorgoEventLog: hub }), { app: true, prefix: "[app]" })
 
-    await log.info("progress 10%")
-    await log.debug("details")
-    await log.warn("slow")
-    await log.event("sync.batch.imported", { created: 1 })
+    log.info("progress 10%")
+    log.debug("details")
+    log.warn("slow")
+    log.event("sync.batch.imported", { created: 1 })
 
     expect(stdout.info).toHaveBeenCalledWith("[app] progress 10%")
     expect(stdout.debug).toHaveBeenCalledWith("[app] details")
@@ -267,8 +267,8 @@ describe("getEventLogger with the journal", () => {
   it("keeps debug of the sources medusa-config.ts turned it on for", async () => {
     const hub = new EventLogProviderService([], logger(), {}, checkLevels({ levels: { "integration:1c": "debug" } }))
     const toRecord = jest.spyOn(hub, "toRecord")
-    await getEventLogger(container({ gorgoEventLog: hub }), { integration: "1c" }).debug("raw answer")
-    await getEventLogger(container({ gorgoEventLog: hub }), { app: true }).debug("noise")
+    getEventLogger(container({ gorgoEventLog: hub }), { integration: "1c" }).debug("raw answer")
+    getEventLogger(container({ gorgoEventLog: hub }), { app: true }).debug("noise")
     expect(toRecord.mock.calls.map(([e]) => [e.source, e.level])).toEqual([["integration:1c", "debug"]])
   })
 
@@ -291,8 +291,8 @@ describe("getEventLogger with the journal", () => {
     hub.publish()
     const emit = jest.spyOn(hub, "emit")
     const log = getEventLogger(container(), { integration: "1c", instanceId: "main" })
-    const run = await log.startRun("exchange", { type: "catalog" })
-    await log.finishRun("succeeded")
+    const run = log.startRun("exchange", { type: "catalog" })
+    log.finishRun("succeeded")
     expect(emit.mock.calls.map(([e]) => [e.name, e.runId, e.status, e.instanceId])).toEqual([
       ["exchange.started", run.id, null, "main"],
       ["exchange.finished", run.id, "succeeded", "main"],
@@ -411,8 +411,8 @@ describe("getEventLogger with the journal", () => {
   it("works without the journal: stdout only, one hint", async () => {
     const stdout = { info: jest.fn(), warn: jest.fn() }
     const log = getEventLogger(container({ logger: stdout }), { app: true })
-    await log.warn("one")
-    await log.warn("two")
+    log.warn("one")
+    log.warn("two")
     expect(stdout.warn).toHaveBeenCalledTimes(2)
     expect(stdout.info.mock.calls.filter(([m]) => String(m).includes("@gorgo/medusa-event-log"))).toHaveLength(1)
   })
