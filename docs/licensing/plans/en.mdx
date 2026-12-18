@@ -1,6 +1,6 @@
 ---
 title: "Project Plans"
-description: "What a Gorgo plan gives a project: log retention and storage, which sources write logs, and support."
+description: "What a Gorgo plan gives a project: log retention, storage for each kind of source, and support."
 draft: true
 ---
 
@@ -24,7 +24,13 @@ The table comes from the Gorgo Store of this region, so it shows the limits the 
 
 A paid Gorgo plugin writes its logs while the project's subscription to it is active, on any plan. When the subscription ends, the plugin's new records aren't accepted, and the records already written stay readable until their retention period ends.
 
-Other sources, such as Medusa events, third-party plugins and your own code, write to Gorgo Logs only on a plan that includes logs of every source.
+---
+
+## Storage of Other Sources
+
+Every other source writes to Gorgo Logs on any plan. Start splits the storage in two. Free Gorgo plugins, such as the payment plugins, have storage of their own, and Medusa events, third-party plugins and your own code share the second one. Pro keeps both in its common storage.
+
+When one storage is used up, its sources stop writing until older records leave the retention period, and the other sources keep writing. The Medusa Admin shows which sources are affected.
 
 ## Next Steps
 
