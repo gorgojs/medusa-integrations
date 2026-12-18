@@ -18,9 +18,9 @@ export async function recalculateLoyalty(container: MedusaContainer) {
     const customers = await customerService.listCustomers({}, { select: ["id", "email"] })
     const skipped = customers.filter((customer) => !customer.email).length
     if (skipped) {
-      await run.warn(`${skipped} customers have no email, skipped`, { attributes: { skipped } })
+      run.warn(`${skipped} customers have no email, skipped`, { attributes: { skipped } })
     }
-    await run.event("loyalty.customers.recalculated", { customers: customers.length - skipped, skipped })
+    run.event("loyalty.customers.recalculated", { customers: customers.length - skipped, skipped })
   })
 }
 

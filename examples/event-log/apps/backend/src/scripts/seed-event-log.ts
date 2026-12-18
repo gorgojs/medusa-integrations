@@ -34,15 +34,15 @@ export default async function seedEventLog({ container, args }: ExecArgs) {
       items,
     }
     const review = reviewOrder(facts)
-    if (review.required) await orders.event("order.review.required", { ...facts, reason: review.reason }, { level: "warn" })
-    else await orders.event("order.review.approved", facts)
+    if (review.required) orders.event("order.review.required", { ...facts, reason: review.reason }, { level: "warn" })
+    else orders.event("order.review.approved", facts)
   }
 
   await recalculateLoyalty(container)
 
   await loyalty.group("loyalty.recalculate", async (run) => {
-    await run.warn("12 customers have no email, skipped", { attributes: { skipped: 12 } })
-    await run.event("loyalty.customers.recalculated", { customers: 108, skipped: 12 })
+    run.warn("12 customers have no email, skipped", { attributes: { skipped: 12 } })
+    run.event("loyalty.customers.recalculated", { customers: 108, skipped: 12 })
   })
 
   await loyalty

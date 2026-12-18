@@ -54,13 +54,13 @@ async function storeCode(container: MedusaContainer) {
   const log = getEventLogger(container, { app: "demo", label: "Demo store code" })
 
   await log.group("loyalty.recalculate", async (l) => {
-    await l.info("Recalculated 120 customers", { event: "loyalty.customers.recalculated", attributes: { customers: 120 } })
-    await l.warn("3 customers have no email, skipped", { attributes: { skipped: 3 } })
+    l.info("Recalculated 120 customers", { event: "loyalty.customers.recalculated", attributes: { customers: 120 } })
+    l.warn("3 customers have no email, skipped", { attributes: { skipped: 3 } })
   })
 
   await expectFailure(
     log.group("feed.export", async (l) => {
-      await l.debug("Requesting the marketplace token")
+      l.debug("Requesting the marketplace token")
       throw new Error("Marketplace API answered 503")
     })
   )

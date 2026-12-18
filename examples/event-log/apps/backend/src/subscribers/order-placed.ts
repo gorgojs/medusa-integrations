@@ -38,9 +38,9 @@ export default async function orderPlaced({ event, container }: SubscriberArgs<{
 
   // Writing never throws and never waits for the storage: a storage that is down does not fail the order.
   if (review.required) {
-    await log.event("order.review.required", { ...facts, reason: review.reason }, { level: "warn" })
+    log.event("order.review.required", { ...facts, reason: review.reason }, { level: "warn" })
   } else {
-    await log.event("order.review.approved", facts)
+    log.event("order.review.approved", facts)
   }
 }
 

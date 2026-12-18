@@ -21,15 +21,15 @@ medusaIntegrationTestRunner({
       headers = await createAdminHeaders(api, getContainer())
       const container = getContainer()
       const log = getEventLogger(container, { integration: "test", instanceId: "a" })
-      const run = await log.startRun("sync", { type: "full" })
-      await log.info("progress 50%")
-      await log.warn("slow API", { event: "sync.batch.slow", attributes: { api_key: "secret", took_ms: 4000 } })
-      await log.finishRun("partial", { problems: 2, reason: "timeout", error: "Timeout from the API" })
-      await log.startRun("sync", { type: "delta" })
-      await log.finishRun("succeeded", { problems: 0, reason: "done" })
+      const run = log.startRun("sync", { type: "full" })
+      log.info("progress 50%")
+      log.warn("slow API", { event: "sync.batch.slow", attributes: { api_key: "secret", took_ms: 4000 } })
+      log.finishRun("partial", { problems: 2, reason: "timeout", error: "Timeout from the API" })
+      log.startRun("sync", { type: "delta" })
+      log.finishRun("succeeded", { problems: 0, reason: "done" })
       ids.run = run.id
       // Another integration's default instance, written without an instance id.
-      await getEventLogger(container, { integration: "other" }).event("sync.checked")
+      getEventLogger(container, { integration: "other" }).event("sync.checked")
       await container.resolve("gorgoEventLog").flush()
     })
 
@@ -81,7 +81,7 @@ medusaIntegrationTestRunner({
       const container = getContainer()
       const journal = container.resolve("gorgoEventLog")
       const events = { "payment.created": { label: "acme.events.paymentCreated.label" } }
-      await getEventLogger(container, { plugin: "@acme/medusa-pay", label: "Acme Pay", events }).event("payment.created")
+      getEventLogger(container, { plugin: "@acme/medusa-pay", label: "Acme Pay", events }).event("payment.created")
       await journal.flush()
 
       const [row] = await journal.listEventLogSources({ source: "plugin:@acme/medusa-pay" })
@@ -94,7 +94,7 @@ medusaIntegrationTestRunner({
       const events = { "payment.refunded": { label: "acme.journal.refunded" } }
       const translations = { en: { acme: { journal: { refunded: "Refunded" } } }, ru: { acme: { journal: { refunded: "Возвращён" } } } }
       const pkg = { name: "@acme/medusa-refunds", version: "2.0.0" }
-      await getEventLogger(container, { plugin: pkg.name, label: "Acme Refunds", events, translations, package: pkg }).event(
+      getEventLogger(container, { plugin: pkg.name, label: "Acme Refunds", events, translations, package: pkg }).event(
         "payment.refunded"
       )
       await journal.flush()
