@@ -29,6 +29,7 @@ An environment has one backend domain and one storefront domain. The project key
 
 - `localhost` and `127.0.0.1` always pass the check, so you don't add them.
 - Medusa Cloud domains on `medusajs.app` and `medusajs.site` must be added to an environment too.
+- One domain can't belong to two environments.
 
 New domains take effect at once. The plugin in the store picks them up after a restart or at its next daily check.
 
