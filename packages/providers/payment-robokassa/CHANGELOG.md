@@ -1,5 +1,12 @@
 # @gorgo/medusa-payment-robokassa
 
+## 3.0.0
+
+### Dependencies
+
+- Updated dependencies:
+  - @gorgo/medusa-integration@3.0.0
+
 ## 2.2.0
 
 ### Features

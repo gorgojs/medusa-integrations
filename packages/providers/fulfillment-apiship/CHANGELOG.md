@@ -1,5 +1,12 @@
 # @gorgo/medusa-fulfillment-apiship
 
+## 3.0.0
+
+### Dependencies
+
+- Updated dependencies:
+  - @gorgo/medusa-integration@3.0.0
+
 ## 2.3.0
 
 ### Features

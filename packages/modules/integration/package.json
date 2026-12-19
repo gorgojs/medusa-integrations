@@ -1,6 +1,6 @@
 {
   "name": "@gorgo/medusa-integration",
-  "version": "2.2.0",
+  "version": "3.0.0",
   "description": "Integration module for Medusa",
   "author": {
     "name": "Gorgo",
@@ -49,8 +49,8 @@
     "test:unit": "TEST_TYPE=unit NODE_OPTIONS=--experimental-vm-modules jest --silent --runInBand --forceExit"
   },
   "dependencies": {
-    "@gorgo/event-logger": "^0.1.0",
-    "@gorgo/license": "^1.1.1",
+    "@gorgo/event-logger": "^0.1.1",
+    "@gorgo/license": "^1.2.0",
     "@gorgo/telemetry": "^1.4.2"
   },
   "devDependencies": {
@@ -80,7 +80,7 @@
     "yalc": "^1.0.0-pre.53"
   },
   "peerDependencies": {
-    "@gorgo/medusa-event-log": "^0.1.0",
+    "@gorgo/medusa-event-log": "^0.2.0",
     "@medusajs/admin-sdk": "^2.23.0",
     "@medusajs/cli": "^2.23.0",
     "@medusajs/dashboard": "^2.23.0",

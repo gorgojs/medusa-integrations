@@ -1,5 +1,12 @@
 # @gorgo/medusa-1c
 
+## 1.0.0
+
+### Dependencies
+
+- Updated dependencies:
+  - @gorgo/medusa-integration@3.0.0
+
 ## 0.5.0
 
 ### Features

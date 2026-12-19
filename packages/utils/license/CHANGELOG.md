@@ -1,5 +1,11 @@
 # @gorgo/license
 
+## 1.2.0
+
+### Features
+
+- add the project plan to the license state by [@PoSayDone](https://github.com/PoSayDone) in [#556](https://github.com/gorgojs/medusa-integrations/pull/556) ([`d433d0c`](https://github.com/gorgojs/medusa-integrations/commit/d433d0c44fe6d6ed57371c50641d648060d947c9))
+
 ## 1.1.1
 
 ### Refactoring
