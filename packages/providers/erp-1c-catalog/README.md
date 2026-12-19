@@ -14,7 +14,7 @@
   <br/>
   Import products, categories and prices from 1C:Enterprise into Medusa.
   <br/>
-  <a href="https://github.com/gorgojs/medusa-integrations/blob/HEAD/packages/providers/erp-1c/README.ru.md">Читать README на русском ↗</a>
+  <a href="https://github.com/gorgojs/medusa-integrations/blob/HEAD/packages/providers/erp-1c-catalog/README.ru.md">Читать README на русском ↗</a>
 </p>
 
 <br/>
@@ -24,7 +24,7 @@
     <img src="https://img.shields.io/badge/Medusa-^2.23.0-blue?logo=medusa" alt="Medusa" />
   </a>
   <a href="https://github.com/gorgojs/medusa-integrations/actions/workflows/update-medusa-version.yml">
-    <img src="https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/gorgojs/medusa-integrations/main/.badges/medusa-erp-1c.json&logo=checkmarx" alt="Medusa" />
+    <img src="https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/gorgojs/medusa-integrations/main/.badges/medusa-erp-1c-catalog.json&logo=checkmarx" alt="Medusa" />
   </a>
   <a href="https://www.npmjs.com/package/@gorgo/medusa-1c">
     <img src="https://img.shields.io/npm/v/@gorgo/medusa-1c.svg?logo=npm&label=npm" alt="npm version" />

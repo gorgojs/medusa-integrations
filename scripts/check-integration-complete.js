@@ -16,10 +16,10 @@
  * One integration lives under up to four different identifiers, and they do not derive from each
  * other:
  *
- *   package dir          catalog identifier   docs slug         npm package
- *   erp-1c               1c                   1c-enterprise     @gorgo/medusa-1c
- *   payment-tkassa       tkassa               t-kassa           @gorgo/medusa-payment-tkassa
- *   fulfillment-apiship  apiship              apiship           @gorgo/medusa-fulfillment-apiship
+ *   package dir          catalog identifier   docs slug              npm package
+ *   erp-1c-catalog       1c-catalog           1c-enterprise-catalog  @gorgo/medusa-1c
+ *   payment-tkassa       tkassa               t-kassa                @gorgo/medusa-payment-tkassa
+ *   fulfillment-apiship  apiship              apiship                @gorgo/medusa-fulfillment-apiship
  *
  * So this script does not guess. It resolves the docs slug by finding which docs directory mentions
  * the provider's npm package name, which is unique across all six today, and it matches a catalog

@@ -9,7 +9,7 @@ This repository is organized as a Yarn v4 monorepo with shared workspaces for pl
 ```text
 ├── examples/
 │   ├── all-integrations/
-│   ├── erp-1c/
+│   ├── erp-1c-catalog/
 │   ├── event-log/
 │   ├── feed-yandex/
 │   ├── fulfillment-apiship/
@@ -17,7 +17,7 @@ This repository is organized as a Yarn v4 monorepo with shared workspaces for pl
 │   ├── payment-tkassa/
 │   └── payment-yookassa/
 ├── integration-tests/
-│   ├── erp-1c/
+│   ├── erp-1c-catalog/
 │   ├── event-log/
 │   ├── feed-yandex/
 │   ├── fulfillment-apiship/
@@ -30,7 +30,7 @@ This repository is organized as a Yarn v4 monorepo with shared workspaces for pl
 │   │   ├── event-log/
 │   │   └── integration/
 │   ├── providers/
-│   │   ├── erp-1c/
+│   │   ├── erp-1c-catalog/
 │   │   ├── feed-yandex/
 │   │   ├── fulfillment-apiship/
 │   │   ├── payment-robokassa/
@@ -112,7 +112,7 @@ Commits must follow [Conventional Commits](https://www.conventionalcommits.org/)
 - Package scope from `packages/modules/` and `packages/providers/` (folder name as-is):
   - `integration`
   - `event-log`
-  - `erp-1c`
+  - `erp-1c-catalog`
   - `feed-yandex`
   - `fulfillment-apiship`
   - `payment-robokassa`

@@ -211,15 +211,15 @@
 ### ERP
 
 <p>
-  <a href="./packages/providers/erp-1c">
+  <a href="./packages/providers/erp-1c-catalog">
     <img src="./assets/1c-logo.svg" width="80" align="left" alt="1C:Enterprise logo">
   </a>
-  <strong><a href="./packages/providers/erp-1c">1С:Предприятие Каталог</a></strong><br/>
+  <strong><a href="./packages/providers/erp-1c-catalog">1С:Предприятие Каталог</a></strong><br/>
   Импорт товаров, категорий и цен из 1С:Предприятия в Medusa. В комплекте пример backend-приложения.<br/>
   <a href="https://docs.gorgojs.ru/medusa-integrations/1c-enterprise-catalog">документация</a> |
   <a href="https://gorgojs.ru/medusa/plugins/gorgo-medusa-1c">каталог</a> |
   <a href="https://www.npmjs.com/package/@gorgo/medusa-1c">npm</a> |
-  <a href="./examples/erp-1c">пример</a>
+  <a href="./examples/erp-1c-catalog">пример</a>
 </p>
 
 ##

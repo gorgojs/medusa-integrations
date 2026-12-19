@@ -1953,9 +1953,9 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@gorgo/it-erp-1c@workspace:integration-tests/erp-1c":
+"@gorgo/it-erp-1c-catalog@workspace:integration-tests/erp-1c-catalog":
   version: 0.0.0-use.local
-  resolution: "@gorgo/it-erp-1c@workspace:integration-tests/erp-1c"
+  resolution: "@gorgo/it-erp-1c-catalog@workspace:integration-tests/erp-1c-catalog"
   dependencies:
     "@gorgo/medusa-1c": "workspace:*"
     "@gorgo/medusa-integration": "workspace:*"
@@ -2197,9 +2197,9 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@gorgo/medusa-1c@workspace:*, @gorgo/medusa-1c@workspace:packages/providers/erp-1c":
+"@gorgo/medusa-1c@workspace:*, @gorgo/medusa-1c@workspace:packages/providers/erp-1c-catalog":
   version: 0.0.0-use.local
-  resolution: "@gorgo/medusa-1c@workspace:packages/providers/erp-1c"
+  resolution: "@gorgo/medusa-1c@workspace:packages/providers/erp-1c-catalog"
   dependencies:
     "@gorgo/medusa-integration": "npm:^2.1.0"
     "@gorgo/telemetry": "npm:^1.4.2"
