@@ -1,5 +1,21 @@
 # @gorgo/medusa-integration
 
+## 2.3.0
+
+### Features
+
+- show the project plan next to the license by [@PoSayDone](https://github.com/PoSayDone) in [`4ee649c`](https://github.com/gorgojs/medusa-integrations/commit/4ee649c4e2901537fc4e58601f712a6bb06325ff)
+
+### Bug Fixes
+
+- accept any 0.x event log as a peer by [@gorgohead](https://github.com/gorgohead) in [`a23fa6b`](https://github.com/gorgojs/medusa-integrations/commit/a23fa6baaddc5b5e3c049e6ec58f798c6002c6ae)
+
+### Dependencies
+
+- Updated dependencies:
+  - @gorgo/license@1.2.0
+  - @gorgo/event-logger@0.1.1
+
 ## 2.2.0
 
 ### Highlights
