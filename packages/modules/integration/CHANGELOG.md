@@ -1,5 +1,11 @@
 # @gorgo/medusa-integration
 
+## 2.3.1
+
+### Bug Fixes
+
+- take react-i18next, react-query, react-hook-form, the js sdk and react from the project as peer dependencies by [@gorgohead](https://github.com/gorgohead) in [`dd1d096`](https://github.com/gorgojs/medusa-integrations/commit/dd1d0961467ddf962e9fa7e0fd5e38a6d84b7b2b)
+
 ## 2.3.0
 
 ### Features

@@ -1,5 +1,11 @@
 # @gorgo/medusa-event-log
 
+## 0.1.2
+
+### Bug Fixes
+
+- take react-i18next, react-query, the js sdk and react from the project as peer dependencies by [@gorgohead](https://github.com/gorgohead) in [`d2d2d89`](https://github.com/gorgojs/medusa-integrations/commit/d2d2d89e8f7e9a1a2e0af6cffaffa59393df465b)
+
 ## 0.1.1
 
 ### Bug Fixes
