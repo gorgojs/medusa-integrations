@@ -2382,24 +2382,30 @@ __metadata:
     "@gorgo/license": "npm:^1.2.0"
     "@gorgo/medusa-event-log": "workspace:*"
     "@gorgo/telemetry": "npm:^1.4.2"
+    "@jest/globals": "npm:^29.7.0"
     "@medusajs/admin-sdk": "npm:^2.23.0"
     "@medusajs/cli": "npm:^2.23.0"
     "@medusajs/dashboard": "npm:^2.23.0"
     "@medusajs/framework": "npm:^2.23.0"
     "@medusajs/icons": "npm:^2.23.0"
+    "@medusajs/js-sdk": "npm:^2.23.0"
     "@medusajs/medusa": "npm:^2.23.0"
     "@medusajs/test-utils": "npm:^2.23.0"
     "@medusajs/ui": "npm:^4.3.0"
     "@swc/core": "npm:^1.7.28"
     "@swc/jest": "npm:^0.2.36"
+    "@tanstack/react-query": "npm:^5.107.1"
     "@types/jest": "npm:^29.5.13"
     "@types/node": "npm:^20.0.0"
     "@types/react": "npm:^19.3.0"
     "@types/react-dom": "npm:^19.3.0"
+    i18next: "npm:^27.1.1"
     jest: "npm:^29.7.0"
     prop-types: "npm:^15.8.1"
     react: "npm:^19.3.1"
     react-dom: "npm:^19.3.1"
+    react-hook-form: "npm:^7.92.0"
+    react-i18next: "npm:^18.0.1"
     react-router-dom: "npm:^7.18.5"
     ts-node: "npm:^10.9.2"
     typescript: "npm:^5.6.2"
@@ -2413,9 +2419,14 @@ __metadata:
     "@medusajs/deps": ^2.23.0
     "@medusajs/framework": ^2.23.0
     "@medusajs/icons": ^2.23.0
+    "@medusajs/js-sdk": ^2.23.0
     "@medusajs/medusa": ^2.23.0
     "@medusajs/test-utils": ^2.23.0
     "@medusajs/ui": ^4.3.0
+    "@tanstack/react-query": ^5.0.0
+    react: ^19.0.0
+    react-hook-form: ^7.0.0
+    react-i18next: ^13.5.0 || ^18.0.0
     react-router-dom: ^6.30.4 || ^7.0.0
   peerDependenciesMeta:
     "@gorgo/medusa-event-log":
@@ -4379,6 +4390,16 @@ __metadata:
     fetch-event-stream: "npm:^0.1.5"
     qs: "npm:^6.16.1"
   checksum: 10c0/991151578f015e54c9b82e84b7cc58a9aad0af0069b21c5cf93457db55e42a5952fd8334514b6806208ab2a051ea32c993f7062f56640d8481360f654c9ae7d2
+  languageName: node
+  linkType: hard
+
+"@medusajs/js-sdk@npm:^2.23.0":
+  version: 2.25.0
+  resolution: "@medusajs/js-sdk@npm:2.25.0"
+  dependencies:
+    fetch-event-stream: "npm:^0.1.5"
+    qs: "npm:^6.16.1"
+  checksum: 10c0/44f90a006f7041f9eb3171fc5b85ea48e8839fc7e9e11a862e530a3030c3adf1504dfdc457e03bde5a0310dbae010194e5c9d21b2e7ad1e26cd5716ca143e2c9
   languageName: node
   linkType: hard
 
@@ -8158,6 +8179,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@tanstack/query-core@npm:5.108.9":
+  version: 5.108.9
+  resolution: "@tanstack/query-core@npm:5.108.9"
+  checksum: 10c0/d6a8dd6de4fd5bc8b4cb46d738dea3788d485f7077e00627c432a32eb361bcfe82770e949e627d3a6035bc7c519252cbadef46a36c7c89a45dd39c63553dd790
+  languageName: node
+  linkType: hard
+
 "@tanstack/react-query@npm:5.107.1":
   version: 5.107.1
   resolution: "@tanstack/react-query@npm:5.107.1"
@@ -8170,6 +8198,21 @@ __metadata:
     "@types/react":
       optional: true
   checksum: 10c0/c4a46bbacf5fe69fbe487495e74bad3e17857d19eeccad5e066cf4bbe148a831c082b429a6646874b7809cdf245bbdf08e93cfe3fae52b605edf0c38dcab7369
+  languageName: node
+  linkType: hard
+
+"@tanstack/react-query@npm:^5.107.1":
+  version: 5.108.9
+  resolution: "@tanstack/react-query@npm:5.108.9"
+  dependencies:
+    "@tanstack/query-core": "npm:5.108.9"
+  peerDependencies:
+    "@types/react": ^18 || ^19
+    react: ^18 || ^19
+  peerDependenciesMeta:
+    "@types/react":
+      optional: true
+  checksum: 10c0/d47a65023fdb5f2dcd9d9581d049be1be04651ffc1a6b03e170f1a2ac30ed8b88ade8a87fe50332e95115ccb21a4fe71fd4a9038f08ec653313cb0ebcc5eb077
   languageName: node
   linkType: hard
 
@@ -12206,6 +12249,18 @@ __metadata:
   languageName: node
   linkType: hard
 
+"i18next@npm:^27.1.1":
+  version: 27.2.15
+  resolution: "i18next@npm:27.2.15"
+  peerDependencies:
+    typescript: ^5 || ^6 || ^7
+  peerDependenciesMeta:
+    typescript:
+      optional: true
+  checksum: 10c0/07ec909db84b1d38efab0e8f7f744c0f128b2d74830dc03bb9670ac4985802451b1c65cefd9dd40b58ddfdb0e1e2fffe39e3049f279a84ac72a34b57a52c5397
+  languageName: node
+  linkType: hard
+
 "iconv-lite@npm:^0.7.0, iconv-lite@npm:^0.7.2, iconv-lite@npm:^0.7.3, iconv-lite@npm:~0.7.0":
   version: 0.7.3
   resolution: "iconv-lite@npm:0.7.3"
@@ -15684,6 +15739,19 @@ __metadata:
   languageName: node
   linkType: hard
 
+"react-hook-form@npm:^7.92.0":
+  version: 7.94.0
+  resolution: "react-hook-form@npm:7.94.0"
+  peerDependencies:
+    "@types/react": "*"
+    react: ^16.8.0 || ^17 || ^18 || ^19
+  peerDependenciesMeta:
+    "@types/react":
+      optional: true
+  checksum: 10c0/766c6901b8fcacd2ef59c8756bc453ebbfb6d6e5db01bb3189a851d92c7873bb7c762e01501fd08a711e31eff834c6a3e0252740f325a37b336af0d57ed58cd5
+  languageName: node
+  linkType: hard
+
 "react-i18next@npm:18.0.1":
   version: 18.0.1
   resolution: "react-i18next@npm:18.0.1"
@@ -15700,6 +15768,25 @@ __metadata:
     typescript:
       optional: true
   checksum: 10c0/a372c17158db33d7deec495dfdff127930334cdc264a931ea942289f25ddbd45e9debb69e986e587db4be8e8eff6ea0a50351b73fd6469be65c1cfa0acde4120
+  languageName: node
+  linkType: hard
+
+"react-i18next@npm:^18.0.1":
+  version: 18.0.3
+  resolution: "react-i18next@npm:18.0.3"
+  dependencies:
+    html-parse-stringify: "npm:^4.0.1"
+  peerDependencies:
+    "@types/react": "*"
+    i18next: ">= 27.0.1"
+    react: ">= 18.0.0"
+    typescript: ^5 || ^6 || ^7
+  peerDependenciesMeta:
+    "@types/react":
+      optional: true
+    typescript:
+      optional: true
+  checksum: 10c0/69814ea0554b1aff2ef4fb105e965d9e81cfec069394bd0925004f0efbb746e498eb65988a741f9fff628ab0a9ca0c39969607837ed4370d640a51a84c34ce93
   languageName: node
   linkType: hard
 
