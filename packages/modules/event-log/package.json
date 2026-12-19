@@ -1,6 +1,6 @@
 {
   "name": "@gorgo/medusa-event-log",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Gorgo Event Log for Medusa: the log of what plugins did, in Medusa Admin",
   "author": {
     "name": "Gorgo",
@@ -62,8 +62,8 @@
     "test:unit": "TEST_TYPE=unit NODE_OPTIONS=--experimental-vm-modules jest --silent --runInBand --forceExit"
   },
   "dependencies": {
-    "@gorgo/event-logger": "^0.1.0",
-    "@gorgo/license": "^1.0.0",
+    "@gorgo/event-logger": "^0.1.1",
+    "@gorgo/license": "^1.2.0",
     "@tanstack/react-virtual": "^3.14.23"
   },
   "devDependencies": {
