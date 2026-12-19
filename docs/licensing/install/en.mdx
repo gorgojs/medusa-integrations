@@ -30,6 +30,8 @@ Plugins and package managers read the key from the `GORGO_LICENSE_KEY` environme
 GORGO_LICENSE_KEY=gorgo_live_...
 ```
 
+npm, pnpm and Yarn don't read `.env`, so before installing dependencies run `export GORGO_LICENSE_KEY=gorgo_live_...` in your terminal. Yarn 4 also reads the variable from `.env.yarn` in the project root. If you keep the key there, add that file to `.gitignore`.
+
 ---
 
 ## Step 2: Connect the Registry
@@ -113,7 +115,8 @@ On `localhost` and `127.0.0.1` the check always passes. In production and stagin
 ## Troubleshooting
 
 - **403 on install** – the project has no subscription to this package, or the subscription ended before this version was released. The **Key** tab of the project lists the paid packages.
-- **401 on install** – the key wasn't substituted or has been revoked. Check `.npmrc` or `.yarnrc.yml` and the value of `GORGO_LICENSE_KEY`.
+- **401 on install** – the key wasn't substituted or has been revoked. Check `.npmrc` or `.yarnrc.yml`, and that `GORGO_LICENSE_KEY` is set in the terminal you install from.
+- **Environment variable not found (GORGO_LICENSE_KEY)** – Yarn found the variable neither in the terminal nor in `.env.yarn`.
 - **Domain refused** – the backend domain isn't in the project's environments. Add it in the environment settings, and the plugin picks it up after a store restart or at its next daily check.
 
 If you can't find the answer here, contact us as described on the [Support](/resources/support) page.
