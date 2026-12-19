@@ -17,7 +17,8 @@ description: "Узнайте, как установить плагин 1С:Пр�
 
 - Medusa v2.23.0 или новее
 - Node.js v22.23.4, v24.22.1, v26.12.1 или новее
-- [Модуль интеграций](/medusa-modules/integration) v2.0.0 или новее
+- [Модуль интеграций](/medusa-modules/integration) v2.3.0 или новее
+- [Модуль журнала событий](/medusa-modules/event-log) v0.1.1 или новее, необязательно
 - Ключ проекта Gorgo – [зарегистрируйтесь или войдите](https://app.gorgojs.ru)
 - Любая конфигурация 1С:Предприятие 8 с обменом с сайтом по CommerceML 2, например «1С:Управление торговлей» 11
 
@@ -61,25 +62,27 @@ pnpm config set //registry.gorgojs.ru/:_authToken "$GORGO_LICENSE_KEY"
 
 Команда записывает ключ в настройки pnpm вашего пользователя, а не в проект, так что в репозиторий он тоже не попадает.
 
-Установите плагин вместе с Модулем интеграций:
+Установите плагин вместе с Модулем интеграций и модулем журнала событий:
 
 <CodeTabs>
   <CodeTab label="yarn" value="yarn">
     ```bash
-    yarn add @gorgo/medusa-integration @gorgo-store/medusa-erp-1c
+    yarn add @gorgo/medusa-integration @gorgo/medusa-event-log @gorgo-store/medusa-erp-1c
     ```
   </CodeTab>
   <CodeTab label="pnpm" value="pnpm">
     ```bash
-    pnpm add @gorgo/medusa-integration @gorgo-store/medusa-erp-1c
+    pnpm add @gorgo/medusa-integration @gorgo/medusa-event-log @gorgo-store/medusa-erp-1c
     ```
   </CodeTab>
   <CodeTab label="npm" value="npm">
     ```bash
-    npm install @gorgo/medusa-integration @gorgo-store/medusa-erp-1c
+    npm install @gorgo/medusa-integration @gorgo/medusa-event-log @gorgo-store/medusa-erp-1c
     ```
   </CodeTab>
 </CodeTabs>
+
+[Модуль журнала событий](/medusa-modules/event-log) необязателен, плагин работает и без него. С ним каждый обмен с его шагами и ошибками виден на странице интеграции в Medusa Admin, а хранение журнала в Gorgo Logs входит в подписку на плагин. Без него обмен пишет только в лог сервера Medusa, и причину сбоя придётся искать там.
 
 ---
 
@@ -109,14 +112,26 @@ module.exports = defineConfig({
       resolve: "@gorgo-store/medusa-erp-1c",
       options: {},
     },
+    {
+      resolve: "@gorgo/medusa-event-log",
+      options: {
+        providers: [
+          {
+            resolve: "@gorgo/medusa-event-log/providers/event-log-gorgo",
+            id: "gorgo",
+          },
+        ],
+      },
+    },
   ],
 })
 ```
 
-Конфигурация регистрирует две вещи:
+Конфигурация регистрирует три вещи:
 
 - Провайдер интеграции в `@gorgo/medusa-integration`. Благодаря ему настройки 1С появляются в Medusa Admin в **Настройки → Интеграции → 1С:Предприятие**.
 - Сам плагин. Он добавляет адрес обмена для 1С, виджеты панели администратора и воркфлоу обмена.
+- Модуль журнала событий с провайдером `event-log-gorgo`. Он хранит журнал на стороне Gorgo по ключу проекта из `GORGO_LICENSE_KEY`. Если вы не устанавливали модуль, уберите этот блок.
 
 <Note type="default" title="">
 
@@ -128,7 +143,7 @@ module.exports = defineConfig({
 
 ## Миграция
 
-Модуль интеграций хранит настройки в собственных таблицах. Выполните следующую команду, чтобы применить миграции базы данных:
+Модуль интеграций хранит настройки в собственных таблицах, а модуль журнала событий хранит в своей таблице сведения об источниках событий. Выполните следующую команду, чтобы применить миграции базы данных:
 
 <CodeTabs>
   <CodeTab label="yarn" value="yarn">
@@ -190,7 +205,7 @@ module.exports = defineConfig({
 
 ## Журнал обмена
 
-Записи обмена в журнале Medusa начинаются с `[1C Integration]`. После каждой порции каталога и предложений плагин пишет строку прогресса:
+С [модулем журнала событий](/medusa-modules/event-log) события обмена, предупреждения и ошибки видны на странице интеграции в Medusa Admin. В лог сервера Medusa плагин пишет всегда, и записи обмена в нём начинаются с `[1C Integration]`. После каждой порции каталога и предложений плагин пишет строку прогресса:
 
 ```
 [1C Integration] import: progress catalog 40% (200/500 products, batch 2/5)

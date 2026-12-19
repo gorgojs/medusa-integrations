@@ -17,7 +17,8 @@ To install it, you need a project key from the [Gorgo dashboard](https://app.gor
 
 - Medusa v2.23.0 or later
 - Node.js v22.23.4, v24.22.1, v26.12.1 or later
-- [Integration Module](/medusa-modules/integration) v2.0.0 or later
+- [Integration Module](/medusa-modules/integration) v2.3.0 or later
+- [Event Log Module](/medusa-modules/event-log) v0.1.1 or later, optional
 - A Gorgo project key – [sign up or sign in](https://app.gorgojs.ru)
 - Any 1C:Enterprise 8 configuration with site exchange over CommerceML 2, for example 1C:Trade Management 11
 
@@ -61,25 +62,27 @@ pnpm config set //registry.gorgojs.ru/:_authToken "$GORGO_LICENSE_KEY"
 
 The command writes the key to your user's pnpm settings rather than to the project, so it stays out of the repository as well.
 
-Install the plugin together with the Integration Module:
+Install the plugin together with the Integration Module and the Event Log Module:
 
 <CodeTabs>
   <CodeTab label="yarn" value="yarn">
     ```bash
-    yarn add @gorgo/medusa-integration @gorgo-store/medusa-erp-1c
+    yarn add @gorgo/medusa-integration @gorgo/medusa-event-log @gorgo-store/medusa-erp-1c
     ```
   </CodeTab>
   <CodeTab label="pnpm" value="pnpm">
     ```bash
-    pnpm add @gorgo/medusa-integration @gorgo-store/medusa-erp-1c
+    pnpm add @gorgo/medusa-integration @gorgo/medusa-event-log @gorgo-store/medusa-erp-1c
     ```
   </CodeTab>
   <CodeTab label="npm" value="npm">
     ```bash
-    npm install @gorgo/medusa-integration @gorgo-store/medusa-erp-1c
+    npm install @gorgo/medusa-integration @gorgo/medusa-event-log @gorgo-store/medusa-erp-1c
     ```
   </CodeTab>
 </CodeTabs>
+
+The [Event Log Module](/medusa-modules/event-log) is optional, and the plugin works without it. With it, you see each exchange with its steps and errors on the integration page in Medusa Admin, and storing the log in Gorgo Logs comes with the plugin subscription. Without it, the exchange writes only to the Medusa server log, and you look for the cause of a failure there.
 
 ---
 
@@ -109,14 +112,26 @@ module.exports = defineConfig({
       resolve: "@gorgo-store/medusa-erp-1c",
       options: {},
     },
+    {
+      resolve: "@gorgo/medusa-event-log",
+      options: {
+        providers: [
+          {
+            resolve: "@gorgo/medusa-event-log/providers/event-log-gorgo",
+            id: "gorgo",
+          },
+        ],
+      },
+    },
   ],
 })
 ```
 
-The configuration registers two things:
+The configuration registers three things:
 
 - The integration provider in `@gorgo/medusa-integration`. It brings the 1C settings into the Medusa Admin under **Settings → Integrations → 1C:Enterprise**.
 - The plugin itself. It adds the exchange URL for 1C, the admin widgets and the exchange workflows.
+- The Event Log Module with the `event-log-gorgo` provider. It keeps the log on the Gorgo side under the project key from `GORGO_LICENSE_KEY`. If you didn't install the module, leave this block out.
 
 <Note type="default" title="">
 
@@ -128,7 +143,7 @@ The plugin has no options in `medusa-config`. You set the sales channel, the reg
 
 ## Migration
 
-The Integration Module keeps settings in its own tables. Run the following command to apply the database migrations:
+The Integration Module keeps settings in its own tables, and the Event Log Module keeps its event sources in a table of its own. Run the following command to apply the database migrations:
 
 <CodeTabs>
   <CodeTab label="yarn" value="yarn">
@@ -190,7 +205,7 @@ The plugin builds a new product's handle from its name, transliterated, and part
 
 ## Exchange Log
 
-Exchange entries in the Medusa log start with `[1C Integration]`. After every catalog and offers batch, the plugin writes a progress line:
+With the [Event Log Module](/medusa-modules/event-log), the exchange events, warnings and errors show up on the integration page in Medusa Admin. The plugin always writes to the Medusa server log too, and its exchange entries there start with `[1C Integration]`. After every catalog and offers batch, the plugin writes a progress line:
 
 ```
 [1C Integration] import: progress catalog 40% (200/500 products, batch 2/5)
