@@ -1,5 +1,11 @@
 # @gorgo/medusa-integration
 
+## 2.3.2
+
+### Bug Fixes
+
+- translate the admin into every language of medusa admin by [@gorgohead](https://github.com/gorgohead) in [`ffe2d17`](https://github.com/gorgojs/medusa-integrations/commit/ffe2d178b4b439e232122c8f212fc8c10ee35c52)
+
 ## 2.3.1
 
 ### Bug Fixes

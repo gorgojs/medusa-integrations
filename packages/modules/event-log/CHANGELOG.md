@@ -1,5 +1,13 @@
 # @gorgo/medusa-event-log
 
+## 0.1.3
+
+### Bug Fixes
+
+- stop masking emails and phone numbers in events by [@gorgohead](https://github.com/gorgohead) in [`0cf10d0`](https://github.com/gorgojs/medusa-integrations/commit/0cf10d06383c23dabb5f6a6713194f4f758d8132)
+
+- translate the admin into every language of medusa admin by [@gorgohead](https://github.com/gorgohead) in [`ffe2d17`](https://github.com/gorgojs/medusa-integrations/commit/ffe2d178b4b439e232122c8f212fc8c10ee35c52)
+
 ## 0.1.2
 
 ### Bug Fixes
