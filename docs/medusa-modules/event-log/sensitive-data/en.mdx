@@ -9,15 +9,14 @@ In this document, you'll learn which values the Event Log Module masks or cuts b
 
 ## Masked Keys
 
-The module replaces the value of a secret or personal key with `[redacted]`, at any depth of the attributes. It compares keys in lowercase and without `_`, `-`, `.` and spaces, so `apiKey`, `api_key` and `X-Api-Key` are one key.
+The module replaces the value of a secret key with `[redacted]`, at any depth of the attributes. It compares keys in lowercase and without `_`, `-`, `.` and spaces, so `apiKey`, `api_key` and `X-Api-Key` are one key.
 
 A key is masked when it contains one of these words:
 
 - `token`, `secret`, `password`, `passwd`, `passphrase`;
-- `apikey`, `privatekey`, `authorization`, `signature`, `cookie`, `credential`, `license`;
-- `email`, `phone`.
+- `apikey`, `privatekey`, `authorization`, `signature`, `cookie`, `credential`, `license`.
 
-The module checks the key and not the value, so `customer_email` and `email_sent` are both masked. These keys for card data are masked only as the whole key, because they're too short to look for inside other words. These are `pan`, `card_id`, `card_number`, `cvv`, `cvv2`, `cvc`, `exp_date`, `rebill_id`, `auth` and `pwd`.
+The module checks the key and not the value, so `refresh_token` and `token_type` are both masked. These keys for card data are masked only as the whole key, because they're too short to look for inside other words. These are `pan`, `card_id`, `card_number`, `cvv`, `cvv2`, `cvc`, `exp_date`, `rebill_id`, `auth` and `pwd`.
 
 ---
 
@@ -41,11 +40,11 @@ The module doesn't subscribe to these [Medusa events](/medusa-modules/event-log/
 
 ## What Your Code Still Decides
 
-Masking works on keys. The module never masks an event's message, and the writer prints the same message to the server output, so keep tokens and emails out of it. A value under a key the module doesn't know, such as an address under `shipping`, a name under `note` or a token in a URL, goes to the log as written.
+Masking works on keys. The module never masks an event's message, and the writer prints the same message to the server output, so keep tokens out of it. A value under a key the module doesn't know, such as a token in a URL, goes to the log as written.
 
 <Note type="warning">
 
-Write ids, statuses, counters and amounts. Don't write a customer's name, address or other personal data, and don't put a request's full body or headers into an event. To find a problem, write more detail at the `debug` level and turn `debug` on for the source only while you look.
+Write ids, statuses, counters and amounts. Don't put a request's full body or headers into an event. To find a problem, write more detail at the `debug` level and turn `debug` on for the source only while you look.
 
 </Note>
 

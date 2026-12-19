@@ -23,7 +23,7 @@ description: "Модуль Medusa, который ведёт журнал дей
 - **[Логгер для любого кода](/medusa-modules/event-log/write-events)** – `getEventLogger` пишет из плагинов, подписчиков, задач и шагов воркфлоу. Он не выбрасывает исключений, не ждёт сети и объединяет события одной задачи в [запуск](/medusa-modules/event-log/write-events#объединение-событий-в-запуск).
 - **[Каталоги событий](/medusa-modules/event-log/event-catalog)** – опишите события один раз, и Admin переведёт их, отрисует атрибуты по типу и предложит фильтры по отмеченным.
 - **[События по умолчанию](/medusa-modules/event-log/medusa-events)** – события заказов и платежей Medusa пишутся без настройки, а провайдеры [Модуля интеграций](/medusa-modules/integration) [пишут свои](/medusa-modules/event-log/integration-events).
-- **[Маскирование](/medusa-modules/event-log/sensitive-data)** – секреты, адреса почты, телефоны и данные карт маскируются до того, как событие покинет процесс.
+- **[Маскирование](/medusa-modules/event-log/sensitive-data)** – секреты и данные карт маскируются до того, как событие покинет процесс.
 - **[Хранилища](/medusa-modules/event-log/providers)** – каждое событие уходит во все подключённые хранилища: [Gorgo Logs](/medusa-modules/event-log/providers/gorgo), [VictoriaLogs](/medusa-modules/event-log/providers/victorialogs), [память сервера](/medusa-modules/event-log/providers/local) или [собственный провайдер](/medusa-modules/event-log/create-event-log-provider).
 
 ---

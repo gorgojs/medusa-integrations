@@ -23,7 +23,7 @@ Refer to [View the Event Log in Medusa Admin](/medusa-modules/event-log/view-eve
 - **[Writer for any code](/medusa-modules/event-log/write-events)** – `getEventLogger` writes from plugins, subscribers, jobs and workflow steps without throwing or waiting on the network, and groups the events of one job into a [run](/medusa-modules/event-log/write-events#group-events-into-a-run).
 - **[Event catalogs](/medusa-modules/event-log/event-catalog)** – Declare events once, and the Admin translates them, renders attributes by type and filters on the ones you mark.
 - **[Default events](/medusa-modules/event-log/medusa-events)** – Medusa's order and payment events are logged by default, and providers of the [Integration Module](/medusa-modules/integration) [write their own](/medusa-modules/event-log/integration-events).
-- **[Masking](/medusa-modules/event-log/sensitive-data)** – Secrets, emails, phone numbers and card data are masked before an event leaves the process.
+- **[Masking](/medusa-modules/event-log/sensitive-data)** – Secrets and card data are masked before an event leaves the process.
 - **[Storages](/medusa-modules/event-log/providers)** – Every event goes to each registered storage: [Gorgo Logs](/medusa-modules/event-log/providers/gorgo), [VictoriaLogs](/medusa-modules/event-log/providers/victorialogs), the [server's memory](/medusa-modules/event-log/providers/local) or [your own provider](/medusa-modules/event-log/create-event-log-provider).
 
 ---
