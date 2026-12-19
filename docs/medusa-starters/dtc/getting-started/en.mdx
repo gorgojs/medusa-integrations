@@ -161,12 +161,13 @@ DATABASE_URL=postgres://postgres:@localhost:5432/medusa-dtc-starter
 INTEGRATION_ENCRYPTION_KEY=supersecret
 ```
 
-Everything else in `apps/backend/.env.template` ships with a working localhost default, apart from the SMTP block, which points at a placeholder host until you fill it in. What the rest of them do:
+Everything else in `apps/backend/.env.template` ships with a working localhost default, apart from the SMTP block, which points at a placeholder host until you fill it in, and `GORGO_LICENSE_KEY`, which stays empty until you turn on the event log. What the rest of them do:
 
 | Variable | What it does |
 |---|---|
 | `DATABASE_URL` | Connection string for PostgreSQL. `DB_NAME` holds the database name it interpolates |
 | `INTEGRATION_ENCRYPTION_KEY` | Encrypts the secret fields the Integration Module stores |
+| `GORGO_LICENSE_KEY` | Key of your project in the Gorgo dashboard. The Event Log Module keeps the log at Gorgo Logs with it, and keeps no log while it is empty |
 | `JWT_SECRET`, `COOKIE_SECRET` | Signing secrets for tokens and cookies |
 | `COOKIE_SECURE` | Set it to `true` on a live domain to send cookies over HTTPS only |
 | `STORE_CORS`, `ADMIN_CORS`, `AUTH_CORS` | Origins allowed to call the Store API, Admin, and authentication. Add your own domain here when you move either app off localhost |
@@ -216,6 +217,18 @@ The rest already ship with working localhost defaults:
 ## Add Integrations
 
 The Integration Module ([`@gorgo/medusa-integration`](/medusa-modules/integration)) is already registered in `medusa-config.ts` with an empty `providers` array, so there's nothing to wire up before you can add one. Once the backend is running, add a payment, fulfillment, or ERP integration and configure it from Medusa Admin, see the [Browse and Add Integrations in Medusa Admin](/medusa-modules/integration/browse-integrations) documentation.
+
+---
+
+## Turn On the Event Log
+
+The Event Log Module ([`@gorgo/medusa-event-log`](/medusa-modules/event-log)) is already registered in `medusa-config.ts` with the Gorgo storage, which keeps nothing until you set a key. To keep the log at Gorgo Logs, free on the Start plan, create a project in the [Gorgo dashboard](https://app.gorgojs.com), set its key in the backend's `.env` and restart the backend:
+
+```bash title="apps/backend/.env"
+GORGO_LICENSE_KEY=<your project key>
+```
+
+Medusa's order and payment events then show up under **Settings → Event Log** in Medusa Admin and on each order's page, see the [View the Event Log in Medusa Admin](/medusa-modules/event-log/view-event-log) documentation. To keep the log in a storage of your own instead, see the [Event Log Storage Providers](/medusa-modules/event-log/providers) documentation.
 
 ---
 

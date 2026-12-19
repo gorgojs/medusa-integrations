@@ -161,12 +161,13 @@ DATABASE_URL=postgres://postgres:@localhost:5432/medusa-dtc-starter
 INTEGRATION_ENCRYPTION_KEY=supersecret
 ```
 
-Остальные переменные в `apps/backend/.env.template` уже заданы рабочими значениями для localhost, кроме блока SMTP, в котором указан условный хост, пока вы не заполните его своим. Что делают остальные переменные:
+Остальные переменные в `apps/backend/.env.template` уже заданы рабочими значениями для localhost, кроме блока SMTP, в котором указан условный хост, пока вы не заполните его своим, и `GORGO_LICENSE_KEY`, который остаётся пустым, пока вы не включите журнал событий. Что делают остальные переменные:
 
 | Переменная | Что делает |
 |---|---|
 | `DATABASE_URL` | Строка подключения к PostgreSQL. Имя базы данных подставляется из `DB_NAME` |
 | `INTEGRATION_ENCRYPTION_KEY` | Шифрует секретные поля, которые хранит Модуль интеграций |
+| `GORGO_LICENSE_KEY` | Ключ вашего проекта в кабинете Gorgo. С ним Модуль журнала событий хранит журнал в Gorgo Logs, а без него не хранит ничего |
 | `JWT_SECRET`, `COOKIE_SECRET` | Секреты для подписи токенов и cookie |
 | `COOKIE_SECURE` | Задайте `true` на рабочем домене, чтобы cookie передавались только по HTTPS |
 | `STORE_CORS`, `ADMIN_CORS`, `AUTH_CORS` | Источники, которым разрешено обращаться к Store API, Admin и аутентификации. Добавьте сюда свой домен, когда перенесёте любое из приложений с localhost |
@@ -216,6 +217,18 @@ NEXT_PUBLIC_MEDUSA_PUBLISHABLE_KEY=pk_6c3...
 ## Добавление интеграций
 
 Модуль интеграций ([`@gorgo/medusa-integration`](/medusa-modules/integration)) уже зарегистрирован в `medusa-config.ts` с пустым массивом `providers`, так что перед добавлением интеграции ничего дополнительно подключать не нужно. Когда бэкенд запущен, добавьте платёжную, логистическую или ERP-интеграцию и настройте ее из Medusa Admin, читайте в документации [Поиск и добавление интеграций в Medusa Admin](/medusa-modules/integration/browse-integrations).
+
+---
+
+## Включение журнала событий
+
+Модуль журнала событий ([`@gorgo/medusa-event-log`](/medusa-modules/event-log)) уже зарегистрирован в `medusa-config.ts` с хранилищем Gorgo, которое ничего не сохраняет, пока не задан ключ. Gorgo Logs бесплатен на тарифе Start. Чтобы хранить в нём журнал, создайте проект в [кабинете Gorgo](https://app.gorgojs.ru), задайте его ключ в `.env` бэкенда и перезапустите бэкенд:
+
+```bash title="apps/backend/.env"
+GORGO_LICENSE_KEY=<ключ вашего проекта>
+```
+
+После этого события заказов и платежей Medusa появятся на странице **Настройки → Журнал событий** в Medusa Admin и на странице каждого заказа, читайте в документации [Просмотр журнала событий в Medusa Admin](/medusa-modules/event-log/view-event-log). Чтобы хранить журнал в собственном хранилище, читайте в документации [Провайдеры хранилищ журнала событий](/medusa-modules/event-log/providers).
 
 ---
 
