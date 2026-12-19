@@ -108,49 +108,49 @@
     "back": "Atgal į integracijas",
     "license": {
       "title": {
-        "pending": "Checking license",
-        "active": "License active",
-        "renews": "License active, renews {{date}}",
-        "until": "License until {{date}}",
-        "ending": "License ends {{when}}",
-        "ended": "Subscription ended {{date}}",
-        "missing": "License key not set",
-        "malformed": "License key has the wrong format",
-        "invalid_key": "License key not accepted",
-        "no_subscription": "No subscription for this package",
-        "domain_not_allowed": "Domain not in the project",
-        "version_after_cutoff": "Version released after the subscription ended",
-        "version_unverifiable": "Version could not be verified",
-        "unknown": "License refused",
-        "unreachable": "License not checked"
+        "pending": "Tikrinama licencija",
+        "active": "Licencija aktyvi",
+        "renews": "Licencija aktyvi, bus pratęsta {{date}}",
+        "until": "Licencija iki {{date}}",
+        "ending": "Licencija baigiasi {{when}}",
+        "ended": "Prenumerata baigėsi {{date}}",
+        "missing": "Licencijos raktas nenustatytas",
+        "malformed": "Licencijos rakto formatas neteisingas",
+        "invalid_key": "Licencijos raktas nepriimtas",
+        "no_subscription": "Šiam paketui prenumeratos nėra",
+        "domain_not_allowed": "Domeno nėra projekte",
+        "version_after_cutoff": "Versija išleista pasibaigus prenumeratai",
+        "version_unverifiable": "Versijos patikrinti nepavyko",
+        "unknown": "Licencija atmesta",
+        "unreachable": "Licencija netikrinta"
       },
       "hint": {
-        "pending": "The check runs at startup and takes a few seconds",
-        "ending": "The installed version keeps working. Renew to get new versions",
-        "ended": "The license covers versions up to {{version}}",
-        "missing": "Add GORGO_LICENSE_KEY to the environment of the Medusa server and worker, then restart them",
-        "malformed": "GORGO_LICENSE_KEY does not look like a project key",
-        "invalid_key": "The key is unknown or revoked",
-        "no_subscription": "Project “{{project}}” has no subscription for this package",
-        "domain_not_allowed": "{{host}} is not among the domains of project “{{project}}”",
-        "version_after_cutoff": "Install {{version}} or renew the subscription",
-        "version_unverifiable": "The check will run again automatically",
-        "unknown": "The license service refused the key",
-        "unreachable": "The license service is unreachable. The check will run again in 15 minutes"
+        "pending": "Patikra vyksta paleidžiant ir trunka kelias sekundes",
+        "ending": "Įdiegta versija toliau veikia. Pratęskite prenumeratą, kad gautumėte naujų versijų",
+        "ended": "Licencija apima versijas iki {{version}}",
+        "missing": "Pridėkite GORGO_LICENSE_KEY prie Medusa serverio ir worker aplinkos, tada juos perkraukite",
+        "malformed": "GORGO_LICENSE_KEY nepanašus į projekto raktą",
+        "invalid_key": "Raktas nežinomas arba atšauktas",
+        "no_subscription": "Projektas „{{project}}“ šio paketo prenumeratos neturi",
+        "domain_not_allowed": "{{host}} nėra tarp projekto „{{project}}“ domenų",
+        "version_after_cutoff": "Įdiekite {{version}} arba pratęskite prenumeratą",
+        "version_unverifiable": "Patikra bus automatiškai pakartota",
+        "unknown": "Licencijų tarnyba atmetė raktą",
+        "unreachable": "Licencijų tarnyba nepasiekiama. Patikra bus pakartota po 15 minučių"
       },
       "action": {
-        "account": "Open account",
-        "renew": "Renew",
-        "getKey": "Get a key",
-        "reissueKey": "Reissue key",
-        "subscribe": "Subscribe",
-        "addDomain": "Add domain"
+        "account": "Gorgo valdymo skydelis",
+        "renew": "Pratęsti",
+        "getKey": "Gauti raktą",
+        "reissueKey": "Išduoti raktą iš naujo",
+        "subscribe": "Užsisakyti",
+        "addDomain": "Pridėti domeną"
       },
-      "checked": "checked {{when}}",
-      "local": "local",
-      "plan": "planas {{name}}",
-      "recheck": "Check now",
-      "recheckFailed": "Could not check the license"
+      "checked": "patikrinta {{when}}",
+      "local": "vietinė",
+      "plan": "Planas {{name}}",
+      "recheck": "Patikrinti dabar",
+      "recheckFailed": "Nepavyko patikrinti licencijos"
     },
     "history": {
       "title": "Pakeitimų istorija",
@@ -251,41 +251,41 @@
       }
     },
     "eventLog": {
-      "title": "Event Log",
+      "title": "Įvykių žurnalas",
       "levels": {
         "debug": "Debug",
         "info": "Info",
-        "warn": "Warning",
-        "error": "Error"
+        "warn": "Įspėjimas",
+        "error": "Klaida"
       },
       "notInstalled": {
-        "badge": "Not installed",
-        "title": "See everything {{name}} does",
-        "description": "The Event Log module keeps what {{name}} imported, what failed and why. Install it to see the latest events here.",
+        "badge": "Neįdiegta",
+        "title": "Matykite viską, ką daro {{name}}",
+        "description": "Įvykių žurnalo modulis saugo, ką {{name}} importavo, kas nepavyko ir kodėl. Įdiekite jį, kad čia matytumėte naujausius įvykius.",
         "sample": {
           "finished": {
-            "label": "Exchange finished",
-            "message": "Exchange finished (orders) in 74 ms"
+            "label": "Mainai baigti",
+            "message": "Mainai baigti (užsakymai) per 74 ms"
           },
           "failed": {
-            "label": "Sign-in failed",
-            "message": "Couldn't sign in (wrong login or password)"
+            "label": "Prisijungti nepavyko",
+            "message": "Nepavyko prisijungti (neteisingas vartotojo vardas ar slaptažodis)"
           }
         },
-        "setup": "Set up Event Log"
+        "setup": "Nustatyti įvykių žurnalą"
       },
-      "open": "Open Event Log",
+      "open": "Atidaryti įvykių žurnalą",
       "setup": {
-        "title": "Set up Event Log",
-        "intro": "Event Log keeps a journal of what your integrations do: every exchange with {{name}}, every payment status change, every error with its reason.",
-        "explain": "Once it's installed, this page shows the latest events of {{name}} and their counts for the last 24 hours. Every event opens with its details, the events of the same run and the raw JSON.",
-        "free": "Event Log is free. Keep events in memory while you develop, or in your own VictoriaLogs in production.",
-        "howTo": "How to set it up",
-        "install": "Install the package in your Medusa project.",
-        "configure": "Add the module to medusa-config.ts and choose where to keep events.",
-        "restart": "Restart Medusa. {{name}} starts writing events right away.",
-        "guide": "Open setup guide",
-        "close": "Close"
+        "title": "Nustatyti įvykių žurnalą",
+        "intro": "Įvykių žurnalas saugo jūsų integracijų veiksmų istoriją: kiekvienus duomenų mainus su {{name}}, kiekvieną mokėjimo būsenos pasikeitimą, kiekvieną klaidą su jos priežastimi.",
+        "explain": "Įdiegus šiame puslapyje matysite naujausius {{name}} įvykius ir jų skaičių per paskutines 24 valandas. Kiekvienas įvykis atsidaro su informacija, to paties paleidimo įvykiais ir neapdorotu JSON.",
+        "free": "Įvykių žurnalas nemokamas. Kūrimo metu laikykite įvykius atmintyje, o produkcinėje aplinkoje savo VictoriaLogs.",
+        "howTo": "Kaip jį nustatyti",
+        "install": "Įdiekite paketą savo Medusa projekte.",
+        "configure": "Pridėkite modulį į medusa-config.ts ir pasirinkite, kur laikyti įvykius.",
+        "restart": "Perkraukite Medusa. {{name}} iš karto pradeda rašyti įvykius.",
+        "guide": "Atidaryti nustatymo vadovą",
+        "close": "Uždaryti"
       }
     }
   }

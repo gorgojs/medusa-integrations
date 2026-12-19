@@ -1,0 +1,110 @@
+{
+  "eventLog": {
+    "bus": {
+      "source": "Medusa",
+      "events": {
+        "order_placed": {
+          "label": "Užsakymas patalpintas",
+          "message": "Užsakymas #{{display_id}} patalpintas"
+        },
+        "order_canceled": {
+          "label": "Užsakymas atšauktas",
+          "message": "Užsakymas #{{display_id}} atšauktas"
+        },
+        "order_completed": {
+          "label": "Užsakymas įvykdytas",
+          "message": "Užsakymas #{{display_id}} įvykdytas"
+        },
+        "order_archived": {
+          "label": "Užsakymas suarchyvuotas",
+          "message": "Užsakymas #{{display_id}} suarchyvuotas"
+        },
+        "order_updated": {
+          "label": "Užsakymas atnaujintas",
+          "message": "Užsakymas #{{display_id}} atnaujintas"
+        },
+        "order_fulfillment_created": {
+          "label": "Paruošimas sukurtas",
+          "message": "Sukurtas užsakymo #{{display_id}} paruošimas"
+        },
+        "order_fulfillment_canceled": {
+          "label": "Paruošimas atšauktas",
+          "message": "Atšauktas užsakymo #{{display_id}} paruošimas"
+        },
+        "order_return_requested": {
+          "label": "Grąžinimas išsiųstas",
+          "message": "Išsiųstas užsakymo #{{display_id}} grąžinimas"
+        },
+        "order_return_received": {
+          "label": "Grąžinimas gautas",
+          "message": "Gautas užsakymo #{{display_id}} grąžinimas"
+        },
+        "order_claim_created": {
+          "label": "Pretenzija sukurta",
+          "message": "Sukurta užsakymo #{{display_id}} pretenzija"
+        },
+        "order_exchange_created": {
+          "label": "Keitimas sukurtas",
+          "message": "Sukurtas užsakymo #{{display_id}} keitimas"
+        },
+        "order_transfer_requested": {
+          "label": "Užsakymo perleidimas išsiųstas",
+          "message": "Išsiųstas užsakymo #{{display_id}} perleidimas"
+        },
+        "order_edit_requested": {
+          "label": "Užsakymo keitimas išsiųstas",
+          "message": "Išsiųstas užsakymo #{{display_id}} keitimas"
+        },
+        "order_edit_confirmed": {
+          "label": "Užsakymo keitimas patvirtintas",
+          "message": "Patvirtintas užsakymo #{{display_id}} keitimas"
+        },
+        "order_edit_canceled": {
+          "label": "Užsakymo keitimas atšauktas",
+          "message": "Atšauktas užsakymo #{{display_id}} keitimas"
+        },
+        "payment_captured": {
+          "label": "Mokėjimas užfiksuotas",
+          "message": "Užsakymo #{{display_id}} mokėjimas {{amount}} {{currency_code}} užfiksuotas"
+        },
+        "payment_refunded": {
+          "label": "Mokėjimas grąžintas",
+          "message": "Užsakymo #{{display_id}} lėšų grąžinimas: {{amount}} {{currency_code}}"
+        },
+        "shipment_created": {
+          "label": "Siunta sukurta",
+          "message": "Užsakymas #{{display_id}} išsiųstas"
+        },
+        "delivery_created": {
+          "label": "Pristatymas sukurtas",
+          "message": "Užsakymas #{{display_id}} pristatytas"
+        },
+        "customer_created": {
+          "label": "Klientas sukurtas",
+          "message": "Klientas sukurtas"
+        },
+        "customer_deleted": {
+          "label": "Klientas ištrintas",
+          "message": "Klientas ištrintas"
+        }
+      },
+      "attributes": {
+        "order_id": "Užsakymas",
+        "display_id": "Užsakymo numeris",
+        "payment_id": "Mokėjimas",
+        "amount": "Suma",
+        "currency_code": "Valiuta",
+        "provider_id": "Mokėjimų teikėjas",
+        "fulfillment_id": "Paruošimas",
+        "return_id": "Grąžinimas",
+        "claim_id": "Pretenzija",
+        "exchange_id": "Keitimas",
+        "order_change_id": "Užsakymo pakeitimas",
+        "customer_id": "Klientas",
+        "no_notification": "Be pranešimo",
+        "actions": "Pakeitimai",
+        "event_group_id": "Darbo eigos paleidimas"
+      }
+    }
+  }
+}

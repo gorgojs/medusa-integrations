@@ -1,228 +1,379 @@
 {
   "eventLog": {
     "status": {
-      "succeeded": "Succeeded",
-      "partial": "With warnings",
-      "failed": "Failed"
+      "succeeded": "成功",
+      "partial": "有警告",
+      "failed": "失败"
     },
     "duration": {
       "ms": "{{ms}} ms",
-      "s": "{{s}} s",
-      "minSec": "{{m}} min {{s}} s",
-      "hm": "{{h}} h {{m}} min"
+      "s": "{{s}} 秒",
+      "minSec": "{{m}} 分 {{s}} 秒",
+      "hm": "{{h}} 小时 {{m}} 分"
     },
     "page": {
-      "title": "Event Log",
-      "subtitle": "What plugins did: exchanges, imports, webhooks and errors",
-      "search": "Search messages",
-      "empty": "No events yet. They appear once a plugin runs.",
-      "emptyFiltered": "No events match your filters.",
-      "refresh": "Refresh",
-      "copyLink": "Copy link to this view",
-      "linkCopied": "Link copied",
-      "loadingMore": "Loading more events…",
-      "allShown_one": "{{formatted}} event, all shown",
-      "allShown_other": "{{formatted}} events, all shown",
-      "limitReached": "Showing the first {{shown}} of {{total}}. Narrow the filters or the period to see the rest."
+      "title": "事件日志",
+      "subtitle": "插件和商店代码的操作记录：数据交换、支付、Webhook 和错误",
+      "search": "搜索消息、事件或 ID",
+      "empty": "暂无事件。插件运行后会显示在这里。",
+      "emptyFiltered": "没有符合筛选条件的事件。",
+      "refresh": "刷新",
+      "copyLink": "复制此视图的链接",
+      "linkCopied": "链接已复制",
+      "loadingMore": "正在加载更多事件…",
+      "allShown_zero": "共 {{formatted}} 个事件，已全部显示",
+      "allShown_one": "共 {{formatted}} 个事件，已全部显示",
+      "allShown_two": "共 {{formatted}} 个事件，已全部显示",
+      "allShown_few": "共 {{formatted}} 个事件，已全部显示",
+      "allShown_many": "共 {{formatted}} 个事件，已全部显示",
+      "allShown_other": "共 {{formatted}} 个事件，已全部显示",
+      "limitReached": "显示 {{total}} 个中的前 {{shown}} 个。缩小筛选条件或时间段可查看其余部分。"
     },
     "columns": {
-      "time": "Time",
-      "source": "Source",
-      "level": "Level",
-      "event": "Event",
-      "message": "Message"
+      "time": "时间",
+      "source": "来源",
+      "level": "级别",
+      "event": "事件",
+      "message": "消息"
     },
     "sort": {
-      "tooltip": "Sort",
-      "asc": "Ascending",
-      "desc": "Descending"
+      "tooltip": "排序",
+      "asc": "升序",
+      "desc": "降序"
     },
     "levels": {
       "debug": "Debug",
       "info": "Info",
-      "warn": "Warning",
-      "error": "Error"
+      "warn": "警告",
+      "error": "错误"
     },
     "period": {
-      "custom": "Custom",
-      "from": "From",
-      "to": "To",
-      "label": "Period",
-      "live": "Live",
-      "wholeRun": "Whole run",
-      "wholeRunHint": "The run sets the time. Remove the run filter to pick a period.",
+      "custom": "自定义范围",
+      "from": "从",
+      "to": "至",
+      "label": "时间段",
+      "live": "实时",
+      "wholeRun": "整个运行",
+      "wholeRunHint": "时间段由运行决定。要选择时间段，请移除运行筛选。",
       "presets": {
-        "15m": "Last 15 minutes",
-        "1h": "Last hour",
-        "24h": "Last 24 hours",
-        "7d": "Last 7 days",
-        "30d": "Last 30 days"
+        "15m": "最近 15 分钟",
+        "1h": "最近 1 小时",
+        "24h": "最近 24 小时",
+        "7d": "最近 7 天",
+        "30d": "最近 30 天"
       },
-      "now": "Now",
-      "apply": "Apply"
+      "now": "现在",
+      "apply": "应用"
     },
     "sources": {
-      "app": "App"
+      "app": "应用"
     },
     "event": {
-      "loading": "Loading…",
-      "notFound": "This event wasn't found. It may have expired.",
-      "instance": "Instance",
-      "status": "Result",
-      "duration": "Duration",
-      "run": "Run",
-      "showRun": "All events of this run",
-      "id": "Event ID",
-      "attributes": "Details",
-      "noAttributes": "No details",
-      "heading": "Event details",
-      "message": "Message",
-      "copyMessage": "Copy message",
-      "previous": "Newer event",
-      "next": "Older event",
-      "copyLink": "Copy link to this event",
-      "linkCopied": "Link copied",
-      "showAllEvent": "Show all such events",
-      "showAllSource": "Show all events of this source",
-      "showAllInstance": "Show all events of this instance",
-      "around": "Around this event",
-      "showInTable": "Show in table",
-      "thisEvent": "this event",
-      "copyJson": "Copy as JSON",
-      "copied": "Copied"
+      "loading": "加载中…",
+      "notFound": "未找到此事件。它可能已过期。",
+      "instance": "实例",
+      "status": "结果",
+      "duration": "耗时",
+      "run": "运行",
+      "showRun": "显示此次运行的所有事件",
+      "id": "事件 ID",
+      "attributes": "详情",
+      "noAttributes": "无详情",
+      "heading": "事件详情",
+      "message": "消息",
+      "copyMessage": "复制消息",
+      "previous": "较新的事件",
+      "next": "较早的事件",
+      "copyLink": "复制此事件的链接",
+      "linkCopied": "链接已复制",
+      "showAllEvent": "显示所有同类事件",
+      "showAllSource": "显示此来源的所有事件",
+      "showAllInstance": "显示此实例的所有事件",
+      "around": "此事件前后",
+      "showInTable": "在表格中显示",
+      "thisEvent": "此事件",
+      "copyJson": "复制为 JSON",
+      "copied": "已复制",
+      "tabs": {
+        "overview": "概览",
+        "json": "JSON"
+      },
+      "jsonLabel_zero": "event.json · {{count}} 个键",
+      "jsonLabel_one": "event.json · {{count}} 个键",
+      "jsonLabel_two": "event.json · {{count}} 个键",
+      "jsonLabel_few": "event.json · {{count}} 个键",
+      "jsonLabel_many": "event.json · {{count}} 个键",
+      "jsonLabel_other": "event.json · {{count}} 个键",
+      "related": "订单历史"
     },
     "boolean": {
-      "true": "Yes",
-      "false": "No"
+      "true": "是",
+      "false": "否"
     },
     "banners": {
       "notConfigured": {
-        "description_one": "Plugins write their events to the server output only. {{count}} event since the last restart wasn't kept. Add a storage to medusa-config.ts:",
-        "description_other": "Plugins write their events to the server output only. {{count}} events since the last restart weren't kept. Add a storage to medusa-config.ts:"
+        "description_zero": "插件仅将事件写入服务器输出。自上次重启以来的 {{count}} 个事件未被保存。请在 medusa-config.ts 中添加存储：",
+        "description_one": "插件仅将事件写入服务器输出。自上次重启以来的 {{count}} 个事件未被保存。请在 medusa-config.ts 中添加存储：",
+        "description_two": "插件仅将事件写入服务器输出。自上次重启以来的 {{count}} 个事件未被保存。请在 medusa-config.ts 中添加存储：",
+        "description_few": "插件仅将事件写入服务器输出。自上次重启以来的 {{count}} 个事件未被保存。请在 medusa-config.ts 中添加存储：",
+        "description_many": "插件仅将事件写入服务器输出。自上次重启以来的 {{count}} 个事件未被保存。请在 medusa-config.ts 中添加存储：",
+        "description_other": "插件仅将事件写入服务器输出。自上次重启以来的 {{count}} 个事件未被保存。请在 medusa-config.ts 中添加存储："
       },
       "inMemory": {
-        "title": "The event log is kept in the server's memory",
-        "description": "event-log-local is meant for development. In production the event log is lost on every restart, and with separate server and worker processes you only see one of them. Use event-log-victorialogs."
+        "title": "事件日志保存在服务器内存中",
+        "description": "event-log-local 仅适用于开发。在生产环境中，每次重启事件日志都会丢失；如果服务器和 Worker 是独立的进程，你只能看到其中一个的事件。请使用 event-log-victorialogs。"
       },
-      "noReader": "Events are being written, but none of the storages can be read from Admin."
+      "noReader": "事件正在写入，但没有任何存储可供 Admin 读取。"
+    },
+    "notices": {
+      "key_rejected": {
+        "title": "Gorgo 不接受该项目密钥",
+        "description": "事件不会保存到 Gorgo。请检查 GORGO_LICENSE_KEY 中是否为 Gorgo 控制台提供的密钥。"
+      },
+      "subscription_required": {
+        "title": "Gorgo 不保存此项目的事件",
+        "description": "Gorgo 仅在订阅有效期间保存付费包的日志，而此项目没有此类订阅。订阅某个包后，其事件会在 5 分钟内开始保存，无需重启。"
+      },
+      "quota_exceeded": {
+        "title": "Gorgo Logs 的容量已用完",
+        "description": "在较早的事件过期之前，新事件不会被保存。升级到更大的套餐后会立即恢复保存。"
+      },
+      "quota_limited": {
+        "title": "Gorgo Logs 的容量即将用完",
+        "description": "目前只保存警告和错误。升级到更大的套餐后会恢复保存全部事件。"
+      },
+      "sources_rejected": {
+        "title": "插件的订阅已结束",
+        "description": "{{sources}} 的事件不会保存到 Gorgo，其余事件正常保存。续订插件后会恢复保存。"
+      },
+      "sources_over_quota": {
+        "title": "部分来源的存储空间已用完",
+        "description": "在较早的事件从存储中移除之前，{{sources}} 的事件不会保存到 Gorgo，其余事件正常保存。升级到更大的套餐后会恢复保存。"
+      },
+      "sources_need_tariff": {
+        "title": "部分来源的事件未保存到 Gorgo",
+        "description": "Gorgo 仅在订阅有效期间保存付费包的日志。{{sources}} 的事件不会保存到 Gorgo。"
+      },
+      "actions": {
+        "subscribe": "订阅",
+        "upgrade": "更改套餐",
+        "renew": "续订",
+        "key": "项目密钥"
+      }
     },
     "storages": {
-      "title": "Where the event log is written",
-      "subtitle": "Set in medusa-config.ts. Every event goes to each storage.",
-      "default": "Default",
-      "ok": "Working",
-      "failing": "Failing",
-      "off": "Off",
-      "never": "never",
-      "lastError": "Last error at {{time}}: {{message}}",
-      "pick": "Storage",
-      "button": "Storages",
-      "readFrom": "Read from",
-      "manage": "Storages…",
+      "title": "存储",
+      "subtitle": "事件日志的写入位置。每个事件都会写入每个存储，Admin 读取默认存储。存储在 medusa-config.ts 中设置。",
+      "default": "默认",
+      "ok": "正常",
+      "failing": "出错",
+      "off": "已关闭",
+      "never": "从未",
+      "lastError": "{{time}} 失败：{{message}}",
+      "pick": "存储",
+      "button": "存储",
+      "readFrom": "读取自",
+      "manage": "存储…",
       "facts": {
-        "address": "Address",
-        "keeps": "Keeps",
-        "kept": "Kept",
-        "sent": "Sent",
-        "queue": "Queue"
+        "address": "地址",
+        "keeps": "保存范围",
+        "kept": "已保存",
+        "sent": "已发送",
+        "queue": "队列"
       },
-      "keepsLevel": "{{level}} and above",
-      "keptInMemory": "{{kept}} of {{capacity}} events in memory",
-      "sent_one": "{{formatted}} event · last {{last}}",
-      "sent_other": "{{formatted}} events · last {{last}}",
-      "queue": "{{queued}} waiting · {{dropped}} dropped",
-      "localNote": "Memory of this Medusa process. Events are lost on restart and aren't seen by a worker or a script. For production, add VictoriaLogs.",
-      "checkAgain": "Check again",
-      "checkedAt": "Checked {{time}}",
-      "howToAdd": "How to add a storage",
-      "close": "Close",
+      "keepsLevel": "{{level}} 及以上",
+      "keptInMemory": "内存中 {{kept}}/{{capacity}} 个事件",
+      "sent_zero": "{{formatted}} 个事件 · 最近 {{last}}",
+      "sent_one": "{{formatted}} 个事件 · 最近 {{last}}",
+      "sent_two": "{{formatted}} 个事件 · 最近 {{last}}",
+      "sent_few": "{{formatted}} 个事件 · 最近 {{last}}",
+      "sent_many": "{{formatted}} 个事件 · 最近 {{last}}",
+      "sent_other": "{{formatted}} 个事件 · 最近 {{last}}",
+      "queue": "等待 {{queued}} 个 · 丢弃 {{dropped}} 个",
+      "localNote": "此 Medusa 进程的内存。重启后事件会丢失，Worker 或脚本也看不到这些事件。生产环境请添加 VictoriaLogs。",
+      "checkAgain": "重新检查",
+      "checkedAt": "{{time}} 检查",
+      "howToAdd": "如何添加存储",
+      "close": "关闭",
       "check": {
-        "button": "Check storage",
-        "running": "Writing a test event and looking for it…",
-        "seconds": "{{s}} s",
-        "answeredIn": "Answered in {{ms}} ms",
-        "foundHint": "Admin reads what the storage writes.",
-        "queueWaits": "While the storage doesn't answer, each batch of events is retried for about half a minute and then dropped.",
-        "notReadable": "Admin can't read this storage, so the event isn't looked for.",
-        "works": "The storage works",
-        "broken": "The storage check failed",
+        "button": "检查存储",
+        "running": "正在写入测试事件并查找…",
+        "seconds": "{{s}} 秒",
+        "answeredIn": "{{ms}} ms 内响应",
+        "foundHint": "Admin 读取的是存储中已写入的内容。",
+        "queueWaits": "存储无响应期间，每批事件会重试约半分钟，然后被丢弃。",
+        "notReadable": "Admin 无法读取此存储，因此不会查找该事件。",
+        "works": "存储工作正常",
+        "broken": "存储检查失败",
         "steps": {
           "reachable": {
-            "ok": "Reachable",
-            "failed": "Not reachable",
-            "skipped": "Not checked"
+            "ok": "可访问",
+            "failed": "无法访问",
+            "skipped": "未检查"
           },
           "written": {
-            "ok": "Test event written",
-            "failed": "Test event not written",
-            "skipped": "Test event not written"
+            "ok": "测试事件已写入",
+            "failed": "测试事件未写入",
+            "skipped": "测试事件未写入"
           },
           "found": {
-            "ok": "Found by search in {{time}}",
-            "failed": "Written, but not found",
-            "skipped": "Search not checked"
+            "ok": "通过搜索在 {{time}} 内找到",
+            "failed": "已写入，但未找到",
+            "skipped": "未检查搜索"
           }
         }
       }
     },
     "chart": {
-      "total_one": "{{formatted}} event",
-      "total_other": "{{formatted}} events",
-      "label": "Events per level over the period",
-      "none": "No events",
-      "now": "Now"
+      "total_zero": "{{formatted}} 个事件",
+      "total_one": "{{formatted}} 个事件",
+      "total_two": "{{formatted}} 个事件",
+      "total_few": "{{formatted}} 个事件",
+      "total_many": "{{formatted}} 个事件",
+      "total_other": "{{formatted}} 个事件",
+      "label": "该时间段内各级别的事件数",
+      "none": "无事件",
+      "now": "现在"
     },
     "filters": {
-      "all": "All",
-      "selected_one": "{{count}} selected",
-      "selected_other": "{{count}} selected"
+      "all": "全部",
+      "selected_zero": "已选择 {{count}} 项",
+      "selected_one": "已选择 {{count}} 项",
+      "selected_two": "已选择 {{count}} 项",
+      "selected_few": "已选择 {{count}} 项",
+      "selected_many": "已选择 {{count}} 项",
+      "selected_other": "已选择 {{count}} 项"
     },
     "live": {
-      "newEvents_one": "{{count}} new event",
-      "newEvents_other": "{{count}} new events",
-      "hint": "They wait at the top while you scroll, so the rows you're reading don't move.",
-      "backToTop": "Back to top"
+      "newEvents_zero": "{{count}} 个新事件",
+      "newEvents_one": "{{count}} 个新事件",
+      "newEvents_two": "{{count}} 个新事件",
+      "newEvents_few": "{{count}} 个新事件",
+      "newEvents_many": "{{count}} 个新事件",
+      "newEvents_other": "{{count}} 个新事件",
+      "hint": "滚动时它们会停留在顶部，因此你正在阅读的行不会移动。",
+      "backToTop": "回到顶部"
     },
     "export": {
-      "title": "Export",
-      "json": "Export JSON",
-      "csv": "Export CSV",
-      "running": "Exporting events…",
-      "done_one": "{{count}} event exported",
-      "done_other": "{{count}} events exported",
-      "cut": "Only the first {{limit}} are in the file. Narrow the filters to get the rest.",
-      "failed": "Couldn't export the events"
+      "title": "导出",
+      "json": "导出 JSON",
+      "csv": "导出 CSV",
+      "running": "正在导出事件…",
+      "done_zero": "已导出 {{count}} 个事件",
+      "done_one": "已导出 {{count}} 个事件",
+      "done_two": "已导出 {{count}} 个事件",
+      "done_few": "已导出 {{count}} 个事件",
+      "done_many": "已导出 {{count}} 个事件",
+      "done_other": "已导出 {{count}} 个事件",
+      "cut": "文件中只包含前 {{limit}} 个。缩小筛选条件可获取其余部分。",
+      "failed": "无法导出事件"
     },
     "empty": {
       "noMatches": {
-        "title": "No events match",
-        "description": "Nothing matches these filters in this period.",
-        "lastSeen": "Nothing matches in this period. The last matching event was {{time}}.",
-        "widen": "Show {{period}}",
-        "clear": "Clear filters"
+        "title": "没有匹配的事件",
+        "description": "此时间段内没有符合这些筛选条件的事件。",
+        "lastSeen": "此时间段内没有匹配项。最近一次匹配的事件发生在 {{time}}。",
+        "widen": "显示{{period}}",
+        "clear": "清除筛选"
       },
       "noEvents": {
-        "title": "No events yet",
-        "description": "Plugins write here when they exchange data, take a payment or get a webhook. Store code writes through getEventLogger.",
-        "test": "Send test event",
-        "docs": "How to write events"
+        "title": "暂无事件",
+        "description": "插件在交换数据、处理支付或收到 Webhook 时会写入这里。商店代码通过 getEventLogger 写入。",
+        "test": "发送测试事件",
+        "docs": "如何写入事件"
       },
       "unavailable": {
-        "title": "Can't read events",
-        "rejected": "{{storage}} refused the request. Check its address and key in medusa-config.ts.",
-        "unreachable": "{{storage}} doesn't answer. Each batch of new events is retried for about half a minute and then dropped.",
-        "description": "Check that the storage is running and its address in medusa-config.ts.",
-        "withFallback": "Read {{fallback}} meanwhile, or check the storage.",
-        "retry": "Retry",
-        "readFallback": "Read {{fallback}}"
+        "title": "无法读取事件",
+        "rejected": "{{storage}} 拒绝了请求。请检查 medusa-config.ts 中的地址和密钥。",
+        "unreachable": "{{storage}} 无响应。每批新事件会重试约半分钟，然后被丢弃。",
+        "description": "请检查存储是否正在运行，以及 medusa-config.ts 中的地址。",
+        "withFallback": "同时可以读取 {{fallback}}，或检查存储。",
+        "retry": "重试",
+        "readFallback": "读取 {{fallback}}"
       },
       "notConfigured": {
-        "title": "Nowhere to write events",
-        "docs": "Set up a storage"
+        "title": "没有可写入事件的位置",
+        "docs": "设置存储"
       },
       "noReader": {
-        "title": "No storage to read from"
+        "title": "没有可读取的存储"
       }
+    },
+    "widget": {
+      "title": "事件日志",
+      "live": "实时：新事件写入后立即显示",
+      "periods": {
+        "24h": "最近 24 小时",
+        "7d": "最近 7 天",
+        "30d": "最近 30 天",
+        "none": "最近 30 天没有事件"
+      },
+      "periodHints": {
+        "24h": "按最近 24 小时统计，因为该集成今天写入了事件",
+        "7d": "最近 24 小时没有事件，因此统计的是最近 7 天",
+        "30d": "最近 7 天没有事件，因此统计的是最近 30 天"
+      },
+      "countHint": "在事件日志中显示此时间段内的 {{level}} 事件",
+      "latest": "最新事件",
+      "justNow": "刚刚",
+      "shown_zero": "{{formatted}} 个事件中的 {{shown}} 个",
+      "shown_one": "{{formatted}} 个事件中的 {{shown}} 个",
+      "shown_two": "{{formatted}} 个事件中的 {{shown}} 个",
+      "shown_few": "{{formatted}} 个事件中的 {{shown}} 个",
+      "shown_many": "{{formatted}} 个事件中的 {{shown}} 个",
+      "shown_other": "{{formatted}} 个事件中的 {{shown}} 个",
+      "shownUncounted_zero": "{{formatted}} 个事件",
+      "shownUncounted_one": "{{formatted}} 个事件",
+      "shownUncounted_two": "{{formatted}} 个事件",
+      "shownUncounted_few": "{{formatted}} 个事件",
+      "shownUncounted_many": "{{formatted}} 个事件",
+      "shownUncounted_other": "{{formatted}} 个事件",
+      "all_zero": "全部 {{formatted}} 个事件",
+      "all_one": "全部 {{formatted}} 个事件",
+      "all_two": "全部 {{formatted}} 个事件",
+      "all_few": "全部 {{formatted}} 个事件",
+      "all_many": "全部 {{formatted}} 个事件",
+      "all_other": "全部 {{formatted}} 个事件",
+      "showMore": "再显示 {{count}} 个",
+      "viewAll": "查看全部",
+      "noEvents": {
+        "title": "暂无事件",
+        "description": "{{name}} 在运行时会写入这里：导入或发送了什么，哪里失败了。",
+        "docs": "集成如何工作"
+      },
+      "storageDown": {
+        "title": "无法读取事件",
+        "unreachable": "{{storage}} 无响应。{{name}} 的事件会重试约半分钟，然后被丢弃。",
+        "rejected": "{{storage}} 拒绝了请求。请检查 medusa-config.ts 中的地址和密钥。",
+        "storageAt": "{{address}} 上的 {{name}}",
+        "unknownStorage": "存储",
+        "retry": "重试",
+        "storages": "存储"
+      },
+      "noStorage": {
+        "title": "没有可写入事件的位置",
+        "description": "事件日志模块没有存储，因此 {{name}} 的事件不会被保存。",
+        "setup": "设置存储"
+      },
+      "setupStorage": {
+        "title": "设置存储",
+        "intro": "事件日志已安装，但还没有存储，因此不会保存 {{name}} 的事件。",
+        "explain": "存储是事件的保存位置。将其添加到 medusa-config.ts 后，此页面会显示最新事件及最近 24 小时的数量。",
+        "free": "两种存储均免费。",
+        "choose": "选择存储",
+        "memory": "内存，用于开发：event-log-local。无需运行任何服务，但重启后事件会丢失。",
+        "victorialogs": "VictoriaLogs，用于生产：event-log-victorialogs。由你自己的容器按设定的时长保存事件。",
+        "restart": "重启 Medusa。{{name}} 会立即开始写入事件。",
+        "guide": "打开存储指南",
+        "close": "关闭"
+      }
+    },
+    "orderWidget": {
+      "empty": {
+        "title": "此订单暂无事件",
+        "description": "Medusa、支付供应商和集成会把订单及其支付发生的情况写入这里。"
+      },
+      "storageDown": "事件日志存储无响应，因此无法显示此订单的事件。"
     }
   }
 }

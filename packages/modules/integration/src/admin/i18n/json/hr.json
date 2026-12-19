@@ -108,49 +108,49 @@
     "back": "Natrag na integracije",
     "license": {
       "title": {
-        "pending": "Checking license",
-        "active": "License active",
-        "renews": "License active, renews {{date}}",
-        "until": "License until {{date}}",
-        "ending": "License ends {{when}}",
-        "ended": "Subscription ended {{date}}",
-        "missing": "License key not set",
-        "malformed": "License key has the wrong format",
-        "invalid_key": "License key not accepted",
-        "no_subscription": "No subscription for this package",
-        "domain_not_allowed": "Domain not in the project",
-        "version_after_cutoff": "Version released after the subscription ended",
-        "version_unverifiable": "Version could not be verified",
-        "unknown": "License refused",
-        "unreachable": "License not checked"
+        "pending": "Provjera licencije",
+        "active": "Licencija je aktivna",
+        "renews": "Licencija je aktivna, obnavlja se {{date}}",
+        "until": "Licencija do {{date}}",
+        "ending": "Licencija istječe {{when}}",
+        "ended": "Pretplata je istekla {{date}}",
+        "missing": "Ključ licencije nije postavljen",
+        "malformed": "Ključ licencije ima pogrešan format",
+        "invalid_key": "Ključ licencije nije prihvaćen",
+        "no_subscription": "Nema pretplate za ovaj paket",
+        "domain_not_allowed": "Domena nije u projektu",
+        "version_after_cutoff": "Verzija je izdana nakon isteka pretplate",
+        "version_unverifiable": "Verziju nije bilo moguće provjeriti",
+        "unknown": "Licencija je odbijena",
+        "unreachable": "Licencija nije provjerena"
       },
       "hint": {
-        "pending": "The check runs at startup and takes a few seconds",
-        "ending": "The installed version keeps working. Renew to get new versions",
-        "ended": "The license covers versions up to {{version}}",
-        "missing": "Add GORGO_LICENSE_KEY to the environment of the Medusa server and worker, then restart them",
-        "malformed": "GORGO_LICENSE_KEY does not look like a project key",
-        "invalid_key": "The key is unknown or revoked",
-        "no_subscription": "Project “{{project}}” has no subscription for this package",
-        "domain_not_allowed": "{{host}} is not among the domains of project “{{project}}”",
-        "version_after_cutoff": "Install {{version}} or renew the subscription",
-        "version_unverifiable": "The check will run again automatically",
-        "unknown": "The license service refused the key",
-        "unreachable": "The license service is unreachable. The check will run again in 15 minutes"
+        "pending": "Provjera se pokreće pri pokretanju i traje nekoliko sekundi",
+        "ending": "Instalirana verzija i dalje radi. Obnovite pretplatu da dobijete nove verzije",
+        "ended": "Licencija pokriva verzije do {{version}}",
+        "missing": "Dodajte GORGO_LICENSE_KEY u okruženje Medusa poslužitelja i workera, zatim ih ponovno pokrenite",
+        "malformed": "GORGO_LICENSE_KEY ne izgleda kao ključ projekta",
+        "invalid_key": "Ključ je nepoznat ili opozvan",
+        "no_subscription": "Projekt „{{project}}“ nema pretplatu za ovaj paket",
+        "domain_not_allowed": "{{host}} nije među domenama projekta „{{project}}“",
+        "version_after_cutoff": "Instalirajte {{version}} ili obnovite pretplatu",
+        "version_unverifiable": "Provjera će se automatski ponovno pokrenuti",
+        "unknown": "Servis licenciranja odbio je ključ",
+        "unreachable": "Servis licenciranja nije dostupan. Provjera će se ponovno pokrenuti za 15 minuta"
       },
       "action": {
-        "account": "Open account",
-        "renew": "Renew",
-        "getKey": "Get a key",
-        "reissueKey": "Reissue key",
-        "subscribe": "Subscribe",
-        "addDomain": "Add domain"
+        "account": "Gorgo nadzorna ploča",
+        "renew": "Obnovi",
+        "getKey": "Nabavi ključ",
+        "reissueKey": "Ponovno izdaj ključ",
+        "subscribe": "Pretplati se",
+        "addDomain": "Dodaj domenu"
       },
-      "checked": "checked {{when}}",
-      "local": "local",
-      "plan": "paket {{name}}",
-      "recheck": "Check now",
-      "recheckFailed": "Could not check the license"
+      "checked": "provjereno {{when}}",
+      "local": "lokalno",
+      "plan": "Plan {{name}}",
+      "recheck": "Provjeri sada",
+      "recheckFailed": "Licenciju nije bilo moguće provjeriti"
     },
     "history": {
       "title": "Povijest promjena",
@@ -251,41 +251,41 @@
       }
     },
     "eventLog": {
-      "title": "Event Log",
+      "title": "Dnevnik događaja",
       "levels": {
         "debug": "Debug",
         "info": "Info",
-        "warn": "Warning",
-        "error": "Error"
+        "warn": "Upozorenje",
+        "error": "Pogreška"
       },
       "notInstalled": {
-        "badge": "Not installed",
-        "title": "See everything {{name}} does",
-        "description": "The Event Log module keeps what {{name}} imported, what failed and why. Install it to see the latest events here.",
+        "badge": "Nije instalirano",
+        "title": "Pogledajte sve što {{name}} radi",
+        "description": "Modul dnevnika događaja čuva što je {{name}} uvezao, što nije uspjelo i zašto. Instalirajte ga da ovdje vidite posljednje događaje.",
         "sample": {
           "finished": {
-            "label": "Exchange finished",
-            "message": "Exchange finished (orders) in 74 ms"
+            "label": "Razmjena završena",
+            "message": "Razmjena (narudžbe) završena za 74 ms"
           },
           "failed": {
-            "label": "Sign-in failed",
-            "message": "Couldn't sign in (wrong login or password)"
+            "label": "Prijava nije uspjela",
+            "message": "Prijava nije uspjela (pogrešna prijava ili lozinka)"
           }
         },
-        "setup": "Set up Event Log"
+        "setup": "Postavi dnevnik događaja"
       },
-      "open": "Open Event Log",
+      "open": "Otvori dnevnik događaja",
       "setup": {
-        "title": "Set up Event Log",
-        "intro": "Event Log keeps a journal of what your integrations do: every exchange with {{name}}, every payment status change, every error with its reason.",
-        "explain": "Once it's installed, this page shows the latest events of {{name}} and their counts for the last 24 hours. Every event opens with its details, the events of the same run and the raw JSON.",
-        "free": "Event Log is free. Keep events in memory while you develop, or in your own VictoriaLogs in production.",
-        "howTo": "How to set it up",
-        "install": "Install the package in your Medusa project.",
-        "configure": "Add the module to medusa-config.ts and choose where to keep events.",
-        "restart": "Restart Medusa. {{name}} starts writing events right away.",
-        "guide": "Open setup guide",
-        "close": "Close"
+        "title": "Postavi dnevnik događaja",
+        "intro": "Dnevnik događaja čuva zapis o tome što rade vaše integracije: svaku razmjenu s {{name}}, svaku promjenu statusa plaćanja, svaku pogrešku s razlogom.",
+        "explain": "Kad se instalira, ova stranica prikazuje posljednje događaje {{name}} i njihov broj za posljednja 24 sata. Svaki se događaj otvara s detaljima, događajima istog izvršavanja i sirovim JSON-om.",
+        "free": "Dnevnik događaja je besplatan. Čuvajte događaje u memoriji dok razvijate ili u vlastitom VictoriaLogs u produkciji.",
+        "howTo": "Kako ga postaviti",
+        "install": "Instalirajte paket u svoj Medusa projekt.",
+        "configure": "Dodajte modul u medusa-config.ts i odaberite gdje se čuvaju događaji.",
+        "restart": "Ponovno pokrenite Medusa. {{name}} odmah počinje upisivati događaje.",
+        "guide": "Otvori vodič za postavljanje",
+        "close": "Zatvori"
       }
     }
   }

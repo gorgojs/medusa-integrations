@@ -21,7 +21,11 @@
       "copyLink": "Copy link to this view",
       "linkCopied": "Link copied",
       "loadingMore": "Loading more events…",
+      "allShown_zero": "{{formatted}} events, all shown",
       "allShown_one": "{{formatted}} event, all shown",
+      "allShown_two": "{{formatted}} events, all shown",
+      "allShown_few": "{{formatted}} events, all shown",
+      "allShown_many": "{{formatted}} events, all shown",
       "allShown_other": "{{formatted}} events, all shown",
       "limitReached": "Showing the first {{shown}} of {{total}}. Narrow the filters or the period to see the rest."
     },
@@ -94,7 +98,11 @@
         "overview": "Overview",
         "json": "JSON"
       },
+      "jsonLabel_zero": "event.json · {{count}} keys",
       "jsonLabel_one": "event.json · {{count}} key",
+      "jsonLabel_two": "event.json · {{count}} keys",
+      "jsonLabel_few": "event.json · {{count}} keys",
+      "jsonLabel_many": "event.json · {{count}} keys",
       "jsonLabel_other": "event.json · {{count}} keys",
       "related": "Order history"
     },
@@ -104,7 +112,11 @@
     },
     "banners": {
       "notConfigured": {
+        "description_zero": "Plugins write their events to the server output only. {{count}} events since the last restart weren't kept. Add a storage to medusa-config.ts:",
         "description_one": "Plugins write their events to the server output only. {{count}} event since the last restart wasn't kept. Add a storage to medusa-config.ts:",
+        "description_two": "Plugins write their events to the server output only. {{count}} events since the last restart weren't kept. Add a storage to medusa-config.ts:",
+        "description_few": "Plugins write their events to the server output only. {{count}} events since the last restart weren't kept. Add a storage to medusa-config.ts:",
+        "description_many": "Plugins write their events to the server output only. {{count}} events since the last restart weren't kept. Add a storage to medusa-config.ts:",
         "description_other": "Plugins write their events to the server output only. {{count}} events since the last restart weren't kept. Add a storage to medusa-config.ts:"
       },
       "inMemory": {
@@ -116,7 +128,7 @@
     "notices": {
       "key_rejected": {
         "title": "Gorgo didn't accept the project key",
-        "description": "Events aren't kept at Gorgo. Check that GORGO_LICENSE_KEY holds the key from the Gorgo cabinet."
+        "description": "Events aren't kept at Gorgo. Check that GORGO_LICENSE_KEY holds the key from the Gorgo dashboard."
       },
       "subscription_required": {
         "title": "Gorgo doesn't keep this project's events",
@@ -171,7 +183,11 @@
       },
       "keepsLevel": "{{level}} and above",
       "keptInMemory": "{{kept}} of {{capacity}} events in memory",
+      "sent_zero": "{{formatted}} events · last {{last}}",
       "sent_one": "{{formatted}} event · last {{last}}",
+      "sent_two": "{{formatted}} events · last {{last}}",
+      "sent_few": "{{formatted}} events · last {{last}}",
+      "sent_many": "{{formatted}} events · last {{last}}",
       "sent_other": "{{formatted}} events · last {{last}}",
       "queue": "{{queued}} waiting · {{dropped}} dropped",
       "localNote": "Memory of this Medusa process. Events are lost on restart and aren't seen by a worker or a script. For production, add VictoriaLogs.",
@@ -209,7 +225,11 @@
       }
     },
     "chart": {
+      "total_zero": "{{formatted}} events",
       "total_one": "{{formatted}} event",
+      "total_two": "{{formatted}} events",
+      "total_few": "{{formatted}} events",
+      "total_many": "{{formatted}} events",
       "total_other": "{{formatted}} events",
       "label": "Events per level over the period",
       "none": "No events",
@@ -217,11 +237,19 @@
     },
     "filters": {
       "all": "All",
+      "selected_zero": "{{count}} selected",
       "selected_one": "{{count}} selected",
+      "selected_two": "{{count}} selected",
+      "selected_few": "{{count}} selected",
+      "selected_many": "{{count}} selected",
       "selected_other": "{{count}} selected"
     },
     "live": {
+      "newEvents_zero": "{{count}} new events",
       "newEvents_one": "{{count}} new event",
+      "newEvents_two": "{{count}} new events",
+      "newEvents_few": "{{count}} new events",
+      "newEvents_many": "{{count}} new events",
       "newEvents_other": "{{count}} new events",
       "hint": "They wait at the top while you scroll, so the rows you're reading don't move.",
       "backToTop": "Back to top"
@@ -231,7 +259,11 @@
       "json": "Export JSON",
       "csv": "Export CSV",
       "running": "Exporting events…",
+      "done_zero": "{{count}} events exported",
       "done_one": "{{count}} event exported",
+      "done_two": "{{count}} events exported",
+      "done_few": "{{count}} events exported",
+      "done_many": "{{count}} events exported",
       "done_other": "{{count}} events exported",
       "cut": "Only the first {{limit}} are in the file. Narrow the filters to get the rest.",
       "failed": "Couldn't export the events"
@@ -284,11 +316,23 @@
       "countHint": "Show {{level}} events of this period in Event Log",
       "latest": "Latest events",
       "justNow": "just now",
+      "shown_zero": "{{shown}} of {{formatted}} events",
       "shown_one": "{{shown}} of {{formatted}} event",
+      "shown_two": "{{shown}} of {{formatted}} events",
+      "shown_few": "{{shown}} of {{formatted}} events",
+      "shown_many": "{{shown}} of {{formatted}} events",
       "shown_other": "{{shown}} of {{formatted}} events",
+      "shownUncounted_zero": "{{formatted}} events",
       "shownUncounted_one": "{{formatted}} event",
+      "shownUncounted_two": "{{formatted}} events",
+      "shownUncounted_few": "{{formatted}} events",
+      "shownUncounted_many": "{{formatted}} events",
       "shownUncounted_other": "{{formatted}} events",
+      "all_zero": "All {{formatted}} events",
       "all_one": "{{formatted}} event",
+      "all_two": "All {{formatted}} events",
+      "all_few": "All {{formatted}} events",
+      "all_many": "All {{formatted}} events",
       "all_other": "All {{formatted}} events",
       "showMore": "Show {{count}} more",
       "viewAll": "View all",

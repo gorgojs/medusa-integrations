@@ -1,228 +1,379 @@
 {
   "eventLog": {
     "status": {
-      "succeeded": "Succeeded",
-      "partial": "With warnings",
-      "failed": "Failed"
+      "succeeded": "تم بنجاح",
+      "partial": "مع تحذيرات",
+      "failed": "فشل"
     },
     "duration": {
       "ms": "{{ms}} ms",
-      "s": "{{s}} s",
-      "minSec": "{{m}} min {{s}} s",
-      "hm": "{{h}} h {{m}} min"
+      "s": "{{s}} ث",
+      "minSec": "{{m}} د {{s}} ث",
+      "hm": "{{h}} س {{m}} د"
     },
     "page": {
-      "title": "Event Log",
-      "subtitle": "What plugins did: exchanges, imports, webhooks and errors",
-      "search": "Search messages",
-      "empty": "No events yet. They appear once a plugin runs.",
-      "emptyFiltered": "No events match your filters.",
-      "refresh": "Refresh",
-      "copyLink": "Copy link to this view",
-      "linkCopied": "Link copied",
-      "loadingMore": "Loading more events…",
-      "allShown_one": "{{formatted}} event, all shown",
-      "allShown_other": "{{formatted}} events, all shown",
-      "limitReached": "Showing the first {{shown}} of {{total}}. Narrow the filters or the period to see the rest."
+      "title": "سجل الأحداث",
+      "subtitle": "ما فعلته الإضافات وكود المتجر: عمليات التبادل والمدفوعات وWebhook والأخطاء",
+      "search": "ابحث في الرسائل أو الأحداث أو المعرّفات",
+      "empty": "لا توجد أحداث بعد. تظهر بمجرد تشغيل إحدى الإضافات.",
+      "emptyFiltered": "لا توجد أحداث تطابق عوامل التصفية.",
+      "refresh": "تحديث",
+      "copyLink": "نسخ رابط هذا العرض",
+      "linkCopied": "تم نسخ الرابط",
+      "loadingMore": "جارٍ تحميل المزيد من الأحداث…",
+      "allShown_zero": "{{formatted}} أحداث، الكل معروض",
+      "allShown_one": "{{formatted}} حدث، الكل معروض",
+      "allShown_two": "{{formatted}} حدثان، الكل معروض",
+      "allShown_few": "{{formatted}} أحداث، الكل معروض",
+      "allShown_many": "{{formatted}} حدثًا، الكل معروض",
+      "allShown_other": "{{formatted}} حدث، الكل معروض",
+      "limitReached": "يُعرض أول {{shown}} من {{total}}. ضيّق عوامل التصفية أو الفترة لعرض الباقي."
     },
     "columns": {
-      "time": "Time",
-      "source": "Source",
-      "level": "Level",
-      "event": "Event",
-      "message": "Message"
+      "time": "الوقت",
+      "source": "المصدر",
+      "level": "المستوى",
+      "event": "الحدث",
+      "message": "الرسالة"
     },
     "sort": {
-      "tooltip": "Sort",
-      "asc": "Ascending",
-      "desc": "Descending"
+      "tooltip": "فرز",
+      "asc": "تصاعدي",
+      "desc": "تنازلي"
     },
     "levels": {
       "debug": "Debug",
       "info": "Info",
-      "warn": "Warning",
-      "error": "Error"
+      "warn": "تحذير",
+      "error": "خطأ"
     },
     "period": {
-      "custom": "Custom",
-      "from": "From",
-      "to": "To",
-      "label": "Period",
-      "live": "Live",
-      "wholeRun": "Whole run",
-      "wholeRunHint": "The run sets the time. Remove the run filter to pick a period.",
+      "custom": "نطاق مخصص",
+      "from": "من",
+      "to": "إلى",
+      "label": "الفترة",
+      "live": "مباشر",
+      "wholeRun": "التشغيل كاملًا",
+      "wholeRunHint": "يحدد التشغيل الوقت. أزل عامل تصفية التشغيل لاختيار فترة.",
       "presets": {
-        "15m": "Last 15 minutes",
-        "1h": "Last hour",
-        "24h": "Last 24 hours",
-        "7d": "Last 7 days",
-        "30d": "Last 30 days"
+        "15m": "آخر 15 دقيقة",
+        "1h": "آخر ساعة",
+        "24h": "آخر 24 ساعة",
+        "7d": "آخر 7 أيام",
+        "30d": "آخر 30 يومًا"
       },
-      "now": "Now",
-      "apply": "Apply"
+      "now": "الآن",
+      "apply": "تطبيق"
     },
     "sources": {
-      "app": "App"
+      "app": "التطبيق"
     },
     "event": {
-      "loading": "Loading…",
-      "notFound": "This event wasn't found. It may have expired.",
-      "instance": "Instance",
-      "status": "Result",
-      "duration": "Duration",
-      "run": "Run",
-      "showRun": "All events of this run",
-      "id": "Event ID",
-      "attributes": "Details",
-      "noAttributes": "No details",
-      "heading": "Event details",
-      "message": "Message",
-      "copyMessage": "Copy message",
-      "previous": "Newer event",
-      "next": "Older event",
-      "copyLink": "Copy link to this event",
-      "linkCopied": "Link copied",
-      "showAllEvent": "Show all such events",
-      "showAllSource": "Show all events of this source",
-      "showAllInstance": "Show all events of this instance",
-      "around": "Around this event",
-      "showInTable": "Show in table",
-      "thisEvent": "this event",
-      "copyJson": "Copy as JSON",
-      "copied": "Copied"
+      "loading": "جارٍ التحميل…",
+      "notFound": "لم يتم العثور على هذا الحدث. ربما انتهت صلاحيته.",
+      "instance": "النسخة",
+      "status": "النتيجة",
+      "duration": "المدة",
+      "run": "التشغيل",
+      "showRun": "عرض كل أحداث هذا التشغيل",
+      "id": "معرّف الحدث",
+      "attributes": "التفاصيل",
+      "noAttributes": "لا توجد تفاصيل",
+      "heading": "تفاصيل الحدث",
+      "message": "الرسالة",
+      "copyMessage": "نسخ الرسالة",
+      "previous": "حدث أحدث",
+      "next": "حدث أقدم",
+      "copyLink": "نسخ رابط هذا الحدث",
+      "linkCopied": "تم نسخ الرابط",
+      "showAllEvent": "عرض كل الأحداث المماثلة",
+      "showAllSource": "عرض كل أحداث هذا المصدر",
+      "showAllInstance": "عرض كل أحداث هذه النسخة",
+      "around": "حول هذا الحدث",
+      "showInTable": "عرض في الجدول",
+      "thisEvent": "هذا الحدث",
+      "copyJson": "نسخ بصيغة JSON",
+      "copied": "تم النسخ",
+      "tabs": {
+        "overview": "نظرة عامة",
+        "json": "JSON"
+      },
+      "jsonLabel_zero": "event.json · {{count}} مفاتيح",
+      "jsonLabel_one": "event.json · {{count}} مفتاح",
+      "jsonLabel_two": "event.json · {{count}} مفتاحان",
+      "jsonLabel_few": "event.json · {{count}} مفاتيح",
+      "jsonLabel_many": "event.json · {{count}} مفتاحًا",
+      "jsonLabel_other": "event.json · {{count}} مفتاح",
+      "related": "تاريخ الطلب"
     },
     "boolean": {
-      "true": "Yes",
-      "false": "No"
+      "true": "نعم",
+      "false": "لا"
     },
     "banners": {
       "notConfigured": {
-        "description_one": "Plugins write their events to the server output only. {{count}} event since the last restart wasn't kept. Add a storage to medusa-config.ts:",
-        "description_other": "Plugins write their events to the server output only. {{count}} events since the last restart weren't kept. Add a storage to medusa-config.ts:"
+        "description_zero": "تكتب الإضافات أحداثها في مخرجات الخادم فقط. لم يتم الاحتفاظ بـ {{count}} أحداث منذ آخر إعادة تشغيل. أضف وحدة تخزين إلى medusa-config.ts:",
+        "description_one": "تكتب الإضافات أحداثها في مخرجات الخادم فقط. لم يتم الاحتفاظ بـ {{count}} حدث منذ آخر إعادة تشغيل. أضف وحدة تخزين إلى medusa-config.ts:",
+        "description_two": "تكتب الإضافات أحداثها في مخرجات الخادم فقط. لم يتم الاحتفاظ بـ {{count}} حدثين منذ آخر إعادة تشغيل. أضف وحدة تخزين إلى medusa-config.ts:",
+        "description_few": "تكتب الإضافات أحداثها في مخرجات الخادم فقط. لم يتم الاحتفاظ بـ {{count}} أحداث منذ آخر إعادة تشغيل. أضف وحدة تخزين إلى medusa-config.ts:",
+        "description_many": "تكتب الإضافات أحداثها في مخرجات الخادم فقط. لم يتم الاحتفاظ بـ {{count}} حدثًا منذ آخر إعادة تشغيل. أضف وحدة تخزين إلى medusa-config.ts:",
+        "description_other": "تكتب الإضافات أحداثها في مخرجات الخادم فقط. لم يتم الاحتفاظ بـ {{count}} حدث منذ آخر إعادة تشغيل. أضف وحدة تخزين إلى medusa-config.ts:"
       },
       "inMemory": {
-        "title": "The event log is kept in the server's memory",
-        "description": "event-log-local is meant for development. In production the event log is lost on every restart, and with separate server and worker processes you only see one of them. Use event-log-victorialogs."
+        "title": "يُحفظ سجل الأحداث في ذاكرة الخادم",
+        "description": "event-log-local مخصص للتطوير. في بيئة الإنتاج يضيع سجل الأحداث عند كل إعادة تشغيل، ومع وجود عمليتي خادم وعامل منفصلتين ترى إحداهما فقط. استخدم event-log-victorialogs."
       },
-      "noReader": "Events are being written, but none of the storages can be read from Admin."
+      "noReader": "تتم كتابة الأحداث، لكن لا يمكن قراءتها من لوحة الإدارة في أي من وحدات التخزين."
+    },
+    "notices": {
+      "key_rejected": {
+        "title": "لم يقبل Gorgo مفتاح المشروع",
+        "description": "لا يتم حفظ الأحداث لدى Gorgo. تأكد من أن GORGO_LICENSE_KEY يحتوي على المفتاح من لوحة تحكم Gorgo."
+      },
+      "subscription_required": {
+        "title": "لا يحفظ Gorgo أحداث هذا المشروع",
+        "description": "يحفظ Gorgo سجلات الحزم المدفوعة طالما كان اشتراكها فعالًا، وليس لهذا المشروع اشتراك كهذا. بعد الاشتراك في حزمة تُحفظ أحداثها خلال 5 دقائق، دون إعادة تشغيل."
+      },
+      "quota_exceeded": {
+        "title": "تم استهلاك حجم Gorgo Logs",
+        "description": "لا يتم حفظ الأحداث إلى أن تنتهي صلاحية الأحداث الأقدم. تعيد الخطة الأكبر حفظها فورًا."
+      },
+      "quota_limited": {
+        "title": "اقترب حجم Gorgo Logs من النفاد",
+        "description": "تُحفظ التحذيرات والأخطاء فقط. تعيد الخطة الأكبر حفظ كل شيء."
+      },
+      "sources_rejected": {
+        "title": "انتهى اشتراك الإضافة",
+        "description": "لا يتم حفظ أحداث {{sources}} لدى Gorgo، بينما يُحفظ كل ما عداها. جدّد اشتراك الإضافة لحفظها من جديد."
+      },
+      "sources_over_quota": {
+        "title": "نفدت مساحة التخزين لبعض المصادر",
+        "description": "لا يتم حفظ أحداث {{sources}} لدى Gorgo إلى أن تغادر الأحداث الأقدم وحدة التخزين، بينما يُحفظ كل ما عداها. تعيد الخطة الأكبر حفظها."
+      },
+      "sources_need_tariff": {
+        "title": "لا يتم حفظ أحداث بعض المصادر لدى Gorgo",
+        "description": "يحفظ Gorgo سجلات الحزم المدفوعة طالما كان اشتراكها فعالًا. لا يتم حفظ أحداث {{sources}} لدى Gorgo."
+      },
+      "actions": {
+        "subscribe": "اشتراك",
+        "upgrade": "تغيير الخطة",
+        "renew": "تجديد",
+        "key": "مفتاح المشروع"
+      }
     },
     "storages": {
-      "title": "Where the event log is written",
-      "subtitle": "Set in medusa-config.ts. Every event goes to each storage.",
-      "default": "Default",
-      "ok": "Working",
-      "failing": "Failing",
-      "off": "Off",
-      "never": "never",
-      "lastError": "Last error at {{time}}: {{message}}",
-      "pick": "Storage",
-      "button": "Storages",
-      "readFrom": "Read from",
-      "manage": "Storages…",
+      "title": "وحدات التخزين",
+      "subtitle": "المكان الذي يُكتب فيه سجل الأحداث. يذهب كل حدث إلى كل وحدة تخزين، وتقرأ لوحة الإدارة من الافتراضية. تُضبط وحدات التخزين في medusa-config.ts.",
+      "default": "الافتراضية",
+      "ok": "تعمل",
+      "failing": "معطلة",
+      "off": "متوقفة",
+      "never": "أبدًا",
+      "lastError": "فشل {{time}}: {{message}}",
+      "pick": "وحدة التخزين",
+      "button": "وحدات التخزين",
+      "readFrom": "القراءة من",
+      "manage": "وحدات التخزين…",
       "facts": {
-        "address": "Address",
-        "keeps": "Keeps",
-        "kept": "Kept",
-        "sent": "Sent",
-        "queue": "Queue"
+        "address": "العنوان",
+        "keeps": "تحتفظ بـ",
+        "kept": "المحفوظ",
+        "sent": "المرسل",
+        "queue": "قائمة الانتظار"
       },
-      "keepsLevel": "{{level}} and above",
-      "keptInMemory": "{{kept}} of {{capacity}} events in memory",
-      "sent_one": "{{formatted}} event · last {{last}}",
-      "sent_other": "{{formatted}} events · last {{last}}",
-      "queue": "{{queued}} waiting · {{dropped}} dropped",
-      "localNote": "Memory of this Medusa process. Events are lost on restart and aren't seen by a worker or a script. For production, add VictoriaLogs.",
-      "checkAgain": "Check again",
-      "checkedAt": "Checked {{time}}",
-      "howToAdd": "How to add a storage",
-      "close": "Close",
+      "keepsLevel": "{{level}} وما فوقه",
+      "keptInMemory": "{{kept}} من {{capacity}} حدث في الذاكرة",
+      "sent_zero": "{{formatted}} أحداث · آخرها {{last}}",
+      "sent_one": "{{formatted}} حدث · آخرها {{last}}",
+      "sent_two": "{{formatted}} حدثان · آخرها {{last}}",
+      "sent_few": "{{formatted}} أحداث · آخرها {{last}}",
+      "sent_many": "{{formatted}} حدثًا · آخرها {{last}}",
+      "sent_other": "{{formatted}} حدث · آخرها {{last}}",
+      "queue": "{{queued}} في الانتظار · {{dropped}} متروكة",
+      "localNote": "ذاكرة عملية Medusa هذه. تضيع الأحداث عند إعادة التشغيل ولا يراها العامل ولا أي سكربت. للإنتاج أضف VictoriaLogs.",
+      "checkAgain": "فحص مرة أخرى",
+      "checkedAt": "تم الفحص {{time}}",
+      "howToAdd": "كيفية إضافة وحدة تخزين",
+      "close": "إغلاق",
       "check": {
-        "button": "Check storage",
-        "running": "Writing a test event and looking for it…",
-        "seconds": "{{s}} s",
-        "answeredIn": "Answered in {{ms}} ms",
-        "foundHint": "Admin reads what the storage writes.",
-        "queueWaits": "While the storage doesn't answer, each batch of events is retried for about half a minute and then dropped.",
-        "notReadable": "Admin can't read this storage, so the event isn't looked for.",
-        "works": "The storage works",
-        "broken": "The storage check failed",
+        "button": "فحص وحدة التخزين",
+        "running": "جارٍ كتابة حدث تجريبي والبحث عنه…",
+        "seconds": "{{s}} ث",
+        "answeredIn": "كان الرد خلال {{ms}} ms",
+        "foundHint": "تقرأ لوحة الإدارة ما تكتبه وحدة التخزين.",
+        "queueWaits": "ما دامت وحدة التخزين لا تستجيب، تُعاد محاولة كل دفعة من الأحداث لنحو نصف دقيقة ثم تُترك.",
+        "notReadable": "لا يمكن للوحة الإدارة قراءة وحدة التخزين هذه، لذلك لا يتم البحث عن الحدث.",
+        "works": "وحدة التخزين تعمل",
+        "broken": "فشل فحص وحدة التخزين",
         "steps": {
           "reachable": {
-            "ok": "Reachable",
-            "failed": "Not reachable",
-            "skipped": "Not checked"
+            "ok": "يمكن الوصول إليها",
+            "failed": "لا يمكن الوصول إليها",
+            "skipped": "لم تُفحص"
           },
           "written": {
-            "ok": "Test event written",
-            "failed": "Test event not written",
-            "skipped": "Test event not written"
+            "ok": "تمت كتابة الحدث التجريبي",
+            "failed": "لم تتم كتابة الحدث التجريبي",
+            "skipped": "لم تتم كتابة الحدث التجريبي"
           },
           "found": {
-            "ok": "Found by search in {{time}}",
-            "failed": "Written, but not found",
-            "skipped": "Search not checked"
+            "ok": "تم العثور عليه بالبحث خلال {{time}}",
+            "failed": "تمت كتابته لكن لم يُعثر عليه",
+            "skipped": "لم يُفحص البحث"
           }
         }
       }
     },
     "chart": {
-      "total_one": "{{formatted}} event",
-      "total_other": "{{formatted}} events",
-      "label": "Events per level over the period",
-      "none": "No events",
-      "now": "Now"
+      "total_zero": "{{formatted}} أحداث",
+      "total_one": "{{formatted}} حدث",
+      "total_two": "{{formatted}} حدثان",
+      "total_few": "{{formatted}} أحداث",
+      "total_many": "{{formatted}} حدثًا",
+      "total_other": "{{formatted}} حدث",
+      "label": "الأحداث حسب المستوى خلال الفترة",
+      "none": "لا توجد أحداث",
+      "now": "الآن"
     },
     "filters": {
-      "all": "All",
-      "selected_one": "{{count}} selected",
-      "selected_other": "{{count}} selected"
+      "all": "الكل",
+      "selected_zero": "المحدد: {{count}}",
+      "selected_one": "المحدد: {{count}}",
+      "selected_two": "المحدد: {{count}}",
+      "selected_few": "المحدد: {{count}}",
+      "selected_many": "المحدد: {{count}}",
+      "selected_other": "المحدد: {{count}}"
     },
     "live": {
-      "newEvents_one": "{{count}} new event",
-      "newEvents_other": "{{count}} new events",
-      "hint": "They wait at the top while you scroll, so the rows you're reading don't move.",
-      "backToTop": "Back to top"
+      "newEvents_zero": "{{count}} أحداث جديدة",
+      "newEvents_one": "{{count}} حدث جديد",
+      "newEvents_two": "{{count}} حدثان جديدان",
+      "newEvents_few": "{{count}} أحداث جديدة",
+      "newEvents_many": "{{count}} حدثًا جديدًا",
+      "newEvents_other": "{{count}} حدث جديد",
+      "hint": "تنتظر في الأعلى أثناء التمرير، فلا تتحرك الصفوف التي تقرؤها.",
+      "backToTop": "العودة إلى الأعلى"
     },
     "export": {
-      "title": "Export",
-      "json": "Export JSON",
-      "csv": "Export CSV",
-      "running": "Exporting events…",
-      "done_one": "{{count}} event exported",
-      "done_other": "{{count}} events exported",
-      "cut": "Only the first {{limit}} are in the file. Narrow the filters to get the rest.",
-      "failed": "Couldn't export the events"
+      "title": "تصدير",
+      "json": "تصدير JSON",
+      "csv": "تصدير CSV",
+      "running": "جارٍ تصدير الأحداث…",
+      "done_zero": "تم تصدير {{count}} أحداث",
+      "done_one": "تم تصدير {{count}} حدث",
+      "done_two": "تم تصدير {{count}} حدثين",
+      "done_few": "تم تصدير {{count}} أحداث",
+      "done_many": "تم تصدير {{count}} حدثًا",
+      "done_other": "تم تصدير {{count}} حدث",
+      "cut": "يحتوي الملف على أول {{limit}} فقط. ضيّق عوامل التصفية للحصول على الباقي.",
+      "failed": "تعذّر تصدير الأحداث"
     },
     "empty": {
       "noMatches": {
-        "title": "No events match",
-        "description": "Nothing matches these filters in this period.",
-        "lastSeen": "Nothing matches in this period. The last matching event was {{time}}.",
-        "widen": "Show {{period}}",
-        "clear": "Clear filters"
+        "title": "لا توجد أحداث مطابقة",
+        "description": "لا شيء يطابق عوامل التصفية هذه في هذه الفترة.",
+        "lastSeen": "لا شيء يطابق في هذه الفترة. كان آخر حدث مطابق {{time}}.",
+        "widen": "عرض {{period}}",
+        "clear": "مسح عوامل التصفية"
       },
       "noEvents": {
-        "title": "No events yet",
-        "description": "Plugins write here when they exchange data, take a payment or get a webhook. Store code writes through getEventLogger.",
-        "test": "Send test event",
-        "docs": "How to write events"
+        "title": "لا توجد أحداث بعد",
+        "description": "تكتب الإضافات هنا عندما تتبادل البيانات أو تتلقى دفعة أو Webhook. يكتب كود المتجر عبر getEventLogger.",
+        "test": "إرسال حدث تجريبي",
+        "docs": "كيفية كتابة الأحداث"
       },
       "unavailable": {
-        "title": "Can't read events",
-        "rejected": "{{storage}} refused the request. Check its address and key in medusa-config.ts.",
-        "unreachable": "{{storage}} doesn't answer. Each batch of new events is retried for about half a minute and then dropped.",
-        "description": "Check that the storage is running and its address in medusa-config.ts.",
-        "withFallback": "Read {{fallback}} meanwhile, or check the storage.",
-        "retry": "Retry",
-        "readFallback": "Read {{fallback}}"
+        "title": "تعذّرت قراءة الأحداث",
+        "rejected": "رفض {{storage}} الطلب. تحقق من عنوانه ومفتاحه في medusa-config.ts.",
+        "unreachable": "لا يستجيب {{storage}}. تُعاد محاولة كل دفعة من الأحداث الجديدة لنحو نصف دقيقة ثم تُترك.",
+        "description": "تحقق من أن وحدة التخزين تعمل ومن عنوانها في medusa-config.ts.",
+        "withFallback": "اقرأ {{fallback}} في هذه الأثناء، أو افحص وحدة التخزين.",
+        "retry": "إعادة المحاولة",
+        "readFallback": "قراءة {{fallback}}"
       },
       "notConfigured": {
-        "title": "Nowhere to write events",
-        "docs": "Set up a storage"
+        "title": "لا يوجد مكان لكتابة الأحداث",
+        "docs": "إعداد وحدة تخزين"
       },
       "noReader": {
-        "title": "No storage to read from"
+        "title": "لا توجد وحدة تخزين للقراءة منها"
       }
+    },
+    "widget": {
+      "title": "سجل الأحداث",
+      "live": "مباشر: تظهر الأحداث الجديدة فور كتابتها",
+      "periods": {
+        "24h": "آخر 24 ساعة",
+        "7d": "آخر 7 أيام",
+        "30d": "آخر 30 يومًا",
+        "none": "لا توجد أحداث في آخر 30 يومًا"
+      },
+      "periodHints": {
+        "24h": "العدد خلال آخر 24 ساعة، لأن التكامل كتب أحداثًا اليوم",
+        "7d": "لا توجد أحداث في آخر 24 ساعة، لذلك يغطي العدد آخر 7 أيام",
+        "30d": "لا توجد أحداث في آخر 7 أيام، لذلك يغطي العدد آخر 30 يومًا"
+      },
+      "countHint": "عرض أحداث {{level}} لهذه الفترة في سجل الأحداث",
+      "latest": "أحدث الأحداث",
+      "justNow": "الآن",
+      "shown_zero": "{{shown}} من {{formatted}} أحداث",
+      "shown_one": "{{shown}} من {{formatted}} حدث",
+      "shown_two": "{{shown}} من {{formatted}} حدثين",
+      "shown_few": "{{shown}} من {{formatted}} أحداث",
+      "shown_many": "{{shown}} من {{formatted}} حدثًا",
+      "shown_other": "{{shown}} من {{formatted}} حدث",
+      "shownUncounted_zero": "{{formatted}} أحداث",
+      "shownUncounted_one": "{{formatted}} حدث",
+      "shownUncounted_two": "{{formatted}} حدثان",
+      "shownUncounted_few": "{{formatted}} أحداث",
+      "shownUncounted_many": "{{formatted}} حدثًا",
+      "shownUncounted_other": "{{formatted}} حدث",
+      "all_zero": "كل الأحداث ({{formatted}})",
+      "all_one": "{{formatted}} حدث",
+      "all_two": "كل الأحداث ({{formatted}})",
+      "all_few": "كل الأحداث ({{formatted}})",
+      "all_many": "كل الأحداث ({{formatted}})",
+      "all_other": "كل الأحداث ({{formatted}})",
+      "showMore": "عرض {{count}} أخرى",
+      "viewAll": "عرض الكل",
+      "noEvents": {
+        "title": "لا توجد أحداث بعد",
+        "description": "تكتب {{name}} هنا أثناء عملها: ما استوردته أو أرسلته وما فشل.",
+        "docs": "كيف يعمل التكامل"
+      },
+      "storageDown": {
+        "title": "تعذّرت قراءة الأحداث",
+        "unreachable": "لا يستجيب {{storage}}. تُعاد محاولة أحداث {{name}} لنحو نصف دقيقة ثم تُترك.",
+        "rejected": "رفض {{storage}} الطلب. تحقق من عنوانه ومفتاحه في medusa-config.ts.",
+        "storageAt": "{{name}} على {{address}}",
+        "unknownStorage": "وحدة التخزين",
+        "retry": "إعادة المحاولة",
+        "storages": "وحدات التخزين"
+      },
+      "noStorage": {
+        "title": "لا يوجد مكان لكتابة الأحداث",
+        "description": "ليست لوحدة سجل الأحداث وحدة تخزين، لذلك لا يتم حفظ أحداث {{name}}.",
+        "setup": "إعداد وحدة تخزين"
+      },
+      "setupStorage": {
+        "title": "إعداد وحدة تخزين",
+        "intro": "سجل الأحداث مثبّت، لكن ليست له وحدة تخزين بعد، لذلك لا يحفظ أحداث {{name}}.",
+        "explain": "وحدة التخزين هي المكان الذي تُحفظ فيه الأحداث. أضف واحدة إلى medusa-config.ts وستعرض هذه الصفحة أحدث الأحداث وأعدادها لآخر 24 ساعة.",
+        "free": "وحدتا التخزين مجانيتان.",
+        "choose": "اختر وحدة تخزين",
+        "memory": "في الذاكرة، للتطوير: event-log-local. لا حاجة إلى تشغيل شيء، لكن الأحداث تضيع بعد إعادة التشغيل.",
+        "victorialogs": "VictoriaLogs، للإنتاج: event-log-victorialogs. حاويتك الخاصة تحفظ الأحداث للمدة التي تحددها.",
+        "restart": "أعد تشغيل Medusa. تبدأ {{name}} بكتابة الأحداث فورًا.",
+        "guide": "فتح دليل وحدات التخزين",
+        "close": "إغلاق"
+      }
+    },
+    "orderWidget": {
+      "empty": {
+        "title": "لا توجد أحداث لهذا الطلب بعد",
+        "description": "تكتب Medusa ومزودو الدفع والتكاملات هنا ما يحدث للطلب ومدفوعاته."
+      },
+      "storageDown": "لا تستجيب وحدة تخزين سجل الأحداث، لذلك تتعذر عرض أحداث هذا الطلب."
     }
   }
 }

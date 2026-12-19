@@ -13,15 +13,19 @@
     },
     "page": {
       "title": "Event Log",
-      "subtitle": "What plugins did: exchanges, imports, webhooks and errors",
-      "search": "Search messages",
+      "subtitle": "What plugins and store code did: exchanges, payments, webhooks and errors",
+      "search": "Search messages, events or IDs",
       "empty": "No events yet. They appear once a plugin runs.",
       "emptyFiltered": "No events match your filters.",
       "refresh": "Refresh",
       "copyLink": "Copy link to this view",
       "linkCopied": "Link copied",
       "loadingMore": "Loading more events…",
+      "allShown_zero": "{{formatted}} events, all shown",
       "allShown_one": "{{formatted}} event, all shown",
+      "allShown_two": "{{formatted}} events, all shown",
+      "allShown_few": "{{formatted}} events, all shown",
+      "allShown_many": "{{formatted}} events, all shown",
       "allShown_other": "{{formatted}} events, all shown",
       "limitReached": "Showing the first {{shown}} of {{total}}. Narrow the filters or the period to see the rest."
     },
@@ -44,7 +48,7 @@
       "error": "Error"
     },
     "period": {
-      "custom": "Custom",
+      "custom": "Custom range",
       "from": "From",
       "to": "To",
       "label": "Period",
@@ -71,7 +75,7 @@
       "status": "Result",
       "duration": "Duration",
       "run": "Run",
-      "showRun": "All events of this run",
+      "showRun": "Show all events of this run",
       "id": "Event ID",
       "attributes": "Details",
       "noAttributes": "No details",
@@ -89,7 +93,18 @@
       "showInTable": "Show in table",
       "thisEvent": "this event",
       "copyJson": "Copy as JSON",
-      "copied": "Copied"
+      "copied": "Copied",
+      "tabs": {
+        "overview": "Overview",
+        "json": "JSON"
+      },
+      "jsonLabel_zero": "event.json · {{count}} keys",
+      "jsonLabel_one": "event.json · {{count}} key",
+      "jsonLabel_two": "event.json · {{count}} keys",
+      "jsonLabel_few": "event.json · {{count}} keys",
+      "jsonLabel_many": "event.json · {{count}} keys",
+      "jsonLabel_other": "event.json · {{count}} keys",
+      "related": "Order history"
     },
     "boolean": {
       "true": "Yes",
@@ -97,7 +112,11 @@
     },
     "banners": {
       "notConfigured": {
+        "description_zero": "Plugins write their events to the server output only. {{count}} events since the last restart weren't kept. Add a storage to medusa-config.ts:",
         "description_one": "Plugins write their events to the server output only. {{count}} event since the last restart wasn't kept. Add a storage to medusa-config.ts:",
+        "description_two": "Plugins write their events to the server output only. {{count}} events since the last restart weren't kept. Add a storage to medusa-config.ts:",
+        "description_few": "Plugins write their events to the server output only. {{count}} events since the last restart weren't kept. Add a storage to medusa-config.ts:",
+        "description_many": "Plugins write their events to the server output only. {{count}} events since the last restart weren't kept. Add a storage to medusa-config.ts:",
         "description_other": "Plugins write their events to the server output only. {{count}} events since the last restart weren't kept. Add a storage to medusa-config.ts:"
       },
       "inMemory": {
@@ -106,15 +125,51 @@
       },
       "noReader": "Events are being written, but none of the storages can be read from Admin."
     },
+    "notices": {
+      "key_rejected": {
+        "title": "Gorgo didn't accept the project key",
+        "description": "Events aren't kept at Gorgo. Check that GORGO_LICENSE_KEY holds the key from the Gorgo dashboard."
+      },
+      "subscription_required": {
+        "title": "Gorgo doesn't keep this project's events",
+        "description": "Gorgo keeps the logs of paid packages while their subscription is active, and this project has no such subscription. Once you subscribe to a package, its events are kept within 5 minutes, without a restart."
+      },
+      "quota_exceeded": {
+        "title": "The Gorgo Logs volume is used up",
+        "description": "Events aren't kept until older ones expire. A larger plan takes them again right away."
+      },
+      "quota_limited": {
+        "title": "The Gorgo Logs volume is almost used up",
+        "description": "Only warnings and errors are kept. A larger plan keeps everything again."
+      },
+      "sources_rejected": {
+        "title": "The plugin's subscription has ended",
+        "description": "Events of {{sources}} aren't kept at Gorgo. Everything else is. Renew the plugin's subscription to keep them again."
+      },
+      "sources_over_quota": {
+        "title": "The storage of some sources is used up",
+        "description": "Events of {{sources}} aren't kept at Gorgo until older events leave the storage. Everything else is. A larger plan keeps them again."
+      },
+      "sources_need_tariff": {
+        "title": "Events of some sources aren't kept at Gorgo",
+        "description": "Gorgo keeps the logs of paid packages while their subscription is active. Events of {{sources}} aren't kept at Gorgo."
+      },
+      "actions": {
+        "subscribe": "Subscribe",
+        "upgrade": "Change plan",
+        "renew": "Renew",
+        "key": "Project key"
+      }
+    },
     "storages": {
-      "title": "Where the event log is written",
-      "subtitle": "Set in medusa-config.ts. Every event goes to each storage.",
+      "title": "Storages",
+      "subtitle": "Where the event log is written. Every event goes to each storage, and Admin reads the default one. Storages are set in medusa-config.ts.",
       "default": "Default",
       "ok": "Working",
       "failing": "Failing",
       "off": "Off",
       "never": "never",
-      "lastError": "Last error at {{time}}: {{message}}",
+      "lastError": "Failed {{time}}: {{message}}",
       "pick": "Storage",
       "button": "Storages",
       "readFrom": "Read from",
@@ -128,7 +183,11 @@
       },
       "keepsLevel": "{{level}} and above",
       "keptInMemory": "{{kept}} of {{capacity}} events in memory",
+      "sent_zero": "{{formatted}} events · last {{last}}",
       "sent_one": "{{formatted}} event · last {{last}}",
+      "sent_two": "{{formatted}} events · last {{last}}",
+      "sent_few": "{{formatted}} events · last {{last}}",
+      "sent_many": "{{formatted}} events · last {{last}}",
       "sent_other": "{{formatted}} events · last {{last}}",
       "queue": "{{queued}} waiting · {{dropped}} dropped",
       "localNote": "Memory of this Medusa process. Events are lost on restart and aren't seen by a worker or a script. For production, add VictoriaLogs.",
@@ -166,7 +225,11 @@
       }
     },
     "chart": {
+      "total_zero": "{{formatted}} events",
       "total_one": "{{formatted}} event",
+      "total_two": "{{formatted}} events",
+      "total_few": "{{formatted}} events",
+      "total_many": "{{formatted}} events",
       "total_other": "{{formatted}} events",
       "label": "Events per level over the period",
       "none": "No events",
@@ -174,11 +237,19 @@
     },
     "filters": {
       "all": "All",
+      "selected_zero": "{{count}} selected",
       "selected_one": "{{count}} selected",
+      "selected_two": "{{count}} selected",
+      "selected_few": "{{count}} selected",
+      "selected_many": "{{count}} selected",
       "selected_other": "{{count}} selected"
     },
     "live": {
+      "newEvents_zero": "{{count}} new events",
       "newEvents_one": "{{count}} new event",
+      "newEvents_two": "{{count}} new events",
+      "newEvents_few": "{{count}} new events",
+      "newEvents_many": "{{count}} new events",
       "newEvents_other": "{{count}} new events",
       "hint": "They wait at the top while you scroll, so the rows you're reading don't move.",
       "backToTop": "Back to top"
@@ -188,7 +259,11 @@
       "json": "Export JSON",
       "csv": "Export CSV",
       "running": "Exporting events…",
+      "done_zero": "{{count}} events exported",
       "done_one": "{{count}} event exported",
+      "done_two": "{{count}} events exported",
+      "done_few": "{{count}} events exported",
+      "done_many": "{{count}} events exported",
       "done_other": "{{count}} events exported",
       "cut": "Only the first {{limit}} are in the file. Narrow the filters to get the rest.",
       "failed": "Couldn't export the events"
@@ -223,6 +298,82 @@
       "noReader": {
         "title": "No storage to read from"
       }
+    },
+    "widget": {
+      "title": "Event Log",
+      "live": "Live: new events appear as they're written",
+      "periods": {
+        "24h": "Last 24 hours",
+        "7d": "Last 7 days",
+        "30d": "Last 30 days",
+        "none": "No events in the last 30 days"
+      },
+      "periodHints": {
+        "24h": "Counted over the last 24 hours, since the integration wrote events today",
+        "7d": "No events in the last 24 hours, so the counts cover the last 7 days",
+        "30d": "No events in the last 7 days, so the counts cover the last 30 days"
+      },
+      "countHint": "Show {{level}} events of this period in Event Log",
+      "latest": "Latest events",
+      "justNow": "just now",
+      "shown_zero": "{{shown}} of {{formatted}} events",
+      "shown_one": "{{shown}} of {{formatted}} event",
+      "shown_two": "{{shown}} of {{formatted}} events",
+      "shown_few": "{{shown}} of {{formatted}} events",
+      "shown_many": "{{shown}} of {{formatted}} events",
+      "shown_other": "{{shown}} of {{formatted}} events",
+      "shownUncounted_zero": "{{formatted}} events",
+      "shownUncounted_one": "{{formatted}} event",
+      "shownUncounted_two": "{{formatted}} events",
+      "shownUncounted_few": "{{formatted}} events",
+      "shownUncounted_many": "{{formatted}} events",
+      "shownUncounted_other": "{{formatted}} events",
+      "all_zero": "All {{formatted}} events",
+      "all_one": "{{formatted}} event",
+      "all_two": "All {{formatted}} events",
+      "all_few": "All {{formatted}} events",
+      "all_many": "All {{formatted}} events",
+      "all_other": "All {{formatted}} events",
+      "showMore": "Show {{count}} more",
+      "viewAll": "View all",
+      "noEvents": {
+        "title": "No events yet",
+        "description": "{{name}} writes here as it works: what it imported or sent and what failed.",
+        "docs": "How the integration works"
+      },
+      "storageDown": {
+        "title": "Can't read events",
+        "unreachable": "{{storage}} does not answer. Events from {{name}} are retried for about half a minute and then dropped.",
+        "rejected": "{{storage}} refused the request. Check its address and key in medusa-config.ts.",
+        "storageAt": "{{name}} at {{address}}",
+        "unknownStorage": "The storage",
+        "retry": "Retry",
+        "storages": "Storages"
+      },
+      "noStorage": {
+        "title": "Nowhere to write events",
+        "description": "The Event Log module has no storage, so events from {{name}} are not kept.",
+        "setup": "Set up a storage"
+      },
+      "setupStorage": {
+        "title": "Set up a storage",
+        "intro": "Event Log is installed, but it has no storage yet, so it doesn't keep the events of {{name}}.",
+        "explain": "A storage is where events live. Add one to medusa-config.ts, and this page shows the latest events and their counts for the last 24 hours.",
+        "free": "Both storages are free.",
+        "choose": "Choose a storage",
+        "memory": "In memory, for development: event-log-local. Nothing to run, but events are gone after a restart.",
+        "victorialogs": "VictoriaLogs, for production: event-log-victorialogs. Your own container keeps events for as long as you set.",
+        "restart": "Restart Medusa. {{name}} starts writing events right away.",
+        "guide": "Open storage guide",
+        "close": "Close"
+      }
+    },
+    "orderWidget": {
+      "empty": {
+        "title": "No events for this order yet",
+        "description": "Medusa, payment providers and integrations write here what happens to the order and its payments."
+      },
+      "storageDown": "The Event Log storage does not answer, so the events of this order can't be shown."
     }
   }
 }

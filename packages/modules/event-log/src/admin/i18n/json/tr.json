@@ -1,228 +1,379 @@
 {
   "eventLog": {
     "status": {
-      "succeeded": "Succeeded",
-      "partial": "With warnings",
-      "failed": "Failed"
+      "succeeded": "Başarılı",
+      "partial": "Uyarılarla",
+      "failed": "Başarısız"
     },
     "duration": {
       "ms": "{{ms}} ms",
-      "s": "{{s}} s",
-      "minSec": "{{m}} min {{s}} s",
-      "hm": "{{h}} h {{m}} min"
+      "s": "{{s}} sn",
+      "minSec": "{{m}} dk {{s}} sn",
+      "hm": "{{h}} sa {{m}} dk"
     },
     "page": {
-      "title": "Event Log",
-      "subtitle": "What plugins did: exchanges, imports, webhooks and errors",
-      "search": "Search messages",
-      "empty": "No events yet. They appear once a plugin runs.",
-      "emptyFiltered": "No events match your filters.",
-      "refresh": "Refresh",
-      "copyLink": "Copy link to this view",
-      "linkCopied": "Link copied",
-      "loadingMore": "Loading more events…",
-      "allShown_one": "{{formatted}} event, all shown",
-      "allShown_other": "{{formatted}} events, all shown",
-      "limitReached": "Showing the first {{shown}} of {{total}}. Narrow the filters or the period to see the rest."
+      "title": "Olay Günlüğü",
+      "subtitle": "Eklentilerin ve mağaza kodunun yaptıkları: veri alışverişleri, ödemeler, webhook'lar ve hatalar",
+      "search": "Mesaj, olay veya ID ara",
+      "empty": "Henüz olay yok. Bir eklenti çalışır çalışmaz görünürler.",
+      "emptyFiltered": "Filtrelerinizle eşleşen olay yok.",
+      "refresh": "Yenile",
+      "copyLink": "Bu görünümün bağlantısını kopyala",
+      "linkCopied": "Bağlantı kopyalandı",
+      "loadingMore": "Daha fazla olay yükleniyor…",
+      "allShown_zero": "{{formatted}} olay, hepsi gösteriliyor",
+      "allShown_one": "{{formatted}} olay, hepsi gösteriliyor",
+      "allShown_two": "{{formatted}} olay, hepsi gösteriliyor",
+      "allShown_few": "{{formatted}} olay, hepsi gösteriliyor",
+      "allShown_many": "{{formatted}} olay, hepsi gösteriliyor",
+      "allShown_other": "{{formatted}} olay, hepsi gösteriliyor",
+      "limitReached": "{{total}} olaydan ilk {{shown}} tanesi gösteriliyor. Kalanını görmek için filtreleri veya dönemi daraltın."
     },
     "columns": {
-      "time": "Time",
-      "source": "Source",
-      "level": "Level",
-      "event": "Event",
-      "message": "Message"
+      "time": "Saat",
+      "source": "Kaynak",
+      "level": "Seviye",
+      "event": "Olay",
+      "message": "Mesaj"
     },
     "sort": {
-      "tooltip": "Sort",
-      "asc": "Ascending",
-      "desc": "Descending"
+      "tooltip": "Sıralama",
+      "asc": "Artan",
+      "desc": "Azalan"
     },
     "levels": {
       "debug": "Debug",
       "info": "Info",
-      "warn": "Warning",
-      "error": "Error"
+      "warn": "Uyarı",
+      "error": "Hata"
     },
     "period": {
-      "custom": "Custom",
-      "from": "From",
-      "to": "To",
-      "label": "Period",
-      "live": "Live",
-      "wholeRun": "Whole run",
-      "wholeRunHint": "The run sets the time. Remove the run filter to pick a period.",
+      "custom": "Özel Aralık",
+      "from": "Başlangıç",
+      "to": "Bitiş",
+      "label": "Dönem",
+      "live": "Canlı",
+      "wholeRun": "Tüm Çalıştırma",
+      "wholeRunHint": "Zamanı çalıştırma belirler. Dönem seçmek için çalıştırma filtresini kaldırın.",
       "presets": {
-        "15m": "Last 15 minutes",
-        "1h": "Last hour",
-        "24h": "Last 24 hours",
-        "7d": "Last 7 days",
-        "30d": "Last 30 days"
+        "15m": "Son 15 dakika",
+        "1h": "Son 1 saat",
+        "24h": "Son 24 saat",
+        "7d": "Son 7 gün",
+        "30d": "Son 30 gün"
       },
-      "now": "Now",
-      "apply": "Apply"
+      "now": "Şimdi",
+      "apply": "Uygula"
     },
     "sources": {
-      "app": "App"
+      "app": "Uygulama"
     },
     "event": {
-      "loading": "Loading…",
-      "notFound": "This event wasn't found. It may have expired.",
-      "instance": "Instance",
-      "status": "Result",
-      "duration": "Duration",
-      "run": "Run",
-      "showRun": "All events of this run",
-      "id": "Event ID",
-      "attributes": "Details",
-      "noAttributes": "No details",
-      "heading": "Event details",
-      "message": "Message",
-      "copyMessage": "Copy message",
-      "previous": "Newer event",
-      "next": "Older event",
-      "copyLink": "Copy link to this event",
-      "linkCopied": "Link copied",
-      "showAllEvent": "Show all such events",
-      "showAllSource": "Show all events of this source",
-      "showAllInstance": "Show all events of this instance",
-      "around": "Around this event",
-      "showInTable": "Show in table",
-      "thisEvent": "this event",
-      "copyJson": "Copy as JSON",
-      "copied": "Copied"
+      "loading": "Yükleniyor…",
+      "notFound": "Bu olay bulunamadı. Süresi dolmuş olabilir.",
+      "instance": "Örnek",
+      "status": "Sonuç",
+      "duration": "Süre",
+      "run": "Çalıştırma",
+      "showRun": "Bu çalıştırmanın tüm olaylarını göster",
+      "id": "Olay ID",
+      "attributes": "Detaylar",
+      "noAttributes": "Detay yok",
+      "heading": "Olay Detayları",
+      "message": "Mesaj",
+      "copyMessage": "Mesajı Kopyala",
+      "previous": "Daha yeni olay",
+      "next": "Daha eski olay",
+      "copyLink": "Bu olayın bağlantısını kopyala",
+      "linkCopied": "Bağlantı kopyalandı",
+      "showAllEvent": "Bunun gibi tüm olayları göster",
+      "showAllSource": "Bu kaynağın tüm olaylarını göster",
+      "showAllInstance": "Bu örneğin tüm olaylarını göster",
+      "around": "Bu olayın çevresi",
+      "showInTable": "Tabloda göster",
+      "thisEvent": "bu olay",
+      "copyJson": "JSON Olarak Kopyala",
+      "copied": "Kopyalandı",
+      "tabs": {
+        "overview": "Genel Bakış",
+        "json": "JSON"
+      },
+      "jsonLabel_zero": "event.json · {{count}} anahtar",
+      "jsonLabel_one": "event.json · {{count}} anahtar",
+      "jsonLabel_two": "event.json · {{count}} anahtar",
+      "jsonLabel_few": "event.json · {{count}} anahtar",
+      "jsonLabel_many": "event.json · {{count}} anahtar",
+      "jsonLabel_other": "event.json · {{count}} anahtar",
+      "related": "Sipariş geçmişi"
     },
     "boolean": {
-      "true": "Yes",
-      "false": "No"
+      "true": "Evet",
+      "false": "Hayır"
     },
     "banners": {
       "notConfigured": {
-        "description_one": "Plugins write their events to the server output only. {{count}} event since the last restart wasn't kept. Add a storage to medusa-config.ts:",
-        "description_other": "Plugins write their events to the server output only. {{count}} events since the last restart weren't kept. Add a storage to medusa-config.ts:"
+        "description_zero": "Eklentiler olaylarını yalnızca sunucu çıktısına yazar. Son yeniden başlatmadan beri {{count}} olay saklanmadı. medusa-config.ts dosyasına bir depolama ekleyin:",
+        "description_one": "Eklentiler olaylarını yalnızca sunucu çıktısına yazar. Son yeniden başlatmadan beri {{count}} olay saklanmadı. medusa-config.ts dosyasına bir depolama ekleyin:",
+        "description_two": "Eklentiler olaylarını yalnızca sunucu çıktısına yazar. Son yeniden başlatmadan beri {{count}} olay saklanmadı. medusa-config.ts dosyasına bir depolama ekleyin:",
+        "description_few": "Eklentiler olaylarını yalnızca sunucu çıktısına yazar. Son yeniden başlatmadan beri {{count}} olay saklanmadı. medusa-config.ts dosyasına bir depolama ekleyin:",
+        "description_many": "Eklentiler olaylarını yalnızca sunucu çıktısına yazar. Son yeniden başlatmadan beri {{count}} olay saklanmadı. medusa-config.ts dosyasına bir depolama ekleyin:",
+        "description_other": "Eklentiler olaylarını yalnızca sunucu çıktısına yazar. Son yeniden başlatmadan beri {{count}} olay saklanmadı. medusa-config.ts dosyasına bir depolama ekleyin:"
       },
       "inMemory": {
-        "title": "The event log is kept in the server's memory",
-        "description": "event-log-local is meant for development. In production the event log is lost on every restart, and with separate server and worker processes you only see one of them. Use event-log-victorialogs."
+        "title": "Olay günlüğü sunucunun belleğinde tutuluyor",
+        "description": "event-log-local geliştirme içindir. Üretimde olay günlüğü her yeniden başlatmada kaybolur ve sunucu ile worker ayrı süreçlerse yalnızca birini görürsünüz. event-log-victorialogs kullanın."
       },
-      "noReader": "Events are being written, but none of the storages can be read from Admin."
+      "noReader": "Olaylar yazılıyor, ancak depolamaların hiçbiri Admin'den okunamıyor."
+    },
+    "notices": {
+      "key_rejected": {
+        "title": "Gorgo proje anahtarını kabul etmedi",
+        "description": "Olaylar Gorgo'da saklanmıyor. GORGO_LICENSE_KEY değerinin Gorgo panelindeki anahtarı içerdiğinden emin olun."
+      },
+      "subscription_required": {
+        "title": "Gorgo bu projenin olaylarını saklamıyor",
+        "description": "Gorgo, ücretli paketlerin loglarını abonelikleri etkin olduğu sürece saklar ve bu projede böyle bir abonelik yok. Bir pakete abone olduğunuzda, olayları yeniden başlatma gerekmeden 5 dakika içinde saklanır."
+      },
+      "quota_exceeded": {
+        "title": "Gorgo Logs hacmi doldu",
+        "description": "Eski olaylar silinene kadar yeni olaylar saklanmaz. Daha büyük bir plan olayları hemen yeniden saklar."
+      },
+      "quota_limited": {
+        "title": "Gorgo Logs hacmi neredeyse doldu",
+        "description": "Yalnızca uyarılar ve hatalar saklanıyor. Daha büyük bir plan her şeyi yeniden saklar."
+      },
+      "sources_rejected": {
+        "title": "Eklentinin aboneliği sona erdi",
+        "description": "{{sources}} kaynaklarının olayları Gorgo'da saklanmıyor. Diğerlerinin hepsi saklanıyor. Olayların yeniden saklanması için eklentinin aboneliğini yenileyin."
+      },
+      "sources_over_quota": {
+        "title": "Bazı kaynakların depolaması doldu",
+        "description": "{{sources}} kaynaklarının olayları, eski olaylar depolamadan çıkana kadar Gorgo'da saklanmıyor. Diğerlerinin hepsi saklanıyor. Daha büyük bir plan olayları yeniden saklar."
+      },
+      "sources_need_tariff": {
+        "title": "Bazı kaynakların olayları Gorgo'da saklanmıyor",
+        "description": "Gorgo, ücretli paketlerin loglarını abonelikleri etkin olduğu sürece saklar. {{sources}} kaynaklarının olayları Gorgo'da saklanmıyor."
+      },
+      "actions": {
+        "subscribe": "Abone Ol",
+        "upgrade": "Planı Değiştir",
+        "renew": "Yenile",
+        "key": "Proje Anahtarı"
+      }
     },
     "storages": {
-      "title": "Where the event log is written",
-      "subtitle": "Set in medusa-config.ts. Every event goes to each storage.",
-      "default": "Default",
-      "ok": "Working",
-      "failing": "Failing",
-      "off": "Off",
-      "never": "never",
-      "lastError": "Last error at {{time}}: {{message}}",
-      "pick": "Storage",
-      "button": "Storages",
-      "readFrom": "Read from",
-      "manage": "Storages…",
+      "title": "Depolamalar",
+      "subtitle": "Olay günlüğünün yazıldığı yer. Her olay her depolamaya gider ve Admin varsayılanı okur. Depolamalar medusa-config.ts dosyasında tanımlanır.",
+      "default": "Varsayılan",
+      "ok": "Çalışıyor",
+      "failing": "Hata veriyor",
+      "off": "Kapalı",
+      "never": "hiç",
+      "lastError": "Başarısız oldu {{time}}: {{message}}",
+      "pick": "Depolama",
+      "button": "Depolamalar",
+      "readFrom": "Okunacak yer",
+      "manage": "Depolamalar…",
       "facts": {
-        "address": "Address",
-        "keeps": "Keeps",
-        "kept": "Kept",
-        "sent": "Sent",
-        "queue": "Queue"
+        "address": "Adres",
+        "keeps": "Saklar",
+        "kept": "Saklanan",
+        "sent": "Gönderilen",
+        "queue": "Kuyruk"
       },
-      "keepsLevel": "{{level}} and above",
-      "keptInMemory": "{{kept}} of {{capacity}} events in memory",
-      "sent_one": "{{formatted}} event · last {{last}}",
-      "sent_other": "{{formatted}} events · last {{last}}",
-      "queue": "{{queued}} waiting · {{dropped}} dropped",
-      "localNote": "Memory of this Medusa process. Events are lost on restart and aren't seen by a worker or a script. For production, add VictoriaLogs.",
-      "checkAgain": "Check again",
-      "checkedAt": "Checked {{time}}",
-      "howToAdd": "How to add a storage",
-      "close": "Close",
+      "keepsLevel": "{{level}} ve üstü",
+      "keptInMemory": "Bellekte {{capacity}} olaydan {{kept}} tanesi",
+      "sent_zero": "{{formatted}} olay · son {{last}}",
+      "sent_one": "{{formatted}} olay · son {{last}}",
+      "sent_two": "{{formatted}} olay · son {{last}}",
+      "sent_few": "{{formatted}} olay · son {{last}}",
+      "sent_many": "{{formatted}} olay · son {{last}}",
+      "sent_other": "{{formatted}} olay · son {{last}}",
+      "queue": "{{queued}} bekliyor · {{dropped}} atıldı",
+      "localNote": "Bu Medusa sürecinin belleği. Olaylar yeniden başlatmada kaybolur ve bir worker veya script tarafından görülmez. Üretim için VictoriaLogs ekleyin.",
+      "checkAgain": "Yeniden Kontrol Et",
+      "checkedAt": "Kontrol edildi {{time}}",
+      "howToAdd": "Depolama nasıl eklenir",
+      "close": "Kapat",
       "check": {
-        "button": "Check storage",
-        "running": "Writing a test event and looking for it…",
-        "seconds": "{{s}} s",
-        "answeredIn": "Answered in {{ms}} ms",
-        "foundHint": "Admin reads what the storage writes.",
-        "queueWaits": "While the storage doesn't answer, each batch of events is retried for about half a minute and then dropped.",
-        "notReadable": "Admin can't read this storage, so the event isn't looked for.",
-        "works": "The storage works",
-        "broken": "The storage check failed",
+        "button": "Depolamayı Kontrol Et",
+        "running": "Test olayı yazılıyor ve aranıyor…",
+        "seconds": "{{s}} sn",
+        "answeredIn": "{{ms}} ms içinde yanıt verdi",
+        "foundHint": "Admin, depolamanın yazdığını okur.",
+        "queueWaits": "Depolama yanıt vermediği sürece her olay grubu yaklaşık yarım dakika yeniden denenir, sonra atılır.",
+        "notReadable": "Admin bu depolamayı okuyamıyor, bu yüzden olay aranmıyor.",
+        "works": "Depolama çalışıyor",
+        "broken": "Depolama kontrolü başarısız oldu",
         "steps": {
           "reachable": {
-            "ok": "Reachable",
-            "failed": "Not reachable",
-            "skipped": "Not checked"
+            "ok": "Erişilebilir",
+            "failed": "Erişilemiyor",
+            "skipped": "Kontrol edilmedi"
           },
           "written": {
-            "ok": "Test event written",
-            "failed": "Test event not written",
-            "skipped": "Test event not written"
+            "ok": "Test olayı yazıldı",
+            "failed": "Test olayı yazılamadı",
+            "skipped": "Test olayı yazılamadı"
           },
           "found": {
-            "ok": "Found by search in {{time}}",
-            "failed": "Written, but not found",
-            "skipped": "Search not checked"
+            "ok": "Aramada {{time}} içinde bulundu",
+            "failed": "Yazıldı, ancak bulunamadı",
+            "skipped": "Arama kontrol edilmedi"
           }
         }
       }
     },
     "chart": {
-      "total_one": "{{formatted}} event",
-      "total_other": "{{formatted}} events",
-      "label": "Events per level over the period",
-      "none": "No events",
-      "now": "Now"
+      "total_zero": "{{formatted}} olay",
+      "total_one": "{{formatted}} olay",
+      "total_two": "{{formatted}} olay",
+      "total_few": "{{formatted}} olay",
+      "total_many": "{{formatted}} olay",
+      "total_other": "{{formatted}} olay",
+      "label": "Dönem boyunca seviyeye göre olaylar",
+      "none": "Olay yok",
+      "now": "Şimdi"
     },
     "filters": {
-      "all": "All",
-      "selected_one": "{{count}} selected",
-      "selected_other": "{{count}} selected"
+      "all": "Tümü",
+      "selected_zero": "{{count}} seçildi",
+      "selected_one": "{{count}} seçildi",
+      "selected_two": "{{count}} seçildi",
+      "selected_few": "{{count}} seçildi",
+      "selected_many": "{{count}} seçildi",
+      "selected_other": "{{count}} seçildi"
     },
     "live": {
-      "newEvents_one": "{{count}} new event",
-      "newEvents_other": "{{count}} new events",
-      "hint": "They wait at the top while you scroll, so the rows you're reading don't move.",
-      "backToTop": "Back to top"
+      "newEvents_zero": "{{count}} yeni olay",
+      "newEvents_one": "{{count}} yeni olay",
+      "newEvents_two": "{{count}} yeni olay",
+      "newEvents_few": "{{count}} yeni olay",
+      "newEvents_many": "{{count}} yeni olay",
+      "newEvents_other": "{{count}} yeni olay",
+      "hint": "Siz kaydırırken en üstte beklerler, böylece okuduğunuz satırlar yerinden oynamaz.",
+      "backToTop": "Başa Dön"
     },
     "export": {
-      "title": "Export",
-      "json": "Export JSON",
-      "csv": "Export CSV",
-      "running": "Exporting events…",
-      "done_one": "{{count}} event exported",
-      "done_other": "{{count}} events exported",
-      "cut": "Only the first {{limit}} are in the file. Narrow the filters to get the rest.",
-      "failed": "Couldn't export the events"
+      "title": "Dışa Aktar",
+      "json": "JSON Olarak Dışa Aktar",
+      "csv": "CSV Olarak Dışa Aktar",
+      "running": "Olaylar dışa aktarılıyor…",
+      "done_zero": "{{count}} olay dışa aktarıldı",
+      "done_one": "{{count}} olay dışa aktarıldı",
+      "done_two": "{{count}} olay dışa aktarıldı",
+      "done_few": "{{count}} olay dışa aktarıldı",
+      "done_many": "{{count}} olay dışa aktarıldı",
+      "done_other": "{{count}} olay dışa aktarıldı",
+      "cut": "Dosyada yalnızca ilk {{limit}} olay var. Kalanını almak için filtreleri daraltın.",
+      "failed": "Olaylar dışa aktarılamadı"
     },
     "empty": {
       "noMatches": {
-        "title": "No events match",
-        "description": "Nothing matches these filters in this period.",
-        "lastSeen": "Nothing matches in this period. The last matching event was {{time}}.",
-        "widen": "Show {{period}}",
-        "clear": "Clear filters"
+        "title": "Eşleşen olay yok",
+        "description": "Bu dönemde bu filtrelerle eşleşen bir şey yok.",
+        "lastSeen": "Bu dönemde eşleşen bir şey yok. Eşleşen son olay {{time}} idi.",
+        "widen": "Göster: {{period}}",
+        "clear": "Filtreleri Temizle"
       },
       "noEvents": {
-        "title": "No events yet",
-        "description": "Plugins write here when they exchange data, take a payment or get a webhook. Store code writes through getEventLogger.",
-        "test": "Send test event",
-        "docs": "How to write events"
+        "title": "Henüz olay yok",
+        "description": "Eklentiler veri alışverişi yaptıklarında, ödeme aldıklarında veya webhook geldiğinde buraya yazar. Mağaza kodu getEventLogger üzerinden yazar.",
+        "test": "Test Olayı Gönder",
+        "docs": "Olaylar nasıl yazılır"
       },
       "unavailable": {
-        "title": "Can't read events",
-        "rejected": "{{storage}} refused the request. Check its address and key in medusa-config.ts.",
-        "unreachable": "{{storage}} doesn't answer. Each batch of new events is retried for about half a minute and then dropped.",
-        "description": "Check that the storage is running and its address in medusa-config.ts.",
-        "withFallback": "Read {{fallback}} meanwhile, or check the storage.",
-        "retry": "Retry",
-        "readFallback": "Read {{fallback}}"
+        "title": "Olaylar okunamıyor",
+        "rejected": "{{storage}} isteği reddetti. medusa-config.ts içindeki adresini ve anahtarını kontrol edin.",
+        "unreachable": "{{storage}} yanıt vermiyor. Her yeni olay grubu yaklaşık yarım dakika yeniden denenir, sonra atılır.",
+        "description": "Depolamanın çalıştığını ve medusa-config.ts içindeki adresini kontrol edin.",
+        "withFallback": "Bu arada {{fallback}} depolamasını okuyun veya depolamayı kontrol edin.",
+        "retry": "Yeniden Dene",
+        "readFallback": "{{fallback}} depolamasını oku"
       },
       "notConfigured": {
-        "title": "Nowhere to write events",
-        "docs": "Set up a storage"
+        "title": "Olayları yazacak yer yok",
+        "docs": "Depolama Ayarla"
       },
       "noReader": {
-        "title": "No storage to read from"
+        "title": "Okunacak depolama yok"
       }
+    },
+    "widget": {
+      "title": "Olay Günlüğü",
+      "live": "Canlı: yeni olaylar yazıldıkça görünür",
+      "periods": {
+        "24h": "Son 24 saat",
+        "7d": "Son 7 gün",
+        "30d": "Son 30 gün",
+        "none": "Son 30 günde olay yok"
+      },
+      "periodHints": {
+        "24h": "Entegrasyon bugün olay yazdığı için son 24 saat sayıldı",
+        "7d": "Son 24 saatte olay yok, bu yüzden sayılar son 7 günü kapsıyor",
+        "30d": "Son 7 günde olay yok, bu yüzden sayılar son 30 günü kapsıyor"
+      },
+      "countHint": "Bu dönemin {{level}} seviyesindeki olaylarını olay günlüğünde göster",
+      "latest": "Son olaylar",
+      "justNow": "az önce",
+      "shown_zero": "{{formatted}} olaydan {{shown}} tanesi",
+      "shown_one": "{{formatted}} olaydan {{shown}} tanesi",
+      "shown_two": "{{formatted}} olaydan {{shown}} tanesi",
+      "shown_few": "{{formatted}} olaydan {{shown}} tanesi",
+      "shown_many": "{{formatted}} olaydan {{shown}} tanesi",
+      "shown_other": "{{formatted}} olaydan {{shown}} tanesi",
+      "shownUncounted_zero": "{{formatted}} olay",
+      "shownUncounted_one": "{{formatted}} olay",
+      "shownUncounted_two": "{{formatted}} olay",
+      "shownUncounted_few": "{{formatted}} olay",
+      "shownUncounted_many": "{{formatted}} olay",
+      "shownUncounted_other": "{{formatted}} olay",
+      "all_zero": "Tüm {{formatted}} olay",
+      "all_one": "Tüm {{formatted}} olay",
+      "all_two": "Tüm {{formatted}} olay",
+      "all_few": "Tüm {{formatted}} olay",
+      "all_many": "Tüm {{formatted}} olay",
+      "all_other": "Tüm {{formatted}} olay",
+      "showMore": "{{count}} tane daha göster",
+      "viewAll": "Tümünü Gör",
+      "noEvents": {
+        "title": "Henüz olay yok",
+        "description": "{{name}} çalıştıkça buraya yazar: neyi içe aktardığını veya gönderdiğini ve neyin başarısız olduğunu.",
+        "docs": "Entegrasyon nasıl çalışır"
+      },
+      "storageDown": {
+        "title": "Olaylar okunamıyor",
+        "unreachable": "{{storage}} yanıt vermiyor. {{name}} olayları yaklaşık yarım dakika yeniden denenir, sonra atılır.",
+        "rejected": "{{storage}} isteği reddetti. medusa-config.ts içindeki adresini ve anahtarını kontrol edin.",
+        "storageAt": "{{address}} adresindeki {{name}}",
+        "unknownStorage": "Depolama",
+        "retry": "Yeniden Dene",
+        "storages": "Depolamalar"
+      },
+      "noStorage": {
+        "title": "Olayları yazacak yer yok",
+        "description": "Olay günlüğü modülünün depolaması yok, bu yüzden {{name}} olayları saklanmıyor.",
+        "setup": "Depolama Ayarla"
+      },
+      "setupStorage": {
+        "title": "Depolama Ayarla",
+        "intro": "Olay günlüğü kurulu, ancak henüz bir depolaması yok, bu yüzden {{name}} olaylarını saklamıyor.",
+        "explain": "Depolama, olayların durduğu yerdir. medusa-config.ts dosyasına bir tane ekleyin, bu sayfa da son olayları ve son 24 saatteki sayılarını göstersin.",
+        "free": "Her iki depolama da ücretsizdir.",
+        "choose": "Depolama seçin",
+        "memory": "Bellekte, geliştirme için: event-log-local. Çalıştırılacak bir şey yok, ancak olaylar yeniden başlatmadan sonra kaybolur.",
+        "victorialogs": "VictoriaLogs, üretim için: event-log-victorialogs. Kendi container'ınız olayları belirlediğiniz süre boyunca saklar.",
+        "restart": "Medusa'yı yeniden başlatın. {{name}} hemen olay yazmaya başlar.",
+        "guide": "Depolama Rehberini Aç",
+        "close": "Kapat"
+      }
+    },
+    "orderWidget": {
+      "empty": {
+        "title": "Bu sipariş için henüz olay yok",
+        "description": "Medusa, ödeme sağlayıcıları ve entegrasyonlar siparişe ve ödemelerine olanları buraya yazar."
+      },
+      "storageDown": "Olay günlüğü depolaması yanıt vermiyor, bu yüzden bu siparişin olayları gösterilemiyor."
     }
   }
 }

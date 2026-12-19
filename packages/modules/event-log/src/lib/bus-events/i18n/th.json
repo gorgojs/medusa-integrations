@@ -1,0 +1,110 @@
+{
+  "eventLog": {
+    "bus": {
+      "source": "Medusa",
+      "events": {
+        "order_placed": {
+          "label": "คำสั่งซื้อถูกสร้าง",
+          "message": "สร้างคำสั่งซื้อ #{{display_id}} แล้ว"
+        },
+        "order_canceled": {
+          "label": "คำสั่งซื้อถูกยกเลิก",
+          "message": "ยกเลิกคำสั่งซื้อ #{{display_id}} แล้ว"
+        },
+        "order_completed": {
+          "label": "คำสั่งซื้อเสร็จสมบูรณ์",
+          "message": "คำสั่งซื้อ #{{display_id}} เสร็จสมบูรณ์"
+        },
+        "order_archived": {
+          "label": "คำสั่งซื้อถูกเก็บเข้าคลัง",
+          "message": "เก็บคำสั่งซื้อ #{{display_id}} เข้าคลังแล้ว"
+        },
+        "order_updated": {
+          "label": "คำสั่งซื้อถูกอัปเดต",
+          "message": "อัปเดตคำสั่งซื้อ #{{display_id}} แล้ว"
+        },
+        "order_fulfillment_created": {
+          "label": "สร้างการจัดส่งแล้ว",
+          "message": "สร้างการจัดส่งสำหรับคำสั่งซื้อ #{{display_id}} แล้ว"
+        },
+        "order_fulfillment_canceled": {
+          "label": "การจัดส่งถูกยกเลิก",
+          "message": "ยกเลิกการจัดส่งของคำสั่งซื้อ #{{display_id}} แล้ว"
+        },
+        "order_return_requested": {
+          "label": "ร้องขอการคืนสินค้า",
+          "message": "ร้องขอการคืนสินค้าของคำสั่งซื้อ #{{display_id}}"
+        },
+        "order_return_received": {
+          "label": "ได้รับการคืนสินค้าแล้ว",
+          "message": "ได้รับการคืนสินค้าของคำสั่งซื้อ #{{display_id}} แล้ว"
+        },
+        "order_claim_created": {
+          "label": "สร้างการเคลมแล้ว",
+          "message": "สร้างการเคลมสำหรับคำสั่งซื้อ #{{display_id}} แล้ว"
+        },
+        "order_exchange_created": {
+          "label": "สร้างการแลกเปลี่ยนแล้ว",
+          "message": "สร้างการแลกเปลี่ยนสำหรับคำสั่งซื้อ #{{display_id}} แล้ว"
+        },
+        "order_transfer_requested": {
+          "label": "คำขอโอนคำสั่งซื้อ",
+          "message": "คำขอโอนคำสั่งซื้อ #{{display_id}}"
+        },
+        "order_edit_requested": {
+          "label": "คำขอแก้ไขคำสั่งซื้อ",
+          "message": "คำขอแก้ไขคำสั่งซื้อ #{{display_id}}"
+        },
+        "order_edit_confirmed": {
+          "label": "ยืนยันการแก้ไขคำสั่งซื้อแล้ว",
+          "message": "ยืนยันการแก้ไขคำสั่งซื้อ #{{display_id}} แล้ว"
+        },
+        "order_edit_canceled": {
+          "label": "ยกเลิกการแก้ไขคำสั่งซื้อแล้ว",
+          "message": "ยกเลิกการแก้ไขคำสั่งซื้อ #{{display_id}} แล้ว"
+        },
+        "payment_captured": {
+          "label": "ชำระเงินสำเร็จ",
+          "message": "ชำระเงิน {{amount}} {{currency_code}} สำเร็จสำหรับคำสั่งซื้อ #{{display_id}}"
+        },
+        "payment_refunded": {
+          "label": "การชำระเงินถูกคืน",
+          "message": "คืนเงิน {{amount}} {{currency_code}} สำหรับคำสั่งซื้อ #{{display_id}}"
+        },
+        "shipment_created": {
+          "label": "สร้างการขนส่งแล้ว",
+          "message": "จัดส่งคำสั่งซื้อ #{{display_id}} แล้ว"
+        },
+        "delivery_created": {
+          "label": "สร้างการส่งมอบแล้ว",
+          "message": "ส่งมอบคำสั่งซื้อ #{{display_id}} แล้ว"
+        },
+        "customer_created": {
+          "label": "สร้างลูกค้าแล้ว",
+          "message": "สร้างลูกค้าแล้ว"
+        },
+        "customer_deleted": {
+          "label": "ลบลูกค้าแล้ว",
+          "message": "ลบลูกค้าแล้ว"
+        }
+      },
+      "attributes": {
+        "order_id": "คำสั่งซื้อ",
+        "display_id": "หมายเลขคำสั่งซื้อ",
+        "payment_id": "การชำระเงิน",
+        "amount": "จำนวนเงิน",
+        "currency_code": "สกุลเงิน",
+        "provider_id": "ผู้ให้บริการชำระเงิน",
+        "fulfillment_id": "การจัดส่ง",
+        "return_id": "การคืนสินค้า",
+        "claim_id": "เคลม",
+        "exchange_id": "แลกเปลี่ยน",
+        "order_change_id": "การเปลี่ยนแปลงคำสั่งซื้อ",
+        "customer_id": "ลูกค้า",
+        "no_notification": "ไม่มีการแจ้งเตือน",
+        "actions": "การเปลี่ยนแปลง",
+        "event_group_id": "การรันเวิร์กโฟลว์"
+      }
+    }
+  }
+}

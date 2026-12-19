@@ -1,228 +1,379 @@
 {
   "eventLog": {
     "status": {
-      "succeeded": "Succeeded",
-      "partial": "With warnings",
-      "failed": "Failed"
+      "succeeded": "Επιτυχής",
+      "partial": "Με προειδοποιήσεις",
+      "failed": "Απέτυχε"
     },
     "duration": {
       "ms": "{{ms}} ms",
       "s": "{{s}} s",
-      "minSec": "{{m}} min {{s}} s",
-      "hm": "{{h}} h {{m}} min"
+      "minSec": "{{m}} λ {{s}} s",
+      "hm": "{{h}} ώ {{m}} λ"
     },
     "page": {
-      "title": "Event Log",
-      "subtitle": "What plugins did: exchanges, imports, webhooks and errors",
-      "search": "Search messages",
-      "empty": "No events yet. They appear once a plugin runs.",
-      "emptyFiltered": "No events match your filters.",
-      "refresh": "Refresh",
-      "copyLink": "Copy link to this view",
-      "linkCopied": "Link copied",
-      "loadingMore": "Loading more events…",
-      "allShown_one": "{{formatted}} event, all shown",
-      "allShown_other": "{{formatted}} events, all shown",
-      "limitReached": "Showing the first {{shown}} of {{total}}. Narrow the filters or the period to see the rest."
+      "title": "Αρχείο καταγραφής συμβάντων",
+      "subtitle": "Τι έκαναν τα πρόσθετα και ο κώδικας του καταστήματος: ανταλλαγές δεδομένων, πληρωμές, webhooks και σφάλματα",
+      "search": "Αναζήτηση μηνυμάτων, συμβάντων ή ID",
+      "empty": "Δεν υπάρχουν ακόμη συμβάντα. Εμφανίζονται μόλις εκτελεστεί ένα πρόσθετο.",
+      "emptyFiltered": "Κανένα συμβάν δεν ταιριάζει με τα φίλτρα σας.",
+      "refresh": "Ανανέωση",
+      "copyLink": "Αντιγραφή συνδέσμου προς αυτή την προβολή",
+      "linkCopied": "Ο σύνδεσμος αντιγράφηκε",
+      "loadingMore": "Φόρτωση περισσότερων συμβάντων…",
+      "allShown_zero": "{{formatted}} συμβάντα, εμφανίζονται όλα",
+      "allShown_one": "{{formatted}} συμβάν, εμφανίζεται",
+      "allShown_two": "{{formatted}} συμβάντα, εμφανίζονται όλα",
+      "allShown_few": "{{formatted}} συμβάντα, εμφανίζονται όλα",
+      "allShown_many": "{{formatted}} συμβάντα, εμφανίζονται όλα",
+      "allShown_other": "{{formatted}} συμβάντα, εμφανίζονται όλα",
+      "limitReached": "Εμφανίζονται τα πρώτα {{shown}} από {{total}}. Περιορίστε τα φίλτρα ή το διάστημα για να δείτε τα υπόλοιπα."
     },
     "columns": {
-      "time": "Time",
-      "source": "Source",
-      "level": "Level",
-      "event": "Event",
-      "message": "Message"
+      "time": "Ώρα",
+      "source": "Πηγή",
+      "level": "Επίπεδο",
+      "event": "Συμβάν",
+      "message": "Μήνυμα"
     },
     "sort": {
-      "tooltip": "Sort",
-      "asc": "Ascending",
-      "desc": "Descending"
+      "tooltip": "Ταξινόμηση",
+      "asc": "Αύξουσα",
+      "desc": "Φθίνουσα"
     },
     "levels": {
       "debug": "Debug",
       "info": "Info",
-      "warn": "Warning",
-      "error": "Error"
+      "warn": "Προειδοποίηση",
+      "error": "Σφάλμα"
     },
     "period": {
-      "custom": "Custom",
-      "from": "From",
-      "to": "To",
-      "label": "Period",
-      "live": "Live",
-      "wholeRun": "Whole run",
-      "wholeRunHint": "The run sets the time. Remove the run filter to pick a period.",
+      "custom": "Προσαρμοσμένο διάστημα",
+      "from": "Από",
+      "to": "Έως",
+      "label": "Διάστημα",
+      "live": "Ζωντανά",
+      "wholeRun": "Ολόκληρη η εκτέλεση",
+      "wholeRunHint": "Η εκτέλεση ορίζει την ώρα. Αφαιρέστε το φίλτρο εκτέλεσης για να επιλέξετε διάστημα.",
       "presets": {
-        "15m": "Last 15 minutes",
-        "1h": "Last hour",
-        "24h": "Last 24 hours",
-        "7d": "Last 7 days",
-        "30d": "Last 30 days"
+        "15m": "Τελευταία 15 λεπτά",
+        "1h": "Τελευταία ώρα",
+        "24h": "Τελευταίες 24 ώρες",
+        "7d": "Τελευταίες 7 ημέρες",
+        "30d": "Τελευταίες 30 ημέρες"
       },
-      "now": "Now",
-      "apply": "Apply"
+      "now": "Τώρα",
+      "apply": "Εφαρμογή"
     },
     "sources": {
-      "app": "App"
+      "app": "Εφαρμογή"
     },
     "event": {
-      "loading": "Loading…",
-      "notFound": "This event wasn't found. It may have expired.",
-      "instance": "Instance",
-      "status": "Result",
-      "duration": "Duration",
-      "run": "Run",
-      "showRun": "All events of this run",
-      "id": "Event ID",
-      "attributes": "Details",
-      "noAttributes": "No details",
-      "heading": "Event details",
-      "message": "Message",
-      "copyMessage": "Copy message",
-      "previous": "Newer event",
-      "next": "Older event",
-      "copyLink": "Copy link to this event",
-      "linkCopied": "Link copied",
-      "showAllEvent": "Show all such events",
-      "showAllSource": "Show all events of this source",
-      "showAllInstance": "Show all events of this instance",
-      "around": "Around this event",
-      "showInTable": "Show in table",
-      "thisEvent": "this event",
-      "copyJson": "Copy as JSON",
-      "copied": "Copied"
+      "loading": "Φόρτωση…",
+      "notFound": "Το συμβάν δεν βρέθηκε. Ίσως έχει λήξει.",
+      "instance": "Παρουσία",
+      "status": "Αποτέλεσμα",
+      "duration": "Διάρκεια",
+      "run": "Εκτέλεση",
+      "showRun": "Εμφάνιση όλων των συμβάντων αυτής της εκτέλεσης",
+      "id": "ID συμβάντος",
+      "attributes": "Λεπτομέρειες",
+      "noAttributes": "Χωρίς λεπτομέρειες",
+      "heading": "Λεπτομέρειες συμβάντος",
+      "message": "Μήνυμα",
+      "copyMessage": "Αντιγραφή μηνύματος",
+      "previous": "Πιο πρόσφατο συμβάν",
+      "next": "Παλαιότερο συμβάν",
+      "copyLink": "Αντιγραφή συνδέσμου προς αυτό το συμβάν",
+      "linkCopied": "Ο σύνδεσμος αντιγράφηκε",
+      "showAllEvent": "Εμφάνιση όλων των τέτοιων συμβάντων",
+      "showAllSource": "Εμφάνιση όλων των συμβάντων αυτής της πηγής",
+      "showAllInstance": "Εμφάνιση όλων των συμβάντων αυτής της παρουσίας",
+      "around": "Γύρω από αυτό το συμβάν",
+      "showInTable": "Εμφάνιση στον πίνακα",
+      "thisEvent": "αυτό το συμβάν",
+      "copyJson": "Αντιγραφή ως JSON",
+      "copied": "Αντιγράφηκε",
+      "tabs": {
+        "overview": "Επισκόπηση",
+        "json": "JSON"
+      },
+      "jsonLabel_zero": "event.json · {{count}} κλειδιά",
+      "jsonLabel_one": "event.json · {{count}} κλειδί",
+      "jsonLabel_two": "event.json · {{count}} κλειδιά",
+      "jsonLabel_few": "event.json · {{count}} κλειδιά",
+      "jsonLabel_many": "event.json · {{count}} κλειδιά",
+      "jsonLabel_other": "event.json · {{count}} κλειδιά",
+      "related": "Ιστορικό παραγγελίας"
     },
     "boolean": {
-      "true": "Yes",
-      "false": "No"
+      "true": "Ναι",
+      "false": "Όχι"
     },
     "banners": {
       "notConfigured": {
-        "description_one": "Plugins write their events to the server output only. {{count}} event since the last restart wasn't kept. Add a storage to medusa-config.ts:",
-        "description_other": "Plugins write their events to the server output only. {{count}} events since the last restart weren't kept. Add a storage to medusa-config.ts:"
+        "description_zero": "Τα πρόσθετα γράφουν τα συμβάντα τους μόνο στην έξοδο του διακομιστή. {{count}} συμβάντα από την τελευταία επανεκκίνηση δεν διατηρήθηκαν. Προσθέστε έναν αποθηκευτικό χώρο στο medusa-config.ts:",
+        "description_one": "Τα πρόσθετα γράφουν τα συμβάντα τους μόνο στην έξοδο του διακομιστή. {{count}} συμβάν από την τελευταία επανεκκίνηση δεν διατηρήθηκε. Προσθέστε έναν αποθηκευτικό χώρο στο medusa-config.ts:",
+        "description_two": "Τα πρόσθετα γράφουν τα συμβάντα τους μόνο στην έξοδο του διακομιστή. {{count}} συμβάντα από την τελευταία επανεκκίνηση δεν διατηρήθηκαν. Προσθέστε έναν αποθηκευτικό χώρο στο medusa-config.ts:",
+        "description_few": "Τα πρόσθετα γράφουν τα συμβάντα τους μόνο στην έξοδο του διακομιστή. {{count}} συμβάντα από την τελευταία επανεκκίνηση δεν διατηρήθηκαν. Προσθέστε έναν αποθηκευτικό χώρο στο medusa-config.ts:",
+        "description_many": "Τα πρόσθετα γράφουν τα συμβάντα τους μόνο στην έξοδο του διακομιστή. {{count}} συμβάντα από την τελευταία επανεκκίνηση δεν διατηρήθηκαν. Προσθέστε έναν αποθηκευτικό χώρο στο medusa-config.ts:",
+        "description_other": "Τα πρόσθετα γράφουν τα συμβάντα τους μόνο στην έξοδο του διακομιστή. {{count}} συμβάντα από την τελευταία επανεκκίνηση δεν διατηρήθηκαν. Προσθέστε έναν αποθηκευτικό χώρο στο medusa-config.ts:"
       },
       "inMemory": {
-        "title": "The event log is kept in the server's memory",
-        "description": "event-log-local is meant for development. In production the event log is lost on every restart, and with separate server and worker processes you only see one of them. Use event-log-victorialogs."
+        "title": "Το αρχείο καταγραφής συμβάντων διατηρείται στη μνήμη του διακομιστή",
+        "description": "Το event-log-local προορίζεται για ανάπτυξη. Στην παραγωγή το αρχείο καταγραφής συμβάντων χάνεται σε κάθε επανεκκίνηση, και με ξεχωριστές διεργασίες διακομιστή και worker βλέπετε μόνο τη μία από τις δύο. Χρησιμοποιήστε το event-log-victorialogs."
       },
-      "noReader": "Events are being written, but none of the storages can be read from Admin."
+      "noReader": "Τα συμβάντα γράφονται, αλλά κανένας αποθηκευτικός χώρος δεν μπορεί να διαβαστεί από το Admin."
+    },
+    "notices": {
+      "key_rejected": {
+        "title": "Η Gorgo δεν δέχτηκε το κλειδί του έργου",
+        "description": "Τα συμβάντα δεν διατηρούνται στη Gorgo. Ελέγξτε ότι το GORGO_LICENSE_KEY περιέχει το κλειδί από τον πίνακα ελέγχου της Gorgo."
+      },
+      "subscription_required": {
+        "title": "Η Gorgo δεν διατηρεί τα συμβάντα αυτού του έργου",
+        "description": "Η Gorgo διατηρεί τα logs των επί πληρωμή πακέτων όσο η συνδρομή τους είναι ενεργή, και αυτό το έργο δεν έχει τέτοια συνδρομή. Μόλις εγγραφείτε σε ένα πακέτο, τα συμβάντα του διατηρούνται μέσα σε 5 λεπτά, χωρίς επανεκκίνηση."
+      },
+      "quota_exceeded": {
+        "title": "Ο όγκος του Gorgo Logs εξαντλήθηκε",
+        "description": "Τα συμβάντα δεν διατηρούνται μέχρι να λήξουν τα παλαιότερα. Ένα μεγαλύτερο πρόγραμμα τα διατηρεί ξανά αμέσως."
+      },
+      "quota_limited": {
+        "title": "Ο όγκος του Gorgo Logs εξαντλείται",
+        "description": "Διατηρούνται μόνο προειδοποιήσεις και σφάλματα. Ένα μεγαλύτερο πρόγραμμα διατηρεί ξανά τα πάντα."
+      },
+      "sources_rejected": {
+        "title": "Η συνδρομή του πρόσθετου έληξε",
+        "description": "Τα συμβάντα των {{sources}} δεν διατηρούνται στη Gorgo. Όλα τα υπόλοιπα διατηρούνται. Ανανεώστε τη συνδρομή του πρόσθετου για να διατηρούνται ξανά."
+      },
+      "sources_over_quota": {
+        "title": "Ο αποθηκευτικός χώρος ορισμένων πηγών εξαντλήθηκε",
+        "description": "Τα συμβάντα των {{sources}} δεν διατηρούνται στη Gorgo μέχρι να φύγουν τα παλαιότερα συμβάντα από τον αποθηκευτικό χώρο. Όλα τα υπόλοιπα διατηρούνται. Ένα μεγαλύτερο πρόγραμμα τα διατηρεί ξανά."
+      },
+      "sources_need_tariff": {
+        "title": "Τα συμβάντα ορισμένων πηγών δεν διατηρούνται στη Gorgo",
+        "description": "Η Gorgo διατηρεί τα logs των επί πληρωμή πακέτων όσο η συνδρομή τους είναι ενεργή. Τα συμβάντα των {{sources}} δεν διατηρούνται στη Gorgo."
+      },
+      "actions": {
+        "subscribe": "Εγγραφή",
+        "upgrade": "Αλλαγή προγράμματος",
+        "renew": "Ανανέωση",
+        "key": "Κλειδί έργου"
+      }
     },
     "storages": {
-      "title": "Where the event log is written",
-      "subtitle": "Set in medusa-config.ts. Every event goes to each storage.",
-      "default": "Default",
-      "ok": "Working",
-      "failing": "Failing",
-      "off": "Off",
-      "never": "never",
-      "lastError": "Last error at {{time}}: {{message}}",
-      "pick": "Storage",
-      "button": "Storages",
-      "readFrom": "Read from",
-      "manage": "Storages…",
+      "title": "Αποθηκευτικοί χώροι",
+      "subtitle": "Πού γράφεται το αρχείο καταγραφής συμβάντων. Κάθε συμβάν πηγαίνει σε κάθε αποθηκευτικό χώρο και το Admin διαβάζει τον προεπιλεγμένο. Οι αποθηκευτικοί χώροι ορίζονται στο medusa-config.ts.",
+      "default": "Προεπιλογή",
+      "ok": "Λειτουργεί",
+      "failing": "Αποτυγχάνει",
+      "off": "Ανενεργός",
+      "never": "ποτέ",
+      "lastError": "Αποτυχία {{time}}: {{message}}",
+      "pick": "Αποθηκευτικός χώρος",
+      "button": "Αποθηκευτικοί χώροι",
+      "readFrom": "Ανάγνωση από",
+      "manage": "Αποθηκευτικοί χώροι…",
       "facts": {
-        "address": "Address",
-        "keeps": "Keeps",
-        "kept": "Kept",
-        "sent": "Sent",
-        "queue": "Queue"
+        "address": "Διεύθυνση",
+        "keeps": "Διατηρεί",
+        "kept": "Διατηρήθηκαν",
+        "sent": "Εστάλησαν",
+        "queue": "Ουρά"
       },
-      "keepsLevel": "{{level}} and above",
-      "keptInMemory": "{{kept}} of {{capacity}} events in memory",
-      "sent_one": "{{formatted}} event · last {{last}}",
-      "sent_other": "{{formatted}} events · last {{last}}",
-      "queue": "{{queued}} waiting · {{dropped}} dropped",
-      "localNote": "Memory of this Medusa process. Events are lost on restart and aren't seen by a worker or a script. For production, add VictoriaLogs.",
-      "checkAgain": "Check again",
-      "checkedAt": "Checked {{time}}",
-      "howToAdd": "How to add a storage",
-      "close": "Close",
+      "keepsLevel": "{{level}} και πάνω",
+      "keptInMemory": "{{kept}} από {{capacity}} συμβάντα στη μνήμη",
+      "sent_zero": "{{formatted}} συμβάντα · τελευταίο {{last}}",
+      "sent_one": "{{formatted}} συμβάν · τελευταίο {{last}}",
+      "sent_two": "{{formatted}} συμβάντα · τελευταίο {{last}}",
+      "sent_few": "{{formatted}} συμβάντα · τελευταίο {{last}}",
+      "sent_many": "{{formatted}} συμβάντα · τελευταίο {{last}}",
+      "sent_other": "{{formatted}} συμβάντα · τελευταίο {{last}}",
+      "queue": "{{queued}} σε αναμονή · {{dropped}} απορρίφθηκαν",
+      "localNote": "Μνήμη αυτής της διεργασίας του Medusa. Τα συμβάντα χάνονται στην επανεκκίνηση και δεν τα βλέπει κάποιο worker ή script. Για παραγωγή, προσθέστε το VictoriaLogs.",
+      "checkAgain": "Έλεγχος ξανά",
+      "checkedAt": "Έλεγχος {{time}}",
+      "howToAdd": "Πώς να προσθέσετε αποθηκευτικό χώρο",
+      "close": "Κλείσιμο",
       "check": {
-        "button": "Check storage",
-        "running": "Writing a test event and looking for it…",
+        "button": "Έλεγχος αποθηκευτικού χώρου",
+        "running": "Εγγραφή δοκιμαστικού συμβάντος και αναζήτησή του…",
         "seconds": "{{s}} s",
-        "answeredIn": "Answered in {{ms}} ms",
-        "foundHint": "Admin reads what the storage writes.",
-        "queueWaits": "While the storage doesn't answer, each batch of events is retried for about half a minute and then dropped.",
-        "notReadable": "Admin can't read this storage, so the event isn't looked for.",
-        "works": "The storage works",
-        "broken": "The storage check failed",
+        "answeredIn": "Απάντησε σε {{ms}} ms",
+        "foundHint": "Το Admin διαβάζει ό,τι γράφει ο αποθηκευτικός χώρος.",
+        "queueWaits": "Όσο ο αποθηκευτικός χώρος δεν απαντά, κάθε δέσμη συμβάντων επαναδοκιμάζεται για περίπου μισό λεπτό και μετά απορρίπτεται.",
+        "notReadable": "Το Admin δεν μπορεί να διαβάσει αυτόν τον αποθηκευτικό χώρο, γι' αυτό το συμβάν δεν αναζητείται.",
+        "works": "Ο αποθηκευτικός χώρος λειτουργεί",
+        "broken": "Ο έλεγχος του αποθηκευτικού χώρου απέτυχε",
         "steps": {
           "reachable": {
-            "ok": "Reachable",
-            "failed": "Not reachable",
-            "skipped": "Not checked"
+            "ok": "Προσβάσιμος",
+            "failed": "Μη προσβάσιμος",
+            "skipped": "Δεν ελέγχθηκε"
           },
           "written": {
-            "ok": "Test event written",
-            "failed": "Test event not written",
-            "skipped": "Test event not written"
+            "ok": "Το δοκιμαστικό συμβάν γράφτηκε",
+            "failed": "Το δοκιμαστικό συμβάν δεν γράφτηκε",
+            "skipped": "Το δοκιμαστικό συμβάν δεν γράφτηκε"
           },
           "found": {
-            "ok": "Found by search in {{time}}",
-            "failed": "Written, but not found",
-            "skipped": "Search not checked"
+            "ok": "Βρέθηκε με αναζήτηση σε {{time}}",
+            "failed": "Γράφτηκε, αλλά δεν βρέθηκε",
+            "skipped": "Η αναζήτηση δεν ελέγχθηκε"
           }
         }
       }
     },
     "chart": {
-      "total_one": "{{formatted}} event",
-      "total_other": "{{formatted}} events",
-      "label": "Events per level over the period",
-      "none": "No events",
-      "now": "Now"
+      "total_zero": "{{formatted}} συμβάντα",
+      "total_one": "{{formatted}} συμβάν",
+      "total_two": "{{formatted}} συμβάντα",
+      "total_few": "{{formatted}} συμβάντα",
+      "total_many": "{{formatted}} συμβάντα",
+      "total_other": "{{formatted}} συμβάντα",
+      "label": "Συμβάντα ανά επίπεδο στο διάστημα",
+      "none": "Κανένα συμβάν",
+      "now": "Τώρα"
     },
     "filters": {
-      "all": "All",
-      "selected_one": "{{count}} selected",
-      "selected_other": "{{count}} selected"
+      "all": "Όλα",
+      "selected_zero": "{{count}} επιλεγμένα",
+      "selected_one": "{{count}} επιλεγμένο",
+      "selected_two": "{{count}} επιλεγμένα",
+      "selected_few": "{{count}} επιλεγμένα",
+      "selected_many": "{{count}} επιλεγμένα",
+      "selected_other": "{{count}} επιλεγμένα"
     },
     "live": {
-      "newEvents_one": "{{count}} new event",
-      "newEvents_other": "{{count}} new events",
-      "hint": "They wait at the top while you scroll, so the rows you're reading don't move.",
-      "backToTop": "Back to top"
+      "newEvents_zero": "{{count}} νέα συμβάντα",
+      "newEvents_one": "{{count}} νέο συμβάν",
+      "newEvents_two": "{{count}} νέα συμβάντα",
+      "newEvents_few": "{{count}} νέα συμβάντα",
+      "newEvents_many": "{{count}} νέα συμβάντα",
+      "newEvents_other": "{{count}} νέα συμβάντα",
+      "hint": "Περιμένουν στην κορυφή όσο κάνετε κύλιση, ώστε οι γραμμές που διαβάζετε να μην μετακινούνται.",
+      "backToTop": "Επιστροφή στην κορυφή"
     },
     "export": {
-      "title": "Export",
-      "json": "Export JSON",
-      "csv": "Export CSV",
-      "running": "Exporting events…",
-      "done_one": "{{count}} event exported",
-      "done_other": "{{count}} events exported",
-      "cut": "Only the first {{limit}} are in the file. Narrow the filters to get the rest.",
-      "failed": "Couldn't export the events"
+      "title": "Εξαγωγή",
+      "json": "Εξαγωγή JSON",
+      "csv": "Εξαγωγή CSV",
+      "running": "Εξαγωγή συμβάντων…",
+      "done_zero": "Εξήχθησαν {{count}} συμβάντα",
+      "done_one": "Εξήχθη {{count}} συμβάν",
+      "done_two": "Εξήχθησαν {{count}} συμβάντα",
+      "done_few": "Εξήχθησαν {{count}} συμβάντα",
+      "done_many": "Εξήχθησαν {{count}} συμβάντα",
+      "done_other": "Εξήχθησαν {{count}} συμβάντα",
+      "cut": "Μόνο τα πρώτα {{limit}} περιλαμβάνονται στο αρχείο. Περιορίστε τα φίλτρα για να πάρετε τα υπόλοιπα.",
+      "failed": "Δεν ήταν δυνατή η εξαγωγή των συμβάντων"
     },
     "empty": {
       "noMatches": {
-        "title": "No events match",
-        "description": "Nothing matches these filters in this period.",
-        "lastSeen": "Nothing matches in this period. The last matching event was {{time}}.",
-        "widen": "Show {{period}}",
-        "clear": "Clear filters"
+        "title": "Κανένα συμβάν δεν ταιριάζει",
+        "description": "Τίποτα δεν ταιριάζει με αυτά τα φίλτρα σε αυτό το διάστημα.",
+        "lastSeen": "Τίποτα δεν ταιριάζει σε αυτό το διάστημα. Το τελευταίο συμβάν που ταίριαζε ήταν {{time}}.",
+        "widen": "Εμφάνιση: {{period}}",
+        "clear": "Εκκαθάριση φίλτρων"
       },
       "noEvents": {
-        "title": "No events yet",
-        "description": "Plugins write here when they exchange data, take a payment or get a webhook. Store code writes through getEventLogger.",
-        "test": "Send test event",
-        "docs": "How to write events"
+        "title": "Δεν υπάρχουν ακόμη συμβάντα",
+        "description": "Τα πρόσθετα γράφουν εδώ όταν ανταλλάσσουν δεδομένα, δέχονται πληρωμή ή λαμβάνουν webhook. Ο κώδικας του καταστήματος γράφει μέσω του getEventLogger.",
+        "test": "Αποστολή δοκιμαστικού συμβάντος",
+        "docs": "Πώς να γράφετε συμβάντα"
       },
       "unavailable": {
-        "title": "Can't read events",
-        "rejected": "{{storage}} refused the request. Check its address and key in medusa-config.ts.",
-        "unreachable": "{{storage}} doesn't answer. Each batch of new events is retried for about half a minute and then dropped.",
-        "description": "Check that the storage is running and its address in medusa-config.ts.",
-        "withFallback": "Read {{fallback}} meanwhile, or check the storage.",
-        "retry": "Retry",
-        "readFallback": "Read {{fallback}}"
+        "title": "Δεν είναι δυνατή η ανάγνωση συμβάντων",
+        "rejected": "Το {{storage}} απέρριψε το αίτημα. Ελέγξτε τη διεύθυνση και το κλειδί του στο medusa-config.ts.",
+        "unreachable": "Το {{storage}} δεν απαντά. Κάθε δέσμη νέων συμβάντων επαναδοκιμάζεται για περίπου μισό λεπτό και μετά απορρίπτεται.",
+        "description": "Ελέγξτε ότι ο αποθηκευτικός χώρος λειτουργεί και τη διεύθυνσή του στο medusa-config.ts.",
+        "withFallback": "Διαβάστε προς το παρόν {{fallback}} ή ελέγξτε τον αποθηκευτικό χώρο.",
+        "retry": "Επανάληψη",
+        "readFallback": "Ανάγνωση {{fallback}}"
       },
       "notConfigured": {
-        "title": "Nowhere to write events",
-        "docs": "Set up a storage"
+        "title": "Δεν υπάρχει πού να γραφτούν τα συμβάντα",
+        "docs": "Ρύθμιση αποθηκευτικού χώρου"
       },
       "noReader": {
-        "title": "No storage to read from"
+        "title": "Δεν υπάρχει αποθηκευτικός χώρος για ανάγνωση"
       }
+    },
+    "widget": {
+      "title": "Αρχείο καταγραφής συμβάντων",
+      "live": "Ζωντανά: τα νέα συμβάντα εμφανίζονται μόλις γραφτούν",
+      "periods": {
+        "24h": "Τελευταίες 24 ώρες",
+        "7d": "Τελευταίες 7 ημέρες",
+        "30d": "Τελευταίες 30 ημέρες",
+        "none": "Κανένα συμβάν τις τελευταίες 30 ημέρες"
+      },
+      "periodHints": {
+        "24h": "Μετρήθηκαν οι τελευταίες 24 ώρες, αφού η ενσωμάτωση έγραψε συμβάντα σήμερα",
+        "7d": "Κανένα συμβάν τις τελευταίες 24 ώρες, οπότε η μέτρηση καλύπτει τις τελευταίες 7 ημέρες",
+        "30d": "Κανένα συμβάν τις τελευταίες 7 ημέρες, οπότε η μέτρηση καλύπτει τις τελευταίες 30 ημέρες"
+      },
+      "countHint": "Εμφάνιση των συμβάντων επιπέδου {{level}} αυτού του διαστήματος στο αρχείο καταγραφής συμβάντων",
+      "latest": "Πρόσφατα συμβάντα",
+      "justNow": "μόλις τώρα",
+      "shown_zero": "{{shown}} από {{formatted}} συμβάντα",
+      "shown_one": "{{shown}} από {{formatted}} συμβάν",
+      "shown_two": "{{shown}} από {{formatted}} συμβάντα",
+      "shown_few": "{{shown}} από {{formatted}} συμβάντα",
+      "shown_many": "{{shown}} από {{formatted}} συμβάντα",
+      "shown_other": "{{shown}} από {{formatted}} συμβάντα",
+      "shownUncounted_zero": "{{formatted}} συμβάντα",
+      "shownUncounted_one": "{{formatted}} συμβάν",
+      "shownUncounted_two": "{{formatted}} συμβάντα",
+      "shownUncounted_few": "{{formatted}} συμβάντα",
+      "shownUncounted_many": "{{formatted}} συμβάντα",
+      "shownUncounted_other": "{{formatted}} συμβάντα",
+      "all_zero": "Όλα τα {{formatted}} συμβάντα",
+      "all_one": "{{formatted}} συμβάν",
+      "all_two": "Όλα τα {{formatted}} συμβάντα",
+      "all_few": "Όλα τα {{formatted}} συμβάντα",
+      "all_many": "Όλα τα {{formatted}} συμβάντα",
+      "all_other": "Όλα τα {{formatted}} συμβάντα",
+      "showMore": "Εμφάνιση {{count}} ακόμη",
+      "viewAll": "Προβολή όλων",
+      "noEvents": {
+        "title": "Δεν υπάρχουν ακόμη συμβάντα",
+        "description": "Το {{name}} γράφει εδώ καθώς δουλεύει: τι εισήγαγε ή έστειλε και τι απέτυχε.",
+        "docs": "Πώς λειτουργεί η ενσωμάτωση"
+      },
+      "storageDown": {
+        "title": "Δεν είναι δυνατή η ανάγνωση συμβάντων",
+        "unreachable": "Το {{storage}} δεν απαντά. Τα συμβάντα του {{name}} επαναδοκιμάζονται για περίπου μισό λεπτό και μετά απορρίπτονται.",
+        "rejected": "Το {{storage}} απέρριψε το αίτημα. Ελέγξτε τη διεύθυνση και το κλειδί του στο medusa-config.ts.",
+        "storageAt": "{{name}} στο {{address}}",
+        "unknownStorage": "Ο αποθηκευτικός χώρος",
+        "retry": "Επανάληψη",
+        "storages": "Αποθηκευτικοί χώροι"
+      },
+      "noStorage": {
+        "title": "Δεν υπάρχει πού να γραφτούν τα συμβάντα",
+        "description": "Το module του αρχείου καταγραφής συμβάντων δεν έχει αποθηκευτικό χώρο, οπότε τα συμβάντα του {{name}} δεν διατηρούνται.",
+        "setup": "Ρύθμιση αποθηκευτικού χώρου"
+      },
+      "setupStorage": {
+        "title": "Ρύθμιση αποθηκευτικού χώρου",
+        "intro": "Το αρχείο καταγραφής συμβάντων είναι εγκατεστημένο, αλλά δεν έχει ακόμη αποθηκευτικό χώρο, οπότε δεν διατηρεί τα συμβάντα του {{name}}.",
+        "explain": "Ο αποθηκευτικός χώρος είναι εκεί όπου μένουν τα συμβάντα. Προσθέστε έναν στο medusa-config.ts και αυτή η σελίδα θα δείχνει τα πρόσφατα συμβάντα και τον αριθμό τους για τις τελευταίες 24 ώρες.",
+        "free": "Και οι δύο αποθηκευτικοί χώροι είναι δωρεάν.",
+        "choose": "Επιλέξτε αποθηκευτικό χώρο",
+        "memory": "Στη μνήμη, για ανάπτυξη: event-log-local. Δεν χρειάζεται τίποτα να εκτελεστεί, αλλά τα συμβάντα χάνονται μετά από επανεκκίνηση.",
+        "victorialogs": "VictoriaLogs, για παραγωγή: event-log-victorialogs. Το δικό σας container διατηρεί τα συμβάντα για όσο διάστημα ορίσετε.",
+        "restart": "Κάντε επανεκκίνηση του Medusa. Το {{name}} αρχίζει να γράφει συμβάντα αμέσως.",
+        "guide": "Άνοιγμα οδηγού αποθηκευτικού χώρου",
+        "close": "Κλείσιμο"
+      }
+    },
+    "orderWidget": {
+      "empty": {
+        "title": "Δεν υπάρχουν ακόμη συμβάντα για αυτή την παραγγελία",
+        "description": "Το Medusa, οι πάροχοι πληρωμών και οι ενσωματώσεις γράφουν εδώ τι συμβαίνει με την παραγγελία και τις πληρωμές της."
+      },
+      "storageDown": "Ο αποθηκευτικός χώρος του αρχείου καταγραφής συμβάντων δεν απαντά, οπότε τα συμβάντα αυτής της παραγγελίας δεν μπορούν να εμφανιστούν."
     }
   }
 }

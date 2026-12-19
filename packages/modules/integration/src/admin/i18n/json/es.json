@@ -108,49 +108,49 @@
     "back": "Volver a integraciones",
     "license": {
       "title": {
-        "pending": "Checking license",
-        "active": "License active",
-        "renews": "License active, renews {{date}}",
-        "until": "License until {{date}}",
-        "ending": "License ends {{when}}",
-        "ended": "Subscription ended {{date}}",
-        "missing": "License key not set",
-        "malformed": "License key has the wrong format",
-        "invalid_key": "License key not accepted",
-        "no_subscription": "No subscription for this package",
-        "domain_not_allowed": "Domain not in the project",
-        "version_after_cutoff": "Version released after the subscription ended",
-        "version_unverifiable": "Version could not be verified",
-        "unknown": "License refused",
-        "unreachable": "License not checked"
+        "pending": "Comprobando la licencia",
+        "active": "Licencia activa",
+        "renews": "Licencia activa, se renueva el {{date}}",
+        "until": "Licencia hasta el {{date}}",
+        "ending": "La licencia termina {{when}}",
+        "ended": "Suscripción terminada el {{date}}",
+        "missing": "Clave de licencia no definida",
+        "malformed": "La clave de licencia tiene un formato incorrecto",
+        "invalid_key": "Clave de licencia no aceptada",
+        "no_subscription": "No hay suscripción para este paquete",
+        "domain_not_allowed": "El dominio no está en el proyecto",
+        "version_after_cutoff": "Versión publicada después de terminar la suscripción",
+        "version_unverifiable": "No se pudo verificar la versión",
+        "unknown": "Licencia rechazada",
+        "unreachable": "Licencia no comprobada"
       },
       "hint": {
-        "pending": "The check runs at startup and takes a few seconds",
-        "ending": "The installed version keeps working. Renew to get new versions",
-        "ended": "The license covers versions up to {{version}}",
-        "missing": "Add GORGO_LICENSE_KEY to the environment of the Medusa server and worker, then restart them",
-        "malformed": "GORGO_LICENSE_KEY does not look like a project key",
-        "invalid_key": "The key is unknown or revoked",
-        "no_subscription": "Project “{{project}}” has no subscription for this package",
-        "domain_not_allowed": "{{host}} is not among the domains of project “{{project}}”",
-        "version_after_cutoff": "Install {{version}} or renew the subscription",
-        "version_unverifiable": "The check will run again automatically",
-        "unknown": "The license service refused the key",
-        "unreachable": "The license service is unreachable. The check will run again in 15 minutes"
+        "pending": "La comprobación se ejecuta al iniciar y tarda unos segundos",
+        "ending": "La versión instalada sigue funcionando. Renueva para obtener nuevas versiones",
+        "ended": "La licencia cubre las versiones hasta {{version}}",
+        "missing": "Añade GORGO_LICENSE_KEY al entorno del servidor y del worker de Medusa y reinícialos",
+        "malformed": "GORGO_LICENSE_KEY no parece una clave de proyecto",
+        "invalid_key": "La clave es desconocida o fue revocada",
+        "no_subscription": "El proyecto «{{project}}» no tiene suscripción para este paquete",
+        "domain_not_allowed": "{{host}} no está entre los dominios del proyecto «{{project}}»",
+        "version_after_cutoff": "Instala {{version}} o renueva la suscripción",
+        "version_unverifiable": "La comprobación se repetirá automáticamente",
+        "unknown": "El servicio de licencias rechazó la clave",
+        "unreachable": "El servicio de licencias no está disponible. La comprobación se repetirá en 15 minutos"
       },
       "action": {
-        "account": "Open account",
-        "renew": "Renew",
-        "getKey": "Get a key",
-        "reissueKey": "Reissue key",
-        "subscribe": "Subscribe",
-        "addDomain": "Add domain"
+        "account": "Panel de Gorgo",
+        "renew": "Renovar",
+        "getKey": "Obtener una clave",
+        "reissueKey": "Reemitir la clave",
+        "subscribe": "Suscribirse",
+        "addDomain": "Añadir dominio"
       },
-      "checked": "checked {{when}}",
+      "checked": "comprobado {{when}}",
       "local": "local",
-      "plan": "plan {{name}}",
-      "recheck": "Check now",
-      "recheckFailed": "Could not check the license"
+      "plan": "Plan {{name}}",
+      "recheck": "Comprobar ahora",
+      "recheckFailed": "No se pudo comprobar la licencia"
     },
     "history": {
       "title": "Historial de cambios",
@@ -251,41 +251,41 @@
       }
     },
     "eventLog": {
-      "title": "Event Log",
+      "title": "Registro de eventos",
       "levels": {
         "debug": "Debug",
         "info": "Info",
-        "warn": "Warning",
+        "warn": "Advertencia",
         "error": "Error"
       },
       "notInstalled": {
-        "badge": "Not installed",
-        "title": "See everything {{name}} does",
-        "description": "The Event Log module keeps what {{name}} imported, what failed and why. Install it to see the latest events here.",
+        "badge": "No instalado",
+        "title": "Todo lo que hace {{name}}",
+        "description": "El módulo Registro de eventos conserva lo que {{name}} importó, lo que falló y por qué. Instálalo para ver aquí los últimos eventos.",
         "sample": {
           "finished": {
-            "label": "Exchange finished",
-            "message": "Exchange finished (orders) in 74 ms"
+            "label": "Intercambio finalizado",
+            "message": "Intercambio finalizado (pedidos) en 74 ms"
           },
           "failed": {
-            "label": "Sign-in failed",
-            "message": "Couldn't sign in (wrong login or password)"
+            "label": "Inicio de sesión fallido",
+            "message": "No se pudo iniciar sesión (usuario o contraseña incorrectos)"
           }
         },
-        "setup": "Set up Event Log"
+        "setup": "Instalar el registro de eventos"
       },
-      "open": "Open Event Log",
+      "open": "Abrir el registro de eventos",
       "setup": {
-        "title": "Set up Event Log",
-        "intro": "Event Log keeps a journal of what your integrations do: every exchange with {{name}}, every payment status change, every error with its reason.",
-        "explain": "Once it's installed, this page shows the latest events of {{name}} and their counts for the last 24 hours. Every event opens with its details, the events of the same run and the raw JSON.",
-        "free": "Event Log is free. Keep events in memory while you develop, or in your own VictoriaLogs in production.",
-        "howTo": "How to set it up",
-        "install": "Install the package in your Medusa project.",
-        "configure": "Add the module to medusa-config.ts and choose where to keep events.",
-        "restart": "Restart Medusa. {{name}} starts writing events right away.",
-        "guide": "Open setup guide",
-        "close": "Close"
+        "title": "Instalar el registro de eventos",
+        "intro": "El registro de eventos guarda lo que hacen tus integraciones: cada intercambio con {{name}}, cada cambio de estado de un pago, cada error con su causa.",
+        "explain": "Una vez instalado, esta página muestra los últimos eventos de {{name}} y su número de las últimas 24 horas. Cada evento se abre con sus detalles, los eventos de la misma ejecución y el JSON sin procesar.",
+        "free": "El registro de eventos es gratuito. Guarda los eventos en memoria mientras desarrollas, o en tu propio VictoriaLogs en producción.",
+        "howTo": "Cómo instalarlo",
+        "install": "Instala el paquete en tu proyecto de Medusa.",
+        "configure": "Añade el módulo a medusa-config.ts y elige dónde guardar los eventos.",
+        "restart": "Reinicia Medusa. {{name}} empieza a escribir eventos de inmediato.",
+        "guide": "Abrir la guía de instalación",
+        "close": "Cerrar"
       }
     }
   }

@@ -1,0 +1,110 @@
+{
+  "eventLog": {
+    "bus": {
+      "source": "Medusa",
+      "events": {
+        "order_placed": {
+          "label": "Захиалга хийгдсэн",
+          "message": "Захиалга #{{display_id}} хийгдсэн"
+        },
+        "order_canceled": {
+          "label": "Захиалга цуцлагдсан",
+          "message": "Захиалга #{{display_id}} цуцлагдсан"
+        },
+        "order_completed": {
+          "label": "Захиалга дууссан",
+          "message": "Захиалга #{{display_id}} дууссан"
+        },
+        "order_archived": {
+          "label": "Захиалга архивлагдсан",
+          "message": "Захиалга #{{display_id}} архивлагдсан"
+        },
+        "order_updated": {
+          "label": "Захиалга шинэчлэгдсэн",
+          "message": "Захиалга #{{display_id}} шинэчлэгдсэн"
+        },
+        "order_fulfillment_created": {
+          "label": "Биелэлт үүссэн",
+          "message": "Захиалга #{{display_id}}-ийн биелэлт үүссэн"
+        },
+        "order_fulfillment_canceled": {
+          "label": "Биелэлт цуцлагдсан",
+          "message": "Захиалга #{{display_id}}-ийн биелэлт цуцлагдсан"
+        },
+        "order_return_requested": {
+          "label": "Буцаалт хүссэн",
+          "message": "Захиалга #{{display_id}}-д буцаалт хүссэн"
+        },
+        "order_return_received": {
+          "label": "Буцаалт хүлээн авсан",
+          "message": "Захиалга #{{display_id}}-ийн буцаалтыг хүлээн авсан"
+        },
+        "order_claim_created": {
+          "label": "Нэхэмжлэл үүссэн",
+          "message": "Захиалга #{{display_id}}-д нэхэмжлэл үүссэн"
+        },
+        "order_exchange_created": {
+          "label": "Солилцоо үүссэн",
+          "message": "Захиалга #{{display_id}}-д солилцоо үүссэн"
+        },
+        "order_transfer_requested": {
+          "label": "Захиалгын шилжүүлэг хүссэн",
+          "message": "Захиалга #{{display_id}}-г шилжүүлэхийг хүссэн"
+        },
+        "order_edit_requested": {
+          "label": "Захиалгын засвар хүссэн",
+          "message": "Захиалга #{{display_id}}-г засахыг хүссэн"
+        },
+        "order_edit_confirmed": {
+          "label": "Захиалгын засвар баталгаажсан",
+          "message": "Захиалга #{{display_id}}-ийн засвар баталгаажсан"
+        },
+        "order_edit_canceled": {
+          "label": "Захиалгын засвар цуцлагдсан",
+          "message": "Захиалга #{{display_id}}-ийн засвар цуцлагдсан"
+        },
+        "payment_captured": {
+          "label": "Төлбөр авсан",
+          "message": "Захиалга #{{display_id}}-ийн {{amount}} {{currency_code}} төлбөрийг авсан"
+        },
+        "payment_refunded": {
+          "label": "Төлбөр буцаагдсан",
+          "message": "Захиалга #{{display_id}}-ийн {{amount}} {{currency_code}} буцаагдсан"
+        },
+        "shipment_created": {
+          "label": "Илгээмж үүссэн",
+          "message": "Захиалга #{{display_id}} илгээгдсэн"
+        },
+        "delivery_created": {
+          "label": "Хүргэлт үүссэн",
+          "message": "Захиалга #{{display_id}} хүргэгдсэн"
+        },
+        "customer_created": {
+          "label": "Үйлчлүүлэгч үүссэн",
+          "message": "Үйлчлүүлэгч үүссэн"
+        },
+        "customer_deleted": {
+          "label": "Үйлчлүүлэгч устгагдсан",
+          "message": "Үйлчлүүлэгч устгагдсан"
+        }
+      },
+      "attributes": {
+        "order_id": "Захиалга",
+        "display_id": "Захиалгын дугаар",
+        "payment_id": "Төлбөр",
+        "amount": "Хэмжээ",
+        "currency_code": "Валют",
+        "provider_id": "Төлбөрийн үйлчилгээ үзүүлэгч",
+        "fulfillment_id": "Биелэлт",
+        "return_id": "Буцаалт",
+        "claim_id": "Нэхэмжлэл",
+        "exchange_id": "Солилцоо",
+        "order_change_id": "Захиалгын өөрчлөлт",
+        "customer_id": "Үйлчлүүлэгч",
+        "no_notification": "Мэдэгдэлгүй",
+        "actions": "Өөрчлөлтүүд",
+        "event_group_id": "Ажлын урсгалын ажиллуулалт"
+      }
+    }
+  }
+}

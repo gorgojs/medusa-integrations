@@ -1,0 +1,110 @@
+{
+  "eventLog": {
+    "bus": {
+      "source": "Medusa",
+      "events": {
+        "order_placed": {
+          "label": "Pesanan ditempatkan",
+          "message": "Pesanan #{{display_id}} ditempatkan"
+        },
+        "order_canceled": {
+          "label": "Pesanan dibatalkan",
+          "message": "Pesanan #{{display_id}} dibatalkan"
+        },
+        "order_completed": {
+          "label": "Pesanan selesai",
+          "message": "Pesanan #{{display_id}} selesai"
+        },
+        "order_archived": {
+          "label": "Pesanan diarsipkan",
+          "message": "Pesanan #{{display_id}} diarsipkan"
+        },
+        "order_updated": {
+          "label": "Pesanan diperbarui",
+          "message": "Pesanan #{{display_id}} diperbarui"
+        },
+        "order_fulfillment_created": {
+          "label": "Pemenuhan dibuat",
+          "message": "Pemenuhan dibuat untuk pesanan #{{display_id}}"
+        },
+        "order_fulfillment_canceled": {
+          "label": "Pemenuhan dibatalkan",
+          "message": "Pemenuhan dibatalkan untuk pesanan #{{display_id}}"
+        },
+        "order_return_requested": {
+          "label": "Pengembalian diminta",
+          "message": "Pengembalian diminta untuk pesanan #{{display_id}}"
+        },
+        "order_return_received": {
+          "label": "Pengembalian diterima",
+          "message": "Pengembalian diterima untuk pesanan #{{display_id}}"
+        },
+        "order_claim_created": {
+          "label": "Klaim dibuat",
+          "message": "Klaim dibuat untuk pesanan #{{display_id}}"
+        },
+        "order_exchange_created": {
+          "label": "Penukaran dibuat",
+          "message": "Penukaran dibuat untuk pesanan #{{display_id}}"
+        },
+        "order_transfer_requested": {
+          "label": "Transfer pesanan diminta",
+          "message": "Transfer pesanan #{{display_id}} diminta"
+        },
+        "order_edit_requested": {
+          "label": "Edit pesanan diminta",
+          "message": "Edit pesanan #{{display_id}} diminta"
+        },
+        "order_edit_confirmed": {
+          "label": "Edit pesanan dikonfirmasi",
+          "message": "Edit pesanan #{{display_id}} dikonfirmasi"
+        },
+        "order_edit_canceled": {
+          "label": "Edit pesanan dibatalkan",
+          "message": "Edit pesanan #{{display_id}} dibatalkan"
+        },
+        "payment_captured": {
+          "label": "Pembayaran diambil",
+          "message": "Pembayaran {{amount}} {{currency_code}} diambil untuk pesanan #{{display_id}}"
+        },
+        "payment_refunded": {
+          "label": "Pembayaran dikembalikan",
+          "message": "Pengembalian dana {{amount}} {{currency_code}} untuk pesanan #{{display_id}}"
+        },
+        "shipment_created": {
+          "label": "Pengiriman dibuat",
+          "message": "Pesanan #{{display_id}} dikirim"
+        },
+        "delivery_created": {
+          "label": "Pengantaran dibuat",
+          "message": "Pesanan #{{display_id}} terkirim"
+        },
+        "customer_created": {
+          "label": "Pelanggan dibuat",
+          "message": "Pelanggan dibuat"
+        },
+        "customer_deleted": {
+          "label": "Pelanggan dihapus",
+          "message": "Pelanggan dihapus"
+        }
+      },
+      "attributes": {
+        "order_id": "Pesanan",
+        "display_id": "Nomor pesanan",
+        "payment_id": "Pembayaran",
+        "amount": "Jumlah",
+        "currency_code": "Mata uang",
+        "provider_id": "Penyedia pembayaran",
+        "fulfillment_id": "Pemenuhan",
+        "return_id": "Pengembalian",
+        "claim_id": "Klaim",
+        "exchange_id": "Penukaran",
+        "order_change_id": "Perubahan pesanan",
+        "customer_id": "Pelanggan",
+        "no_notification": "Tanpa notifikasi",
+        "actions": "Perubahan",
+        "event_group_id": "Eksekusi alur kerja"
+      }
+    }
+  }
+}

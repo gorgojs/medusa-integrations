@@ -24,10 +24,12 @@
 // ─── SURFACES (repo-specific) ────────────────────────────────────────────────────────────────────
 
 /**
- * Admin i18n catalogs. modules/integration ships 33 locales mirroring Medusa Admin's own set; the
- * providers ship en and ru only.
+ * Admin i18n catalogs. modules/integration and modules/event-log ship every language of Medusa
+ * Admin, the event log also for its catalog of Medusa's events; the providers ship en and ru only.
  */
 const LOCALE_DIRS = [
+  'packages/modules/event-log/src/admin/i18n/json',
+  'packages/modules/event-log/src/lib/bus-events/i18n',
   'packages/modules/integration/src/admin/i18n/json',
   'packages/providers/erp-1c-catalog/src/admin/i18n/json',
   'packages/providers/feed-yandex/src/admin/i18n/json',

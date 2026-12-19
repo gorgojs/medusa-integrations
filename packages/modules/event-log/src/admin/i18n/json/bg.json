@@ -1,228 +1,379 @@
 {
   "eventLog": {
     "status": {
-      "succeeded": "Succeeded",
-      "partial": "With warnings",
-      "failed": "Failed"
+      "succeeded": "Успешно",
+      "partial": "С предупреждения",
+      "failed": "Неуспешно"
     },
     "duration": {
-      "ms": "{{ms}} ms",
-      "s": "{{s}} s",
-      "minSec": "{{m}} min {{s}} s",
-      "hm": "{{h}} h {{m}} min"
+      "ms": "{{ms}} мс",
+      "s": "{{s}} с",
+      "minSec": "{{m}} мин {{s}} с",
+      "hm": "{{h}} ч {{m}} мин"
     },
     "page": {
-      "title": "Event Log",
-      "subtitle": "What plugins did: exchanges, imports, webhooks and errors",
-      "search": "Search messages",
-      "empty": "No events yet. They appear once a plugin runs.",
-      "emptyFiltered": "No events match your filters.",
-      "refresh": "Refresh",
-      "copyLink": "Copy link to this view",
-      "linkCopied": "Link copied",
-      "loadingMore": "Loading more events…",
-      "allShown_one": "{{formatted}} event, all shown",
-      "allShown_other": "{{formatted}} events, all shown",
-      "limitReached": "Showing the first {{shown}} of {{total}}. Narrow the filters or the period to see the rest."
+      "title": "Дневник на събитията",
+      "subtitle": "Какво са направили плъгините и кодът на магазина: обмени, плащания, уебхукове и грешки",
+      "search": "Търсене по съобщения, събития или ID",
+      "empty": "Още няма събития. Те се появяват, щом заработи плъгин.",
+      "emptyFiltered": "Няма събития, които отговарят на филтрите.",
+      "refresh": "Опресни",
+      "copyLink": "Копирай връзката към този изглед",
+      "linkCopied": "Връзката е копирана",
+      "loadingMore": "Зареждане на още събития…",
+      "allShown_zero": "{{formatted}} събития, всички са показани",
+      "allShown_one": "{{formatted}} събитие, всички са показани",
+      "allShown_two": "{{formatted}} събития, всички са показани",
+      "allShown_few": "{{formatted}} събития, всички са показани",
+      "allShown_many": "{{formatted}} събития, всички са показани",
+      "allShown_other": "{{formatted}} събития, всички са показани",
+      "limitReached": "Показани са първите {{shown}} от {{total}}. Стесни филтрите или периода, за да видиш останалите."
     },
     "columns": {
-      "time": "Time",
-      "source": "Source",
-      "level": "Level",
-      "event": "Event",
-      "message": "Message"
+      "time": "Час",
+      "source": "Източник",
+      "level": "Ниво",
+      "event": "Събитие",
+      "message": "Съобщение"
     },
     "sort": {
-      "tooltip": "Sort",
-      "asc": "Ascending",
-      "desc": "Descending"
+      "tooltip": "Сортирай",
+      "asc": "Във възходящ ред",
+      "desc": "В низходящ ред"
     },
     "levels": {
       "debug": "Debug",
       "info": "Info",
-      "warn": "Warning",
-      "error": "Error"
+      "warn": "Предупреждение",
+      "error": "Грешка"
     },
     "period": {
-      "custom": "Custom",
-      "from": "From",
-      "to": "To",
-      "label": "Period",
+      "custom": "Персонализиран период",
+      "from": "От",
+      "to": "До",
+      "label": "Период",
       "live": "Live",
-      "wholeRun": "Whole run",
-      "wholeRunHint": "The run sets the time. Remove the run filter to pick a period.",
+      "wholeRun": "Цялото стартиране",
+      "wholeRunHint": "Времето се определя от стартирането. Махни филтъра по стартиране, за да избереш период.",
       "presets": {
-        "15m": "Last 15 minutes",
-        "1h": "Last hour",
-        "24h": "Last 24 hours",
-        "7d": "Last 7 days",
-        "30d": "Last 30 days"
+        "15m": "Последните 15 минути",
+        "1h": "Последния час",
+        "24h": "Последните 24 часа",
+        "7d": "Последните 7 дни",
+        "30d": "Последните 30 дни"
       },
-      "now": "Now",
-      "apply": "Apply"
+      "now": "Сега",
+      "apply": "Приложи"
     },
     "sources": {
-      "app": "App"
+      "app": "Приложение"
     },
     "event": {
-      "loading": "Loading…",
-      "notFound": "This event wasn't found. It may have expired.",
-      "instance": "Instance",
-      "status": "Result",
-      "duration": "Duration",
-      "run": "Run",
-      "showRun": "All events of this run",
-      "id": "Event ID",
-      "attributes": "Details",
-      "noAttributes": "No details",
-      "heading": "Event details",
-      "message": "Message",
-      "copyMessage": "Copy message",
-      "previous": "Newer event",
-      "next": "Older event",
-      "copyLink": "Copy link to this event",
-      "linkCopied": "Link copied",
-      "showAllEvent": "Show all such events",
-      "showAllSource": "Show all events of this source",
-      "showAllInstance": "Show all events of this instance",
-      "around": "Around this event",
-      "showInTable": "Show in table",
-      "thisEvent": "this event",
-      "copyJson": "Copy as JSON",
-      "copied": "Copied"
+      "loading": "Зареждане…",
+      "notFound": "Това събитие не е намерено. Може да е изтекло.",
+      "instance": "Инстанция",
+      "status": "Резултат",
+      "duration": "Продължителност",
+      "run": "Стартиране",
+      "showRun": "Покажи всички събития от това стартиране",
+      "id": "ID на събитието",
+      "attributes": "Детайли",
+      "noAttributes": "Няма детайли",
+      "heading": "Детайли за събитието",
+      "message": "Съобщение",
+      "copyMessage": "Копирай съобщението",
+      "previous": "По-ново събитие",
+      "next": "По-старо събитие",
+      "copyLink": "Копирай връзката към това събитие",
+      "linkCopied": "Връзката е копирана",
+      "showAllEvent": "Покажи всички такива събития",
+      "showAllSource": "Покажи всички събития от този източник",
+      "showAllInstance": "Покажи всички събития от тази инстанция",
+      "around": "Около това събитие",
+      "showInTable": "Покажи в таблицата",
+      "thisEvent": "това събитие",
+      "copyJson": "Копирай като JSON",
+      "copied": "Копирано",
+      "tabs": {
+        "overview": "Преглед",
+        "json": "JSON"
+      },
+      "jsonLabel_zero": "event.json · {{count}} ключа",
+      "jsonLabel_one": "event.json · {{count}} ключ",
+      "jsonLabel_two": "event.json · {{count}} ключа",
+      "jsonLabel_few": "event.json · {{count}} ключа",
+      "jsonLabel_many": "event.json · {{count}} ключа",
+      "jsonLabel_other": "event.json · {{count}} ключа",
+      "related": "История на поръчката"
     },
     "boolean": {
-      "true": "Yes",
-      "false": "No"
+      "true": "Да",
+      "false": "Не"
     },
     "banners": {
       "notConfigured": {
-        "description_one": "Plugins write their events to the server output only. {{count}} event since the last restart wasn't kept. Add a storage to medusa-config.ts:",
-        "description_other": "Plugins write their events to the server output only. {{count}} events since the last restart weren't kept. Add a storage to medusa-config.ts:"
+        "description_zero": "Плъгините записват събитията само в изхода на сървъра. {{count}} събития след последното рестартиране не са запазени. Добави хранилище в medusa-config.ts:",
+        "description_one": "Плъгините записват събитията само в изхода на сървъра. {{count}} събитие след последното рестартиране не е запазено. Добави хранилище в medusa-config.ts:",
+        "description_two": "Плъгините записват събитията само в изхода на сървъра. {{count}} събития след последното рестартиране не са запазени. Добави хранилище в medusa-config.ts:",
+        "description_few": "Плъгините записват събитията само в изхода на сървъра. {{count}} събития след последното рестартиране не са запазени. Добави хранилище в medusa-config.ts:",
+        "description_many": "Плъгините записват събитията само в изхода на сървъра. {{count}} събития след последното рестартиране не са запазени. Добави хранилище в medusa-config.ts:",
+        "description_other": "Плъгините записват събитията само в изхода на сървъра. {{count}} събития след последното рестартиране не са запазени. Добави хранилище в medusa-config.ts:"
       },
       "inMemory": {
-        "title": "The event log is kept in the server's memory",
-        "description": "event-log-local is meant for development. In production the event log is lost on every restart, and with separate server and worker processes you only see one of them. Use event-log-victorialogs."
+        "title": "Дневникът на събитията се пази в паметта на сървъра",
+        "description": "event-log-local е предназначен за разработка. В production дневникът на събитията се губи при всяко рестартиране, а при отделни процеси за сървъра и воркъра виждаш само един от тях. Използвай event-log-victorialogs."
       },
-      "noReader": "Events are being written, but none of the storages can be read from Admin."
+      "noReader": "Събитията се записват, но от нито едно хранилище не могат да се четат в Admin."
+    },
+    "notices": {
+      "key_rejected": {
+        "title": "Gorgo не прие ключа на проекта",
+        "description": "Събитията не се пазят в Gorgo. Провери дали GORGO_LICENSE_KEY съдържа ключа от таблото на Gorgo."
+      },
+      "subscription_required": {
+        "title": "Gorgo не пази събитията на този проект",
+        "description": "Gorgo пази логовете на платените пакети, докато абонаментът им е активен, а този проект няма такъв абонамент. След като се абонираш за пакет, събитията му се пазят до 5 минути, без рестартиране."
+      },
+      "quota_exceeded": {
+        "title": "Обемът на Gorgo Logs е изчерпан",
+        "description": "Събитията не се пазят, докато по-старите не изтекат. По-голям план ги връща веднага."
+      },
+      "quota_limited": {
+        "title": "Обемът на Gorgo Logs е почти изчерпан",
+        "description": "Пазят се само предупреждения и грешки. По-голям план отново пази всичко."
+      },
+      "sources_rejected": {
+        "title": "Абонаментът на плъгина е изтекъл",
+        "description": "Събитията от {{sources}} не се пазят в Gorgo. Всички останали се пазят. Поднови абонамента на плъгина, за да се пазят отново."
+      },
+      "sources_over_quota": {
+        "title": "Хранилището на някои източници е изчерпано",
+        "description": "Събитията от {{sources}} не се пазят в Gorgo, докато по-старите събития не напуснат хранилището. Всички останали се пазят. По-голям план ги пази отново."
+      },
+      "sources_need_tariff": {
+        "title": "Събитията на някои източници не се пазят в Gorgo",
+        "description": "Gorgo пази логовете на платените пакети, докато абонаментът им е активен. Събитията от {{sources}} не се пазят в Gorgo."
+      },
+      "actions": {
+        "subscribe": "Абонирай се",
+        "upgrade": "Смени плана",
+        "renew": "Поднови",
+        "key": "Ключ на проекта"
+      }
     },
     "storages": {
-      "title": "Where the event log is written",
-      "subtitle": "Set in medusa-config.ts. Every event goes to each storage.",
-      "default": "Default",
-      "ok": "Working",
-      "failing": "Failing",
-      "off": "Off",
-      "never": "never",
-      "lastError": "Last error at {{time}}: {{message}}",
-      "pick": "Storage",
-      "button": "Storages",
-      "readFrom": "Read from",
-      "manage": "Storages…",
+      "title": "Хранилища",
+      "subtitle": "Къде се записва дневникът на събитията. Всяко събитие отива във всяко хранилище, а Admin чете това по подразбиране. Хранилищата се задават в medusa-config.ts.",
+      "default": "По подразбиране",
+      "ok": "Работи",
+      "failing": "Неизправно",
+      "off": "Изключено",
+      "never": "никога",
+      "lastError": "Неуспех {{time}}: {{message}}",
+      "pick": "Хранилище",
+      "button": "Хранилища",
+      "readFrom": "Чети от",
+      "manage": "Хранилища…",
       "facts": {
-        "address": "Address",
-        "keeps": "Keeps",
-        "kept": "Kept",
-        "sent": "Sent",
-        "queue": "Queue"
+        "address": "Адрес",
+        "keeps": "Пази",
+        "kept": "Запазени",
+        "sent": "Изпратени",
+        "queue": "Опашка"
       },
-      "keepsLevel": "{{level}} and above",
-      "keptInMemory": "{{kept}} of {{capacity}} events in memory",
-      "sent_one": "{{formatted}} event · last {{last}}",
-      "sent_other": "{{formatted}} events · last {{last}}",
-      "queue": "{{queued}} waiting · {{dropped}} dropped",
-      "localNote": "Memory of this Medusa process. Events are lost on restart and aren't seen by a worker or a script. For production, add VictoriaLogs.",
-      "checkAgain": "Check again",
-      "checkedAt": "Checked {{time}}",
-      "howToAdd": "How to add a storage",
-      "close": "Close",
+      "keepsLevel": "{{level}} и по-високо",
+      "keptInMemory": "{{kept}} от {{capacity}} събития в паметта",
+      "sent_zero": "{{formatted}} събития · последно {{last}}",
+      "sent_one": "{{formatted}} събитие · последно {{last}}",
+      "sent_two": "{{formatted}} събития · последно {{last}}",
+      "sent_few": "{{formatted}} събития · последно {{last}}",
+      "sent_many": "{{formatted}} събития · последно {{last}}",
+      "sent_other": "{{formatted}} събития · последно {{last}}",
+      "queue": "{{queued}} чакат · {{dropped}} отхвърлени",
+      "localNote": "Паметта на този процес на Medusa. Събитията се губят при рестартиране и воркър или скрипт не ги вижда. За production добави VictoriaLogs.",
+      "checkAgain": "Провери отново",
+      "checkedAt": "Проверено {{time}}",
+      "howToAdd": "Как да добавиш хранилище",
+      "close": "Затвори",
       "check": {
-        "button": "Check storage",
-        "running": "Writing a test event and looking for it…",
-        "seconds": "{{s}} s",
-        "answeredIn": "Answered in {{ms}} ms",
-        "foundHint": "Admin reads what the storage writes.",
-        "queueWaits": "While the storage doesn't answer, each batch of events is retried for about half a minute and then dropped.",
-        "notReadable": "Admin can't read this storage, so the event isn't looked for.",
-        "works": "The storage works",
-        "broken": "The storage check failed",
+        "button": "Провери хранилището",
+        "running": "Записва се тестово събитие и се търси…",
+        "seconds": "{{s}} с",
+        "answeredIn": "Отговор за {{ms}} мс",
+        "foundHint": "Admin чете това, което хранилището записва.",
+        "queueWaits": "Докато хранилището не отговаря, всяка партида събития се изпраща повторно около половин минута и после се отхвърля.",
+        "notReadable": "Admin не може да чете това хранилище, затова събитието не се търси.",
+        "works": "Хранилището работи",
+        "broken": "Проверката на хранилището не мина",
         "steps": {
           "reachable": {
-            "ok": "Reachable",
-            "failed": "Not reachable",
-            "skipped": "Not checked"
+            "ok": "Достъпно",
+            "failed": "Недостъпно",
+            "skipped": "Не е проверено"
           },
           "written": {
-            "ok": "Test event written",
-            "failed": "Test event not written",
-            "skipped": "Test event not written"
+            "ok": "Тестовото събитие е записано",
+            "failed": "Тестовото събитие не е записано",
+            "skipped": "Тестовото събитие не е записано"
           },
           "found": {
-            "ok": "Found by search in {{time}}",
-            "failed": "Written, but not found",
-            "skipped": "Search not checked"
+            "ok": "Намерено с търсене за {{time}}",
+            "failed": "Записано, но не е намерено",
+            "skipped": "Търсенето не е проверено"
           }
         }
       }
     },
     "chart": {
-      "total_one": "{{formatted}} event",
-      "total_other": "{{formatted}} events",
-      "label": "Events per level over the period",
-      "none": "No events",
-      "now": "Now"
+      "total_zero": "{{formatted}} събития",
+      "total_one": "{{formatted}} събитие",
+      "total_two": "{{formatted}} събития",
+      "total_few": "{{formatted}} събития",
+      "total_many": "{{formatted}} събития",
+      "total_other": "{{formatted}} събития",
+      "label": "Събития по ниво за периода",
+      "none": "Няма събития",
+      "now": "Сега"
     },
     "filters": {
-      "all": "All",
-      "selected_one": "{{count}} selected",
-      "selected_other": "{{count}} selected"
+      "all": "Всички",
+      "selected_zero": "Избрани: {{count}}",
+      "selected_one": "Избрани: {{count}}",
+      "selected_two": "Избрани: {{count}}",
+      "selected_few": "Избрани: {{count}}",
+      "selected_many": "Избрани: {{count}}",
+      "selected_other": "Избрани: {{count}}"
     },
     "live": {
-      "newEvents_one": "{{count}} new event",
-      "newEvents_other": "{{count}} new events",
-      "hint": "They wait at the top while you scroll, so the rows you're reading don't move.",
-      "backToTop": "Back to top"
+      "newEvents_zero": "{{count}} нови събития",
+      "newEvents_one": "{{count}} ново събитие",
+      "newEvents_two": "{{count}} нови събития",
+      "newEvents_few": "{{count}} нови събития",
+      "newEvents_many": "{{count}} нови събития",
+      "newEvents_other": "{{count}} нови събития",
+      "hint": "Чакат най-горе, докато превърташ, така че редовете, които четеш, не се местят.",
+      "backToTop": "Към началото"
     },
     "export": {
-      "title": "Export",
-      "json": "Export JSON",
-      "csv": "Export CSV",
-      "running": "Exporting events…",
-      "done_one": "{{count}} event exported",
-      "done_other": "{{count}} events exported",
-      "cut": "Only the first {{limit}} are in the file. Narrow the filters to get the rest.",
-      "failed": "Couldn't export the events"
+      "title": "Експорт",
+      "json": "Експортирай JSON",
+      "csv": "Експортирай CSV",
+      "running": "Експортиране на събития…",
+      "done_zero": "{{count}} събития са експортирани",
+      "done_one": "{{count}} събитие е експортирано",
+      "done_two": "{{count}} събития са експортирани",
+      "done_few": "{{count}} събития са експортирани",
+      "done_many": "{{count}} събития са експортирани",
+      "done_other": "{{count}} събития са експортирани",
+      "cut": "Във файла са само първите {{limit}}. Стесни филтрите, за да получиш останалите.",
+      "failed": "Събитията не можаха да се експортират"
     },
     "empty": {
       "noMatches": {
-        "title": "No events match",
-        "description": "Nothing matches these filters in this period.",
-        "lastSeen": "Nothing matches in this period. The last matching event was {{time}}.",
-        "widen": "Show {{period}}",
-        "clear": "Clear filters"
+        "title": "Няма съвпадащи събития",
+        "description": "Нищо не отговаря на тези филтри за този период.",
+        "lastSeen": "За този период няма съвпадения. Последното съвпадащо събитие е било {{time}}.",
+        "widen": "Покажи {{period}}",
+        "clear": "Изчисти филтрите"
       },
       "noEvents": {
-        "title": "No events yet",
-        "description": "Plugins write here when they exchange data, take a payment or get a webhook. Store code writes through getEventLogger.",
-        "test": "Send test event",
-        "docs": "How to write events"
+        "title": "Още няма събития",
+        "description": "Плъгините записват тук, когато обменят данни, приемат плащане или получат уебхук. Кодът на магазина записва през getEventLogger.",
+        "test": "Изпрати тестово събитие",
+        "docs": "Как се записват събития"
       },
       "unavailable": {
-        "title": "Can't read events",
-        "rejected": "{{storage}} refused the request. Check its address and key in medusa-config.ts.",
-        "unreachable": "{{storage}} doesn't answer. Each batch of new events is retried for about half a minute and then dropped.",
-        "description": "Check that the storage is running and its address in medusa-config.ts.",
-        "withFallback": "Read {{fallback}} meanwhile, or check the storage.",
-        "retry": "Retry",
-        "readFallback": "Read {{fallback}}"
+        "title": "Събитията не могат да се прочетат",
+        "rejected": "{{storage}} отхвърли заявката. Провери адреса и ключа му в medusa-config.ts.",
+        "unreachable": "{{storage}} не отговаря. Всяка партида нови събития се изпраща повторно около половин минута и после се отхвърля.",
+        "description": "Провери дали хранилището работи и какъв е адресът му в medusa-config.ts.",
+        "withFallback": "Междувременно чети {{fallback}} или провери хранилището.",
+        "retry": "Опитай отново",
+        "readFallback": "Чети {{fallback}}"
       },
       "notConfigured": {
-        "title": "Nowhere to write events",
-        "docs": "Set up a storage"
+        "title": "Няма къде да се записват събития",
+        "docs": "Настрой хранилище"
       },
       "noReader": {
-        "title": "No storage to read from"
+        "title": "Няма хранилище за четене"
       }
+    },
+    "widget": {
+      "title": "Дневник на събитията",
+      "live": "Live: новите събития се появяват, щом бъдат записани",
+      "periods": {
+        "24h": "Последните 24 часа",
+        "7d": "Последните 7 дни",
+        "30d": "Последните 30 дни",
+        "none": "Няма събития през последните 30 дни"
+      },
+      "periodHints": {
+        "24h": "Преброено за последните 24 часа, защото интеграцията е записвала събития днес",
+        "7d": "Няма събития през последните 24 часа, затова броят обхваща последните 7 дни",
+        "30d": "Няма събития през последните 7 дни, затова броят обхваща последните 30 дни"
+      },
+      "countHint": "Покажи събитията от ниво {{level}} за този период в дневника на събитията",
+      "latest": "Последни събития",
+      "justNow": "току-що",
+      "shown_zero": "{{shown}} от {{formatted}} събития",
+      "shown_one": "{{shown}} от {{formatted}} събитие",
+      "shown_two": "{{shown}} от {{formatted}} събития",
+      "shown_few": "{{shown}} от {{formatted}} събития",
+      "shown_many": "{{shown}} от {{formatted}} събития",
+      "shown_other": "{{shown}} от {{formatted}} събития",
+      "shownUncounted_zero": "{{formatted}} събития",
+      "shownUncounted_one": "{{formatted}} събитие",
+      "shownUncounted_two": "{{formatted}} събития",
+      "shownUncounted_few": "{{formatted}} събития",
+      "shownUncounted_many": "{{formatted}} събития",
+      "shownUncounted_other": "{{formatted}} събития",
+      "all_zero": "Всички {{formatted}} събития",
+      "all_one": "{{formatted}} събитие",
+      "all_two": "Всички {{formatted}} събития",
+      "all_few": "Всички {{formatted}} събития",
+      "all_many": "Всички {{formatted}} събития",
+      "all_other": "Всички {{formatted}} събития",
+      "showMore": "Покажи още {{count}}",
+      "viewAll": "Виж всички",
+      "noEvents": {
+        "title": "Още няма събития",
+        "description": "{{name}} записва тук по време на работа: какво е импортирано или изпратено и какво е неуспешно.",
+        "docs": "Как работи интеграцията"
+      },
+      "storageDown": {
+        "title": "Събитията не могат да се прочетат",
+        "unreachable": "{{storage}} не отговаря. Събитията от {{name}} се изпращат повторно около половин минута и после се отхвърлят.",
+        "rejected": "{{storage}} отхвърли заявката. Провери адреса и ключа му в medusa-config.ts.",
+        "storageAt": "{{name}} на адрес {{address}}",
+        "unknownStorage": "Хранилището",
+        "retry": "Опитай отново",
+        "storages": "Хранилища"
+      },
+      "noStorage": {
+        "title": "Няма къде да се записват събития",
+        "description": "Модулът за дневник на събитията няма хранилище, затова събитията от {{name}} не се пазят.",
+        "setup": "Настрой хранилище"
+      },
+      "setupStorage": {
+        "title": "Настрой хранилище",
+        "intro": "Дневникът на събитията е инсталиран, но още няма хранилище, затова не пази събитията на {{name}}.",
+        "explain": "Хранилището е мястото, където живеят събитията. Добави го в medusa-config.ts и тази страница ще показва последните събития и броя им за последните 24 часа.",
+        "free": "И двете хранилища са безплатни.",
+        "choose": "Избери хранилище",
+        "memory": "В паметта, за разработка: event-log-local. Нищо не се стартира, но събитията изчезват след рестартиране.",
+        "victorialogs": "VictoriaLogs, за production: event-log-victorialogs. Твоят собствен контейнер пази събитията, докъдето зададеш.",
+        "restart": "Рестартирай Medusa. {{name}} започва да записва събития веднага.",
+        "guide": "Отвори ръководството за хранилища",
+        "close": "Затвори"
+      }
+    },
+    "orderWidget": {
+      "empty": {
+        "title": "Още няма събития за тази поръчка",
+        "description": "Medusa, доставчиците на плащания и интеграциите записват тук какво се случва с поръчката и плащанията ѝ."
+      },
+      "storageDown": "Хранилището на дневника на събитията не отговаря, затова събитията на тази поръчка не могат да се покажат."
     }
   }
 }

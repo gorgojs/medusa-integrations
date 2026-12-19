@@ -1,9 +1,9 @@
 {
   "eventLog": {
     "status": {
-      "succeeded": "Succeeded",
-      "partial": "With warnings",
-      "failed": "Failed"
+      "succeeded": "Riuscito",
+      "partial": "Con avvisi",
+      "failed": "Non riuscito"
     },
     "duration": {
       "ms": "{{ms}} ms",
@@ -12,217 +12,368 @@
       "hm": "{{h}} h {{m}} min"
     },
     "page": {
-      "title": "Event Log",
-      "subtitle": "What plugins did: exchanges, imports, webhooks and errors",
-      "search": "Search messages",
-      "empty": "No events yet. They appear once a plugin runs.",
-      "emptyFiltered": "No events match your filters.",
-      "refresh": "Refresh",
-      "copyLink": "Copy link to this view",
-      "linkCopied": "Link copied",
-      "loadingMore": "Loading more events…",
-      "allShown_one": "{{formatted}} event, all shown",
-      "allShown_other": "{{formatted}} events, all shown",
-      "limitReached": "Showing the first {{shown}} of {{total}}. Narrow the filters or the period to see the rest."
+      "title": "Registro eventi",
+      "subtitle": "Cosa hanno fatto i plugin e il codice del negozio: scambi, pagamenti, webhook ed errori",
+      "search": "Cerca messaggi, eventi o ID",
+      "empty": "Ancora nessun evento. Compaiono appena un plugin viene eseguito.",
+      "emptyFiltered": "Nessun evento corrisponde ai filtri.",
+      "refresh": "Aggiorna",
+      "copyLink": "Copia il link a questa vista",
+      "linkCopied": "Link copiato",
+      "loadingMore": "Caricamento di altri eventi…",
+      "allShown_zero": "{{formatted}} eventi, tutti mostrati",
+      "allShown_one": "{{formatted}} evento, mostrato",
+      "allShown_two": "{{formatted}} eventi, tutti mostrati",
+      "allShown_few": "{{formatted}} eventi, tutti mostrati",
+      "allShown_many": "{{formatted}} eventi, tutti mostrati",
+      "allShown_other": "{{formatted}} eventi, tutti mostrati",
+      "limitReached": "Mostrati i primi {{shown}} di {{total}}. Restringi i filtri o il periodo per vedere il resto."
     },
     "columns": {
-      "time": "Time",
-      "source": "Source",
-      "level": "Level",
-      "event": "Event",
-      "message": "Message"
+      "time": "Ora",
+      "source": "Origine",
+      "level": "Livello",
+      "event": "Evento",
+      "message": "Messaggio"
     },
     "sort": {
-      "tooltip": "Sort",
-      "asc": "Ascending",
-      "desc": "Descending"
+      "tooltip": "Ordina",
+      "asc": "Crescente",
+      "desc": "Decrescente"
     },
     "levels": {
       "debug": "Debug",
       "info": "Info",
-      "warn": "Warning",
-      "error": "Error"
+      "warn": "Avviso",
+      "error": "Errore"
     },
     "period": {
-      "custom": "Custom",
-      "from": "From",
-      "to": "To",
-      "label": "Period",
+      "custom": "Intervallo personalizzato",
+      "from": "Da",
+      "to": "A",
+      "label": "Periodo",
       "live": "Live",
-      "wholeRun": "Whole run",
-      "wholeRunHint": "The run sets the time. Remove the run filter to pick a period.",
+      "wholeRun": "Intera esecuzione",
+      "wholeRunHint": "L'esecuzione stabilisce il tempo. Rimuovi il filtro dell'esecuzione per scegliere un periodo.",
       "presets": {
-        "15m": "Last 15 minutes",
-        "1h": "Last hour",
-        "24h": "Last 24 hours",
-        "7d": "Last 7 days",
-        "30d": "Last 30 days"
+        "15m": "Ultimi 15 minuti",
+        "1h": "Ultima ora",
+        "24h": "Ultime 24 ore",
+        "7d": "Ultimi 7 giorni",
+        "30d": "Ultimi 30 giorni"
       },
-      "now": "Now",
-      "apply": "Apply"
+      "now": "Adesso",
+      "apply": "Applica"
     },
     "sources": {
       "app": "App"
     },
     "event": {
-      "loading": "Loading…",
-      "notFound": "This event wasn't found. It may have expired.",
-      "instance": "Instance",
-      "status": "Result",
-      "duration": "Duration",
-      "run": "Run",
-      "showRun": "All events of this run",
-      "id": "Event ID",
-      "attributes": "Details",
-      "noAttributes": "No details",
-      "heading": "Event details",
-      "message": "Message",
-      "copyMessage": "Copy message",
-      "previous": "Newer event",
-      "next": "Older event",
-      "copyLink": "Copy link to this event",
-      "linkCopied": "Link copied",
-      "showAllEvent": "Show all such events",
-      "showAllSource": "Show all events of this source",
-      "showAllInstance": "Show all events of this instance",
-      "around": "Around this event",
-      "showInTable": "Show in table",
-      "thisEvent": "this event",
-      "copyJson": "Copy as JSON",
-      "copied": "Copied"
+      "loading": "Caricamento…",
+      "notFound": "Questo evento non è stato trovato. Potrebbe essere scaduto.",
+      "instance": "Istanza",
+      "status": "Risultato",
+      "duration": "Durata",
+      "run": "Esecuzione",
+      "showRun": "Mostra tutti gli eventi di questa esecuzione",
+      "id": "ID evento",
+      "attributes": "Dettagli",
+      "noAttributes": "Nessun dettaglio",
+      "heading": "Dettagli dell'evento",
+      "message": "Messaggio",
+      "copyMessage": "Copia messaggio",
+      "previous": "Evento più recente",
+      "next": "Evento meno recente",
+      "copyLink": "Copia il link a questo evento",
+      "linkCopied": "Link copiato",
+      "showAllEvent": "Mostra tutti gli eventi di questo tipo",
+      "showAllSource": "Mostra tutti gli eventi di questa origine",
+      "showAllInstance": "Mostra tutti gli eventi di questa istanza",
+      "around": "Attorno a questo evento",
+      "showInTable": "Mostra nella tabella",
+      "thisEvent": "questo evento",
+      "copyJson": "Copia come JSON",
+      "copied": "Copiato",
+      "tabs": {
+        "overview": "Panoramica",
+        "json": "JSON"
+      },
+      "jsonLabel_zero": "event.json · {{count}} chiavi",
+      "jsonLabel_one": "event.json · {{count}} chiave",
+      "jsonLabel_two": "event.json · {{count}} chiavi",
+      "jsonLabel_few": "event.json · {{count}} chiavi",
+      "jsonLabel_many": "event.json · {{count}} chiavi",
+      "jsonLabel_other": "event.json · {{count}} chiavi",
+      "related": "Cronologia dell'ordine"
     },
     "boolean": {
-      "true": "Yes",
+      "true": "Sì",
       "false": "No"
     },
     "banners": {
       "notConfigured": {
-        "description_one": "Plugins write their events to the server output only. {{count}} event since the last restart wasn't kept. Add a storage to medusa-config.ts:",
-        "description_other": "Plugins write their events to the server output only. {{count}} events since the last restart weren't kept. Add a storage to medusa-config.ts:"
+        "description_zero": "I plugin scrivono i loro eventi solo nell'output del server. {{count}} eventi dall'ultimo riavvio non sono stati conservati. Aggiungi un archivio in medusa-config.ts:",
+        "description_one": "I plugin scrivono i loro eventi solo nell'output del server. {{count}} evento dall'ultimo riavvio non è stato conservato. Aggiungi un archivio in medusa-config.ts:",
+        "description_two": "I plugin scrivono i loro eventi solo nell'output del server. {{count}} eventi dall'ultimo riavvio non sono stati conservati. Aggiungi un archivio in medusa-config.ts:",
+        "description_few": "I plugin scrivono i loro eventi solo nell'output del server. {{count}} eventi dall'ultimo riavvio non sono stati conservati. Aggiungi un archivio in medusa-config.ts:",
+        "description_many": "I plugin scrivono i loro eventi solo nell'output del server. {{count}} eventi dall'ultimo riavvio non sono stati conservati. Aggiungi un archivio in medusa-config.ts:",
+        "description_other": "I plugin scrivono i loro eventi solo nell'output del server. {{count}} eventi dall'ultimo riavvio non sono stati conservati. Aggiungi un archivio in medusa-config.ts:"
       },
       "inMemory": {
-        "title": "The event log is kept in the server's memory",
-        "description": "event-log-local is meant for development. In production the event log is lost on every restart, and with separate server and worker processes you only see one of them. Use event-log-victorialogs."
+        "title": "Il registro eventi è conservato nella memoria del server",
+        "description": "event-log-local è pensato per lo sviluppo. In produzione il registro eventi si perde a ogni riavvio e, con server e worker in processi separati, ne vedi solo uno. Usa event-log-victorialogs."
       },
-      "noReader": "Events are being written, but none of the storages can be read from Admin."
+      "noReader": "Gli eventi vengono scritti, ma nessun archivio può essere letto dall'Admin."
+    },
+    "notices": {
+      "key_rejected": {
+        "title": "Gorgo non ha accettato la chiave del progetto",
+        "description": "Gorgo non conserva gli eventi. Controlla che GORGO_LICENSE_KEY contenga la chiave della dashboard di Gorgo."
+      },
+      "subscription_required": {
+        "title": "Gorgo non conserva gli eventi di questo progetto",
+        "description": "Gorgo conserva i log dei pacchetti a pagamento finché il loro abbonamento è attivo, e questo progetto non ne ha. Quando ti abboni a un pacchetto, i suoi eventi vengono conservati entro 5 minuti, senza riavvio."
+      },
+      "quota_exceeded": {
+        "title": "Il volume di Gorgo Logs è esaurito",
+        "description": "Gli eventi non vengono conservati finché quelli più vecchi non scadono. Un piano più ampio li conserva di nuovo subito."
+      },
+      "quota_limited": {
+        "title": "Il volume di Gorgo Logs sta per esaurirsi",
+        "description": "Vengono conservati solo avvisi ed errori. Un piano più ampio conserva di nuovo tutto."
+      },
+      "sources_rejected": {
+        "title": "L'abbonamento del plugin è terminato",
+        "description": "Gorgo non conserva gli eventi di {{sources}}. Tutti gli altri sì. Rinnova l'abbonamento del plugin per conservarli di nuovo."
+      },
+      "sources_over_quota": {
+        "title": "L'archivio di alcune origini è esaurito",
+        "description": "Gorgo non conserva gli eventi di {{sources}} finché quelli più vecchi non lasciano l'archivio. Tutti gli altri sì. Un piano più ampio li conserva di nuovo."
+      },
+      "sources_need_tariff": {
+        "title": "Gorgo non conserva gli eventi di alcune origini",
+        "description": "Gorgo conserva i log dei pacchetti a pagamento finché il loro abbonamento è attivo. Gorgo non conserva gli eventi di {{sources}}."
+      },
+      "actions": {
+        "subscribe": "Abbonati",
+        "upgrade": "Cambia piano",
+        "renew": "Rinnova",
+        "key": "Chiave del progetto"
+      }
     },
     "storages": {
-      "title": "Where the event log is written",
-      "subtitle": "Set in medusa-config.ts. Every event goes to each storage.",
-      "default": "Default",
-      "ok": "Working",
-      "failing": "Failing",
-      "off": "Off",
-      "never": "never",
-      "lastError": "Last error at {{time}}: {{message}}",
-      "pick": "Storage",
-      "button": "Storages",
-      "readFrom": "Read from",
-      "manage": "Storages…",
+      "title": "Archivi",
+      "subtitle": "Dove viene scritto il registro eventi. Ogni evento va in ogni archivio e l'Admin legge quello predefinito. Gli archivi si impostano in medusa-config.ts.",
+      "default": "Predefinito",
+      "ok": "Funziona",
+      "failing": "In errore",
+      "off": "Disattivato",
+      "never": "mai",
+      "lastError": "Errore {{time}}: {{message}}",
+      "pick": "Archivio",
+      "button": "Archivi",
+      "readFrom": "Leggi da",
+      "manage": "Archivi…",
       "facts": {
-        "address": "Address",
-        "keeps": "Keeps",
-        "kept": "Kept",
-        "sent": "Sent",
-        "queue": "Queue"
+        "address": "Indirizzo",
+        "keeps": "Conserva",
+        "kept": "Conservati",
+        "sent": "Inviati",
+        "queue": "Coda"
       },
-      "keepsLevel": "{{level}} and above",
-      "keptInMemory": "{{kept}} of {{capacity}} events in memory",
-      "sent_one": "{{formatted}} event · last {{last}}",
-      "sent_other": "{{formatted}} events · last {{last}}",
-      "queue": "{{queued}} waiting · {{dropped}} dropped",
-      "localNote": "Memory of this Medusa process. Events are lost on restart and aren't seen by a worker or a script. For production, add VictoriaLogs.",
-      "checkAgain": "Check again",
-      "checkedAt": "Checked {{time}}",
-      "howToAdd": "How to add a storage",
-      "close": "Close",
+      "keepsLevel": "{{level}} e superiori",
+      "keptInMemory": "{{kept}} di {{capacity}} eventi in memoria",
+      "sent_zero": "{{formatted}} eventi · ultimo {{last}}",
+      "sent_one": "{{formatted}} evento · ultimo {{last}}",
+      "sent_two": "{{formatted}} eventi · ultimo {{last}}",
+      "sent_few": "{{formatted}} eventi · ultimo {{last}}",
+      "sent_many": "{{formatted}} eventi · ultimo {{last}}",
+      "sent_other": "{{formatted}} eventi · ultimo {{last}}",
+      "queue": "{{queued}} in attesa · {{dropped}} scartati",
+      "localNote": "Memoria di questo processo Medusa. Gli eventi si perdono al riavvio e non sono visibili a un worker né a uno script. Per la produzione, aggiungi VictoriaLogs.",
+      "checkAgain": "Controlla di nuovo",
+      "checkedAt": "Controllato {{time}}",
+      "howToAdd": "Come aggiungere un archivio",
+      "close": "Chiudi",
       "check": {
-        "button": "Check storage",
-        "running": "Writing a test event and looking for it…",
+        "button": "Controlla archivio",
+        "running": "Scrittura di un evento di prova e ricerca…",
         "seconds": "{{s}} s",
-        "answeredIn": "Answered in {{ms}} ms",
-        "foundHint": "Admin reads what the storage writes.",
-        "queueWaits": "While the storage doesn't answer, each batch of events is retried for about half a minute and then dropped.",
-        "notReadable": "Admin can't read this storage, so the event isn't looked for.",
-        "works": "The storage works",
-        "broken": "The storage check failed",
+        "answeredIn": "Risposta in {{ms}} ms",
+        "foundHint": "L'Admin legge ciò che l'archivio scrive.",
+        "queueWaits": "Finché l'archivio non risponde, ogni gruppo di eventi viene ritentato per circa mezzo minuto e poi scartato.",
+        "notReadable": "L'Admin non può leggere questo archivio, quindi l'evento non viene cercato.",
+        "works": "L'archivio funziona",
+        "broken": "Il controllo dell'archivio non è riuscito",
         "steps": {
           "reachable": {
-            "ok": "Reachable",
-            "failed": "Not reachable",
-            "skipped": "Not checked"
+            "ok": "Raggiungibile",
+            "failed": "Non raggiungibile",
+            "skipped": "Non controllato"
           },
           "written": {
-            "ok": "Test event written",
-            "failed": "Test event not written",
-            "skipped": "Test event not written"
+            "ok": "Evento di prova scritto",
+            "failed": "Evento di prova non scritto",
+            "skipped": "Evento di prova non scritto"
           },
           "found": {
-            "ok": "Found by search in {{time}}",
-            "failed": "Written, but not found",
-            "skipped": "Search not checked"
+            "ok": "Trovato dalla ricerca in {{time}}",
+            "failed": "Scritto, ma non trovato",
+            "skipped": "Ricerca non controllata"
           }
         }
       }
     },
     "chart": {
-      "total_one": "{{formatted}} event",
-      "total_other": "{{formatted}} events",
-      "label": "Events per level over the period",
-      "none": "No events",
-      "now": "Now"
+      "total_zero": "{{formatted}} eventi",
+      "total_one": "{{formatted}} evento",
+      "total_two": "{{formatted}} eventi",
+      "total_few": "{{formatted}} eventi",
+      "total_many": "{{formatted}} eventi",
+      "total_other": "{{formatted}} eventi",
+      "label": "Eventi per livello nel periodo",
+      "none": "Nessun evento",
+      "now": "Adesso"
     },
     "filters": {
-      "all": "All",
-      "selected_one": "{{count}} selected",
-      "selected_other": "{{count}} selected"
+      "all": "Tutti",
+      "selected_zero": "{{count}} selezionati",
+      "selected_one": "{{count}} selezionato",
+      "selected_two": "{{count}} selezionati",
+      "selected_few": "{{count}} selezionati",
+      "selected_many": "{{count}} selezionati",
+      "selected_other": "{{count}} selezionati"
     },
     "live": {
-      "newEvents_one": "{{count}} new event",
-      "newEvents_other": "{{count}} new events",
-      "hint": "They wait at the top while you scroll, so the rows you're reading don't move.",
-      "backToTop": "Back to top"
+      "newEvents_zero": "{{count}} nuovi eventi",
+      "newEvents_one": "{{count}} nuovo evento",
+      "newEvents_two": "{{count}} nuovi eventi",
+      "newEvents_few": "{{count}} nuovi eventi",
+      "newEvents_many": "{{count}} nuovi eventi",
+      "newEvents_other": "{{count}} nuovi eventi",
+      "hint": "Restano in cima mentre scorri, così le righe che stai leggendo non si spostano.",
+      "backToTop": "Torna in alto"
     },
     "export": {
-      "title": "Export",
-      "json": "Export JSON",
-      "csv": "Export CSV",
-      "running": "Exporting events…",
-      "done_one": "{{count}} event exported",
-      "done_other": "{{count}} events exported",
-      "cut": "Only the first {{limit}} are in the file. Narrow the filters to get the rest.",
-      "failed": "Couldn't export the events"
+      "title": "Esporta",
+      "json": "Esporta JSON",
+      "csv": "Esporta CSV",
+      "running": "Esportazione degli eventi…",
+      "done_zero": "{{count}} eventi esportati",
+      "done_one": "{{count}} evento esportato",
+      "done_two": "{{count}} eventi esportati",
+      "done_few": "{{count}} eventi esportati",
+      "done_many": "{{count}} eventi esportati",
+      "done_other": "{{count}} eventi esportati",
+      "cut": "Nel file ci sono solo i primi {{limit}}. Restringi i filtri per ottenere il resto.",
+      "failed": "Impossibile esportare gli eventi"
     },
     "empty": {
       "noMatches": {
-        "title": "No events match",
-        "description": "Nothing matches these filters in this period.",
-        "lastSeen": "Nothing matches in this period. The last matching event was {{time}}.",
-        "widen": "Show {{period}}",
-        "clear": "Clear filters"
+        "title": "Nessun evento corrisponde",
+        "description": "Nulla corrisponde a questi filtri in questo periodo.",
+        "lastSeen": "Nulla corrisponde in questo periodo. L'ultimo evento corrispondente risale a {{time}}.",
+        "widen": "Mostra {{period}}",
+        "clear": "Cancella filtri"
       },
       "noEvents": {
-        "title": "No events yet",
-        "description": "Plugins write here when they exchange data, take a payment or get a webhook. Store code writes through getEventLogger.",
-        "test": "Send test event",
-        "docs": "How to write events"
+        "title": "Ancora nessun evento",
+        "description": "I plugin scrivono qui quando scambiano dati, incassano un pagamento o ricevono un webhook. Il codice del negozio scrive tramite getEventLogger.",
+        "test": "Invia evento di prova",
+        "docs": "Come scrivere eventi"
       },
       "unavailable": {
-        "title": "Can't read events",
-        "rejected": "{{storage}} refused the request. Check its address and key in medusa-config.ts.",
-        "unreachable": "{{storage}} doesn't answer. Each batch of new events is retried for about half a minute and then dropped.",
-        "description": "Check that the storage is running and its address in medusa-config.ts.",
-        "withFallback": "Read {{fallback}} meanwhile, or check the storage.",
-        "retry": "Retry",
-        "readFallback": "Read {{fallback}}"
+        "title": "Impossibile leggere gli eventi",
+        "rejected": "{{storage}} ha rifiutato la richiesta. Controlla il suo indirizzo e la sua chiave in medusa-config.ts.",
+        "unreachable": "{{storage}} non risponde. Ogni gruppo di nuovi eventi viene ritentato per circa mezzo minuto e poi scartato.",
+        "description": "Controlla che l'archivio sia in esecuzione e il suo indirizzo in medusa-config.ts.",
+        "withFallback": "Nel frattempo leggi {{fallback}} o controlla l'archivio.",
+        "retry": "Riprova",
+        "readFallback": "Leggi {{fallback}}"
       },
       "notConfigured": {
-        "title": "Nowhere to write events",
-        "docs": "Set up a storage"
+        "title": "Nessun posto dove scrivere gli eventi",
+        "docs": "Configura un archivio"
       },
       "noReader": {
-        "title": "No storage to read from"
+        "title": "Nessun archivio da cui leggere"
       }
+    },
+    "widget": {
+      "title": "Registro eventi",
+      "live": "Live: i nuovi eventi compaiono appena vengono scritti",
+      "periods": {
+        "24h": "Ultime 24 ore",
+        "7d": "Ultimi 7 giorni",
+        "30d": "Ultimi 30 giorni",
+        "none": "Nessun evento negli ultimi 30 giorni"
+      },
+      "periodHints": {
+        "24h": "Conteggio sulle ultime 24 ore, perché l'integrazione ha scritto eventi oggi",
+        "7d": "Nessun evento nelle ultime 24 ore, quindi i conteggi coprono gli ultimi 7 giorni",
+        "30d": "Nessun evento negli ultimi 7 giorni, quindi i conteggi coprono gli ultimi 30 giorni"
+      },
+      "countHint": "Mostra gli eventi di livello {{level}} di questo periodo nel registro eventi",
+      "latest": "Ultimi eventi",
+      "justNow": "adesso",
+      "shown_zero": "{{shown}} di {{formatted}} eventi",
+      "shown_one": "{{shown}} di {{formatted}} evento",
+      "shown_two": "{{shown}} di {{formatted}} eventi",
+      "shown_few": "{{shown}} di {{formatted}} eventi",
+      "shown_many": "{{shown}} di {{formatted}} eventi",
+      "shown_other": "{{shown}} di {{formatted}} eventi",
+      "shownUncounted_zero": "{{formatted}} eventi",
+      "shownUncounted_one": "{{formatted}} evento",
+      "shownUncounted_two": "{{formatted}} eventi",
+      "shownUncounted_few": "{{formatted}} eventi",
+      "shownUncounted_many": "{{formatted}} eventi",
+      "shownUncounted_other": "{{formatted}} eventi",
+      "all_zero": "Tutti i {{formatted}} eventi",
+      "all_one": "{{formatted}} evento",
+      "all_two": "Tutti i {{formatted}} eventi",
+      "all_few": "Tutti i {{formatted}} eventi",
+      "all_many": "Tutti i {{formatted}} eventi",
+      "all_other": "Tutti i {{formatted}} eventi",
+      "showMore": "Mostra altri {{count}}",
+      "viewAll": "Mostra tutto",
+      "noEvents": {
+        "title": "Ancora nessun evento",
+        "description": "{{name}} scrive qui mentre lavora: cosa ha importato o inviato e cosa non è andato a buon fine.",
+        "docs": "Come funziona l'integrazione"
+      },
+      "storageDown": {
+        "title": "Impossibile leggere gli eventi",
+        "unreachable": "{{storage}} non risponde. Gli eventi di {{name}} vengono ritentati per circa mezzo minuto e poi scartati.",
+        "rejected": "{{storage}} ha rifiutato la richiesta. Controlla il suo indirizzo e la sua chiave in medusa-config.ts.",
+        "storageAt": "{{name}} a {{address}}",
+        "unknownStorage": "L'archivio",
+        "retry": "Riprova",
+        "storages": "Archivi"
+      },
+      "noStorage": {
+        "title": "Nessun posto dove scrivere gli eventi",
+        "description": "Il modulo Registro eventi non ha un archivio, quindi gli eventi di {{name}} non vengono conservati.",
+        "setup": "Configura un archivio"
+      },
+      "setupStorage": {
+        "title": "Configura un archivio",
+        "intro": "Il registro eventi è installato, ma non ha ancora un archivio, quindi non conserva gli eventi di {{name}}.",
+        "explain": "Un archivio è il luogo in cui restano gli eventi. Aggiungine uno in medusa-config.ts e questa pagina mostrerà gli ultimi eventi e il loro numero nelle ultime 24 ore.",
+        "free": "Entrambi gli archivi sono gratuiti.",
+        "choose": "Scegli un archivio",
+        "memory": "In memoria, per lo sviluppo: event-log-local. Non c'è nulla da avviare, ma gli eventi spariscono al riavvio.",
+        "victorialogs": "VictoriaLogs, per la produzione: event-log-victorialogs. Il tuo container conserva gli eventi per il tempo che imposti.",
+        "restart": "Riavvia Medusa. {{name}} inizia subito a scrivere eventi.",
+        "guide": "Apri la guida agli archivi",
+        "close": "Chiudi"
+      }
+    },
+    "orderWidget": {
+      "empty": {
+        "title": "Ancora nessun evento per questo ordine",
+        "description": "Medusa, i fornitori di pagamento e le integrazioni scrivono qui ciò che accade all'ordine e ai suoi pagamenti."
+      },
+      "storageDown": "L'archivio del registro eventi non risponde, quindi gli eventi di questo ordine non possono essere mostrati."
     }
   }
 }

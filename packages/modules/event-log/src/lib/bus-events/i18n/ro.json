@@ -1,0 +1,110 @@
+{
+  "eventLog": {
+    "bus": {
+      "source": "Medusa",
+      "events": {
+        "order_placed": {
+          "label": "Comandă plasată",
+          "message": "Comanda #{{display_id}} a fost plasată"
+        },
+        "order_canceled": {
+          "label": "Comandă anulată",
+          "message": "Comanda #{{display_id}} a fost anulată"
+        },
+        "order_completed": {
+          "label": "Comandă finalizată",
+          "message": "Comanda #{{display_id}} a fost finalizată"
+        },
+        "order_archived": {
+          "label": "Comandă arhivată",
+          "message": "Comanda #{{display_id}} a fost arhivată"
+        },
+        "order_updated": {
+          "label": "Comandă actualizată",
+          "message": "Comanda #{{display_id}} a fost actualizată"
+        },
+        "order_fulfillment_created": {
+          "label": "Îndeplinire creată",
+          "message": "Îndeplinire creată pentru comanda #{{display_id}}"
+        },
+        "order_fulfillment_canceled": {
+          "label": "Îndeplinire anulată",
+          "message": "Îndeplinire anulată pentru comanda #{{display_id}}"
+        },
+        "order_return_requested": {
+          "label": "Retur solicitat",
+          "message": "Retur solicitat pentru comanda #{{display_id}}"
+        },
+        "order_return_received": {
+          "label": "Retur primit",
+          "message": "Retur primit pentru comanda #{{display_id}}"
+        },
+        "order_claim_created": {
+          "label": "Revendicare creată",
+          "message": "Revendicare creată pentru comanda #{{display_id}}"
+        },
+        "order_exchange_created": {
+          "label": "Schimb creat",
+          "message": "Schimb creat pentru comanda #{{display_id}}"
+        },
+        "order_transfer_requested": {
+          "label": "Transfer de comandă solicitat",
+          "message": "Transferul comenzii #{{display_id}} a fost solicitat"
+        },
+        "order_edit_requested": {
+          "label": "Modificare de comandă solicitată",
+          "message": "Modificarea comenzii #{{display_id}} a fost solicitată"
+        },
+        "order_edit_confirmed": {
+          "label": "Modificare de comandă confirmată",
+          "message": "Modificarea comenzii #{{display_id}} a fost confirmată"
+        },
+        "order_edit_canceled": {
+          "label": "Modificare de comandă anulată",
+          "message": "Modificarea comenzii #{{display_id}} a fost anulată"
+        },
+        "payment_captured": {
+          "label": "Plată capturată",
+          "message": "Plată de {{amount}} {{currency_code}} capturată pentru comanda #{{display_id}}"
+        },
+        "payment_refunded": {
+          "label": "Plată rambursată",
+          "message": "Rambursare de {{amount}} {{currency_code}} pentru comanda #{{display_id}}"
+        },
+        "shipment_created": {
+          "label": "Expediere creată",
+          "message": "Comanda #{{display_id}} a fost expediată"
+        },
+        "delivery_created": {
+          "label": "Livrare creată",
+          "message": "Comanda #{{display_id}} a fost livrată"
+        },
+        "customer_created": {
+          "label": "Client creat",
+          "message": "Client creat"
+        },
+        "customer_deleted": {
+          "label": "Client șters",
+          "message": "Client șters"
+        }
+      },
+      "attributes": {
+        "order_id": "Comandă",
+        "display_id": "Număr comandă",
+        "payment_id": "Plată",
+        "amount": "Sumă",
+        "currency_code": "Valută",
+        "provider_id": "Furnizor de plată",
+        "fulfillment_id": "Îndeplinire",
+        "return_id": "Retur",
+        "claim_id": "Revendicare",
+        "exchange_id": "Schimb",
+        "order_change_id": "Modificare comandă",
+        "customer_id": "Client",
+        "no_notification": "Fără notificare",
+        "actions": "Modificări",
+        "event_group_id": "Rularea fluxului de lucru"
+      }
+    }
+  }
+}

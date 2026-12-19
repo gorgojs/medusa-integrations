@@ -1,0 +1,110 @@
+{
+  "eventLog": {
+    "bus": {
+      "source": "Medusa",
+      "events": {
+        "order_placed": {
+          "label": "订单已下达",
+          "message": "订单 #{{display_id}} 已下达"
+        },
+        "order_canceled": {
+          "label": "订单已取消",
+          "message": "订单 #{{display_id}} 已取消"
+        },
+        "order_completed": {
+          "label": "订单已完成",
+          "message": "订单 #{{display_id}} 已完成"
+        },
+        "order_archived": {
+          "label": "订单已归档",
+          "message": "订单 #{{display_id}} 已归档"
+        },
+        "order_updated": {
+          "label": "订单已更新",
+          "message": "订单 #{{display_id}} 已更新"
+        },
+        "order_fulfillment_created": {
+          "label": "履约已创建",
+          "message": "订单 #{{display_id}} 的履约已创建"
+        },
+        "order_fulfillment_canceled": {
+          "label": "履约已取消",
+          "message": "订单 #{{display_id}} 的履约已取消"
+        },
+        "order_return_requested": {
+          "label": "已请求退货",
+          "message": "订单 #{{display_id}} 已请求退货"
+        },
+        "order_return_received": {
+          "label": "退货已收到",
+          "message": "订单 #{{display_id}} 的退货已收到"
+        },
+        "order_claim_created": {
+          "label": "索赔已创建",
+          "message": "订单 #{{display_id}} 的索赔已创建"
+        },
+        "order_exchange_created": {
+          "label": "换货已创建",
+          "message": "订单 #{{display_id}} 的换货已创建"
+        },
+        "order_transfer_requested": {
+          "label": "已请求订单转移",
+          "message": "订单 #{{display_id}} 已请求转移"
+        },
+        "order_edit_requested": {
+          "label": "已请求订单编辑",
+          "message": "订单 #{{display_id}} 已请求编辑"
+        },
+        "order_edit_confirmed": {
+          "label": "订单编辑已确认",
+          "message": "订单 #{{display_id}} 的编辑已确认"
+        },
+        "order_edit_canceled": {
+          "label": "订单编辑已取消",
+          "message": "订单 #{{display_id}} 的编辑已取消"
+        },
+        "payment_captured": {
+          "label": "支付已收取",
+          "message": "订单 #{{display_id}} 已收取支付 {{amount}} {{currency_code}}"
+        },
+        "payment_refunded": {
+          "label": "支付已退款",
+          "message": "订单 #{{display_id}} 退款 {{amount}} {{currency_code}}"
+        },
+        "shipment_created": {
+          "label": "发货已创建",
+          "message": "订单 #{{display_id}} 已发货"
+        },
+        "delivery_created": {
+          "label": "送达已创建",
+          "message": "订单 #{{display_id}} 已送达"
+        },
+        "customer_created": {
+          "label": "客户已创建",
+          "message": "客户已创建"
+        },
+        "customer_deleted": {
+          "label": "客户已删除",
+          "message": "客户已删除"
+        }
+      },
+      "attributes": {
+        "order_id": "订单",
+        "display_id": "订单号",
+        "payment_id": "支付",
+        "amount": "金额",
+        "currency_code": "货币",
+        "provider_id": "支付供应商",
+        "fulfillment_id": "履约",
+        "return_id": "退货",
+        "claim_id": "索赔",
+        "exchange_id": "换货",
+        "order_change_id": "订单变更",
+        "customer_id": "客户",
+        "no_notification": "不发送通知",
+        "actions": "变更内容",
+        "event_group_id": "工作流运行"
+      }
+    }
+  }
+}

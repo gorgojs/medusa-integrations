@@ -108,49 +108,49 @@
     "back": "Vissza az integrációkhoz",
     "license": {
       "title": {
-        "pending": "Checking license",
-        "active": "License active",
-        "renews": "License active, renews {{date}}",
-        "until": "License until {{date}}",
-        "ending": "License ends {{when}}",
-        "ended": "Subscription ended {{date}}",
-        "missing": "License key not set",
-        "malformed": "License key has the wrong format",
-        "invalid_key": "License key not accepted",
-        "no_subscription": "No subscription for this package",
-        "domain_not_allowed": "Domain not in the project",
-        "version_after_cutoff": "Version released after the subscription ended",
-        "version_unverifiable": "Version could not be verified",
-        "unknown": "License refused",
-        "unreachable": "License not checked"
+        "pending": "Licenc ellenőrzése",
+        "active": "A licenc aktív",
+        "renews": "A licenc aktív, megújul: {{date}}",
+        "until": "Licenc eddig: {{date}}",
+        "ending": "A licenc lejár: {{when}}",
+        "ended": "Az előfizetés véget ért: {{date}}",
+        "missing": "A licenckulcs nincs megadva",
+        "malformed": "A licenckulcs formátuma hibás",
+        "invalid_key": "A licenckulcsot nem fogadta el",
+        "no_subscription": "Ehhez a csomaghoz nincs előfizetés",
+        "domain_not_allowed": "A domain nincs a projektben",
+        "version_after_cutoff": "Az előfizetés lejárta után kiadott verzió",
+        "version_unverifiable": "A verziót nem sikerült ellenőrizni",
+        "unknown": "A licenc elutasítva",
+        "unreachable": "A licenc nincs ellenőrizve"
       },
       "hint": {
-        "pending": "The check runs at startup and takes a few seconds",
-        "ending": "The installed version keeps working. Renew to get new versions",
-        "ended": "The license covers versions up to {{version}}",
-        "missing": "Add GORGO_LICENSE_KEY to the environment of the Medusa server and worker, then restart them",
-        "malformed": "GORGO_LICENSE_KEY does not look like a project key",
-        "invalid_key": "The key is unknown or revoked",
-        "no_subscription": "Project “{{project}}” has no subscription for this package",
-        "domain_not_allowed": "{{host}} is not among the domains of project “{{project}}”",
-        "version_after_cutoff": "Install {{version}} or renew the subscription",
-        "version_unverifiable": "The check will run again automatically",
-        "unknown": "The license service refused the key",
-        "unreachable": "The license service is unreachable. The check will run again in 15 minutes"
+        "pending": "Az ellenőrzés indításkor fut, és néhány másodpercig tart",
+        "ending": "A telepített verzió tovább működik. Új verziókhoz újítsa meg az előfizetést",
+        "ended": "A licenc eddig a verzióig érvényes: {{version}}",
+        "missing": "Adja hozzá a GORGO_LICENSE_KEY értéket a Medusa szerver és worker környezetéhez, majd indítsa újra őket",
+        "malformed": "A GORGO_LICENSE_KEY nem hasonlít projektkulcsra",
+        "invalid_key": "A kulcs ismeretlen vagy visszavonták",
+        "no_subscription": "A(z) „{{project}}” projektnek nincs előfizetése erre a csomagra",
+        "domain_not_allowed": "A(z) {{host}} nem szerepel a(z) „{{project}}” projekt domainjei között",
+        "version_after_cutoff": "Telepítse a következőt: {{version}}, vagy újítsa meg az előfizetést",
+        "version_unverifiable": "Az ellenőrzés automatikusan újra lefut",
+        "unknown": "A licencszolgáltatás elutasította a kulcsot",
+        "unreachable": "A licencszolgáltatás nem érhető el. Az ellenőrzés 15 perc múlva újra lefut"
       },
       "action": {
-        "account": "Open account",
-        "renew": "Renew",
-        "getKey": "Get a key",
-        "reissueKey": "Reissue key",
-        "subscribe": "Subscribe",
-        "addDomain": "Add domain"
+        "account": "Gorgo irányítópult",
+        "renew": "Megújítás",
+        "getKey": "Kulcs kérése",
+        "reissueKey": "Kulcs újrakiadása",
+        "subscribe": "Előfizetés",
+        "addDomain": "Domain hozzáadása"
       },
-      "checked": "checked {{when}}",
-      "local": "local",
+      "checked": "ellenőrizve: {{when}}",
+      "local": "helyi",
       "plan": "{{name}} csomag",
-      "recheck": "Check now",
-      "recheckFailed": "Could not check the license"
+      "recheck": "Ellenőrzés most",
+      "recheckFailed": "A licencet nem sikerült ellenőrizni"
     },
     "history": {
       "title": "Módosítási előzmények",
@@ -251,41 +251,41 @@
       }
     },
     "eventLog": {
-      "title": "Event Log",
+      "title": "Eseménynapló",
       "levels": {
         "debug": "Debug",
         "info": "Info",
-        "warn": "Warning",
-        "error": "Error"
+        "warn": "Figyelmeztetés",
+        "error": "Hiba"
       },
       "notInstalled": {
-        "badge": "Not installed",
-        "title": "See everything {{name}} does",
-        "description": "The Event Log module keeps what {{name}} imported, what failed and why. Install it to see the latest events here.",
+        "badge": "Nincs telepítve",
+        "title": "Lásson mindent, amit a(z) {{name}} csinál",
+        "description": "Az eseménynapló modul megőrzi, hogy a(z) {{name}} mit importált, mi hiúsult meg és miért. Telepítse, hogy itt lássa a legutóbbi eseményeket.",
         "sample": {
           "finished": {
-            "label": "Exchange finished",
-            "message": "Exchange finished (orders) in 74 ms"
+            "label": "Csere befejezve",
+            "message": "Csere befejezve (rendelések), 74 ms alatt"
           },
           "failed": {
-            "label": "Sign-in failed",
-            "message": "Couldn't sign in (wrong login or password)"
+            "label": "Bejelentkezés sikertelen",
+            "message": "Nem sikerült bejelentkezni (hibás felhasználónév vagy jelszó)"
           }
         },
-        "setup": "Set up Event Log"
+        "setup": "Eseménynapló beállítása"
       },
-      "open": "Open Event Log",
+      "open": "Eseménynapló megnyitása",
       "setup": {
-        "title": "Set up Event Log",
-        "intro": "Event Log keeps a journal of what your integrations do: every exchange with {{name}}, every payment status change, every error with its reason.",
-        "explain": "Once it's installed, this page shows the latest events of {{name}} and their counts for the last 24 hours. Every event opens with its details, the events of the same run and the raw JSON.",
-        "free": "Event Log is free. Keep events in memory while you develop, or in your own VictoriaLogs in production.",
-        "howTo": "How to set it up",
-        "install": "Install the package in your Medusa project.",
-        "configure": "Add the module to medusa-config.ts and choose where to keep events.",
-        "restart": "Restart Medusa. {{name}} starts writing events right away.",
-        "guide": "Open setup guide",
-        "close": "Close"
+        "title": "Eseménynapló beállítása",
+        "intro": "Az eseménynapló naplózza, mit csinálnak az integrációi: minden adatcserét a(z) {{name}} szolgáltatással, minden fizetési státuszváltozást, minden hibát az okával együtt.",
+        "explain": "A telepítés után ez az oldal megmutatja a(z) {{name}} legutóbbi eseményeit és az elmúlt 24 óra számait. Minden esemény megnyílik a részleteivel, ugyanannak a futtatásnak az eseményeivel és a nyers JSON-nal.",
+        "free": "Az eseménynapló ingyenes. Fejlesztés közben tárolja az eseményeket memóriában, éles környezetben a saját VictoriaLogs adattárában.",
+        "howTo": "Beállítás",
+        "install": "Telepítse a csomagot a Medusa projektjébe.",
+        "configure": "Adja hozzá a modult a medusa-config.ts fájlhoz, és válassza ki, hol legyenek tárolva az események.",
+        "restart": "Indítsa újra a Medusát. A(z) {{name}} azonnal elkezdi írni az eseményeket.",
+        "guide": "Beállítási útmutató megnyitása",
+        "close": "Bezárás"
       }
     }
   }

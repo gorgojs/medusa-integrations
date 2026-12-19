@@ -1,0 +1,110 @@
+{
+  "eventLog": {
+    "bus": {
+      "source": "Medusa",
+      "events": {
+        "order_placed": {
+          "label": "주문 접수됨",
+          "message": "주문 #{{display_id}} 접수됨"
+        },
+        "order_canceled": {
+          "label": "주문 취소됨",
+          "message": "주문 #{{display_id}} 취소됨"
+        },
+        "order_completed": {
+          "label": "주문 완료됨",
+          "message": "주문 #{{display_id}} 완료됨"
+        },
+        "order_archived": {
+          "label": "주문 보관됨",
+          "message": "주문 #{{display_id}} 보관됨"
+        },
+        "order_updated": {
+          "label": "주문 업데이트됨",
+          "message": "주문 #{{display_id}} 업데이트됨"
+        },
+        "order_fulfillment_created": {
+          "label": "이행 생성됨",
+          "message": "주문 #{{display_id}}의 이행 생성됨"
+        },
+        "order_fulfillment_canceled": {
+          "label": "이행 취소됨",
+          "message": "주문 #{{display_id}}의 이행 취소됨"
+        },
+        "order_return_requested": {
+          "label": "반품 요청됨",
+          "message": "주문 #{{display_id}}의 반품 요청됨"
+        },
+        "order_return_received": {
+          "label": "반품 수령됨",
+          "message": "주문 #{{display_id}}의 반품 수령됨"
+        },
+        "order_claim_created": {
+          "label": "클레임 생성됨",
+          "message": "주문 #{{display_id}}의 클레임 생성됨"
+        },
+        "order_exchange_created": {
+          "label": "교환 생성됨",
+          "message": "주문 #{{display_id}}의 교환 생성됨"
+        },
+        "order_transfer_requested": {
+          "label": "주문 이전 요청됨",
+          "message": "주문 #{{display_id}}의 이전 요청됨"
+        },
+        "order_edit_requested": {
+          "label": "주문 편집 요청됨",
+          "message": "주문 #{{display_id}}의 편집 요청됨"
+        },
+        "order_edit_confirmed": {
+          "label": "주문 편집 확인됨",
+          "message": "주문 #{{display_id}}의 편집 확인됨"
+        },
+        "order_edit_canceled": {
+          "label": "주문 편집 취소됨",
+          "message": "주문 #{{display_id}}의 편집 취소됨"
+        },
+        "payment_captured": {
+          "label": "결제 캡처됨",
+          "message": "주문 #{{display_id}}의 결제 {{amount}} {{currency_code}} 캡처됨"
+        },
+        "payment_refunded": {
+          "label": "결제 환불됨",
+          "message": "주문 #{{display_id}}의 환불 {{amount}} {{currency_code}}"
+        },
+        "shipment_created": {
+          "label": "출고 생성됨",
+          "message": "주문 #{{display_id}} 배송됨"
+        },
+        "delivery_created": {
+          "label": "배송 완료 생성됨",
+          "message": "주문 #{{display_id}} 배송 완료됨"
+        },
+        "customer_created": {
+          "label": "고객 생성됨",
+          "message": "고객 생성됨"
+        },
+        "customer_deleted": {
+          "label": "고객 삭제됨",
+          "message": "고객 삭제됨"
+        }
+      },
+      "attributes": {
+        "order_id": "주문",
+        "display_id": "주문 번호",
+        "payment_id": "결제",
+        "amount": "금액",
+        "currency_code": "통화",
+        "provider_id": "결제 제공자",
+        "fulfillment_id": "이행",
+        "return_id": "반품",
+        "claim_id": "클레임",
+        "exchange_id": "교환",
+        "order_change_id": "주문 변경",
+        "customer_id": "고객",
+        "no_notification": "알림 없음",
+        "actions": "변경 사항",
+        "event_group_id": "워크플로우 실행"
+      }
+    }
+  }
+}

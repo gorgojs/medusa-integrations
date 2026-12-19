@@ -108,49 +108,49 @@
     "back": "กลับไปที่การเชื่อมต่อ",
     "license": {
       "title": {
-        "pending": "Checking license",
-        "active": "License active",
-        "renews": "License active, renews {{date}}",
-        "until": "License until {{date}}",
-        "ending": "License ends {{when}}",
-        "ended": "Subscription ended {{date}}",
-        "missing": "License key not set",
-        "malformed": "License key has the wrong format",
-        "invalid_key": "License key not accepted",
-        "no_subscription": "No subscription for this package",
-        "domain_not_allowed": "Domain not in the project",
-        "version_after_cutoff": "Version released after the subscription ended",
-        "version_unverifiable": "Version could not be verified",
-        "unknown": "License refused",
-        "unreachable": "License not checked"
+        "pending": "กำลังตรวจสอบใบอนุญาต",
+        "active": "ใบอนุญาตใช้งานได้",
+        "renews": "ใบอนุญาตใช้งานได้ ต่ออายุ {{date}}",
+        "until": "ใบอนุญาตถึง {{date}}",
+        "ending": "ใบอนุญาตจะสิ้นสุด {{when}}",
+        "ended": "การสมัครสมาชิกสิ้นสุดเมื่อ {{date}}",
+        "missing": "ยังไม่ได้ตั้งค่าคีย์ใบอนุญาต",
+        "malformed": "รูปแบบคีย์ใบอนุญาตไม่ถูกต้อง",
+        "invalid_key": "ไม่ยอมรับคีย์ใบอนุญาต",
+        "no_subscription": "ไม่มีการสมัครสมาชิกสำหรับแพ็กเกจนี้",
+        "domain_not_allowed": "โดเมนไม่อยู่ในโปรเจกต์",
+        "version_after_cutoff": "เวอร์ชันนี้เผยแพร่หลังการสมัครสมาชิกสิ้นสุด",
+        "version_unverifiable": "ตรวจสอบเวอร์ชันไม่ได้",
+        "unknown": "ใบอนุญาตถูกปฏิเสธ",
+        "unreachable": "ยังไม่ได้ตรวจสอบใบอนุญาต"
       },
       "hint": {
-        "pending": "The check runs at startup and takes a few seconds",
-        "ending": "The installed version keeps working. Renew to get new versions",
-        "ended": "The license covers versions up to {{version}}",
-        "missing": "Add GORGO_LICENSE_KEY to the environment of the Medusa server and worker, then restart them",
-        "malformed": "GORGO_LICENSE_KEY does not look like a project key",
-        "invalid_key": "The key is unknown or revoked",
-        "no_subscription": "Project “{{project}}” has no subscription for this package",
-        "domain_not_allowed": "{{host}} is not among the domains of project “{{project}}”",
-        "version_after_cutoff": "Install {{version}} or renew the subscription",
-        "version_unverifiable": "The check will run again automatically",
-        "unknown": "The license service refused the key",
-        "unreachable": "The license service is unreachable. The check will run again in 15 minutes"
+        "pending": "การตรวจสอบทำงานตอนเริ่มต้นและใช้เวลาไม่กี่วินาที",
+        "ending": "เวอร์ชันที่ติดตั้งยังใช้งานได้ ต่ออายุเพื่อรับเวอร์ชันใหม่",
+        "ended": "ใบอนุญาตครอบคลุมเวอร์ชันถึง {{version}}",
+        "missing": "เพิ่ม GORGO_LICENSE_KEY ในสภาพแวดล้อมของเซิร์ฟเวอร์และเวิร์กเกอร์ Medusa แล้วรีสตาร์ตทั้งสอง",
+        "malformed": "GORGO_LICENSE_KEY ดูไม่เหมือนคีย์โปรเจกต์",
+        "invalid_key": "ไม่รู้จักคีย์นี้หรือถูกเพิกถอนแล้ว",
+        "no_subscription": "โปรเจกต์ “{{project}}” ไม่มีการสมัครสมาชิกสำหรับแพ็กเกจนี้",
+        "domain_not_allowed": "{{host}} ไม่อยู่ในโดเมนของโปรเจกต์ “{{project}}”",
+        "version_after_cutoff": "ติดตั้ง {{version}} หรือต่ออายุการสมัครสมาชิก",
+        "version_unverifiable": "ระบบจะตรวจสอบอีกครั้งโดยอัตโนมัติ",
+        "unknown": "บริการใบอนุญาตปฏิเสธคีย์",
+        "unreachable": "ติดต่อบริการใบอนุญาตไม่ได้ ระบบจะตรวจสอบอีกครั้งใน 15 นาที"
       },
       "action": {
-        "account": "Open account",
-        "renew": "Renew",
-        "getKey": "Get a key",
-        "reissueKey": "Reissue key",
-        "subscribe": "Subscribe",
-        "addDomain": "Add domain"
+        "account": "แดชบอร์ด Gorgo",
+        "renew": "ต่ออายุ",
+        "getKey": "รับคีย์",
+        "reissueKey": "ออกคีย์ใหม่",
+        "subscribe": "สมัครสมาชิก",
+        "addDomain": "เพิ่มโดเมน"
       },
-      "checked": "checked {{when}}",
-      "local": "local",
-      "plan": "แพ็กเกจ {{name}}",
-      "recheck": "Check now",
-      "recheckFailed": "Could not check the license"
+      "checked": "ตรวจสอบเมื่อ {{when}}",
+      "local": "ในเครื่อง",
+      "plan": "แผน {{name}}",
+      "recheck": "ตรวจสอบตอนนี้",
+      "recheckFailed": "ตรวจสอบใบอนุญาตไม่ได้"
     },
     "history": {
       "title": "ประวัติการเปลี่ยนแปลง",
@@ -251,41 +251,41 @@
       }
     },
     "eventLog": {
-      "title": "Event Log",
+      "title": "บันทึกเหตุการณ์",
       "levels": {
         "debug": "Debug",
         "info": "Info",
-        "warn": "Warning",
-        "error": "Error"
+        "warn": "คำเตือน",
+        "error": "ข้อผิดพลาด"
       },
       "notInstalled": {
-        "badge": "Not installed",
-        "title": "See everything {{name}} does",
-        "description": "The Event Log module keeps what {{name}} imported, what failed and why. Install it to see the latest events here.",
+        "badge": "ยังไม่ได้ติดตั้ง",
+        "title": "ดูทุกอย่างที่ {{name}} ทำ",
+        "description": "โมดูลบันทึกเหตุการณ์เก็บสิ่งที่ {{name}} นำเข้า สิ่งที่ล้มเหลว และสาเหตุ ติดตั้งเพื่อดูเหตุการณ์ล่าสุดที่นี่",
         "sample": {
           "finished": {
-            "label": "Exchange finished",
-            "message": "Exchange finished (orders) in 74 ms"
+            "label": "การแลกเปลี่ยนเสร็จสิ้น",
+            "message": "การแลกเปลี่ยน (คำสั่งซื้อ) เสร็จสิ้นใน 74 ms"
           },
           "failed": {
-            "label": "Sign-in failed",
-            "message": "Couldn't sign in (wrong login or password)"
+            "label": "เข้าสู่ระบบไม่สำเร็จ",
+            "message": "เข้าสู่ระบบไม่ได้ (ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง)"
           }
         },
-        "setup": "Set up Event Log"
+        "setup": "ตั้งค่าบันทึกเหตุการณ์"
       },
-      "open": "Open Event Log",
+      "open": "เปิดบันทึกเหตุการณ์",
       "setup": {
-        "title": "Set up Event Log",
-        "intro": "Event Log keeps a journal of what your integrations do: every exchange with {{name}}, every payment status change, every error with its reason.",
-        "explain": "Once it's installed, this page shows the latest events of {{name}} and their counts for the last 24 hours. Every event opens with its details, the events of the same run and the raw JSON.",
-        "free": "Event Log is free. Keep events in memory while you develop, or in your own VictoriaLogs in production.",
-        "howTo": "How to set it up",
-        "install": "Install the package in your Medusa project.",
-        "configure": "Add the module to medusa-config.ts and choose where to keep events.",
-        "restart": "Restart Medusa. {{name}} starts writing events right away.",
-        "guide": "Open setup guide",
-        "close": "Close"
+        "title": "ตั้งค่าบันทึกเหตุการณ์",
+        "intro": "บันทึกเหตุการณ์เก็บบันทึกสิ่งที่การเชื่อมต่อของคุณทำ: ทุกการแลกเปลี่ยนกับ {{name}} ทุกการเปลี่ยนสถานะการชำระเงิน และทุกข้อผิดพลาดพร้อมสาเหตุ",
+        "explain": "เมื่อติดตั้งแล้ว หน้านี้จะแสดงเหตุการณ์ล่าสุดของ {{name}} และจำนวนใน 24 ชั่วโมงที่ผ่านมา แต่ละเหตุการณ์เปิดดูได้พร้อมรายละเอียด เหตุการณ์ของการรันเดียวกัน และ JSON ดิบ",
+        "free": "บันทึกเหตุการณ์ไม่มีค่าใช้จ่าย เก็บเหตุการณ์ไว้ในหน่วยความจำขณะพัฒนา หรือใน VictoriaLogs ของคุณเองในการใช้งานจริง",
+        "howTo": "วิธีตั้งค่า",
+        "install": "ติดตั้งแพ็กเกจในโปรเจกต์ Medusa ของคุณ",
+        "configure": "เพิ่มโมดูลลงใน medusa-config.ts และเลือกว่าจะเก็บเหตุการณ์ไว้ที่ใด",
+        "restart": "รีสตาร์ต Medusa แล้ว {{name}} จะเริ่มเขียนเหตุการณ์ทันที",
+        "guide": "เปิดคู่มือการตั้งค่า",
+        "close": "ปิด"
       }
     }
   }

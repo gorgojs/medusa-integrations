@@ -1,0 +1,110 @@
+{
+  "eventLog": {
+    "bus": {
+      "source": "Medusa",
+      "events": {
+        "order_placed": {
+          "label": "הזמנה בוצעה",
+          "message": "הזמנה #{{display_id}} בוצעה"
+        },
+        "order_canceled": {
+          "label": "הזמנה בוטלה",
+          "message": "הזמנה #{{display_id}} בוטלה"
+        },
+        "order_completed": {
+          "label": "הזמנה הושלמה",
+          "message": "הזמנה #{{display_id}} הושלמה"
+        },
+        "order_archived": {
+          "label": "הזמנה הועברה לארכיון",
+          "message": "הזמנה #{{display_id}} הועברה לארכיון"
+        },
+        "order_updated": {
+          "label": "הזמנה עודכנה",
+          "message": "הזמנה #{{display_id}} עודכנה"
+        },
+        "order_fulfillment_created": {
+          "label": "מימוש נוצר",
+          "message": "נוצר מימוש להזמנה #{{display_id}}"
+        },
+        "order_fulfillment_canceled": {
+          "label": "מימוש בוטל",
+          "message": "המימוש של הזמנה #{{display_id}} בוטל"
+        },
+        "order_return_requested": {
+          "label": "החזרה התבקשה",
+          "message": "התבקשה החזרה להזמנה #{{display_id}}"
+        },
+        "order_return_received": {
+          "label": "החזרה התקבלה",
+          "message": "התקבלה החזרה להזמנה #{{display_id}}"
+        },
+        "order_claim_created": {
+          "label": "תביעה נוצרה",
+          "message": "נוצרה תביעה להזמנה #{{display_id}}"
+        },
+        "order_exchange_created": {
+          "label": "החלפה נוצרה",
+          "message": "נוצרה החלפה להזמנה #{{display_id}}"
+        },
+        "order_transfer_requested": {
+          "label": "העברת הזמנה התבקשה",
+          "message": "התבקשה העברה של הזמנה #{{display_id}}"
+        },
+        "order_edit_requested": {
+          "label": "עריכת הזמנה התבקשה",
+          "message": "התבקשה עריכה של הזמנה #{{display_id}}"
+        },
+        "order_edit_confirmed": {
+          "label": "עריכת הזמנה אושרה",
+          "message": "העריכה של הזמנה #{{display_id}} אושרה"
+        },
+        "order_edit_canceled": {
+          "label": "עריכת הזמנה בוטלה",
+          "message": "העריכה של הזמנה #{{display_id}} בוטלה"
+        },
+        "payment_captured": {
+          "label": "תשלום נתפס",
+          "message": "נתפס תשלום של {{amount}} {{currency_code}} עבור הזמנה #{{display_id}}"
+        },
+        "payment_refunded": {
+          "label": "תשלום הוחזר",
+          "message": "החזר של {{amount}} {{currency_code}} עבור הזמנה #{{display_id}}"
+        },
+        "shipment_created": {
+          "label": "משלוח נוצר",
+          "message": "הזמנה #{{display_id}} נשלחה"
+        },
+        "delivery_created": {
+          "label": "מסירה נוצרה",
+          "message": "הזמנה #{{display_id}} נמסרה"
+        },
+        "customer_created": {
+          "label": "לקוח נוצר",
+          "message": "לקוח נוצר"
+        },
+        "customer_deleted": {
+          "label": "לקוח נמחק",
+          "message": "לקוח נמחק"
+        }
+      },
+      "attributes": {
+        "order_id": "הזמנה",
+        "display_id": "מספר הזמנה",
+        "payment_id": "תשלום",
+        "amount": "סכום",
+        "currency_code": "מטבע",
+        "provider_id": "ספק תשלום",
+        "fulfillment_id": "מימוש",
+        "return_id": "החזרה",
+        "claim_id": "תביעה",
+        "exchange_id": "החלפה",
+        "order_change_id": "שינוי הזמנה",
+        "customer_id": "לקוח",
+        "no_notification": "ללא הודעה",
+        "actions": "שינויים",
+        "event_group_id": "הרצת תהליך עבודה"
+      }
+    }
+  }
+}

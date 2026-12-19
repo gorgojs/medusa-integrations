@@ -1,6 +1,5 @@
 import type { EventAttributeDef, EventCatalog, EventTranslations } from "@gorgo/event-logger"
-import en from "./i18n/en.json"
-import ru from "./i18n/ru.json"
+import { BUS_EVENTS_TEXTS } from "./i18n"
 
 /**
  * The bridge from Medusa's event bus to the journal: the events named in the plugin's `events`
@@ -14,8 +13,8 @@ export const BUS_EVENTS_SOURCE = "medusa"
 /** The source's name in Admin, a key of the translations below. */
 export const BUS_EVENTS_LABEL = "eventLog.bus.source"
 
-/** Texts of the catalog, for Admin and for readers outside it. */
-export const BUS_EVENTS_TRANSLATIONS: EventTranslations = { en, ru }
+/** Texts of the catalog in every language of Medusa Admin, for Admin and for readers outside it. */
+export const BUS_EVENTS_TRANSLATIONS: EventTranslations = BUS_EVENTS_TEXTS
 
 /** What a store gets without `events`: rare events a merchant asks about, a few per order. */
 export const DEFAULT_BUS_EVENTS = [
@@ -215,7 +214,7 @@ export const BUS_EVENTS_CATALOG: EventCatalog = Object.fromEntries(
 
 /** The English message, from the same texts Admin reads, for readers without the catalog. */
 export function busEventMessage(name: string, attributes: Record<string, unknown>): string {
-  const events = (en as { eventLog: { bus: { events: Record<string, { message?: string }> } } }).eventLog.bus.events
+  const events = (BUS_EVENTS_TEXTS.en as { eventLog: { bus: { events: Record<string, { message?: string }> } } }).eventLog.bus.events
   const template = events[textKey(name)]?.message
   if (!template) return name
   return template.replace(/\{\{\s*(\w+)\s*\}\}/g, (_, key: string) => {

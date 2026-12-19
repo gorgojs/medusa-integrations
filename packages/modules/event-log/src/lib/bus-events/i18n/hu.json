@@ -1,0 +1,110 @@
+{
+  "eventLog": {
+    "bus": {
+      "source": "Medusa",
+      "events": {
+        "order_placed": {
+          "label": "Rendelés leadva",
+          "message": "A(z) #{{display_id}} rendelés leadva"
+        },
+        "order_canceled": {
+          "label": "Rendelés törölve",
+          "message": "A(z) #{{display_id}} rendelés törölve"
+        },
+        "order_completed": {
+          "label": "Rendelés teljesítve",
+          "message": "A(z) #{{display_id}} rendelés teljesítve"
+        },
+        "order_archived": {
+          "label": "Rendelés archiválva",
+          "message": "A(z) #{{display_id}} rendelés archiválva"
+        },
+        "order_updated": {
+          "label": "Rendelés frissítve",
+          "message": "A(z) #{{display_id}} rendelés frissítve"
+        },
+        "order_fulfillment_created": {
+          "label": "Teljesítés létrehozva",
+          "message": "Teljesítés létrehozva a(z) #{{display_id}} rendeléshez"
+        },
+        "order_fulfillment_canceled": {
+          "label": "Teljesítés törölve",
+          "message": "Teljesítés törölve a(z) #{{display_id}} rendeléshez"
+        },
+        "order_return_requested": {
+          "label": "Visszaküldés kérelmezve",
+          "message": "Visszaküldés kérelmezve a(z) #{{display_id}} rendeléshez"
+        },
+        "order_return_received": {
+          "label": "Visszaküldés érkeztetve",
+          "message": "Visszaküldés érkeztetve a(z) #{{display_id}} rendeléshez"
+        },
+        "order_claim_created": {
+          "label": "Igénylés létrehozva",
+          "message": "Igénylés létrehozva a(z) #{{display_id}} rendeléshez"
+        },
+        "order_exchange_created": {
+          "label": "Csere létrehozva",
+          "message": "Csere létrehozva a(z) #{{display_id}} rendeléshez"
+        },
+        "order_transfer_requested": {
+          "label": "Rendelésátadás kérelmezve",
+          "message": "A(z) #{{display_id}} rendelés átadása kérelmezve"
+        },
+        "order_edit_requested": {
+          "label": "Rendelésszerkesztés kérelmezve",
+          "message": "A(z) #{{display_id}} rendelés szerkesztése kérelmezve"
+        },
+        "order_edit_confirmed": {
+          "label": "Rendelésszerkesztés megerősítve",
+          "message": "A(z) #{{display_id}} rendelés szerkesztése megerősítve"
+        },
+        "order_edit_canceled": {
+          "label": "Rendelésszerkesztés törölve",
+          "message": "A(z) #{{display_id}} rendelés szerkesztése törölve"
+        },
+        "payment_captured": {
+          "label": "Fizetés beszedve",
+          "message": "Fizetés beszedve: {{amount}} {{currency_code}}, rendelés: #{{display_id}}"
+        },
+        "payment_refunded": {
+          "label": "Fizetés visszatérítve",
+          "message": "Visszatérítés: {{amount}} {{currency_code}}, rendelés: #{{display_id}}"
+        },
+        "shipment_created": {
+          "label": "Szállítmány létrehozva",
+          "message": "A(z) #{{display_id}} rendelés feladva"
+        },
+        "delivery_created": {
+          "label": "Kézbesítés létrehozva",
+          "message": "A(z) #{{display_id}} rendelés kézbesítve"
+        },
+        "customer_created": {
+          "label": "Vásárló létrehozva",
+          "message": "Vásárló létrehozva"
+        },
+        "customer_deleted": {
+          "label": "Vásárló törölve",
+          "message": "Vásárló törölve"
+        }
+      },
+      "attributes": {
+        "order_id": "Rendelés",
+        "display_id": "Rendelésszám",
+        "payment_id": "Fizetés",
+        "amount": "Összeg",
+        "currency_code": "Pénznem",
+        "provider_id": "Fizetési szolgáltató",
+        "fulfillment_id": "Teljesítés",
+        "return_id": "Visszaküldés",
+        "claim_id": "Igénylés",
+        "exchange_id": "Csere",
+        "order_change_id": "Rendelésmódosítás",
+        "customer_id": "Vásárló",
+        "no_notification": "Értesítés nélkül",
+        "actions": "Módosítások",
+        "event_group_id": "Munkafolyamat futtatása"
+      }
+    }
+  }
+}

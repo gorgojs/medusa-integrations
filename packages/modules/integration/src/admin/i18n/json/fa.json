@@ -108,49 +108,49 @@
     "back": "بازگشت به یکپارچه‌سازی‌ها",
     "license": {
       "title": {
-        "pending": "Checking license",
-        "active": "License active",
-        "renews": "License active, renews {{date}}",
-        "until": "License until {{date}}",
-        "ending": "License ends {{when}}",
-        "ended": "Subscription ended {{date}}",
-        "missing": "License key not set",
-        "malformed": "License key has the wrong format",
-        "invalid_key": "License key not accepted",
-        "no_subscription": "No subscription for this package",
-        "domain_not_allowed": "Domain not in the project",
-        "version_after_cutoff": "Version released after the subscription ended",
-        "version_unverifiable": "Version could not be verified",
-        "unknown": "License refused",
-        "unreachable": "License not checked"
+        "pending": "در حال بررسی مجوز",
+        "active": "مجوز فعال است",
+        "renews": "مجوز فعال است، تمدید در {{date}}",
+        "until": "مجوز تا {{date}}",
+        "ending": "مجوز {{when}} به پایان می‌رسد",
+        "ended": "اشتراک در {{date}} به پایان رسید",
+        "missing": "کلید مجوز تنظیم نشده است",
+        "malformed": "قالب کلید مجوز درست نیست",
+        "invalid_key": "کلید مجوز پذیرفته نشد",
+        "no_subscription": "این بسته اشتراک ندارد",
+        "domain_not_allowed": "دامنه جزو پروژه نیست",
+        "version_after_cutoff": "نسخه پس از پایان اشتراک منتشر شده است",
+        "version_unverifiable": "بررسی نسخه ممکن نبود",
+        "unknown": "مجوز رد شد",
+        "unreachable": "مجوز بررسی نشد"
       },
       "hint": {
-        "pending": "The check runs at startup and takes a few seconds",
-        "ending": "The installed version keeps working. Renew to get new versions",
-        "ended": "The license covers versions up to {{version}}",
-        "missing": "Add GORGO_LICENSE_KEY to the environment of the Medusa server and worker, then restart them",
-        "malformed": "GORGO_LICENSE_KEY does not look like a project key",
-        "invalid_key": "The key is unknown or revoked",
-        "no_subscription": "Project “{{project}}” has no subscription for this package",
-        "domain_not_allowed": "{{host}} is not among the domains of project “{{project}}”",
-        "version_after_cutoff": "Install {{version}} or renew the subscription",
-        "version_unverifiable": "The check will run again automatically",
-        "unknown": "The license service refused the key",
-        "unreachable": "The license service is unreachable. The check will run again in 15 minutes"
+        "pending": "بررسی هنگام راه‌اندازی انجام می‌شود و چند ثانیه طول می‌کشد",
+        "ending": "نسخه نصب‌شده به کار خود ادامه می‌دهد. برای دریافت نسخه‌های جدید تمدید کنید",
+        "ended": "مجوز نسخه‌ها تا {{version}} را پوشش می‌دهد",
+        "missing": "GORGO_LICENSE_KEY را به محیط سرور و ورکر Medusa اضافه کنید و سپس آن‌ها را دوباره راه‌اندازی کنید",
+        "malformed": "GORGO_LICENSE_KEY شبیه کلید پروژه نیست",
+        "invalid_key": "کلید ناشناخته است یا باطل شده است",
+        "no_subscription": "پروژه «{{project}}» برای این بسته اشتراک ندارد",
+        "domain_not_allowed": "{{host}} جزو دامنه‌های پروژه «{{project}}» نیست",
+        "version_after_cutoff": "نسخه {{version}} را نصب کنید یا اشتراک را تمدید کنید",
+        "version_unverifiable": "بررسی به‌طور خودکار دوباره انجام می‌شود",
+        "unknown": "سرویس مجوز کلید را رد کرد",
+        "unreachable": "سرویس مجوز در دسترس نیست. بررسی ۱۵ دقیقه دیگر دوباره انجام می‌شود"
       },
       "action": {
-        "account": "Open account",
-        "renew": "Renew",
-        "getKey": "Get a key",
-        "reissueKey": "Reissue key",
-        "subscribe": "Subscribe",
-        "addDomain": "Add domain"
+        "account": "داشبورد Gorgo",
+        "renew": "تمدید",
+        "getKey": "دریافت کلید",
+        "reissueKey": "صدور دوباره کلید",
+        "subscribe": "اشتراک",
+        "addDomain": "افزودن دامنه"
       },
-      "checked": "checked {{when}}",
-      "local": "local",
+      "checked": "بررسی‌شده {{when}}",
+      "local": "محلی",
       "plan": "طرح {{name}}",
-      "recheck": "Check now",
-      "recheckFailed": "Could not check the license"
+      "recheck": "بررسی اکنون",
+      "recheckFailed": "بررسی مجوز ممکن نشد"
     },
     "history": {
       "title": "تاریخچه تغییرات",
@@ -251,41 +251,41 @@
       }
     },
     "eventLog": {
-      "title": "Event Log",
+      "title": "گزارش رویدادها",
       "levels": {
         "debug": "Debug",
         "info": "Info",
-        "warn": "Warning",
-        "error": "Error"
+        "warn": "هشدار",
+        "error": "خطا"
       },
       "notInstalled": {
-        "badge": "Not installed",
-        "title": "See everything {{name}} does",
-        "description": "The Event Log module keeps what {{name}} imported, what failed and why. Install it to see the latest events here.",
+        "badge": "نصب نشده",
+        "title": "هر کاری که {{name}} انجام می‌دهد را ببینید",
+        "description": "ماژول گزارش رویدادها آنچه {{name}} وارد کرده، آنچه ناموفق بوده و دلیل آن را نگه می‌دارد. آن را نصب کنید تا آخرین رویدادها اینجا نمایش داده شوند.",
         "sample": {
           "finished": {
-            "label": "Exchange finished",
-            "message": "Exchange finished (orders) in 74 ms"
+            "label": "تبادل تمام شد",
+            "message": "تبادل (سفارش‌ها) در ۷۴ ms تمام شد"
           },
           "failed": {
-            "label": "Sign-in failed",
-            "message": "Couldn't sign in (wrong login or password)"
+            "label": "ورود ناموفق بود",
+            "message": "ورود ممکن نشد (نام کاربری یا گذرواژه اشتباه است)"
           }
         },
-        "setup": "Set up Event Log"
+        "setup": "راه‌اندازی گزارش رویدادها"
       },
-      "open": "Open Event Log",
+      "open": "باز کردن گزارش رویدادها",
       "setup": {
-        "title": "Set up Event Log",
-        "intro": "Event Log keeps a journal of what your integrations do: every exchange with {{name}}, every payment status change, every error with its reason.",
-        "explain": "Once it's installed, this page shows the latest events of {{name}} and their counts for the last 24 hours. Every event opens with its details, the events of the same run and the raw JSON.",
-        "free": "Event Log is free. Keep events in memory while you develop, or in your own VictoriaLogs in production.",
-        "howTo": "How to set it up",
-        "install": "Install the package in your Medusa project.",
-        "configure": "Add the module to medusa-config.ts and choose where to keep events.",
-        "restart": "Restart Medusa. {{name}} starts writing events right away.",
-        "guide": "Open setup guide",
-        "close": "Close"
+        "title": "راه‌اندازی گزارش رویدادها",
+        "intro": "گزارش رویدادها سابقه کارهای یکپارچه‌سازی‌های شما را نگه می‌دارد: هر تبادل با {{name}}، هر تغییر وضعیت پرداخت و هر خطا همراه با دلیلش.",
+        "explain": "پس از نصب، این صفحه آخرین رویدادهای {{name}} و تعداد آن‌ها در ۲۴ ساعت گذشته را نشان می‌دهد. هر رویداد با جزئیات خود، رویدادهای همان اجرا و JSON خام باز می‌شود.",
+        "free": "گزارش رویدادها رایگان است. در زمان توسعه رویدادها را در حافظه نگه دارید و در محیط تولید در VictoriaLogs خودتان.",
+        "howTo": "نحوه راه‌اندازی",
+        "install": "بسته را در پروژه Medusa خود نصب کنید.",
+        "configure": "ماژول را به medusa-config.ts اضافه کنید و محل نگه‌داری رویدادها را انتخاب کنید.",
+        "restart": "Medusa را دوباره راه‌اندازی کنید. {{name}} بلافاصله شروع به نوشتن رویدادها می‌کند.",
+        "guide": "باز کردن راهنمای راه‌اندازی",
+        "close": "بستن"
       }
     }
   }

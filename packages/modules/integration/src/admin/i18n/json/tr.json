@@ -108,49 +108,49 @@
     "back": "Entegrasyonlara dön",
     "license": {
       "title": {
-        "pending": "Checking license",
-        "active": "License active",
-        "renews": "License active, renews {{date}}",
-        "until": "License until {{date}}",
-        "ending": "License ends {{when}}",
-        "ended": "Subscription ended {{date}}",
-        "missing": "License key not set",
-        "malformed": "License key has the wrong format",
-        "invalid_key": "License key not accepted",
-        "no_subscription": "No subscription for this package",
-        "domain_not_allowed": "Domain not in the project",
-        "version_after_cutoff": "Version released after the subscription ended",
-        "version_unverifiable": "Version could not be verified",
-        "unknown": "License refused",
-        "unreachable": "License not checked"
+        "pending": "Lisans kontrol ediliyor",
+        "active": "Lisans etkin",
+        "renews": "Lisans etkin, {{date}} tarihinde yenilenir",
+        "until": "Lisans bitiş tarihi: {{date}}",
+        "ending": "Lisans {{when}} sona erer",
+        "ended": "Abonelik {{date}} tarihinde sona erdi",
+        "missing": "Lisans anahtarı ayarlanmadı",
+        "malformed": "Lisans anahtarının biçimi yanlış",
+        "invalid_key": "Lisans anahtarı kabul edilmedi",
+        "no_subscription": "Bu paket için abonelik yok",
+        "domain_not_allowed": "Alan adı projede yok",
+        "version_after_cutoff": "Sürüm abonelik bittikten sonra yayımlandı",
+        "version_unverifiable": "Sürüm doğrulanamadı",
+        "unknown": "Lisans reddedildi",
+        "unreachable": "Lisans kontrol edilmedi"
       },
       "hint": {
-        "pending": "The check runs at startup and takes a few seconds",
-        "ending": "The installed version keeps working. Renew to get new versions",
-        "ended": "The license covers versions up to {{version}}",
-        "missing": "Add GORGO_LICENSE_KEY to the environment of the Medusa server and worker, then restart them",
-        "malformed": "GORGO_LICENSE_KEY does not look like a project key",
-        "invalid_key": "The key is unknown or revoked",
-        "no_subscription": "Project “{{project}}” has no subscription for this package",
-        "domain_not_allowed": "{{host}} is not among the domains of project “{{project}}”",
-        "version_after_cutoff": "Install {{version}} or renew the subscription",
-        "version_unverifiable": "The check will run again automatically",
-        "unknown": "The license service refused the key",
-        "unreachable": "The license service is unreachable. The check will run again in 15 minutes"
+        "pending": "Kontrol başlangıçta yapılır ve birkaç saniye sürer",
+        "ending": "Kurulu sürüm çalışmaya devam eder. Yeni sürümleri almak için yenileyin",
+        "ended": "Lisans {{version}} sürümüne kadar olan sürümleri kapsar",
+        "missing": "GORGO_LICENSE_KEY değerini Medusa sunucusunun ve worker'ın ortamına ekleyin, ardından ikisini yeniden başlatın",
+        "malformed": "GORGO_LICENSE_KEY bir proje anahtarına benzemiyor",
+        "invalid_key": "Anahtar bilinmiyor veya iptal edilmiş",
+        "no_subscription": "“{{project}}” projesinin bu paket için aboneliği yok",
+        "domain_not_allowed": "{{host}}, “{{project}}” projesinin alan adları arasında değil",
+        "version_after_cutoff": "{{version}} sürümünü kurun veya aboneliği yenileyin",
+        "version_unverifiable": "Kontrol otomatik olarak yeniden çalışacak",
+        "unknown": "Lisans hizmeti anahtarı reddetti",
+        "unreachable": "Lisans hizmetine ulaşılamıyor. Kontrol 15 dakika içinde yeniden çalışacak"
       },
       "action": {
-        "account": "Open account",
-        "renew": "Renew",
-        "getKey": "Get a key",
-        "reissueKey": "Reissue key",
-        "subscribe": "Subscribe",
-        "addDomain": "Add domain"
+        "account": "Gorgo Paneli",
+        "renew": "Yenile",
+        "getKey": "Anahtar Al",
+        "reissueKey": "Anahtarı Yeniden Oluştur",
+        "subscribe": "Abone Ol",
+        "addDomain": "Alan Adı Ekle"
       },
-      "checked": "checked {{when}}",
-      "local": "local",
+      "checked": "{{when}} kontrol edildi",
+      "local": "yerel",
       "plan": "{{name}} planı",
-      "recheck": "Check now",
-      "recheckFailed": "Could not check the license"
+      "recheck": "Şimdi Kontrol Et",
+      "recheckFailed": "Lisans kontrol edilemedi"
     },
     "history": {
       "title": "Değişiklik Geçmişi",
@@ -251,41 +251,41 @@
       }
     },
     "eventLog": {
-      "title": "Event Log",
+      "title": "Olay Günlüğü",
       "levels": {
         "debug": "Debug",
         "info": "Info",
-        "warn": "Warning",
-        "error": "Error"
+        "warn": "Uyarı",
+        "error": "Hata"
       },
       "notInstalled": {
-        "badge": "Not installed",
-        "title": "See everything {{name}} does",
-        "description": "The Event Log module keeps what {{name}} imported, what failed and why. Install it to see the latest events here.",
+        "badge": "Kurulu değil",
+        "title": "{{name}} ne yapıyor, hepsini görün",
+        "description": "Olay günlüğü modülü, {{name}} tarafından içe aktarılanları, başarısız olanları ve nedenlerini saklar. En son olayları burada görmek için kurun.",
         "sample": {
           "finished": {
-            "label": "Exchange finished",
-            "message": "Exchange finished (orders) in 74 ms"
+            "label": "Veri alışverişi tamamlandı",
+            "message": "Veri alışverişi tamamlandı (siparişler), 74 ms"
           },
           "failed": {
-            "label": "Sign-in failed",
-            "message": "Couldn't sign in (wrong login or password)"
+            "label": "Giriş başarısız",
+            "message": "Giriş yapılamadı (kullanıcı adı veya parola yanlış)"
           }
         },
-        "setup": "Set up Event Log"
+        "setup": "Olay Günlüğünü Ayarla"
       },
-      "open": "Open Event Log",
+      "open": "Olay Günlüğünü Aç",
       "setup": {
-        "title": "Set up Event Log",
-        "intro": "Event Log keeps a journal of what your integrations do: every exchange with {{name}}, every payment status change, every error with its reason.",
-        "explain": "Once it's installed, this page shows the latest events of {{name}} and their counts for the last 24 hours. Every event opens with its details, the events of the same run and the raw JSON.",
-        "free": "Event Log is free. Keep events in memory while you develop, or in your own VictoriaLogs in production.",
-        "howTo": "How to set it up",
-        "install": "Install the package in your Medusa project.",
-        "configure": "Add the module to medusa-config.ts and choose where to keep events.",
-        "restart": "Restart Medusa. {{name}} starts writing events right away.",
-        "guide": "Open setup guide",
-        "close": "Close"
+        "title": "Olay Günlüğünü Ayarla",
+        "intro": "Olay günlüğü, entegrasyonlarınızın yaptıklarını kaydeder: {{name}} ile her veri alışverişi, her ödeme durumu değişikliği, nedeniyle birlikte her hata.",
+        "explain": "Kurulduktan sonra bu sayfa {{name}} için en son olayları ve son 24 saatteki sayılarını gösterir. Her olay; detayları, aynı çalıştırmanın olayları ve ham JSON ile açılır.",
+        "free": "Olay günlüğü ücretsizdir. Geliştirirken olayları bellekte, üretimde kendi VictoriaLogs'unuzda saklayın.",
+        "howTo": "Nasıl ayarlanır",
+        "install": "Paketi Medusa projenize kurun.",
+        "configure": "Modülü medusa-config.ts dosyasına ekleyin ve olayların nerede saklanacağını seçin.",
+        "restart": "Medusa'yı yeniden başlatın. {{name}} hemen olay yazmaya başlar.",
+        "guide": "Kurulum Rehberini Aç",
+        "close": "Kapat"
       }
     }
   }

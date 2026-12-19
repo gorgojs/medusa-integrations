@@ -1,0 +1,110 @@
+{
+  "eventLog": {
+    "bus": {
+      "source": "Medusa",
+      "events": {
+        "order_placed": {
+          "label": "Η παραγγελία υποβλήθηκε",
+          "message": "Η παραγγελία #{{display_id}} υποβλήθηκε"
+        },
+        "order_canceled": {
+          "label": "Η παραγγελία ακυρώθηκε",
+          "message": "Η παραγγελία #{{display_id}} ακυρώθηκε"
+        },
+        "order_completed": {
+          "label": "Η παραγγελία ολοκληρώθηκε",
+          "message": "Η παραγγελία #{{display_id}} ολοκληρώθηκε"
+        },
+        "order_archived": {
+          "label": "Η παραγγελία αρχειοθετήθηκε",
+          "message": "Η παραγγελία #{{display_id}} αρχειοθετήθηκε"
+        },
+        "order_updated": {
+          "label": "Η παραγγελία ενημερώθηκε",
+          "message": "Η παραγγελία #{{display_id}} ενημερώθηκε"
+        },
+        "order_fulfillment_created": {
+          "label": "Δημιουργήθηκε εκπλήρωση",
+          "message": "Δημιουργήθηκε εκπλήρωση για την παραγγελία #{{display_id}}"
+        },
+        "order_fulfillment_canceled": {
+          "label": "Η εκπλήρωση ακυρώθηκε",
+          "message": "Η εκπλήρωση για την παραγγελία #{{display_id}} ακυρώθηκε"
+        },
+        "order_return_requested": {
+          "label": "Ζητήθηκε επιστροφή",
+          "message": "Ζητήθηκε επιστροφή για την παραγγελία #{{display_id}}"
+        },
+        "order_return_received": {
+          "label": "Η επιστροφή ελήφθη",
+          "message": "Η επιστροφή για την παραγγελία #{{display_id}} ελήφθη"
+        },
+        "order_claim_created": {
+          "label": "Δημιουργήθηκε απαίτηση",
+          "message": "Δημιουργήθηκε απαίτηση για την παραγγελία #{{display_id}}"
+        },
+        "order_exchange_created": {
+          "label": "Δημιουργήθηκε ανταλλαγή",
+          "message": "Δημιουργήθηκε ανταλλαγή για την παραγγελία #{{display_id}}"
+        },
+        "order_transfer_requested": {
+          "label": "Ζητήθηκε μεταφορά παραγγελίας",
+          "message": "Ζητήθηκε μεταφορά της παραγγελίας #{{display_id}}"
+        },
+        "order_edit_requested": {
+          "label": "Ζητήθηκε επεξεργασία παραγγελίας",
+          "message": "Ζητήθηκε επεξεργασία της παραγγελίας #{{display_id}}"
+        },
+        "order_edit_confirmed": {
+          "label": "Η επεξεργασία παραγγελίας επιβεβαιώθηκε",
+          "message": "Η επεξεργασία της παραγγελίας #{{display_id}} επιβεβαιώθηκε"
+        },
+        "order_edit_canceled": {
+          "label": "Η επεξεργασία παραγγελίας ακυρώθηκε",
+          "message": "Η επεξεργασία της παραγγελίας #{{display_id}} ακυρώθηκε"
+        },
+        "payment_captured": {
+          "label": "Η πληρωμή καταγράφηκε",
+          "message": "Η πληρωμή {{amount}} {{currency_code}} για την παραγγελία #{{display_id}} καταγράφηκε"
+        },
+        "payment_refunded": {
+          "label": "Η πληρωμή επιστράφηκε",
+          "message": "Επιστροφή χρημάτων {{amount}} {{currency_code}} για την παραγγελία #{{display_id}}"
+        },
+        "shipment_created": {
+          "label": "Δημιουργήθηκε αποστολή",
+          "message": "Η παραγγελία #{{display_id}} στάλθηκε"
+        },
+        "delivery_created": {
+          "label": "Δημιουργήθηκε παράδοση",
+          "message": "Η παραγγελία #{{display_id}} παραδόθηκε"
+        },
+        "customer_created": {
+          "label": "Δημιουργήθηκε πελάτης",
+          "message": "Δημιουργήθηκε πελάτης"
+        },
+        "customer_deleted": {
+          "label": "Διαγράφηκε πελάτης",
+          "message": "Διαγράφηκε πελάτης"
+        }
+      },
+      "attributes": {
+        "order_id": "Παραγγελία",
+        "display_id": "Αριθμός παραγγελίας",
+        "payment_id": "Πληρωμή",
+        "amount": "Ποσό",
+        "currency_code": "Νόμισμα",
+        "provider_id": "Πάροχος πληρωμών",
+        "fulfillment_id": "Εκπλήρωση",
+        "return_id": "Επιστροφή",
+        "claim_id": "Απαίτηση",
+        "exchange_id": "Ανταλλαγή",
+        "order_change_id": "Αλλαγή παραγγελίας",
+        "customer_id": "Πελάτης",
+        "no_notification": "Χωρίς ειδοποίηση",
+        "actions": "Αλλαγές",
+        "event_group_id": "Εκτέλεση ροής εργασίας"
+      }
+    }
+  }
+}

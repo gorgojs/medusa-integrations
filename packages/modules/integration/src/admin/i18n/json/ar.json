@@ -108,49 +108,49 @@
     "back": "العودة إلى التكاملات",
     "license": {
       "title": {
-        "pending": "Checking license",
-        "active": "License active",
-        "renews": "License active, renews {{date}}",
-        "until": "License until {{date}}",
-        "ending": "License ends {{when}}",
-        "ended": "Subscription ended {{date}}",
-        "missing": "License key not set",
-        "malformed": "License key has the wrong format",
-        "invalid_key": "License key not accepted",
-        "no_subscription": "No subscription for this package",
-        "domain_not_allowed": "Domain not in the project",
-        "version_after_cutoff": "Version released after the subscription ended",
-        "version_unverifiable": "Version could not be verified",
-        "unknown": "License refused",
-        "unreachable": "License not checked"
+        "pending": "جارٍ فحص الترخيص",
+        "active": "الترخيص فعّال",
+        "renews": "الترخيص فعّال، يتجدد {{date}}",
+        "until": "الترخيص حتى {{date}}",
+        "ending": "ينتهي الترخيص {{when}}",
+        "ended": "انتهى الاشتراك {{date}}",
+        "missing": "مفتاح الترخيص غير محدد",
+        "malformed": "مفتاح الترخيص بصيغة غير صحيحة",
+        "invalid_key": "لم يتم قبول مفتاح الترخيص",
+        "no_subscription": "لا يوجد اشتراك لهذه الحزمة",
+        "domain_not_allowed": "النطاق ليس ضمن المشروع",
+        "version_after_cutoff": "صدر الإصدار بعد انتهاء الاشتراك",
+        "version_unverifiable": "تعذّر التحقق من الإصدار",
+        "unknown": "تم رفض الترخيص",
+        "unreachable": "لم يتم فحص الترخيص"
       },
       "hint": {
-        "pending": "The check runs at startup and takes a few seconds",
-        "ending": "The installed version keeps working. Renew to get new versions",
-        "ended": "The license covers versions up to {{version}}",
-        "missing": "Add GORGO_LICENSE_KEY to the environment of the Medusa server and worker, then restart them",
-        "malformed": "GORGO_LICENSE_KEY does not look like a project key",
-        "invalid_key": "The key is unknown or revoked",
-        "no_subscription": "Project “{{project}}” has no subscription for this package",
-        "domain_not_allowed": "{{host}} is not among the domains of project “{{project}}”",
-        "version_after_cutoff": "Install {{version}} or renew the subscription",
-        "version_unverifiable": "The check will run again automatically",
-        "unknown": "The license service refused the key",
-        "unreachable": "The license service is unreachable. The check will run again in 15 minutes"
+        "pending": "يعمل الفحص عند بدء التشغيل ويستغرق بضع ثوانٍ",
+        "ending": "يواصل الإصدار المثبّت عمله. جدّد الاشتراك للحصول على إصدارات جديدة",
+        "ended": "يشمل الترخيص الإصدارات حتى {{version}}",
+        "missing": "أضف GORGO_LICENSE_KEY إلى بيئة خادم Medusa والعامل، ثم أعد تشغيلهما",
+        "malformed": "GORGO_LICENSE_KEY لا يشبه مفتاح مشروع",
+        "invalid_key": "المفتاح غير معروف أو تم إلغاؤه",
+        "no_subscription": "ليس للمشروع «{{project}}» اشتراك في هذه الحزمة",
+        "domain_not_allowed": "{{host}} ليس ضمن نطاقات المشروع «{{project}}»",
+        "version_after_cutoff": "ثبّت الإصدار {{version}} أو جدّد الاشتراك",
+        "version_unverifiable": "سيُعاد الفحص تلقائيًا",
+        "unknown": "رفضت خدمة الترخيص المفتاح",
+        "unreachable": "لا يمكن الوصول إلى خدمة الترخيص. سيُعاد الفحص خلال 15 دقيقة"
       },
       "action": {
-        "account": "Open account",
-        "renew": "Renew",
-        "getKey": "Get a key",
-        "reissueKey": "Reissue key",
-        "subscribe": "Subscribe",
-        "addDomain": "Add domain"
+        "account": "لوحة تحكم Gorgo",
+        "renew": "تجديد",
+        "getKey": "الحصول على مفتاح",
+        "reissueKey": "إعادة إصدار المفتاح",
+        "subscribe": "اشتراك",
+        "addDomain": "إضافة نطاق"
       },
-      "checked": "checked {{when}}",
-      "local": "local",
+      "checked": "تم الفحص {{when}}",
+      "local": "محلي",
       "plan": "خطة {{name}}",
-      "recheck": "Check now",
-      "recheckFailed": "Could not check the license"
+      "recheck": "فحص الآن",
+      "recheckFailed": "تعذّر فحص الترخيص"
     },
     "history": {
       "title": "سجل التغييرات",
@@ -251,41 +251,41 @@
       }
     },
     "eventLog": {
-      "title": "Event Log",
+      "title": "سجل الأحداث",
       "levels": {
         "debug": "Debug",
         "info": "Info",
-        "warn": "Warning",
-        "error": "Error"
+        "warn": "تحذير",
+        "error": "خطأ"
       },
       "notInstalled": {
-        "badge": "Not installed",
-        "title": "See everything {{name}} does",
-        "description": "The Event Log module keeps what {{name}} imported, what failed and why. Install it to see the latest events here.",
+        "badge": "غير مثبّت",
+        "title": "شاهد كل ما تفعله {{name}}",
+        "description": "تحفظ وحدة سجل الأحداث ما استوردته {{name}} وما فشل وسببه. ثبّتها لترى أحدث الأحداث هنا.",
         "sample": {
           "finished": {
-            "label": "Exchange finished",
-            "message": "Exchange finished (orders) in 74 ms"
+            "label": "اكتمل التبادل",
+            "message": "اكتمل التبادل (الطلبات) خلال 74 ms"
           },
           "failed": {
-            "label": "Sign-in failed",
-            "message": "Couldn't sign in (wrong login or password)"
+            "label": "فشل تسجيل الدخول",
+            "message": "تعذّر تسجيل الدخول (اسم المستخدم أو كلمة المرور غير صحيحة)"
           }
         },
-        "setup": "Set up Event Log"
+        "setup": "إعداد سجل الأحداث"
       },
-      "open": "Open Event Log",
+      "open": "فتح سجل الأحداث",
       "setup": {
-        "title": "Set up Event Log",
-        "intro": "Event Log keeps a journal of what your integrations do: every exchange with {{name}}, every payment status change, every error with its reason.",
-        "explain": "Once it's installed, this page shows the latest events of {{name}} and their counts for the last 24 hours. Every event opens with its details, the events of the same run and the raw JSON.",
-        "free": "Event Log is free. Keep events in memory while you develop, or in your own VictoriaLogs in production.",
-        "howTo": "How to set it up",
-        "install": "Install the package in your Medusa project.",
-        "configure": "Add the module to medusa-config.ts and choose where to keep events.",
-        "restart": "Restart Medusa. {{name}} starts writing events right away.",
-        "guide": "Open setup guide",
-        "close": "Close"
+        "title": "إعداد سجل الأحداث",
+        "intro": "يحتفظ سجل الأحداث بسجل لما تفعله تكاملاتك: كل تبادل مع {{name}}، وكل تغيير في حالة الدفع، وكل خطأ مع سببه.",
+        "explain": "بعد تثبيته تعرض هذه الصفحة أحدث أحداث {{name}} وأعدادها لآخر 24 ساعة. يُفتح كل حدث بتفاصيله وأحداث التشغيل نفسه وبصيغة JSON الخام.",
+        "free": "سجل الأحداث مجاني. احفظ الأحداث في الذاكرة أثناء التطوير، أو في VictoriaLogs الخاص بك في بيئة الإنتاج.",
+        "howTo": "كيفية الإعداد",
+        "install": "ثبّت الحزمة في مشروع Medusa الخاص بك.",
+        "configure": "أضف الوحدة إلى medusa-config.ts واختر مكان حفظ الأحداث.",
+        "restart": "أعد تشغيل Medusa. تبدأ {{name}} بكتابة الأحداث فورًا.",
+        "guide": "فتح دليل الإعداد",
+        "close": "إغلاق"
       }
     }
   }

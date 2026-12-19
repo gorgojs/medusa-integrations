@@ -1,0 +1,110 @@
+{
+  "eventLog": {
+    "bus": {
+      "source": "Medusa",
+      "events": {
+        "order_placed": {
+          "label": "Bestelling geplaatst",
+          "message": "Bestelling #{{display_id}} geplaatst"
+        },
+        "order_canceled": {
+          "label": "Bestelling geannuleerd",
+          "message": "Bestelling #{{display_id}} geannuleerd"
+        },
+        "order_completed": {
+          "label": "Bestelling voltooid",
+          "message": "Bestelling #{{display_id}} voltooid"
+        },
+        "order_archived": {
+          "label": "Bestelling gearchiveerd",
+          "message": "Bestelling #{{display_id}} gearchiveerd"
+        },
+        "order_updated": {
+          "label": "Bestelling bijgewerkt",
+          "message": "Bestelling #{{display_id}} bijgewerkt"
+        },
+        "order_fulfillment_created": {
+          "label": "Verzending aangemaakt",
+          "message": "Verzending aangemaakt voor bestelling #{{display_id}}"
+        },
+        "order_fulfillment_canceled": {
+          "label": "Verzending geannuleerd",
+          "message": "Verzending geannuleerd voor bestelling #{{display_id}}"
+        },
+        "order_return_requested": {
+          "label": "Retour aangevraagd",
+          "message": "Retour aangevraagd voor bestelling #{{display_id}}"
+        },
+        "order_return_received": {
+          "label": "Retour ontvangen",
+          "message": "Retour ontvangen voor bestelling #{{display_id}}"
+        },
+        "order_claim_created": {
+          "label": "Claim aangemaakt",
+          "message": "Claim aangemaakt voor bestelling #{{display_id}}"
+        },
+        "order_exchange_created": {
+          "label": "Omruiling aangemaakt",
+          "message": "Omruiling aangemaakt voor bestelling #{{display_id}}"
+        },
+        "order_transfer_requested": {
+          "label": "Bestellingsoverdracht aangevraagd",
+          "message": "Overdracht van bestelling #{{display_id}} aangevraagd"
+        },
+        "order_edit_requested": {
+          "label": "Bestellingsbewerking aangevraagd",
+          "message": "Bewerking van bestelling #{{display_id}} aangevraagd"
+        },
+        "order_edit_confirmed": {
+          "label": "Bestellingsbewerking bevestigd",
+          "message": "Bewerking van bestelling #{{display_id}} bevestigd"
+        },
+        "order_edit_canceled": {
+          "label": "Bestellingsbewerking geannuleerd",
+          "message": "Bewerking van bestelling #{{display_id}} geannuleerd"
+        },
+        "payment_captured": {
+          "label": "Betaling geïncasseerd",
+          "message": "Betaling van {{amount}} {{currency_code}} geïncasseerd voor bestelling #{{display_id}}"
+        },
+        "payment_refunded": {
+          "label": "Betaling terugbetaald",
+          "message": "Terugbetaling van {{amount}} {{currency_code}} voor bestelling #{{display_id}}"
+        },
+        "shipment_created": {
+          "label": "Zending aangemaakt",
+          "message": "Bestelling #{{display_id}} verzonden"
+        },
+        "delivery_created": {
+          "label": "Aflevering aangemaakt",
+          "message": "Bestelling #{{display_id}} afgeleverd"
+        },
+        "customer_created": {
+          "label": "Klant aangemaakt",
+          "message": "Klant aangemaakt"
+        },
+        "customer_deleted": {
+          "label": "Klant verwijderd",
+          "message": "Klant verwijderd"
+        }
+      },
+      "attributes": {
+        "order_id": "Bestelling",
+        "display_id": "Bestelnummer",
+        "payment_id": "Betaling",
+        "amount": "Bedrag",
+        "currency_code": "Valuta",
+        "provider_id": "Betaalprovider",
+        "fulfillment_id": "Verzending",
+        "return_id": "Retour",
+        "claim_id": "Claim",
+        "exchange_id": "Omruiling",
+        "order_change_id": "Bestelwijziging",
+        "customer_id": "Klant",
+        "no_notification": "Zonder melding",
+        "actions": "Wijzigingen",
+        "event_group_id": "Workflow-uitvoering"
+      }
+    }
+  }
+}

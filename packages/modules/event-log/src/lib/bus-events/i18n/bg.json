@@ -1,0 +1,110 @@
+{
+  "eventLog": {
+    "bus": {
+      "source": "Medusa",
+      "events": {
+        "order_placed": {
+          "label": "Поръчката е направена",
+          "message": "Поръчка #{{display_id}} е направена"
+        },
+        "order_canceled": {
+          "label": "Поръчката е отменена",
+          "message": "Поръчка #{{display_id}} е отменена"
+        },
+        "order_completed": {
+          "label": "Поръчката е завършена",
+          "message": "Поръчка #{{display_id}} е завършена"
+        },
+        "order_archived": {
+          "label": "Поръчката е архивирана",
+          "message": "Поръчка #{{display_id}} е архивирана"
+        },
+        "order_updated": {
+          "label": "Поръчката е обновена",
+          "message": "Поръчка #{{display_id}} е обновена"
+        },
+        "order_fulfillment_created": {
+          "label": "Изпълнението е създадено",
+          "message": "Създадено е изпълнение за поръчка #{{display_id}}"
+        },
+        "order_fulfillment_canceled": {
+          "label": "Изпълнението е отменено",
+          "message": "Изпълнението за поръчка #{{display_id}} е отменено"
+        },
+        "order_return_requested": {
+          "label": "Връщането е заявено",
+          "message": "Заявено е връщане за поръчка #{{display_id}}"
+        },
+        "order_return_received": {
+          "label": "Връщането е получено",
+          "message": "Връщането за поръчка #{{display_id}} е получено"
+        },
+        "order_claim_created": {
+          "label": "Рекламацията е създадена",
+          "message": "Създадена е рекламация за поръчка #{{display_id}}"
+        },
+        "order_exchange_created": {
+          "label": "Замяната е създадена",
+          "message": "Създадена е замяна за поръчка #{{display_id}}"
+        },
+        "order_transfer_requested": {
+          "label": "Прехвърлянето на поръчка е заявено",
+          "message": "Заявено е прехвърляне на поръчка #{{display_id}}"
+        },
+        "order_edit_requested": {
+          "label": "Редакцията на поръчка е заявена",
+          "message": "Заявена е редакция на поръчка #{{display_id}}"
+        },
+        "order_edit_confirmed": {
+          "label": "Редакцията на поръчка е потвърдена",
+          "message": "Редакцията на поръчка #{{display_id}} е потвърдена"
+        },
+        "order_edit_canceled": {
+          "label": "Редакцията на поръчка е отменена",
+          "message": "Редакцията на поръчка #{{display_id}} е отменена"
+        },
+        "payment_captured": {
+          "label": "Плащането е прието",
+          "message": "Плащане от {{amount}} {{currency_code}} за поръчка #{{display_id}} е прието"
+        },
+        "payment_refunded": {
+          "label": "Плащането е възстановено",
+          "message": "Възстановени {{amount}} {{currency_code}} за поръчка #{{display_id}}"
+        },
+        "shipment_created": {
+          "label": "Пратката е създадена",
+          "message": "Поръчка #{{display_id}} е изпратена"
+        },
+        "delivery_created": {
+          "label": "Доставката е създадена",
+          "message": "Поръчка #{{display_id}} е доставена"
+        },
+        "customer_created": {
+          "label": "Клиентът е създаден",
+          "message": "Клиентът е създаден"
+        },
+        "customer_deleted": {
+          "label": "Клиентът е изтрит",
+          "message": "Клиентът е изтрит"
+        }
+      },
+      "attributes": {
+        "order_id": "Поръчка",
+        "display_id": "Номер на поръчката",
+        "payment_id": "Плащане",
+        "amount": "Сума",
+        "currency_code": "Валута",
+        "provider_id": "Доставчик на плащания",
+        "fulfillment_id": "Изпълнение",
+        "return_id": "Връщане",
+        "claim_id": "Рекламация",
+        "exchange_id": "Замяна",
+        "order_change_id": "Промяна на поръчката",
+        "customer_id": "Клиент",
+        "no_notification": "Без известие",
+        "actions": "Промени",
+        "event_group_id": "Стартиране на работен процес"
+      }
+    }
+  }
+}

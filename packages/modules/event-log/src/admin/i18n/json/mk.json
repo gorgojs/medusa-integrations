@@ -1,228 +1,379 @@
 {
   "eventLog": {
     "status": {
-      "succeeded": "Succeeded",
-      "partial": "With warnings",
-      "failed": "Failed"
+      "succeeded": "Успешно",
+      "partial": "Со предупредувања",
+      "failed": "Неуспешно"
     },
     "duration": {
-      "ms": "{{ms}} ms",
-      "s": "{{s}} s",
-      "minSec": "{{m}} min {{s}} s",
-      "hm": "{{h}} h {{m}} min"
+      "ms": "{{ms}} мс",
+      "s": "{{s}} с",
+      "minSec": "{{m}} мин {{s}} с",
+      "hm": "{{h}} ч {{m}} мин"
     },
     "page": {
-      "title": "Event Log",
-      "subtitle": "What plugins did: exchanges, imports, webhooks and errors",
-      "search": "Search messages",
-      "empty": "No events yet. They appear once a plugin runs.",
-      "emptyFiltered": "No events match your filters.",
-      "refresh": "Refresh",
-      "copyLink": "Copy link to this view",
-      "linkCopied": "Link copied",
-      "loadingMore": "Loading more events…",
-      "allShown_one": "{{formatted}} event, all shown",
-      "allShown_other": "{{formatted}} events, all shown",
-      "limitReached": "Showing the first {{shown}} of {{total}}. Narrow the filters or the period to see the rest."
+      "title": "Дневник на настани",
+      "subtitle": "Што направија приклучоците и кодот на продавницата: размени, плаќања, вебхукови и грешки",
+      "search": "Пребарај по пораки, настани или ID",
+      "empty": "Сè уште нема настани. Се појавуваат штом ќе заработи приклучок.",
+      "emptyFiltered": "Нема настани што одговараат на филтрите.",
+      "refresh": "Освежи",
+      "copyLink": "Копирај врска до овој приказ",
+      "linkCopied": "Врската е копирана",
+      "loadingMore": "Се вчитуваат уште настани…",
+      "allShown_zero": "{{formatted}} настани, сите се прикажани",
+      "allShown_one": "{{formatted}} настан, сите се прикажани",
+      "allShown_two": "{{formatted}} настани, сите се прикажани",
+      "allShown_few": "{{formatted}} настани, сите се прикажани",
+      "allShown_many": "{{formatted}} настани, сите се прикажани",
+      "allShown_other": "{{formatted}} настани, сите се прикажани",
+      "limitReached": "Прикажани се првите {{shown}} од {{total}}. Стеснете ги филтрите или периодот за да ги видите останатите."
     },
     "columns": {
-      "time": "Time",
-      "source": "Source",
-      "level": "Level",
-      "event": "Event",
-      "message": "Message"
+      "time": "Време",
+      "source": "Извор",
+      "level": "Ниво",
+      "event": "Настан",
+      "message": "Порака"
     },
     "sort": {
-      "tooltip": "Sort",
-      "asc": "Ascending",
-      "desc": "Descending"
+      "tooltip": "Подреди",
+      "asc": "Растечки",
+      "desc": "Опаѓачки"
     },
     "levels": {
       "debug": "Debug",
       "info": "Info",
-      "warn": "Warning",
-      "error": "Error"
+      "warn": "Предупредување",
+      "error": "Грешка"
     },
     "period": {
-      "custom": "Custom",
-      "from": "From",
-      "to": "To",
-      "label": "Period",
+      "custom": "Прилагоден опсег",
+      "from": "Од",
+      "to": "На",
+      "label": "Период",
       "live": "Live",
-      "wholeRun": "Whole run",
-      "wholeRunHint": "The run sets the time. Remove the run filter to pick a period.",
+      "wholeRun": "Целото стартување",
+      "wholeRunHint": "Времето го одредува стартувањето. Отстранете го филтерот за стартување за да изберете период.",
       "presets": {
-        "15m": "Last 15 minutes",
-        "1h": "Last hour",
-        "24h": "Last 24 hours",
-        "7d": "Last 7 days",
-        "30d": "Last 30 days"
+        "15m": "Последни 15 минути",
+        "1h": "Последен час",
+        "24h": "Последни 24 часа",
+        "7d": "Последни 7 дена",
+        "30d": "Последни 30 дена"
       },
-      "now": "Now",
-      "apply": "Apply"
+      "now": "Сега",
+      "apply": "Примени"
     },
     "sources": {
-      "app": "App"
+      "app": "Апликација"
     },
     "event": {
-      "loading": "Loading…",
-      "notFound": "This event wasn't found. It may have expired.",
-      "instance": "Instance",
-      "status": "Result",
-      "duration": "Duration",
-      "run": "Run",
-      "showRun": "All events of this run",
-      "id": "Event ID",
-      "attributes": "Details",
-      "noAttributes": "No details",
-      "heading": "Event details",
-      "message": "Message",
-      "copyMessage": "Copy message",
-      "previous": "Newer event",
-      "next": "Older event",
-      "copyLink": "Copy link to this event",
-      "linkCopied": "Link copied",
-      "showAllEvent": "Show all such events",
-      "showAllSource": "Show all events of this source",
-      "showAllInstance": "Show all events of this instance",
-      "around": "Around this event",
-      "showInTable": "Show in table",
-      "thisEvent": "this event",
-      "copyJson": "Copy as JSON",
-      "copied": "Copied"
+      "loading": "Се вчитува…",
+      "notFound": "Овој настан не е пронајден. Можеби е истечен.",
+      "instance": "Инстанца",
+      "status": "Резултат",
+      "duration": "Времетраење",
+      "run": "Стартување",
+      "showRun": "Прикажи ги сите настани од ова стартување",
+      "id": "ID на настанот",
+      "attributes": "Детали",
+      "noAttributes": "Нема детали",
+      "heading": "Детали за настанот",
+      "message": "Порака",
+      "copyMessage": "Копирај ја пораката",
+      "previous": "Понов настан",
+      "next": "Постар настан",
+      "copyLink": "Копирај врска до овој настан",
+      "linkCopied": "Врската е копирана",
+      "showAllEvent": "Прикажи ги сите вакви настани",
+      "showAllSource": "Прикажи ги сите настани од овој извор",
+      "showAllInstance": "Прикажи ги сите настани од оваа инстанца",
+      "around": "Околу овој настан",
+      "showInTable": "Прикажи во табелата",
+      "thisEvent": "овој настан",
+      "copyJson": "Копирај како JSON",
+      "copied": "Копирано",
+      "tabs": {
+        "overview": "Преглед",
+        "json": "JSON"
+      },
+      "jsonLabel_zero": "event.json · {{count}} клучеви",
+      "jsonLabel_one": "event.json · {{count}} клуч",
+      "jsonLabel_two": "event.json · {{count}} клучеви",
+      "jsonLabel_few": "event.json · {{count}} клучеви",
+      "jsonLabel_many": "event.json · {{count}} клучеви",
+      "jsonLabel_other": "event.json · {{count}} клучеви",
+      "related": "Историја на нарачката"
     },
     "boolean": {
-      "true": "Yes",
-      "false": "No"
+      "true": "Да",
+      "false": "Не"
     },
     "banners": {
       "notConfigured": {
-        "description_one": "Plugins write their events to the server output only. {{count}} event since the last restart wasn't kept. Add a storage to medusa-config.ts:",
-        "description_other": "Plugins write their events to the server output only. {{count}} events since the last restart weren't kept. Add a storage to medusa-config.ts:"
+        "description_zero": "Приклучоците ги запишуваат настаните само во излезот на серверот. {{count}} настани од последното рестартирање не се зачувани. Додадете складиште во medusa-config.ts:",
+        "description_one": "Приклучоците ги запишуваат настаните само во излезот на серверот. {{count}} настан од последното рестартирање не е зачуван. Додадете складиште во medusa-config.ts:",
+        "description_two": "Приклучоците ги запишуваат настаните само во излезот на серверот. {{count}} настани од последното рестартирање не се зачувани. Додадете складиште во medusa-config.ts:",
+        "description_few": "Приклучоците ги запишуваат настаните само во излезот на серверот. {{count}} настани од последното рестартирање не се зачувани. Додадете складиште во medusa-config.ts:",
+        "description_many": "Приклучоците ги запишуваат настаните само во излезот на серверот. {{count}} настани од последното рестартирање не се зачувани. Додадете складиште во medusa-config.ts:",
+        "description_other": "Приклучоците ги запишуваат настаните само во излезот на серверот. {{count}} настани од последното рестартирање не се зачувани. Додадете складиште во medusa-config.ts:"
       },
       "inMemory": {
-        "title": "The event log is kept in the server's memory",
-        "description": "event-log-local is meant for development. In production the event log is lost on every restart, and with separate server and worker processes you only see one of them. Use event-log-victorialogs."
+        "title": "Дневникот на настаните се чува во меморијата на серверот",
+        "description": "event-log-local е наменет за развој. Во production дневникот на настаните се губи при секое рестартирање, а ако серверот и воркерот се одделни процеси, гледате само еден од нив. Користете event-log-victorialogs."
       },
-      "noReader": "Events are being written, but none of the storages can be read from Admin."
+      "noReader": "Настаните се запишуваат, но ниту едно складиште не може да се чита од Admin."
+    },
+    "notices": {
+      "key_rejected": {
+        "title": "Gorgo не го прифати клучот на проектот",
+        "description": "Настаните не се чуваат во Gorgo. Проверете дали GORGO_LICENSE_KEY го содржи клучот од таблата на Gorgo."
+      },
+      "subscription_required": {
+        "title": "Gorgo не ги чува настаните на овој проект",
+        "description": "Gorgo ги чува логовите на платените пакети додека трае нивната претплата, а овој проект нема таква претплата. Откако ќе се претплатите на пакет, неговите настани се чуваат во рок од 5 минути, без рестартирање."
+      },
+      "quota_exceeded": {
+        "title": "Волуменот на Gorgo Logs е искористен",
+        "description": "Настаните не се чуваат додека не истечат постарите. Поголем план ги враќа веднаш."
+      },
+      "quota_limited": {
+        "title": "Волуменот на Gorgo Logs е речиси искористен",
+        "description": "Се чуваат само предупредувања и грешки. Поголем план повторно чува сè."
+      },
+      "sources_rejected": {
+        "title": "Претплатата на приклучокот истече",
+        "description": "Настаните од {{sources}} не се чуваат во Gorgo. Сите останати се чуваат. Обновете ја претплатата на приклучокот за повторно да се чуваат."
+      },
+      "sources_over_quota": {
+        "title": "Складиштето на некои извори е искористено",
+        "description": "Настаните од {{sources}} не се чуваат во Gorgo додека постарите настани не го напуштат складиштето. Сите останати се чуваат. Поголем план повторно ги чува."
+      },
+      "sources_need_tariff": {
+        "title": "Настаните од некои извори не се чуваат во Gorgo",
+        "description": "Gorgo ги чува логовите на платените пакети додека трае нивната претплата. Настаните од {{sources}} не се чуваат во Gorgo."
+      },
+      "actions": {
+        "subscribe": "Претплати се",
+        "upgrade": "Промени план",
+        "renew": "Обнови",
+        "key": "Клуч на проектот"
+      }
     },
     "storages": {
-      "title": "Where the event log is written",
-      "subtitle": "Set in medusa-config.ts. Every event goes to each storage.",
-      "default": "Default",
-      "ok": "Working",
-      "failing": "Failing",
-      "off": "Off",
-      "never": "never",
-      "lastError": "Last error at {{time}}: {{message}}",
-      "pick": "Storage",
-      "button": "Storages",
-      "readFrom": "Read from",
-      "manage": "Storages…",
+      "title": "Складишта",
+      "subtitle": "Каде се запишува дневникот на настаните. Секој настан оди во секое складиште, а Admin го чита стандардното. Складиштата се задаваат во medusa-config.ts.",
+      "default": "Стандардно",
+      "ok": "Работи",
+      "failing": "Со грешки",
+      "off": "Исклучено",
+      "never": "никогаш",
+      "lastError": "Грешка {{time}}: {{message}}",
+      "pick": "Складиште",
+      "button": "Складишта",
+      "readFrom": "Читај од",
+      "manage": "Складишта…",
       "facts": {
-        "address": "Address",
-        "keeps": "Keeps",
-        "kept": "Kept",
-        "sent": "Sent",
-        "queue": "Queue"
+        "address": "Адреса",
+        "keeps": "Чува",
+        "kept": "Зачувани",
+        "sent": "Испратени",
+        "queue": "Редица"
       },
-      "keepsLevel": "{{level}} and above",
-      "keptInMemory": "{{kept}} of {{capacity}} events in memory",
-      "sent_one": "{{formatted}} event · last {{last}}",
-      "sent_other": "{{formatted}} events · last {{last}}",
-      "queue": "{{queued}} waiting · {{dropped}} dropped",
-      "localNote": "Memory of this Medusa process. Events are lost on restart and aren't seen by a worker or a script. For production, add VictoriaLogs.",
-      "checkAgain": "Check again",
-      "checkedAt": "Checked {{time}}",
-      "howToAdd": "How to add a storage",
-      "close": "Close",
+      "keepsLevel": "{{level}} и погоре",
+      "keptInMemory": "{{kept}} од {{capacity}} настани во меморијата",
+      "sent_zero": "{{formatted}} настани · последен {{last}}",
+      "sent_one": "{{formatted}} настан · последен {{last}}",
+      "sent_two": "{{formatted}} настани · последен {{last}}",
+      "sent_few": "{{formatted}} настани · последен {{last}}",
+      "sent_many": "{{formatted}} настани · последен {{last}}",
+      "sent_other": "{{formatted}} настани · последен {{last}}",
+      "queue": "{{queued}} чекаат · {{dropped}} отфрлени",
+      "localNote": "Меморија на овој процес на Medusa. Настаните се губат при рестартирање, а воркер или скрипта не ги гледа. За production додадете VictoriaLogs.",
+      "checkAgain": "Провери повторно",
+      "checkedAt": "Проверено {{time}}",
+      "howToAdd": "Како да додадете складиште",
+      "close": "Затвори",
       "check": {
-        "button": "Check storage",
-        "running": "Writing a test event and looking for it…",
-        "seconds": "{{s}} s",
-        "answeredIn": "Answered in {{ms}} ms",
-        "foundHint": "Admin reads what the storage writes.",
-        "queueWaits": "While the storage doesn't answer, each batch of events is retried for about half a minute and then dropped.",
-        "notReadable": "Admin can't read this storage, so the event isn't looked for.",
-        "works": "The storage works",
-        "broken": "The storage check failed",
+        "button": "Провери го складиштето",
+        "running": "Се запишува пробен настан и се бара…",
+        "seconds": "{{s}} с",
+        "answeredIn": "Одговор за {{ms}} мс",
+        "foundHint": "Admin го чита она што го запишува складиштето.",
+        "queueWaits": "Додека складиштето не одговара, секоја серија настани се испраќа повторно околу пола минута, а потоа се отфрла.",
+        "notReadable": "Admin не може да го чита ова складиште, затоа настанот не се бара.",
+        "works": "Складиштето работи",
+        "broken": "Проверката на складиштето не успеа",
         "steps": {
           "reachable": {
-            "ok": "Reachable",
-            "failed": "Not reachable",
-            "skipped": "Not checked"
+            "ok": "Достапно",
+            "failed": "Недостапно",
+            "skipped": "Не е проверено"
           },
           "written": {
-            "ok": "Test event written",
-            "failed": "Test event not written",
-            "skipped": "Test event not written"
+            "ok": "Пробниот настан е запишан",
+            "failed": "Пробниот настан не е запишан",
+            "skipped": "Пробниот настан не е запишан"
           },
           "found": {
-            "ok": "Found by search in {{time}}",
-            "failed": "Written, but not found",
-            "skipped": "Search not checked"
+            "ok": "Пронајден со пребарување за {{time}}",
+            "failed": "Запишан, но не е пронајден",
+            "skipped": "Пребарувањето не е проверено"
           }
         }
       }
     },
     "chart": {
-      "total_one": "{{formatted}} event",
-      "total_other": "{{formatted}} events",
-      "label": "Events per level over the period",
-      "none": "No events",
-      "now": "Now"
+      "total_zero": "{{formatted}} настани",
+      "total_one": "{{formatted}} настан",
+      "total_two": "{{formatted}} настани",
+      "total_few": "{{formatted}} настани",
+      "total_many": "{{formatted}} настани",
+      "total_other": "{{formatted}} настани",
+      "label": "Настани по ниво во периодот",
+      "none": "Нема настани",
+      "now": "Сега"
     },
     "filters": {
-      "all": "All",
-      "selected_one": "{{count}} selected",
-      "selected_other": "{{count}} selected"
+      "all": "Сите",
+      "selected_zero": "Избрано: {{count}}",
+      "selected_one": "Избрано: {{count}}",
+      "selected_two": "Избрано: {{count}}",
+      "selected_few": "Избрано: {{count}}",
+      "selected_many": "Избрано: {{count}}",
+      "selected_other": "Избрано: {{count}}"
     },
     "live": {
-      "newEvents_one": "{{count}} new event",
-      "newEvents_other": "{{count}} new events",
-      "hint": "They wait at the top while you scroll, so the rows you're reading don't move.",
-      "backToTop": "Back to top"
+      "newEvents_zero": "{{count}} нови настани",
+      "newEvents_one": "{{count}} нов настан",
+      "newEvents_two": "{{count}} нови настани",
+      "newEvents_few": "{{count}} нови настани",
+      "newEvents_many": "{{count}} нови настани",
+      "newEvents_other": "{{count}} нови настани",
+      "hint": "Чекаат на врвот додека лизгате, па редовите што ги читате не се поместуваат.",
+      "backToTop": "Горе"
     },
     "export": {
-      "title": "Export",
-      "json": "Export JSON",
-      "csv": "Export CSV",
-      "running": "Exporting events…",
-      "done_one": "{{count}} event exported",
-      "done_other": "{{count}} events exported",
-      "cut": "Only the first {{limit}} are in the file. Narrow the filters to get the rest.",
-      "failed": "Couldn't export the events"
+      "title": "Извоз",
+      "json": "Извези JSON",
+      "csv": "Извези CSV",
+      "running": "Се извезуваат настаните…",
+      "done_zero": "Извезени настани: {{count}}",
+      "done_one": "Извезен е {{count}} настан",
+      "done_two": "Извезени се {{count}} настани",
+      "done_few": "Извезени се {{count}} настани",
+      "done_many": "Извезени се {{count}} настани",
+      "done_other": "Извезени се {{count}} настани",
+      "cut": "Во датотеката се само првите {{limit}}. Стеснете ги филтрите за да ги добиете останатите.",
+      "failed": "Настаните не можеа да се извезат"
     },
     "empty": {
       "noMatches": {
-        "title": "No events match",
-        "description": "Nothing matches these filters in this period.",
-        "lastSeen": "Nothing matches in this period. The last matching event was {{time}}.",
-        "widen": "Show {{period}}",
-        "clear": "Clear filters"
+        "title": "Нема настани што одговараат",
+        "description": "Ништо не одговара на овие филтри во овој период.",
+        "lastSeen": "Во овој период ништо не одговара. Последниот настан што одговара беше {{time}}.",
+        "widen": "Прикажи: {{period}}",
+        "clear": "Исчисти ги филтрите"
       },
       "noEvents": {
-        "title": "No events yet",
-        "description": "Plugins write here when they exchange data, take a payment or get a webhook. Store code writes through getEventLogger.",
-        "test": "Send test event",
-        "docs": "How to write events"
+        "title": "Сè уште нема настани",
+        "description": "Приклучоците запишуваат тука кога разменуваат податоци, примаат плаќање или добиваат вебхук. Кодот на продавницата запишува преку getEventLogger.",
+        "test": "Испрати пробен настан",
+        "docs": "Како се запишуваат настани"
       },
       "unavailable": {
-        "title": "Can't read events",
-        "rejected": "{{storage}} refused the request. Check its address and key in medusa-config.ts.",
-        "unreachable": "{{storage}} doesn't answer. Each batch of new events is retried for about half a minute and then dropped.",
-        "description": "Check that the storage is running and its address in medusa-config.ts.",
-        "withFallback": "Read {{fallback}} meanwhile, or check the storage.",
-        "retry": "Retry",
-        "readFallback": "Read {{fallback}}"
+        "title": "Настаните не можат да се прочитаат",
+        "rejected": "{{storage}} го одби барањето. Проверете ја неговата адреса и клучот во medusa-config.ts.",
+        "unreachable": "{{storage}} не одговара. Секоја серија нови настани се испраќа повторно околу пола минута, а потоа се отфрла.",
+        "description": "Проверете дали складиштето работи и неговата адреса во medusa-config.ts.",
+        "withFallback": "Дотогаш читајте {{fallback}} или проверете го складиштето.",
+        "retry": "Обиди се повторно",
+        "readFallback": "Читај {{fallback}}"
       },
       "notConfigured": {
-        "title": "Nowhere to write events",
-        "docs": "Set up a storage"
+        "title": "Нема каде да се запишуваат настани",
+        "docs": "Постави складиште"
       },
       "noReader": {
-        "title": "No storage to read from"
+        "title": "Нема складиште за читање"
       }
+    },
+    "widget": {
+      "title": "Дневник на настани",
+      "live": "Live: новите настани се појавуваат штом ќе се запишат",
+      "periods": {
+        "24h": "Последни 24 часа",
+        "7d": "Последни 7 дена",
+        "30d": "Последни 30 дена",
+        "none": "Нема настани во последните 30 дена"
+      },
+      "periodHints": {
+        "24h": "Изброено за последните 24 часа, бидејќи интеграцијата запишувала настани денес",
+        "7d": "Нема настани во последните 24 часа, затоа броењето ги опфаќа последните 7 дена",
+        "30d": "Нема настани во последните 7 дена, затоа броењето ги опфаќа последните 30 дена"
+      },
+      "countHint": "Прикажи ги настаните од ниво {{level}} за овој период во дневникот на настаните",
+      "latest": "Последни настани",
+      "justNow": "токму сега",
+      "shown_zero": "{{shown}} од {{formatted}} настани",
+      "shown_one": "{{shown}} од {{formatted}} настан",
+      "shown_two": "{{shown}} од {{formatted}} настани",
+      "shown_few": "{{shown}} од {{formatted}} настани",
+      "shown_many": "{{shown}} од {{formatted}} настани",
+      "shown_other": "{{shown}} од {{formatted}} настани",
+      "shownUncounted_zero": "{{formatted}} настани",
+      "shownUncounted_one": "{{formatted}} настан",
+      "shownUncounted_two": "{{formatted}} настани",
+      "shownUncounted_few": "{{formatted}} настани",
+      "shownUncounted_many": "{{formatted}} настани",
+      "shownUncounted_other": "{{formatted}} настани",
+      "all_zero": "Вкупно {{formatted}} настани",
+      "all_one": "Вкупно {{formatted}} настан",
+      "all_two": "Вкупно {{formatted}} настани",
+      "all_few": "Вкупно {{formatted}} настани",
+      "all_many": "Вкупно {{formatted}} настани",
+      "all_other": "Вкупно {{formatted}} настани",
+      "showMore": "Прикажи уште {{count}}",
+      "viewAll": "Прикажи ги сите",
+      "noEvents": {
+        "title": "Сè уште нема настани",
+        "description": "{{name}} запишува тука додека работи: што увезла или испратила и што не успеало.",
+        "docs": "Како работи интеграцијата"
+      },
+      "storageDown": {
+        "title": "Настаните не можат да се прочитаат",
+        "unreachable": "{{storage}} не одговара. Настаните од {{name}} се испраќаат повторно околу пола минута, а потоа се отфрлаат.",
+        "rejected": "{{storage}} го одби барањето. Проверете ја неговата адреса и клучот во medusa-config.ts.",
+        "storageAt": "{{name}} на {{address}}",
+        "unknownStorage": "Складиштето",
+        "retry": "Обиди се повторно",
+        "storages": "Складишта"
+      },
+      "noStorage": {
+        "title": "Нема каде да се запишуваат настани",
+        "description": "Модулот за дневник на настаните нема складиште, затоа настаните од {{name}} не се чуваат.",
+        "setup": "Постави складиште"
+      },
+      "setupStorage": {
+        "title": "Поставете складиште",
+        "intro": "Дневникот на настаните е инсталиран, но сè уште нема складиште, затоа не ги чува настаните на {{name}}.",
+        "explain": "Складиштето е местото каде живеат настаните. Додадете го во medusa-config.ts и оваа страница ќе ги покажува последните настани и нивниот број за последните 24 часа.",
+        "free": "Двете складишта се бесплатни.",
+        "choose": "Изберете складиште",
+        "memory": "Во меморија, за развој: event-log-local. Нема што да се стартува, но настаните исчезнуваат по рестартирање.",
+        "victorialogs": "VictoriaLogs, за production: event-log-victorialogs. Вашиот сопствен контејнер ги чува настаните колку што ќе зададете.",
+        "restart": "Рестартирајте го Medusa. {{name}} веднаш почнува да запишува настани.",
+        "guide": "Отвори го водичот за складишта",
+        "close": "Затвори"
+      }
+    },
+    "orderWidget": {
+      "empty": {
+        "title": "Сè уште нема настани за оваа нарачка",
+        "description": "Medusa, давателите на плаќања и интеграциите запишуваат тука што се случува со нарачката и нејзините плаќања."
+      },
+      "storageDown": "Складиштето на дневникот на настаните не одговара, затоа настаните на оваа нарачка не можат да се прикажат."
     }
   }
 }

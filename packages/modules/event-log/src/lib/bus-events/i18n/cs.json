@@ -1,0 +1,110 @@
+{
+  "eventLog": {
+    "bus": {
+      "source": "Medusa",
+      "events": {
+        "order_placed": {
+          "label": "Objednávka vytvořena",
+          "message": "Objednávka #{{display_id}} vytvořena"
+        },
+        "order_canceled": {
+          "label": "Objednávka zrušena",
+          "message": "Objednávka #{{display_id}} zrušena"
+        },
+        "order_completed": {
+          "label": "Objednávka dokončena",
+          "message": "Objednávka #{{display_id}} dokončena"
+        },
+        "order_archived": {
+          "label": "Objednávka archivována",
+          "message": "Objednávka #{{display_id}} archivována"
+        },
+        "order_updated": {
+          "label": "Objednávka aktualizována",
+          "message": "Objednávka #{{display_id}} aktualizována"
+        },
+        "order_fulfillment_created": {
+          "label": "Plnění vytvořeno",
+          "message": "Vytvořeno plnění pro objednávku #{{display_id}}"
+        },
+        "order_fulfillment_canceled": {
+          "label": "Plnění zrušeno",
+          "message": "Zrušeno plnění objednávky #{{display_id}}"
+        },
+        "order_return_requested": {
+          "label": "Požadováno vrácení",
+          "message": "Požadováno vrácení u objednávky #{{display_id}}"
+        },
+        "order_return_received": {
+          "label": "Vrácení přijato",
+          "message": "Přijato vrácení u objednávky #{{display_id}}"
+        },
+        "order_claim_created": {
+          "label": "Reklamace vytvořena",
+          "message": "Vytvořena reklamace k objednávce #{{display_id}}"
+        },
+        "order_exchange_created": {
+          "label": "Výměna vytvořena",
+          "message": "Vytvořena výměna k objednávce #{{display_id}}"
+        },
+        "order_transfer_requested": {
+          "label": "Převod objednávky požadován",
+          "message": "Požadován převod objednávky #{{display_id}}"
+        },
+        "order_edit_requested": {
+          "label": "Úprava objednávky požadována",
+          "message": "Požadována úprava objednávky #{{display_id}}"
+        },
+        "order_edit_confirmed": {
+          "label": "Úprava objednávky potvrzena",
+          "message": "Potvrzena úprava objednávky #{{display_id}}"
+        },
+        "order_edit_canceled": {
+          "label": "Úprava objednávky zrušena",
+          "message": "Zrušena úprava objednávky #{{display_id}}"
+        },
+        "payment_captured": {
+          "label": "Platba přijata",
+          "message": "Platba {{amount}} {{currency_code}} přijata u objednávky #{{display_id}}"
+        },
+        "payment_refunded": {
+          "label": "Platba vrácena",
+          "message": "Vrácení {{amount}} {{currency_code}} u objednávky #{{display_id}}"
+        },
+        "shipment_created": {
+          "label": "Zásilka vytvořena",
+          "message": "Objednávka #{{display_id}} odeslána"
+        },
+        "delivery_created": {
+          "label": "Doručení vytvořeno",
+          "message": "Objednávka #{{display_id}} doručena"
+        },
+        "customer_created": {
+          "label": "Zákazník vytvořen",
+          "message": "Zákazník vytvořen"
+        },
+        "customer_deleted": {
+          "label": "Zákazník smazán",
+          "message": "Zákazník smazán"
+        }
+      },
+      "attributes": {
+        "order_id": "Objednávka",
+        "display_id": "Číslo objednávky",
+        "payment_id": "Platba",
+        "amount": "Částka",
+        "currency_code": "Měna",
+        "provider_id": "Poskytovatel plateb",
+        "fulfillment_id": "Plnění",
+        "return_id": "Vratka",
+        "claim_id": "Reklamace",
+        "exchange_id": "Výměna",
+        "order_change_id": "Změna objednávky",
+        "customer_id": "Zákazník",
+        "no_notification": "Bez oznámení",
+        "actions": "Změny",
+        "event_group_id": "Spuštění pracovního postupu"
+      }
+    }
+  }
+}

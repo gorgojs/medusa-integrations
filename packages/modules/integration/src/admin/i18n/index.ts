@@ -8,6 +8,7 @@ import en from "./json/en.json" with { type: "json" }
 import enGB from "./json/enGB.json" with { type: "json" }
 import es from "./json/es.json" with { type: "json" }
 import fa from "./json/fa.json" with { type: "json" }
+import fi from "./json/fi.json" with { type: "json" }
 import fr from "./json/fr.json" with { type: "json" }
 import he from "./json/he.json" with { type: "json" }
 import hr from "./json/hr.json" with { type: "json" }
@@ -44,6 +45,7 @@ export default {
   enGB: { gorgo: enGB },
   es: { gorgo: es },
   fa: { gorgo: fa },
+  fi: { gorgo: fi },
   fr: { gorgo: fr },
   he: { gorgo: he },
   hr: { gorgo: hr },

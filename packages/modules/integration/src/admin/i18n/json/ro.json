@@ -108,49 +108,49 @@
     "back": "Înapoi la integrări",
     "license": {
       "title": {
-        "pending": "Checking license",
-        "active": "License active",
-        "renews": "License active, renews {{date}}",
-        "until": "License until {{date}}",
-        "ending": "License ends {{when}}",
-        "ended": "Subscription ended {{date}}",
-        "missing": "License key not set",
-        "malformed": "License key has the wrong format",
-        "invalid_key": "License key not accepted",
-        "no_subscription": "No subscription for this package",
-        "domain_not_allowed": "Domain not in the project",
-        "version_after_cutoff": "Version released after the subscription ended",
-        "version_unverifiable": "Version could not be verified",
-        "unknown": "License refused",
-        "unreachable": "License not checked"
+        "pending": "Se verifică licența",
+        "active": "Licență activă",
+        "renews": "Licență activă, se reînnoiește la {{date}}",
+        "until": "Licență până la {{date}}",
+        "ending": "Licența expiră {{when}}",
+        "ended": "Abonament încheiat la {{date}}",
+        "missing": "Cheia de licență nu este setată",
+        "malformed": "Cheia de licență are un format greșit",
+        "invalid_key": "Cheia de licență nu a fost acceptată",
+        "no_subscription": "Nu există abonament pentru acest pachet",
+        "domain_not_allowed": "Domeniul nu face parte din proiect",
+        "version_after_cutoff": "Versiune lansată după încheierea abonamentului",
+        "version_unverifiable": "Versiunea nu a putut fi verificată",
+        "unknown": "Licență refuzată",
+        "unreachable": "Licență neverificată"
       },
       "hint": {
-        "pending": "The check runs at startup and takes a few seconds",
-        "ending": "The installed version keeps working. Renew to get new versions",
-        "ended": "The license covers versions up to {{version}}",
-        "missing": "Add GORGO_LICENSE_KEY to the environment of the Medusa server and worker, then restart them",
-        "malformed": "GORGO_LICENSE_KEY does not look like a project key",
-        "invalid_key": "The key is unknown or revoked",
-        "no_subscription": "Project “{{project}}” has no subscription for this package",
-        "domain_not_allowed": "{{host}} is not among the domains of project “{{project}}”",
-        "version_after_cutoff": "Install {{version}} or renew the subscription",
-        "version_unverifiable": "The check will run again automatically",
-        "unknown": "The license service refused the key",
-        "unreachable": "The license service is unreachable. The check will run again in 15 minutes"
+        "pending": "Verificarea rulează la pornire și durează câteva secunde",
+        "ending": "Versiunea instalată continuă să funcționeze. Reînnoiește ca să primești versiuni noi",
+        "ended": "Licența acoperă versiunile până la {{version}}",
+        "missing": "Adaugă GORGO_LICENSE_KEY în mediul serverului și al worker-ului Medusa, apoi repornește-le",
+        "malformed": "GORGO_LICENSE_KEY nu seamănă cu o cheie de proiect",
+        "invalid_key": "Cheia este necunoscută sau revocată",
+        "no_subscription": "Proiectul „{{project}}” nu are abonament pentru acest pachet",
+        "domain_not_allowed": "{{host}} nu se află printre domeniile proiectului „{{project}}”",
+        "version_after_cutoff": "Instalează {{version}} sau reînnoiește abonamentul",
+        "version_unverifiable": "Verificarea va rula din nou automat",
+        "unknown": "Serviciul de licențe a refuzat cheia",
+        "unreachable": "Serviciul de licențe nu este accesibil. Verificarea va rula din nou în 15 minute"
       },
       "action": {
-        "account": "Open account",
-        "renew": "Renew",
-        "getKey": "Get a key",
-        "reissueKey": "Reissue key",
-        "subscribe": "Subscribe",
-        "addDomain": "Add domain"
+        "account": "Tabloul de bord Gorgo",
+        "renew": "Reînnoiește",
+        "getKey": "Obține o cheie",
+        "reissueKey": "Emite din nou cheia",
+        "subscribe": "Abonează-te",
+        "addDomain": "Adaugă domeniu"
       },
-      "checked": "checked {{when}}",
+      "checked": "verificat {{when}}",
       "local": "local",
-      "plan": "planul {{name}}",
-      "recheck": "Check now",
-      "recheckFailed": "Could not check the license"
+      "plan": "Plan {{name}}",
+      "recheck": "Verifică acum",
+      "recheckFailed": "Licența nu a putut fi verificată"
     },
     "history": {
       "title": "Istoricul modificărilor",
@@ -251,41 +251,41 @@
       }
     },
     "eventLog": {
-      "title": "Event Log",
+      "title": "Jurnal de evenimente",
       "levels": {
         "debug": "Debug",
         "info": "Info",
-        "warn": "Warning",
-        "error": "Error"
+        "warn": "Avertisment",
+        "error": "Eroare"
       },
       "notInstalled": {
-        "badge": "Not installed",
-        "title": "See everything {{name}} does",
-        "description": "The Event Log module keeps what {{name}} imported, what failed and why. Install it to see the latest events here.",
+        "badge": "Neinstalat",
+        "title": "Tot ce face {{name}}",
+        "description": "Modulul Jurnal de evenimente păstrează ce a importat {{name}}, ce a eșuat și de ce. Instalează-l ca să vezi aici ultimele evenimente.",
         "sample": {
           "finished": {
-            "label": "Exchange finished",
-            "message": "Exchange finished (orders) in 74 ms"
+            "label": "Schimb finalizat",
+            "message": "Schimb finalizat (comenzi) în 74 ms"
           },
           "failed": {
-            "label": "Sign-in failed",
-            "message": "Couldn't sign in (wrong login or password)"
+            "label": "Autentificare eșuată",
+            "message": "Autentificarea nu a reușit (utilizator sau parolă greșite)"
           }
         },
-        "setup": "Set up Event Log"
+        "setup": "Instalează jurnalul de evenimente"
       },
-      "open": "Open Event Log",
+      "open": "Deschide jurnalul de evenimente",
       "setup": {
-        "title": "Set up Event Log",
-        "intro": "Event Log keeps a journal of what your integrations do: every exchange with {{name}}, every payment status change, every error with its reason.",
-        "explain": "Once it's installed, this page shows the latest events of {{name}} and their counts for the last 24 hours. Every event opens with its details, the events of the same run and the raw JSON.",
-        "free": "Event Log is free. Keep events in memory while you develop, or in your own VictoriaLogs in production.",
-        "howTo": "How to set it up",
-        "install": "Install the package in your Medusa project.",
-        "configure": "Add the module to medusa-config.ts and choose where to keep events.",
-        "restart": "Restart Medusa. {{name}} starts writing events right away.",
-        "guide": "Open setup guide",
-        "close": "Close"
+        "title": "Instalează jurnalul de evenimente",
+        "intro": "Jurnalul de evenimente înregistrează ce fac integrările tale: fiecare schimb cu {{name}}, fiecare schimbare a stării unei plăți, fiecare eroare cu motivul ei.",
+        "explain": "După instalare, această pagină arată ultimele evenimente ale {{name}} și numărul lor din ultimele 24 de ore. Fiecare eveniment se deschide cu detaliile lui, evenimentele aceleiași rulări și JSON-ul brut.",
+        "free": "Jurnalul de evenimente este gratuit. Păstrează evenimentele în memorie cât dezvolți, sau în propriul VictoriaLogs în producție.",
+        "howTo": "Cum îl instalezi",
+        "install": "Instalează pachetul în proiectul tău Medusa.",
+        "configure": "Adaugă modulul în medusa-config.ts și alege unde se păstrează evenimentele.",
+        "restart": "Repornește Medusa. {{name}} începe imediat să scrie evenimente.",
+        "guide": "Deschide ghidul de instalare",
+        "close": "Închide"
       }
     }
   }

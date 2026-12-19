@@ -1,9 +1,9 @@
 {
   "eventLog": {
     "status": {
-      "succeeded": "Succeeded",
-      "partial": "With warnings",
-      "failed": "Failed"
+      "succeeded": "Lyckades",
+      "partial": "Med varningar",
+      "failed": "Misslyckades"
     },
     "duration": {
       "ms": "{{ms}} ms",
@@ -12,217 +12,368 @@
       "hm": "{{h}} h {{m}} min"
     },
     "page": {
-      "title": "Event Log",
-      "subtitle": "What plugins did: exchanges, imports, webhooks and errors",
-      "search": "Search messages",
-      "empty": "No events yet. They appear once a plugin runs.",
-      "emptyFiltered": "No events match your filters.",
-      "refresh": "Refresh",
-      "copyLink": "Copy link to this view",
-      "linkCopied": "Link copied",
-      "loadingMore": "Loading more events…",
-      "allShown_one": "{{formatted}} event, all shown",
-      "allShown_other": "{{formatted}} events, all shown",
-      "limitReached": "Showing the first {{shown}} of {{total}}. Narrow the filters or the period to see the rest."
+      "title": "Händelselogg",
+      "subtitle": "Vad plugin och butikens kod har gjort: utbyten, betalningar, webhooks och fel",
+      "search": "Sök meddelanden, händelser eller ID:n",
+      "empty": "Inga händelser än. De visas när ett plugin körs.",
+      "emptyFiltered": "Inga händelser matchar filtren.",
+      "refresh": "Uppdatera",
+      "copyLink": "Kopiera länk till den här vyn",
+      "linkCopied": "Länken har kopierats",
+      "loadingMore": "Laddar fler händelser…",
+      "allShown_zero": "{{formatted}} händelser, alla visas",
+      "allShown_one": "{{formatted}} händelse, alla visas",
+      "allShown_two": "{{formatted}} händelser, alla visas",
+      "allShown_few": "{{formatted}} händelser, alla visas",
+      "allShown_many": "{{formatted}} händelser, alla visas",
+      "allShown_other": "{{formatted}} händelser, alla visas",
+      "limitReached": "Visar de första {{shown}} av {{total}}. Begränsa filtren eller perioden för att se resten."
     },
     "columns": {
-      "time": "Time",
-      "source": "Source",
-      "level": "Level",
-      "event": "Event",
-      "message": "Message"
+      "time": "Tid",
+      "source": "Källa",
+      "level": "Nivå",
+      "event": "Händelse",
+      "message": "Meddelande"
     },
     "sort": {
-      "tooltip": "Sort",
-      "asc": "Ascending",
-      "desc": "Descending"
+      "tooltip": "Sortera",
+      "asc": "Stigande",
+      "desc": "Fallande"
     },
     "levels": {
       "debug": "Debug",
       "info": "Info",
-      "warn": "Warning",
-      "error": "Error"
+      "warn": "Varning",
+      "error": "Fel"
     },
     "period": {
-      "custom": "Custom",
-      "from": "From",
-      "to": "To",
+      "custom": "Anpassat intervall",
+      "from": "Från",
+      "to": "Till",
       "label": "Period",
       "live": "Live",
-      "wholeRun": "Whole run",
-      "wholeRunHint": "The run sets the time. Remove the run filter to pick a period.",
+      "wholeRun": "Hela körningen",
+      "wholeRunHint": "Körningen styr tiden. Ta bort körningsfiltret för att välja en period.",
       "presets": {
-        "15m": "Last 15 minutes",
-        "1h": "Last hour",
-        "24h": "Last 24 hours",
-        "7d": "Last 7 days",
-        "30d": "Last 30 days"
+        "15m": "Senaste 15 minuterna",
+        "1h": "Senaste timmen",
+        "24h": "Senaste 24 timmarna",
+        "7d": "Senaste 7 dagarna",
+        "30d": "Senaste 30 dagarna"
       },
-      "now": "Now",
-      "apply": "Apply"
+      "now": "Nu",
+      "apply": "Tillämpa"
     },
     "sources": {
       "app": "App"
     },
     "event": {
-      "loading": "Loading…",
-      "notFound": "This event wasn't found. It may have expired.",
-      "instance": "Instance",
-      "status": "Result",
-      "duration": "Duration",
-      "run": "Run",
-      "showRun": "All events of this run",
-      "id": "Event ID",
-      "attributes": "Details",
-      "noAttributes": "No details",
-      "heading": "Event details",
-      "message": "Message",
-      "copyMessage": "Copy message",
-      "previous": "Newer event",
-      "next": "Older event",
-      "copyLink": "Copy link to this event",
-      "linkCopied": "Link copied",
-      "showAllEvent": "Show all such events",
-      "showAllSource": "Show all events of this source",
-      "showAllInstance": "Show all events of this instance",
-      "around": "Around this event",
-      "showInTable": "Show in table",
-      "thisEvent": "this event",
-      "copyJson": "Copy as JSON",
-      "copied": "Copied"
+      "loading": "Laddar…",
+      "notFound": "Händelsen hittades inte. Den kan ha löpt ut.",
+      "instance": "Instans",
+      "status": "Resultat",
+      "duration": "Varaktighet",
+      "run": "Körning",
+      "showRun": "Visa alla händelser från den här körningen",
+      "id": "Händelse-ID",
+      "attributes": "Detaljer",
+      "noAttributes": "Inga detaljer",
+      "heading": "Händelsedetaljer",
+      "message": "Meddelande",
+      "copyMessage": "Kopiera meddelande",
+      "previous": "Nyare händelse",
+      "next": "Äldre händelse",
+      "copyLink": "Kopiera länk till den här händelsen",
+      "linkCopied": "Länken har kopierats",
+      "showAllEvent": "Visa alla sådana händelser",
+      "showAllSource": "Visa alla händelser från den här källan",
+      "showAllInstance": "Visa alla händelser från den här instansen",
+      "around": "Runt den här händelsen",
+      "showInTable": "Visa i tabellen",
+      "thisEvent": "den här händelsen",
+      "copyJson": "Kopiera som JSON",
+      "copied": "Kopierat",
+      "tabs": {
+        "overview": "Översikt",
+        "json": "JSON"
+      },
+      "jsonLabel_zero": "event.json · {{count}} nycklar",
+      "jsonLabel_one": "event.json · {{count}} nyckel",
+      "jsonLabel_two": "event.json · {{count}} nycklar",
+      "jsonLabel_few": "event.json · {{count}} nycklar",
+      "jsonLabel_many": "event.json · {{count}} nycklar",
+      "jsonLabel_other": "event.json · {{count}} nycklar",
+      "related": "Beställningshistorik"
     },
     "boolean": {
-      "true": "Yes",
-      "false": "No"
+      "true": "Ja",
+      "false": "Nej"
     },
     "banners": {
       "notConfigured": {
-        "description_one": "Plugins write their events to the server output only. {{count}} event since the last restart wasn't kept. Add a storage to medusa-config.ts:",
-        "description_other": "Plugins write their events to the server output only. {{count}} events since the last restart weren't kept. Add a storage to medusa-config.ts:"
+        "description_zero": "Plugin skriver sina händelser bara till serverutdata. {{count}} händelser sedan senaste omstarten sparades inte. Lägg till en lagring i medusa-config.ts:",
+        "description_one": "Plugin skriver sina händelser bara till serverutdata. {{count}} händelse sedan senaste omstarten sparades inte. Lägg till en lagring i medusa-config.ts:",
+        "description_two": "Plugin skriver sina händelser bara till serverutdata. {{count}} händelser sedan senaste omstarten sparades inte. Lägg till en lagring i medusa-config.ts:",
+        "description_few": "Plugin skriver sina händelser bara till serverutdata. {{count}} händelser sedan senaste omstarten sparades inte. Lägg till en lagring i medusa-config.ts:",
+        "description_many": "Plugin skriver sina händelser bara till serverutdata. {{count}} händelser sedan senaste omstarten sparades inte. Lägg till en lagring i medusa-config.ts:",
+        "description_other": "Plugin skriver sina händelser bara till serverutdata. {{count}} händelser sedan senaste omstarten sparades inte. Lägg till en lagring i medusa-config.ts:"
       },
       "inMemory": {
-        "title": "The event log is kept in the server's memory",
-        "description": "event-log-local is meant for development. In production the event log is lost on every restart, and with separate server and worker processes you only see one of them. Use event-log-victorialogs."
+        "title": "Händelseloggen sparas i serverns minne",
+        "description": "event-log-local är avsedd för utveckling. I produktion försvinner händelseloggen vid varje omstart, och med separata server- och workerprocesser ser du bara en av dem. Använd event-log-victorialogs."
       },
-      "noReader": "Events are being written, but none of the storages can be read from Admin."
+      "noReader": "Händelser skrivs, men ingen av lagringarna kan läsas från Admin."
+    },
+    "notices": {
+      "key_rejected": {
+        "title": "Gorgo godkände inte projektnyckeln",
+        "description": "Händelser sparas inte hos Gorgo. Kontrollera att GORGO_LICENSE_KEY innehåller nyckeln från Gorgo-dashboarden."
+      },
+      "subscription_required": {
+        "title": "Gorgo sparar inte det här projektets händelser",
+        "description": "Gorgo sparar loggarna för betalda paket så länge deras prenumeration är aktiv, och det här projektet har ingen sådan prenumeration. När du prenumererar på ett paket sparas dess händelser inom 5 minuter, utan omstart."
+      },
+      "quota_exceeded": {
+        "title": "Volymen för Gorgo Logs är slut",
+        "description": "Händelser sparas inte förrän äldre har löpt ut. En större plan sparar dem igen direkt."
+      },
+      "quota_limited": {
+        "title": "Volymen för Gorgo Logs är nästan slut",
+        "description": "Bara varningar och fel sparas. En större plan sparar allt igen."
+      },
+      "sources_rejected": {
+        "title": "Pluginets prenumeration har upphört",
+        "description": "Händelser från {{sources}} sparas inte hos Gorgo. Allt annat sparas. Förnya pluginets prenumeration för att spara dem igen."
+      },
+      "sources_over_quota": {
+        "title": "Lagringen för vissa källor är full",
+        "description": "Händelser från {{sources}} sparas inte hos Gorgo förrän äldre händelser lämnar lagringen. Allt annat sparas. En större plan sparar dem igen."
+      },
+      "sources_need_tariff": {
+        "title": "Händelser från vissa källor sparas inte hos Gorgo",
+        "description": "Gorgo sparar loggarna för betalda paket så länge deras prenumeration är aktiv. Händelser från {{sources}} sparas inte hos Gorgo."
+      },
+      "actions": {
+        "subscribe": "Prenumerera",
+        "upgrade": "Byt plan",
+        "renew": "Förnya",
+        "key": "Projektnyckel"
+      }
     },
     "storages": {
-      "title": "Where the event log is written",
-      "subtitle": "Set in medusa-config.ts. Every event goes to each storage.",
-      "default": "Default",
-      "ok": "Working",
-      "failing": "Failing",
-      "off": "Off",
-      "never": "never",
-      "lastError": "Last error at {{time}}: {{message}}",
-      "pick": "Storage",
-      "button": "Storages",
-      "readFrom": "Read from",
-      "manage": "Storages…",
+      "title": "Lagringar",
+      "subtitle": "Vart händelseloggen skrivs. Varje händelse går till varje lagring, och Admin läser standardlagringen. Lagringar anges i medusa-config.ts.",
+      "default": "Standard",
+      "ok": "Fungerar",
+      "failing": "Fel",
+      "off": "Av",
+      "never": "aldrig",
+      "lastError": "Misslyckades {{time}}: {{message}}",
+      "pick": "Lagring",
+      "button": "Lagringar",
+      "readFrom": "Läs från",
+      "manage": "Lagringar…",
       "facts": {
-        "address": "Address",
-        "keeps": "Keeps",
-        "kept": "Kept",
-        "sent": "Sent",
-        "queue": "Queue"
+        "address": "Adress",
+        "keeps": "Sparar",
+        "kept": "Sparat",
+        "sent": "Skickat",
+        "queue": "Kö"
       },
-      "keepsLevel": "{{level}} and above",
-      "keptInMemory": "{{kept}} of {{capacity}} events in memory",
-      "sent_one": "{{formatted}} event · last {{last}}",
-      "sent_other": "{{formatted}} events · last {{last}}",
-      "queue": "{{queued}} waiting · {{dropped}} dropped",
-      "localNote": "Memory of this Medusa process. Events are lost on restart and aren't seen by a worker or a script. For production, add VictoriaLogs.",
-      "checkAgain": "Check again",
-      "checkedAt": "Checked {{time}}",
-      "howToAdd": "How to add a storage",
-      "close": "Close",
+      "keepsLevel": "{{level}} och högre",
+      "keptInMemory": "{{kept}} av {{capacity}} händelser i minnet",
+      "sent_zero": "{{formatted}} händelser · senast {{last}}",
+      "sent_one": "{{formatted}} händelse · senast {{last}}",
+      "sent_two": "{{formatted}} händelser · senast {{last}}",
+      "sent_few": "{{formatted}} händelser · senast {{last}}",
+      "sent_many": "{{formatted}} händelser · senast {{last}}",
+      "sent_other": "{{formatted}} händelser · senast {{last}}",
+      "queue": "{{queued}} väntar · {{dropped}} kastade",
+      "localNote": "Minnet i den här Medusa-processen. Händelser försvinner vid omstart och syns inte för en worker eller ett skript. Lägg till VictoriaLogs för produktion.",
+      "checkAgain": "Kontrollera igen",
+      "checkedAt": "Kontrollerad {{time}}",
+      "howToAdd": "Så lägger du till en lagring",
+      "close": "Stäng",
       "check": {
-        "button": "Check storage",
-        "running": "Writing a test event and looking for it…",
+        "button": "Kontrollera lagring",
+        "running": "Skriver en testhändelse och söker efter den…",
         "seconds": "{{s}} s",
-        "answeredIn": "Answered in {{ms}} ms",
-        "foundHint": "Admin reads what the storage writes.",
-        "queueWaits": "While the storage doesn't answer, each batch of events is retried for about half a minute and then dropped.",
-        "notReadable": "Admin can't read this storage, so the event isn't looked for.",
-        "works": "The storage works",
-        "broken": "The storage check failed",
+        "answeredIn": "Svar efter {{ms}} ms",
+        "foundHint": "Admin läser det som lagringen skriver.",
+        "queueWaits": "Så länge lagringen inte svarar görs nya försök för varje grupp händelser i ungefär en halv minut, sedan kastas den.",
+        "notReadable": "Admin kan inte läsa den här lagringen, så händelsen eftersöks inte.",
+        "works": "Lagringen fungerar",
+        "broken": "Kontrollen av lagringen misslyckades",
         "steps": {
           "reachable": {
-            "ok": "Reachable",
-            "failed": "Not reachable",
-            "skipped": "Not checked"
+            "ok": "Nåbar",
+            "failed": "Inte nåbar",
+            "skipped": "Inte kontrollerad"
           },
           "written": {
-            "ok": "Test event written",
-            "failed": "Test event not written",
-            "skipped": "Test event not written"
+            "ok": "Testhändelse skriven",
+            "failed": "Testhändelse inte skriven",
+            "skipped": "Testhändelse inte skriven"
           },
           "found": {
-            "ok": "Found by search in {{time}}",
-            "failed": "Written, but not found",
-            "skipped": "Search not checked"
+            "ok": "Hittades med sökning på {{time}}",
+            "failed": "Skriven, men hittades inte",
+            "skipped": "Sökning inte kontrollerad"
           }
         }
       }
     },
     "chart": {
-      "total_one": "{{formatted}} event",
-      "total_other": "{{formatted}} events",
-      "label": "Events per level over the period",
-      "none": "No events",
-      "now": "Now"
+      "total_zero": "{{formatted}} händelser",
+      "total_one": "{{formatted}} händelse",
+      "total_two": "{{formatted}} händelser",
+      "total_few": "{{formatted}} händelser",
+      "total_many": "{{formatted}} händelser",
+      "total_other": "{{formatted}} händelser",
+      "label": "Händelser per nivå under perioden",
+      "none": "Inga händelser",
+      "now": "Nu"
     },
     "filters": {
-      "all": "All",
-      "selected_one": "{{count}} selected",
-      "selected_other": "{{count}} selected"
+      "all": "Alla",
+      "selected_zero": "{{count}} valda",
+      "selected_one": "{{count}} vald",
+      "selected_two": "{{count}} valda",
+      "selected_few": "{{count}} valda",
+      "selected_many": "{{count}} valda",
+      "selected_other": "{{count}} valda"
     },
     "live": {
-      "newEvents_one": "{{count}} new event",
-      "newEvents_other": "{{count}} new events",
-      "hint": "They wait at the top while you scroll, so the rows you're reading don't move.",
-      "backToTop": "Back to top"
+      "newEvents_zero": "{{count}} nya händelser",
+      "newEvents_one": "{{count}} ny händelse",
+      "newEvents_two": "{{count}} nya händelser",
+      "newEvents_few": "{{count}} nya händelser",
+      "newEvents_many": "{{count}} nya händelser",
+      "newEvents_other": "{{count}} nya händelser",
+      "hint": "De väntar högst upp medan du scrollar, så raderna du läser flyttar sig inte.",
+      "backToTop": "Till toppen"
     },
     "export": {
-      "title": "Export",
-      "json": "Export JSON",
-      "csv": "Export CSV",
-      "running": "Exporting events…",
-      "done_one": "{{count}} event exported",
-      "done_other": "{{count}} events exported",
-      "cut": "Only the first {{limit}} are in the file. Narrow the filters to get the rest.",
-      "failed": "Couldn't export the events"
+      "title": "Exportera",
+      "json": "Exportera JSON",
+      "csv": "Exportera CSV",
+      "running": "Exporterar händelser…",
+      "done_zero": "{{count}} händelser exporterade",
+      "done_one": "{{count}} händelse exporterad",
+      "done_two": "{{count}} händelser exporterade",
+      "done_few": "{{count}} händelser exporterade",
+      "done_many": "{{count}} händelser exporterade",
+      "done_other": "{{count}} händelser exporterade",
+      "cut": "Bara de första {{limit}} finns i filen. Begränsa filtren för att få resten.",
+      "failed": "Händelserna kunde inte exporteras"
     },
     "empty": {
       "noMatches": {
-        "title": "No events match",
-        "description": "Nothing matches these filters in this period.",
-        "lastSeen": "Nothing matches in this period. The last matching event was {{time}}.",
-        "widen": "Show {{period}}",
-        "clear": "Clear filters"
+        "title": "Inga matchande händelser",
+        "description": "Inget matchar de här filtren under perioden.",
+        "lastSeen": "Inget matchar under perioden. Den senaste matchande händelsen var {{time}}.",
+        "widen": "Visa {{period}}",
+        "clear": "Rensa filter"
       },
       "noEvents": {
-        "title": "No events yet",
-        "description": "Plugins write here when they exchange data, take a payment or get a webhook. Store code writes through getEventLogger.",
-        "test": "Send test event",
-        "docs": "How to write events"
+        "title": "Inga händelser än",
+        "description": "Plugin skriver hit när de utbyter data, tar emot en betalning eller får en webhook. Butikens kod skriver via getEventLogger.",
+        "test": "Skicka testhändelse",
+        "docs": "Så skriver du händelser"
       },
       "unavailable": {
-        "title": "Can't read events",
-        "rejected": "{{storage}} refused the request. Check its address and key in medusa-config.ts.",
-        "unreachable": "{{storage}} doesn't answer. Each batch of new events is retried for about half a minute and then dropped.",
-        "description": "Check that the storage is running and its address in medusa-config.ts.",
-        "withFallback": "Read {{fallback}} meanwhile, or check the storage.",
-        "retry": "Retry",
-        "readFallback": "Read {{fallback}}"
+        "title": "Det går inte att läsa händelser",
+        "rejected": "{{storage}} avvisade begäran. Kontrollera adressen och nyckeln i medusa-config.ts.",
+        "unreachable": "{{storage}} svarar inte. Nya försök görs för varje grupp nya händelser i ungefär en halv minut, sedan kastas den.",
+        "description": "Kontrollera att lagringen körs och dess adress i medusa-config.ts.",
+        "withFallback": "Läs {{fallback}} under tiden, eller kontrollera lagringen.",
+        "retry": "Försök igen",
+        "readFallback": "Läs {{fallback}}"
       },
       "notConfigured": {
-        "title": "Nowhere to write events",
-        "docs": "Set up a storage"
+        "title": "Ingenstans att skriva händelser",
+        "docs": "Ställ in en lagring"
       },
       "noReader": {
-        "title": "No storage to read from"
+        "title": "Ingen lagring att läsa från"
       }
+    },
+    "widget": {
+      "title": "Händelselogg",
+      "live": "Live: nya händelser visas när de skrivs",
+      "periods": {
+        "24h": "Senaste 24 timmarna",
+        "7d": "Senaste 7 dagarna",
+        "30d": "Senaste 30 dagarna",
+        "none": "Inga händelser de senaste 30 dagarna"
+      },
+      "periodHints": {
+        "24h": "Räknat över de senaste 24 timmarna, eftersom integrationen har skrivit händelser i dag",
+        "7d": "Inga händelser de senaste 24 timmarna, så antalen gäller de senaste 7 dagarna",
+        "30d": "Inga händelser de senaste 7 dagarna, så antalen gäller de senaste 30 dagarna"
+      },
+      "countHint": "Visa händelser på nivån {{level}} från den här perioden i händelseloggen",
+      "latest": "Senaste händelser",
+      "justNow": "nyss",
+      "shown_zero": "{{shown}} av {{formatted}} händelser",
+      "shown_one": "{{shown}} av {{formatted}} händelse",
+      "shown_two": "{{shown}} av {{formatted}} händelser",
+      "shown_few": "{{shown}} av {{formatted}} händelser",
+      "shown_many": "{{shown}} av {{formatted}} händelser",
+      "shown_other": "{{shown}} av {{formatted}} händelser",
+      "shownUncounted_zero": "{{formatted}} händelser",
+      "shownUncounted_one": "{{formatted}} händelse",
+      "shownUncounted_two": "{{formatted}} händelser",
+      "shownUncounted_few": "{{formatted}} händelser",
+      "shownUncounted_many": "{{formatted}} händelser",
+      "shownUncounted_other": "{{formatted}} händelser",
+      "all_zero": "Alla {{formatted}} händelser",
+      "all_one": "{{formatted}} händelse",
+      "all_two": "Alla {{formatted}} händelser",
+      "all_few": "Alla {{formatted}} händelser",
+      "all_many": "Alla {{formatted}} händelser",
+      "all_other": "Alla {{formatted}} händelser",
+      "showMore": "Visa {{count}} till",
+      "viewAll": "Visa alla",
+      "noEvents": {
+        "title": "Inga händelser än",
+        "description": "{{name}} skriver hit medan den arbetar: vad den har importerat eller skickat och vad som misslyckades.",
+        "docs": "Så fungerar integrationen"
+      },
+      "storageDown": {
+        "title": "Det går inte att läsa händelser",
+        "unreachable": "{{storage}} svarar inte. Nya försök görs för händelser från {{name}} i ungefär en halv minut, sedan kastas de.",
+        "rejected": "{{storage}} avvisade begäran. Kontrollera adressen och nyckeln i medusa-config.ts.",
+        "storageAt": "{{name}} på {{address}}",
+        "unknownStorage": "Lagringen",
+        "retry": "Försök igen",
+        "storages": "Lagringar"
+      },
+      "noStorage": {
+        "title": "Ingenstans att skriva händelser",
+        "description": "Modulen för händelseloggen har ingen lagring, så händelser från {{name}} sparas inte.",
+        "setup": "Ställ in en lagring"
+      },
+      "setupStorage": {
+        "title": "Ställ in en lagring",
+        "intro": "Händelseloggen är installerad men har ännu ingen lagring, så det sparar inte händelserna från {{name}}.",
+        "explain": "En lagring är den plats där händelser finns. Lägg till en i medusa-config.ts, så visar den här sidan de senaste händelserna och deras antal för de senaste 24 timmarna.",
+        "free": "Båda lagringarna är gratis.",
+        "choose": "Välj en lagring",
+        "memory": "I minnet, för utveckling: event-log-local. Inget behöver köras, men händelserna är borta efter en omstart.",
+        "victorialogs": "VictoriaLogs, för produktion: event-log-victorialogs. Din egen container sparar händelser så länge du anger.",
+        "restart": "Starta om Medusa. {{name}} börjar skriva händelser direkt.",
+        "guide": "Öppna lagringsguiden",
+        "close": "Stäng"
+      }
+    },
+    "orderWidget": {
+      "empty": {
+        "title": "Inga händelser för den här beställningen än",
+        "description": "Medusa, betalningsleverantörer och integrationer skriver hit vad som händer med beställningen och dess betalningar."
+      },
+      "storageDown": "Lagringen för händelseloggen svarar inte, så den här beställningens händelser kan inte visas."
     }
   }
 }

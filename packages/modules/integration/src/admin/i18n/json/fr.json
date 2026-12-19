@@ -108,49 +108,49 @@
     "back": "Retour aux intégrations",
     "license": {
       "title": {
-        "pending": "Checking license",
-        "active": "License active",
-        "renews": "License active, renews {{date}}",
-        "until": "License until {{date}}",
-        "ending": "License ends {{when}}",
-        "ended": "Subscription ended {{date}}",
-        "missing": "License key not set",
-        "malformed": "License key has the wrong format",
-        "invalid_key": "License key not accepted",
-        "no_subscription": "No subscription for this package",
-        "domain_not_allowed": "Domain not in the project",
-        "version_after_cutoff": "Version released after the subscription ended",
-        "version_unverifiable": "Version could not be verified",
-        "unknown": "License refused",
-        "unreachable": "License not checked"
+        "pending": "Vérification de la licence",
+        "active": "Licence active",
+        "renews": "Licence active, renouvelée le {{date}}",
+        "until": "Licence jusqu'au {{date}}",
+        "ending": "La licence prend fin {{when}}",
+        "ended": "Abonnement terminé le {{date}}",
+        "missing": "Clé de licence non définie",
+        "malformed": "La clé de licence a un format incorrect",
+        "invalid_key": "Clé de licence refusée",
+        "no_subscription": "Aucun abonnement pour ce package",
+        "domain_not_allowed": "Domaine absent du projet",
+        "version_after_cutoff": "Version publiée après la fin de l'abonnement",
+        "version_unverifiable": "Impossible de vérifier la version",
+        "unknown": "Licence refusée",
+        "unreachable": "Licence non vérifiée"
       },
       "hint": {
-        "pending": "The check runs at startup and takes a few seconds",
-        "ending": "The installed version keeps working. Renew to get new versions",
-        "ended": "The license covers versions up to {{version}}",
-        "missing": "Add GORGO_LICENSE_KEY to the environment of the Medusa server and worker, then restart them",
-        "malformed": "GORGO_LICENSE_KEY does not look like a project key",
-        "invalid_key": "The key is unknown or revoked",
-        "no_subscription": "Project “{{project}}” has no subscription for this package",
-        "domain_not_allowed": "{{host}} is not among the domains of project “{{project}}”",
-        "version_after_cutoff": "Install {{version}} or renew the subscription",
-        "version_unverifiable": "The check will run again automatically",
-        "unknown": "The license service refused the key",
-        "unreachable": "The license service is unreachable. The check will run again in 15 minutes"
+        "pending": "La vérification s'exécute au démarrage et prend quelques secondes",
+        "ending": "La version installée continue de fonctionner. Renouvelez pour obtenir les nouvelles versions",
+        "ended": "La licence couvre les versions jusqu'à {{version}}",
+        "missing": "Ajoutez GORGO_LICENSE_KEY à l'environnement du serveur et du worker Medusa, puis redémarrez-les",
+        "malformed": "GORGO_LICENSE_KEY ne ressemble pas à une clé de projet",
+        "invalid_key": "La clé est inconnue ou révoquée",
+        "no_subscription": "Le projet « {{project}} » n'a aucun abonnement pour ce package",
+        "domain_not_allowed": "{{host}} ne fait pas partie des domaines du projet « {{project}} »",
+        "version_after_cutoff": "Installez {{version}} ou renouvelez l'abonnement",
+        "version_unverifiable": "La vérification sera relancée automatiquement",
+        "unknown": "Le service de licences a refusé la clé",
+        "unreachable": "Le service de licences est inaccessible. La vérification sera relancée dans 15 minutes"
       },
       "action": {
-        "account": "Open account",
-        "renew": "Renew",
-        "getKey": "Get a key",
-        "reissueKey": "Reissue key",
-        "subscribe": "Subscribe",
-        "addDomain": "Add domain"
+        "account": "Tableau de bord Gorgo",
+        "renew": "Renouveler",
+        "getKey": "Obtenir une clé",
+        "reissueKey": "Régénérer la clé",
+        "subscribe": "S'abonner",
+        "addDomain": "Ajouter un domaine"
       },
-      "checked": "checked {{when}}",
+      "checked": "vérifié {{when}}",
       "local": "local",
-      "plan": "offre {{name}}",
-      "recheck": "Check now",
-      "recheckFailed": "Could not check the license"
+      "plan": "Offre {{name}}",
+      "recheck": "Vérifier maintenant",
+      "recheckFailed": "Impossible de vérifier la licence"
     },
     "history": {
       "title": "Historique des modifications",
@@ -251,41 +251,41 @@
       }
     },
     "eventLog": {
-      "title": "Event Log",
+      "title": "Journal d'événements",
       "levels": {
         "debug": "Debug",
         "info": "Info",
-        "warn": "Warning",
-        "error": "Error"
+        "warn": "Avertissement",
+        "error": "Erreur"
       },
       "notInstalled": {
-        "badge": "Not installed",
-        "title": "See everything {{name}} does",
-        "description": "The Event Log module keeps what {{name}} imported, what failed and why. Install it to see the latest events here.",
+        "badge": "Non installé",
+        "title": "Tout ce que fait {{name}}",
+        "description": "Le module Journal d'événements conserve ce que {{name}} a importé, ce qui a échoué et pourquoi. Installez-le pour voir ici les derniers événements.",
         "sample": {
           "finished": {
-            "label": "Exchange finished",
-            "message": "Exchange finished (orders) in 74 ms"
+            "label": "Échange terminé",
+            "message": "Échange terminé (commandes) en 74 ms"
           },
           "failed": {
-            "label": "Sign-in failed",
-            "message": "Couldn't sign in (wrong login or password)"
+            "label": "Connexion échouée",
+            "message": "Connexion impossible (identifiant ou mot de passe incorrect)"
           }
         },
-        "setup": "Set up Event Log"
+        "setup": "Installer le journal d'événements"
       },
-      "open": "Open Event Log",
+      "open": "Ouvrir le journal d'événements",
       "setup": {
-        "title": "Set up Event Log",
-        "intro": "Event Log keeps a journal of what your integrations do: every exchange with {{name}}, every payment status change, every error with its reason.",
-        "explain": "Once it's installed, this page shows the latest events of {{name}} and their counts for the last 24 hours. Every event opens with its details, the events of the same run and the raw JSON.",
-        "free": "Event Log is free. Keep events in memory while you develop, or in your own VictoriaLogs in production.",
-        "howTo": "How to set it up",
-        "install": "Install the package in your Medusa project.",
-        "configure": "Add the module to medusa-config.ts and choose where to keep events.",
-        "restart": "Restart Medusa. {{name}} starts writing events right away.",
-        "guide": "Open setup guide",
-        "close": "Close"
+        "title": "Installer le journal d'événements",
+        "intro": "Le journal d'événements enregistre ce que font vos intégrations : chaque échange avec {{name}}, chaque changement de statut de paiement, chaque erreur avec sa cause.",
+        "explain": "Une fois installé, cette page affiche les derniers événements de {{name}} et leur nombre sur les 24 dernières heures. Chaque événement s'ouvre avec ses détails, les événements de la même exécution et le JSON brut.",
+        "free": "Le journal d'événements est gratuit. Conservez les événements en mémoire pendant le développement, ou dans votre propre VictoriaLogs en production.",
+        "howTo": "Comment l'installer",
+        "install": "Installez le package dans votre projet Medusa.",
+        "configure": "Ajoutez le module à medusa-config.ts et choisissez où conserver les événements.",
+        "restart": "Redémarrez Medusa. {{name}} commence aussitôt à écrire des événements.",
+        "guide": "Ouvrir le guide d'installation",
+        "close": "Fermer"
       }
     }
   }

@@ -1,0 +1,110 @@
+{
+  "eventLog": {
+    "bus": {
+      "source": "Medusa",
+      "events": {
+        "order_placed": {
+          "label": "Bestellung aufgegeben",
+          "message": "Bestellung #{{display_id}} aufgegeben"
+        },
+        "order_canceled": {
+          "label": "Bestellung storniert",
+          "message": "Bestellung #{{display_id}} storniert"
+        },
+        "order_completed": {
+          "label": "Bestellung abgeschlossen",
+          "message": "Bestellung #{{display_id}} abgeschlossen"
+        },
+        "order_archived": {
+          "label": "Bestellung archiviert",
+          "message": "Bestellung #{{display_id}} archiviert"
+        },
+        "order_updated": {
+          "label": "Bestellung aktualisiert",
+          "message": "Bestellung #{{display_id}} aktualisiert"
+        },
+        "order_fulfillment_created": {
+          "label": "Erfüllung erstellt",
+          "message": "Erfüllung für Bestellung #{{display_id}} erstellt"
+        },
+        "order_fulfillment_canceled": {
+          "label": "Erfüllung abgesagt",
+          "message": "Erfüllung für Bestellung #{{display_id}} abgesagt"
+        },
+        "order_return_requested": {
+          "label": "Rückgabe angefordert",
+          "message": "Rückgabe für Bestellung #{{display_id}} angefordert"
+        },
+        "order_return_received": {
+          "label": "Rückgabe erhalten",
+          "message": "Rückgabe für Bestellung #{{display_id}} erhalten"
+        },
+        "order_claim_created": {
+          "label": "Anspruch erstellt",
+          "message": "Anspruch für Bestellung #{{display_id}} erstellt"
+        },
+        "order_exchange_created": {
+          "label": "Austausch erstellt",
+          "message": "Austausch für Bestellung #{{display_id}} erstellt"
+        },
+        "order_transfer_requested": {
+          "label": "Bestellübertragung angefordert",
+          "message": "Übertragung von Bestellung #{{display_id}} angefordert"
+        },
+        "order_edit_requested": {
+          "label": "Bestellbearbeitung angefordert",
+          "message": "Bearbeitung von Bestellung #{{display_id}} angefordert"
+        },
+        "order_edit_confirmed": {
+          "label": "Bestellbearbeitung bestätigt",
+          "message": "Bearbeitung von Bestellung #{{display_id}} bestätigt"
+        },
+        "order_edit_canceled": {
+          "label": "Bestellbearbeitung storniert",
+          "message": "Bearbeitung von Bestellung #{{display_id}} storniert"
+        },
+        "payment_captured": {
+          "label": "Zahlung erfasst",
+          "message": "Zahlung von {{amount}} {{currency_code}} für Bestellung #{{display_id}} erfasst"
+        },
+        "payment_refunded": {
+          "label": "Zahlung zurückerstattet",
+          "message": "Rückerstattung von {{amount}} {{currency_code}} für Bestellung #{{display_id}}"
+        },
+        "shipment_created": {
+          "label": "Versand erstellt",
+          "message": "Bestellung #{{display_id}} versendet"
+        },
+        "delivery_created": {
+          "label": "Lieferung erstellt",
+          "message": "Bestellung #{{display_id}} geliefert"
+        },
+        "customer_created": {
+          "label": "Kunde erstellt",
+          "message": "Kunde erstellt"
+        },
+        "customer_deleted": {
+          "label": "Kunde gelöscht",
+          "message": "Kunde gelöscht"
+        }
+      },
+      "attributes": {
+        "order_id": "Bestellung",
+        "display_id": "Bestellnummer",
+        "payment_id": "Zahlung",
+        "amount": "Betrag",
+        "currency_code": "Währung",
+        "provider_id": "Zahlungsanbieter",
+        "fulfillment_id": "Erfüllung",
+        "return_id": "Rückgabe",
+        "claim_id": "Anspruch",
+        "exchange_id": "Austausch",
+        "order_change_id": "Bestelländerung",
+        "customer_id": "Kunde",
+        "no_notification": "Ohne Benachrichtigung",
+        "actions": "Änderungen",
+        "event_group_id": "Workflow-Ausführung"
+      }
+    }
+  }
+}

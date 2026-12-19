@@ -1,228 +1,379 @@
 {
   "eventLog": {
     "status": {
-      "succeeded": "Succeeded",
-      "partial": "With warnings",
-      "failed": "Failed"
+      "succeeded": "הצליח",
+      "partial": "עם אזהרות",
+      "failed": "נכשל"
     },
     "duration": {
       "ms": "{{ms}} ms",
-      "s": "{{s}} s",
-      "minSec": "{{m}} min {{s}} s",
-      "hm": "{{h}} h {{m}} min"
+      "s": "{{s}} ש׳",
+      "minSec": "{{m}} ד׳ {{s}} ש׳",
+      "hm": "{{h}} ש׳ {{m}} ד׳"
     },
     "page": {
-      "title": "Event Log",
-      "subtitle": "What plugins did: exchanges, imports, webhooks and errors",
-      "search": "Search messages",
-      "empty": "No events yet. They appear once a plugin runs.",
-      "emptyFiltered": "No events match your filters.",
-      "refresh": "Refresh",
-      "copyLink": "Copy link to this view",
-      "linkCopied": "Link copied",
-      "loadingMore": "Loading more events…",
-      "allShown_one": "{{formatted}} event, all shown",
-      "allShown_other": "{{formatted}} events, all shown",
-      "limitReached": "Showing the first {{shown}} of {{total}}. Narrow the filters or the period to see the rest."
+      "title": "יומן אירועים",
+      "subtitle": "מה עשו התוספים וקוד החנות: החלפות נתונים, תשלומים, Webhooks ושגיאות",
+      "search": "חיפוש הודעות, אירועים או מזהים",
+      "empty": "עדיין אין אירועים. הם יופיעו ברגע שתוסף יפעל.",
+      "emptyFiltered": "אין אירועים התואמים את הסינון שלך.",
+      "refresh": "רענן",
+      "copyLink": "העתק קישור לתצוגה זו",
+      "linkCopied": "הקישור הועתק",
+      "loadingMore": "טוען אירועים נוספים…",
+      "allShown_zero": "{{formatted}} אירועים, כולם מוצגים",
+      "allShown_one": "{{formatted}} אירוע, מוצג",
+      "allShown_two": "{{formatted}} אירועים, כולם מוצגים",
+      "allShown_few": "{{formatted}} אירועים, כולם מוצגים",
+      "allShown_many": "{{formatted}} אירועים, כולם מוצגים",
+      "allShown_other": "{{formatted}} אירועים, כולם מוצגים",
+      "limitReached": "מוצגים {{shown}} הראשונים מתוך {{total}}. צמצמו את הסינון או את התקופה כדי לראות את השאר."
     },
     "columns": {
-      "time": "Time",
-      "source": "Source",
-      "level": "Level",
-      "event": "Event",
-      "message": "Message"
+      "time": "זמן",
+      "source": "מקור",
+      "level": "רמה",
+      "event": "אירוע",
+      "message": "הודעה"
     },
     "sort": {
-      "tooltip": "Sort",
-      "asc": "Ascending",
-      "desc": "Descending"
+      "tooltip": "מיון",
+      "asc": "סדר עולה",
+      "desc": "סדר יורד"
     },
     "levels": {
       "debug": "Debug",
       "info": "Info",
-      "warn": "Warning",
-      "error": "Error"
+      "warn": "אזהרה",
+      "error": "שגיאה"
     },
     "period": {
-      "custom": "Custom",
-      "from": "From",
-      "to": "To",
-      "label": "Period",
-      "live": "Live",
-      "wholeRun": "Whole run",
-      "wholeRunHint": "The run sets the time. Remove the run filter to pick a period.",
+      "custom": "טווח מותאם אישית",
+      "from": "מ",
+      "to": "עד",
+      "label": "תקופה",
+      "live": "בזמן אמת",
+      "wholeRun": "כל ההרצה",
+      "wholeRunHint": "ההרצה קובעת את הזמן. הסירו את סינון ההרצה כדי לבחור תקופה.",
       "presets": {
-        "15m": "Last 15 minutes",
-        "1h": "Last hour",
-        "24h": "Last 24 hours",
-        "7d": "Last 7 days",
-        "30d": "Last 30 days"
+        "15m": "15 הדקות האחרונות",
+        "1h": "השעה האחרונה",
+        "24h": "24 השעות האחרונות",
+        "7d": "7 הימים האחרונים",
+        "30d": "30 הימים האחרונים"
       },
-      "now": "Now",
-      "apply": "Apply"
+      "now": "עכשיו",
+      "apply": "החל"
     },
     "sources": {
-      "app": "App"
+      "app": "אפליקציה"
     },
     "event": {
-      "loading": "Loading…",
-      "notFound": "This event wasn't found. It may have expired.",
-      "instance": "Instance",
-      "status": "Result",
-      "duration": "Duration",
-      "run": "Run",
-      "showRun": "All events of this run",
-      "id": "Event ID",
-      "attributes": "Details",
-      "noAttributes": "No details",
-      "heading": "Event details",
-      "message": "Message",
-      "copyMessage": "Copy message",
-      "previous": "Newer event",
-      "next": "Older event",
-      "copyLink": "Copy link to this event",
-      "linkCopied": "Link copied",
-      "showAllEvent": "Show all such events",
-      "showAllSource": "Show all events of this source",
-      "showAllInstance": "Show all events of this instance",
-      "around": "Around this event",
-      "showInTable": "Show in table",
-      "thisEvent": "this event",
-      "copyJson": "Copy as JSON",
-      "copied": "Copied"
+      "loading": "טוען…",
+      "notFound": "האירוע לא נמצא. ייתכן שפג תוקפו.",
+      "instance": "מופע",
+      "status": "תוצאה",
+      "duration": "משך",
+      "run": "הרצה",
+      "showRun": "הצג את כל האירועים של הרצה זו",
+      "id": "מזהה אירוע",
+      "attributes": "פרטים",
+      "noAttributes": "אין פרטים",
+      "heading": "פרטי האירוע",
+      "message": "הודעה",
+      "copyMessage": "העתק הודעה",
+      "previous": "אירוע חדש יותר",
+      "next": "אירוע ישן יותר",
+      "copyLink": "העתק קישור לאירוע זה",
+      "linkCopied": "הקישור הועתק",
+      "showAllEvent": "הצג את כל האירועים הדומים",
+      "showAllSource": "הצג את כל האירועים של מקור זה",
+      "showAllInstance": "הצג את כל האירועים של מופע זה",
+      "around": "סביב אירוע זה",
+      "showInTable": "הצג בטבלה",
+      "thisEvent": "אירוע זה",
+      "copyJson": "העתק כ-JSON",
+      "copied": "הועתק",
+      "tabs": {
+        "overview": "סקירה",
+        "json": "JSON"
+      },
+      "jsonLabel_zero": "event.json · {{count}} מפתחות",
+      "jsonLabel_one": "event.json · {{count}} מפתח",
+      "jsonLabel_two": "event.json · {{count}} מפתחות",
+      "jsonLabel_few": "event.json · {{count}} מפתחות",
+      "jsonLabel_many": "event.json · {{count}} מפתחות",
+      "jsonLabel_other": "event.json · {{count}} מפתחות",
+      "related": "היסטוריית ההזמנה"
     },
     "boolean": {
-      "true": "Yes",
-      "false": "No"
+      "true": "כן",
+      "false": "לא"
     },
     "banners": {
       "notConfigured": {
-        "description_one": "Plugins write their events to the server output only. {{count}} event since the last restart wasn't kept. Add a storage to medusa-config.ts:",
-        "description_other": "Plugins write their events to the server output only. {{count}} events since the last restart weren't kept. Add a storage to medusa-config.ts:"
+        "description_zero": "התוספים כותבים את האירועים שלהם רק לפלט השרת. {{count}} אירועים מאז ההפעלה האחרונה לא נשמרו. הוסיפו מאגר אחסון ל-medusa-config.ts:",
+        "description_one": "התוספים כותבים את האירועים שלהם רק לפלט השרת. {{count}} אירוע מאז ההפעלה האחרונה לא נשמר. הוסיפו מאגר אחסון ל-medusa-config.ts:",
+        "description_two": "התוספים כותבים את האירועים שלהם רק לפלט השרת. {{count}} אירועים מאז ההפעלה האחרונה לא נשמרו. הוסיפו מאגר אחסון ל-medusa-config.ts:",
+        "description_few": "התוספים כותבים את האירועים שלהם רק לפלט השרת. {{count}} אירועים מאז ההפעלה האחרונה לא נשמרו. הוסיפו מאגר אחסון ל-medusa-config.ts:",
+        "description_many": "התוספים כותבים את האירועים שלהם רק לפלט השרת. {{count}} אירועים מאז ההפעלה האחרונה לא נשמרו. הוסיפו מאגר אחסון ל-medusa-config.ts:",
+        "description_other": "התוספים כותבים את האירועים שלהם רק לפלט השרת. {{count}} אירועים מאז ההפעלה האחרונה לא נשמרו. הוסיפו מאגר אחסון ל-medusa-config.ts:"
       },
       "inMemory": {
-        "title": "The event log is kept in the server's memory",
-        "description": "event-log-local is meant for development. In production the event log is lost on every restart, and with separate server and worker processes you only see one of them. Use event-log-victorialogs."
+        "title": "יומן האירועים נשמר בזיכרון השרת",
+        "description": "event-log-local מיועד לפיתוח. בייצור יומן האירועים אובד בכל הפעלה מחדש, וכששרת ו-Worker רצים בתהליכים נפרדים רואים רק אחד מהם. השתמשו ב-event-log-victorialogs."
       },
-      "noReader": "Events are being written, but none of the storages can be read from Admin."
+      "noReader": "אירועים נכתבים, אך אף אחד ממאגרי האחסון אינו ניתן לקריאה מה-Admin."
+    },
+    "notices": {
+      "key_rejected": {
+        "title": "Gorgo לא קיבל את מפתח הפרויקט",
+        "description": "האירועים לא נשמרים ב-Gorgo. ודאו ש-GORGO_LICENSE_KEY מכיל את המפתח מלוח הבקרה של Gorgo."
+      },
+      "subscription_required": {
+        "title": "Gorgo לא שומר את אירועי הפרויקט",
+        "description": "Gorgo שומר את הלוגים של חבילות בתשלום כל עוד המנוי שלהן פעיל, ולפרויקט הזה אין מנוי כזה. לאחר הרשמה לחבילה האירועים שלה נשמרים תוך 5 דקות, ללא הפעלה מחדש."
+      },
+      "quota_exceeded": {
+        "title": "נפח Gorgo Logs נוצל במלואו",
+        "description": "אירועים לא נשמרים עד שאירועים ישנים יותר יפוגו. תוכנית גדולה יותר מחזירה את השמירה מיד."
+      },
+      "quota_limited": {
+        "title": "נפח Gorgo Logs כמעט מוצה",
+        "description": "נשמרות רק אזהרות ושגיאות. תוכנית גדולה יותר שומרת שוב הכול."
+      },
+      "sources_rejected": {
+        "title": "המנוי של התוסף הסתיים",
+        "description": "אירועי {{sources}} לא נשמרים ב-Gorgo. כל השאר נשמר. חדשו את המנוי של התוסף כדי לשמור אותם שוב."
+      },
+      "sources_over_quota": {
+        "title": "נפח האחסון של חלק מהמקורות נוצל",
+        "description": "אירועי {{sources}} לא נשמרים ב-Gorgo עד שאירועים ישנים יותר יעזבו את מאגר האחסון. כל השאר נשמר. תוכנית גדולה יותר שומרת אותם שוב."
+      },
+      "sources_need_tariff": {
+        "title": "אירועי חלק מהמקורות לא נשמרים ב-Gorgo",
+        "description": "Gorgo שומר את הלוגים של חבילות בתשלום כל עוד המנוי שלהן פעיל. אירועי {{sources}} לא נשמרים ב-Gorgo."
+      },
+      "actions": {
+        "subscribe": "הרשמה",
+        "upgrade": "שנה תוכנית",
+        "renew": "חדש",
+        "key": "מפתח הפרויקט"
+      }
     },
     "storages": {
-      "title": "Where the event log is written",
-      "subtitle": "Set in medusa-config.ts. Every event goes to each storage.",
-      "default": "Default",
-      "ok": "Working",
-      "failing": "Failing",
-      "off": "Off",
-      "never": "never",
-      "lastError": "Last error at {{time}}: {{message}}",
-      "pick": "Storage",
-      "button": "Storages",
-      "readFrom": "Read from",
-      "manage": "Storages…",
+      "title": "מאגרי אחסון",
+      "subtitle": "לאן נכתב יומן האירועים. כל אירוע נשלח לכל מאגר, וה-Admin קורא מברירת המחדל. מאגרי האחסון מוגדרים ב-medusa-config.ts.",
+      "default": "ברירת מחדל",
+      "ok": "פועל",
+      "failing": "תקלה",
+      "off": "כבוי",
+      "never": "אף פעם",
+      "lastError": "נכשל {{time}}: {{message}}",
+      "pick": "מאגר אחסון",
+      "button": "מאגרי אחסון",
+      "readFrom": "קריאה מ",
+      "manage": "מאגרי אחסון…",
       "facts": {
-        "address": "Address",
-        "keeps": "Keeps",
-        "kept": "Kept",
-        "sent": "Sent",
-        "queue": "Queue"
+        "address": "כתובת",
+        "keeps": "שומר",
+        "kept": "נשמרו",
+        "sent": "נשלחו",
+        "queue": "תור"
       },
-      "keepsLevel": "{{level}} and above",
-      "keptInMemory": "{{kept}} of {{capacity}} events in memory",
-      "sent_one": "{{formatted}} event · last {{last}}",
-      "sent_other": "{{formatted}} events · last {{last}}",
-      "queue": "{{queued}} waiting · {{dropped}} dropped",
-      "localNote": "Memory of this Medusa process. Events are lost on restart and aren't seen by a worker or a script. For production, add VictoriaLogs.",
-      "checkAgain": "Check again",
-      "checkedAt": "Checked {{time}}",
-      "howToAdd": "How to add a storage",
-      "close": "Close",
+      "keepsLevel": "{{level}} ומעלה",
+      "keptInMemory": "{{kept}} מתוך {{capacity}} אירועים בזיכרון",
+      "sent_zero": "{{formatted}} אירועים · אחרון {{last}}",
+      "sent_one": "{{formatted}} אירוע · אחרון {{last}}",
+      "sent_two": "{{formatted}} אירועים · אחרון {{last}}",
+      "sent_few": "{{formatted}} אירועים · אחרון {{last}}",
+      "sent_many": "{{formatted}} אירועים · אחרון {{last}}",
+      "sent_other": "{{formatted}} אירועים · אחרון {{last}}",
+      "queue": "{{queued}} ממתינים · {{dropped}} נזרקו",
+      "localNote": "הזיכרון של תהליך Medusa זה. אירועים אובדים בהפעלה מחדש ו-Worker או סקריפט אינם רואים אותם. לייצור הוסיפו VictoriaLogs.",
+      "checkAgain": "בדוק שוב",
+      "checkedAt": "נבדק {{time}}",
+      "howToAdd": "איך מוסיפים מאגר אחסון",
+      "close": "סגור",
       "check": {
-        "button": "Check storage",
-        "running": "Writing a test event and looking for it…",
-        "seconds": "{{s}} s",
-        "answeredIn": "Answered in {{ms}} ms",
-        "foundHint": "Admin reads what the storage writes.",
-        "queueWaits": "While the storage doesn't answer, each batch of events is retried for about half a minute and then dropped.",
-        "notReadable": "Admin can't read this storage, so the event isn't looked for.",
-        "works": "The storage works",
-        "broken": "The storage check failed",
+        "button": "בדיקת מאגר האחסון",
+        "running": "כותב אירוע בדיקה ומחפש אותו…",
+        "seconds": "{{s}} ש׳",
+        "answeredIn": "ענה תוך {{ms}} ms",
+        "foundHint": "ה-Admin קורא את מה שמאגר האחסון כותב.",
+        "queueWaits": "כל עוד מאגר האחסון אינו עונה, כל אצווה של אירועים נשלחת שוב במשך כחצי דקה ואז נזרקת.",
+        "notReadable": "ה-Admin אינו יכול לקרוא ממאגר אחסון זה, ולכן האירוע לא מחופש.",
+        "works": "מאגר האחסון פועל",
+        "broken": "בדיקת מאגר האחסון נכשלה",
         "steps": {
           "reachable": {
-            "ok": "Reachable",
-            "failed": "Not reachable",
-            "skipped": "Not checked"
+            "ok": "זמין",
+            "failed": "לא זמין",
+            "skipped": "לא נבדק"
           },
           "written": {
-            "ok": "Test event written",
-            "failed": "Test event not written",
-            "skipped": "Test event not written"
+            "ok": "אירוע הבדיקה נכתב",
+            "failed": "אירוע הבדיקה לא נכתב",
+            "skipped": "אירוע הבדיקה לא נכתב"
           },
           "found": {
-            "ok": "Found by search in {{time}}",
-            "failed": "Written, but not found",
-            "skipped": "Search not checked"
+            "ok": "נמצא בחיפוש תוך {{time}}",
+            "failed": "נכתב, אך לא נמצא",
+            "skipped": "החיפוש לא נבדק"
           }
         }
       }
     },
     "chart": {
-      "total_one": "{{formatted}} event",
-      "total_other": "{{formatted}} events",
-      "label": "Events per level over the period",
-      "none": "No events",
-      "now": "Now"
+      "total_zero": "{{formatted}} אירועים",
+      "total_one": "{{formatted}} אירוע",
+      "total_two": "{{formatted}} אירועים",
+      "total_few": "{{formatted}} אירועים",
+      "total_many": "{{formatted}} אירועים",
+      "total_other": "{{formatted}} אירועים",
+      "label": "אירועים לפי רמה לאורך התקופה",
+      "none": "אין אירועים",
+      "now": "עכשיו"
     },
     "filters": {
-      "all": "All",
-      "selected_one": "{{count}} selected",
-      "selected_other": "{{count}} selected"
+      "all": "הכל",
+      "selected_zero": "{{count}} נבחרו",
+      "selected_one": "{{count}} נבחר",
+      "selected_two": "{{count}} נבחרו",
+      "selected_few": "{{count}} נבחרו",
+      "selected_many": "{{count}} נבחרו",
+      "selected_other": "{{count}} נבחרו"
     },
     "live": {
-      "newEvents_one": "{{count}} new event",
-      "newEvents_other": "{{count}} new events",
-      "hint": "They wait at the top while you scroll, so the rows you're reading don't move.",
-      "backToTop": "Back to top"
+      "newEvents_zero": "{{count}} אירועים חדשים",
+      "newEvents_one": "{{count}} אירוע חדש",
+      "newEvents_two": "{{count}} אירועים חדשים",
+      "newEvents_few": "{{count}} אירועים חדשים",
+      "newEvents_many": "{{count}} אירועים חדשים",
+      "newEvents_other": "{{count}} אירועים חדשים",
+      "hint": "הם ממתינים למעלה בזמן הגלילה, כך שהשורות שאתם קוראים לא זזות.",
+      "backToTop": "חזרה למעלה"
     },
     "export": {
-      "title": "Export",
-      "json": "Export JSON",
-      "csv": "Export CSV",
-      "running": "Exporting events…",
-      "done_one": "{{count}} event exported",
-      "done_other": "{{count}} events exported",
-      "cut": "Only the first {{limit}} are in the file. Narrow the filters to get the rest.",
-      "failed": "Couldn't export the events"
+      "title": "ייצוא",
+      "json": "ייצוא JSON",
+      "csv": "ייצוא CSV",
+      "running": "מייצא אירועים…",
+      "done_zero": "{{count}} אירועים יוצאו",
+      "done_one": "{{count}} אירוע יוצא",
+      "done_two": "{{count}} אירועים יוצאו",
+      "done_few": "{{count}} אירועים יוצאו",
+      "done_many": "{{count}} אירועים יוצאו",
+      "done_other": "{{count}} אירועים יוצאו",
+      "cut": "בקובץ רק {{limit}} הראשונים. צמצמו את הסינון כדי לקבל את השאר.",
+      "failed": "לא ניתן היה לייצא את האירועים"
     },
     "empty": {
       "noMatches": {
-        "title": "No events match",
-        "description": "Nothing matches these filters in this period.",
-        "lastSeen": "Nothing matches in this period. The last matching event was {{time}}.",
-        "widen": "Show {{period}}",
-        "clear": "Clear filters"
+        "title": "אין אירועים תואמים",
+        "description": "שום דבר אינו תואם את הסינון הזה בתקופה זו.",
+        "lastSeen": "שום דבר אינו תואם בתקופה זו. האירוע התואם האחרון היה {{time}}.",
+        "widen": "הצג {{period}}",
+        "clear": "נקה סינון"
       },
       "noEvents": {
-        "title": "No events yet",
-        "description": "Plugins write here when they exchange data, take a payment or get a webhook. Store code writes through getEventLogger.",
-        "test": "Send test event",
-        "docs": "How to write events"
+        "title": "עדיין אין אירועים",
+        "description": "תוספים כותבים לכאן כשהם מחליפים נתונים, גובים תשלום או מקבלים Webhook. קוד החנות כותב דרך getEventLogger.",
+        "test": "שלח אירוע בדיקה",
+        "docs": "איך כותבים אירועים"
       },
       "unavailable": {
-        "title": "Can't read events",
-        "rejected": "{{storage}} refused the request. Check its address and key in medusa-config.ts.",
-        "unreachable": "{{storage}} doesn't answer. Each batch of new events is retried for about half a minute and then dropped.",
-        "description": "Check that the storage is running and its address in medusa-config.ts.",
-        "withFallback": "Read {{fallback}} meanwhile, or check the storage.",
-        "retry": "Retry",
-        "readFallback": "Read {{fallback}}"
+        "title": "לא ניתן לקרוא אירועים",
+        "rejected": "{{storage}} דחה את הבקשה. בדקו את הכתובת והמפתח שלו ב-medusa-config.ts.",
+        "unreachable": "{{storage}} אינו עונה. כל אצווה של אירועים חדשים נשלחת שוב במשך כחצי דקה ואז נזרקת.",
+        "description": "ודאו שמאגר האחסון פועל ובדקו את הכתובת שלו ב-medusa-config.ts.",
+        "withFallback": "בינתיים קראו מ-{{fallback}}, או בדקו את מאגר האחסון.",
+        "retry": "נסה שוב",
+        "readFallback": "קריאה מ-{{fallback}}"
       },
       "notConfigured": {
-        "title": "Nowhere to write events",
-        "docs": "Set up a storage"
+        "title": "אין לאן לכתוב אירועים",
+        "docs": "הגדרת מאגר אחסון"
       },
       "noReader": {
-        "title": "No storage to read from"
+        "title": "אין מאגר אחסון לקריאה"
       }
+    },
+    "widget": {
+      "title": "יומן אירועים",
+      "live": "בזמן אמת: אירועים חדשים מופיעים כשהם נכתבים",
+      "periods": {
+        "24h": "24 השעות האחרונות",
+        "7d": "7 הימים האחרונים",
+        "30d": "30 הימים האחרונים",
+        "none": "אין אירועים ב-30 הימים האחרונים"
+      },
+      "periodHints": {
+        "24h": "נספר ב-24 השעות האחרונות, כי האינטגרציה כתבה אירועים היום",
+        "7d": "אין אירועים ב-24 השעות האחרונות, ולכן הספירה מכסה את 7 הימים האחרונים",
+        "30d": "אין אירועים ב-7 הימים האחרונים, ולכן הספירה מכסה את 30 הימים האחרונים"
+      },
+      "countHint": "הצג אירועי {{level}} של תקופה זו ביומן האירועים",
+      "latest": "האירועים האחרונים",
+      "justNow": "ברגע זה",
+      "shown_zero": "{{shown}} מתוך {{formatted}} אירועים",
+      "shown_one": "{{shown}} מתוך {{formatted}} אירוע",
+      "shown_two": "{{shown}} מתוך {{formatted}} אירועים",
+      "shown_few": "{{shown}} מתוך {{formatted}} אירועים",
+      "shown_many": "{{shown}} מתוך {{formatted}} אירועים",
+      "shown_other": "{{shown}} מתוך {{formatted}} אירועים",
+      "shownUncounted_zero": "{{formatted}} אירועים",
+      "shownUncounted_one": "{{formatted}} אירוע",
+      "shownUncounted_two": "{{formatted}} אירועים",
+      "shownUncounted_few": "{{formatted}} אירועים",
+      "shownUncounted_many": "{{formatted}} אירועים",
+      "shownUncounted_other": "{{formatted}} אירועים",
+      "all_zero": "כל {{formatted}} האירועים",
+      "all_one": "{{formatted}} אירוע",
+      "all_two": "כל {{formatted}} האירועים",
+      "all_few": "כל {{formatted}} האירועים",
+      "all_many": "כל {{formatted}} האירועים",
+      "all_other": "כל {{formatted}} האירועים",
+      "showMore": "הצג עוד {{count}}",
+      "viewAll": "הצג הכול",
+      "noEvents": {
+        "title": "עדיין אין אירועים",
+        "description": "{{name}} כותב לכאן בזמן העבודה: מה יובא או נשלח ומה נכשל.",
+        "docs": "איך האינטגרציה עובדת"
+      },
+      "storageDown": {
+        "title": "לא ניתן לקרוא אירועים",
+        "unreachable": "{{storage}} אינו עונה. אירועים מ-{{name}} נשלחים שוב במשך כחצי דקה ואז נזרקים.",
+        "rejected": "{{storage}} דחה את הבקשה. בדקו את הכתובת והמפתח שלו ב-medusa-config.ts.",
+        "storageAt": "{{name}} ב-{{address}}",
+        "unknownStorage": "מאגר האחסון",
+        "retry": "נסה שוב",
+        "storages": "מאגרי אחסון"
+      },
+      "noStorage": {
+        "title": "אין לאן לכתוב אירועים",
+        "description": "למודול יומן האירועים אין מאגר אחסון, ולכן אירועים מ-{{name}} אינם נשמרים.",
+        "setup": "הגדרת מאגר אחסון"
+      },
+      "setupStorage": {
+        "title": "הגדרת מאגר אחסון",
+        "intro": "יומן האירועים מותקן, אך אין לו עדיין מאגר אחסון, ולכן הוא אינו שומר את האירועים של {{name}}.",
+        "explain": "מאגר אחסון הוא המקום שבו האירועים נשמרים. הוסיפו אחד ל-medusa-config.ts, והעמוד הזה יציג את האירועים האחרונים ואת הספירה שלהם ל-24 השעות האחרונות.",
+        "free": "שני מאגרי האחסון חינמיים.",
+        "choose": "בחירת מאגר אחסון",
+        "memory": "בזיכרון, לפיתוח: event-log-local. אין מה להפעיל, אך האירועים נעלמים אחרי הפעלה מחדש.",
+        "victorialogs": "VictoriaLogs, לייצור: event-log-victorialogs. הקונטיינר שלכם שומר אירועים כל עוד תגדירו.",
+        "restart": "הפעילו מחדש את Medusa. {{name}} מתחיל לכתוב אירועים מיד.",
+        "guide": "פתיחת מדריך מאגרי האחסון",
+        "close": "סגור"
+      }
+    },
+    "orderWidget": {
+      "empty": {
+        "title": "עדיין אין אירועים להזמנה זו",
+        "description": "Medusa, ספקי תשלום ואינטגרציות כותבים לכאן מה קורה להזמנה ולתשלומים שלה."
+      },
+      "storageDown": "מאגר האחסון של יומן האירועים אינו עונה, ולכן לא ניתן להציג את אירועי ההזמנה."
     }
   }
 }

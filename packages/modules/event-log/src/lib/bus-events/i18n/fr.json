@@ -1,0 +1,110 @@
+{
+  "eventLog": {
+    "bus": {
+      "source": "Medusa",
+      "events": {
+        "order_placed": {
+          "label": "Commande passée",
+          "message": "Commande #{{display_id}} passée"
+        },
+        "order_canceled": {
+          "label": "Commande annulée",
+          "message": "Commande #{{display_id}} annulée"
+        },
+        "order_completed": {
+          "label": "Commande terminée",
+          "message": "Commande #{{display_id}} terminée"
+        },
+        "order_archived": {
+          "label": "Commande archivée",
+          "message": "Commande #{{display_id}} archivée"
+        },
+        "order_updated": {
+          "label": "Commande mise à jour",
+          "message": "Commande #{{display_id}} mise à jour"
+        },
+        "order_fulfillment_created": {
+          "label": "Expédition créée",
+          "message": "Expédition créée pour la commande #{{display_id}}"
+        },
+        "order_fulfillment_canceled": {
+          "label": "Expédition annulée",
+          "message": "Expédition annulée pour la commande #{{display_id}}"
+        },
+        "order_return_requested": {
+          "label": "Retour demandé",
+          "message": "Retour demandé pour la commande #{{display_id}}"
+        },
+        "order_return_received": {
+          "label": "Retour reçu",
+          "message": "Retour reçu pour la commande #{{display_id}}"
+        },
+        "order_claim_created": {
+          "label": "Réclamation créée",
+          "message": "Réclamation créée pour la commande #{{display_id}}"
+        },
+        "order_exchange_created": {
+          "label": "Échange créé",
+          "message": "Échange créé pour la commande #{{display_id}}"
+        },
+        "order_transfer_requested": {
+          "label": "Transfert de commande demandé",
+          "message": "Transfert de la commande #{{display_id}} demandé"
+        },
+        "order_edit_requested": {
+          "label": "Modification de commande demandée",
+          "message": "Modification de la commande #{{display_id}} demandée"
+        },
+        "order_edit_confirmed": {
+          "label": "Modification de commande confirmée",
+          "message": "Modification de la commande #{{display_id}} confirmée"
+        },
+        "order_edit_canceled": {
+          "label": "Modification de commande annulée",
+          "message": "Modification de la commande #{{display_id}} annulée"
+        },
+        "payment_captured": {
+          "label": "Paiement capturé",
+          "message": "Paiement de {{amount}} {{currency_code}} capturé pour la commande #{{display_id}}"
+        },
+        "payment_refunded": {
+          "label": "Paiement remboursé",
+          "message": "Remboursement de {{amount}} {{currency_code}} pour la commande #{{display_id}}"
+        },
+        "shipment_created": {
+          "label": "Envoi créé",
+          "message": "Commande #{{display_id}} expédiée"
+        },
+        "delivery_created": {
+          "label": "Livraison créée",
+          "message": "Commande #{{display_id}} livrée"
+        },
+        "customer_created": {
+          "label": "Client créé",
+          "message": "Client créé"
+        },
+        "customer_deleted": {
+          "label": "Client supprimé",
+          "message": "Client supprimé"
+        }
+      },
+      "attributes": {
+        "order_id": "Commande",
+        "display_id": "Numéro de commande",
+        "payment_id": "Paiement",
+        "amount": "Montant",
+        "currency_code": "Monnaie",
+        "provider_id": "Fournisseur de paiement",
+        "fulfillment_id": "Expédition",
+        "return_id": "Retour",
+        "claim_id": "Réclamation",
+        "exchange_id": "Échange",
+        "order_change_id": "Modification de commande",
+        "customer_id": "Client",
+        "no_notification": "Sans notification",
+        "actions": "Modifications",
+        "event_group_id": "Exécution du workflow"
+      }
+    }
+  }
+}

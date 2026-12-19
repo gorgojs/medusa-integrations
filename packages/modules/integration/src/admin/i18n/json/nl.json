@@ -108,49 +108,49 @@
     "back": "Terug naar integraties",
     "license": {
       "title": {
-        "pending": "Checking license",
-        "active": "License active",
-        "renews": "License active, renews {{date}}",
-        "until": "License until {{date}}",
-        "ending": "License ends {{when}}",
-        "ended": "Subscription ended {{date}}",
-        "missing": "License key not set",
-        "malformed": "License key has the wrong format",
-        "invalid_key": "License key not accepted",
-        "no_subscription": "No subscription for this package",
-        "domain_not_allowed": "Domain not in the project",
-        "version_after_cutoff": "Version released after the subscription ended",
-        "version_unverifiable": "Version could not be verified",
-        "unknown": "License refused",
-        "unreachable": "License not checked"
+        "pending": "Licentie controleren",
+        "active": "Licentie actief",
+        "renews": "Licentie actief, wordt verlengd op {{date}}",
+        "until": "Licentie tot {{date}}",
+        "ending": "Licentie eindigt {{when}}",
+        "ended": "Abonnement beëindigd op {{date}}",
+        "missing": "Licentiesleutel niet ingesteld",
+        "malformed": "Licentiesleutel heeft het verkeerde formaat",
+        "invalid_key": "Licentiesleutel niet geaccepteerd",
+        "no_subscription": "Geen abonnement voor dit pakket",
+        "domain_not_allowed": "Domein hoort niet bij het project",
+        "version_after_cutoff": "Versie verschenen nadat het abonnement was beëindigd",
+        "version_unverifiable": "Versie kon niet worden geverifieerd",
+        "unknown": "Licentie geweigerd",
+        "unreachable": "Licentie niet gecontroleerd"
       },
       "hint": {
-        "pending": "The check runs at startup and takes a few seconds",
-        "ending": "The installed version keeps working. Renew to get new versions",
-        "ended": "The license covers versions up to {{version}}",
-        "missing": "Add GORGO_LICENSE_KEY to the environment of the Medusa server and worker, then restart them",
-        "malformed": "GORGO_LICENSE_KEY does not look like a project key",
-        "invalid_key": "The key is unknown or revoked",
-        "no_subscription": "Project “{{project}}” has no subscription for this package",
-        "domain_not_allowed": "{{host}} is not among the domains of project “{{project}}”",
-        "version_after_cutoff": "Install {{version}} or renew the subscription",
-        "version_unverifiable": "The check will run again automatically",
-        "unknown": "The license service refused the key",
-        "unreachable": "The license service is unreachable. The check will run again in 15 minutes"
+        "pending": "De controle draait bij het opstarten en duurt een paar seconden",
+        "ending": "De geïnstalleerde versie blijft werken. Verleng om nieuwe versies te krijgen",
+        "ended": "De licentie dekt versies tot en met {{version}}",
+        "missing": "Voeg GORGO_LICENSE_KEY toe aan de omgeving van de Medusa-server en de worker en herstart ze",
+        "malformed": "GORGO_LICENSE_KEY lijkt niet op een projectsleutel",
+        "invalid_key": "De sleutel is onbekend of ingetrokken",
+        "no_subscription": "Project “{{project}}” heeft geen abonnement voor dit pakket",
+        "domain_not_allowed": "{{host}} staat niet bij de domeinen van project “{{project}}”",
+        "version_after_cutoff": "Installeer {{version}} of verleng het abonnement",
+        "version_unverifiable": "De controle wordt automatisch opnieuw uitgevoerd",
+        "unknown": "De licentieservice heeft de sleutel geweigerd",
+        "unreachable": "De licentieservice is niet bereikbaar. De controle wordt over 15 minuten opnieuw uitgevoerd"
       },
       "action": {
-        "account": "Open account",
-        "renew": "Renew",
-        "getKey": "Get a key",
-        "reissueKey": "Reissue key",
-        "subscribe": "Subscribe",
-        "addDomain": "Add domain"
+        "account": "Gorgo-dashboard",
+        "renew": "Verlengen",
+        "getKey": "Sleutel ophalen",
+        "reissueKey": "Sleutel opnieuw uitgeven",
+        "subscribe": "Abonneren",
+        "addDomain": "Domein toevoegen"
       },
-      "checked": "checked {{when}}",
-      "local": "local",
-      "plan": "{{name}}-abonnement",
-      "recheck": "Check now",
-      "recheckFailed": "Could not check the license"
+      "checked": "gecontroleerd {{when}}",
+      "local": "lokaal",
+      "plan": "Abonnement {{name}}",
+      "recheck": "Nu controleren",
+      "recheckFailed": "De licentie kon niet worden gecontroleerd"
     },
     "history": {
       "title": "Wijzigingsgeschiedenis",
@@ -251,41 +251,41 @@
       }
     },
     "eventLog": {
-      "title": "Event Log",
+      "title": "Gebeurtenislogboek",
       "levels": {
         "debug": "Debug",
         "info": "Info",
-        "warn": "Warning",
-        "error": "Error"
+        "warn": "Waarschuwing",
+        "error": "Fout"
       },
       "notInstalled": {
-        "badge": "Not installed",
-        "title": "See everything {{name}} does",
-        "description": "The Event Log module keeps what {{name}} imported, what failed and why. Install it to see the latest events here.",
+        "badge": "Niet geïnstalleerd",
+        "title": "Zie alles wat {{name}} doet",
+        "description": "De module Gebeurtenislogboek bewaart wat {{name}} heeft geïmporteerd, wat is mislukt en waarom. Installeer hem om hier de laatste gebeurtenissen te zien.",
         "sample": {
           "finished": {
-            "label": "Exchange finished",
-            "message": "Exchange finished (orders) in 74 ms"
+            "label": "Uitwisseling voltooid",
+            "message": "Uitwisseling voltooid (bestellingen) in 74 ms"
           },
           "failed": {
-            "label": "Sign-in failed",
-            "message": "Couldn't sign in (wrong login or password)"
+            "label": "Inloggen mislukt",
+            "message": "Inloggen niet gelukt (verkeerde gebruikersnaam of wachtwoord)"
           }
         },
-        "setup": "Set up Event Log"
+        "setup": "Gebeurtenislogboek instellen"
       },
-      "open": "Open Event Log",
+      "open": "Gebeurtenislogboek openen",
       "setup": {
-        "title": "Set up Event Log",
-        "intro": "Event Log keeps a journal of what your integrations do: every exchange with {{name}}, every payment status change, every error with its reason.",
-        "explain": "Once it's installed, this page shows the latest events of {{name}} and their counts for the last 24 hours. Every event opens with its details, the events of the same run and the raw JSON.",
-        "free": "Event Log is free. Keep events in memory while you develop, or in your own VictoriaLogs in production.",
-        "howTo": "How to set it up",
-        "install": "Install the package in your Medusa project.",
-        "configure": "Add the module to medusa-config.ts and choose where to keep events.",
-        "restart": "Restart Medusa. {{name}} starts writing events right away.",
-        "guide": "Open setup guide",
-        "close": "Close"
+        "title": "Gebeurtenislogboek instellen",
+        "intro": "Het gebeurtenislogboek houdt bij wat je integraties doen: elke uitwisseling met {{name}}, elke wijziging van de betaalstatus, elke fout met de reden.",
+        "explain": "Zodra het is geïnstalleerd, toont deze pagina de laatste gebeurtenissen van {{name}} en hun aantallen voor de laatste 24 uur. Elke gebeurtenis opent met haar details, de gebeurtenissen van dezelfde uitvoering en de ruwe JSON.",
+        "free": "Het gebeurtenislogboek is gratis. Bewaar gebeurtenissen in het geheugen tijdens de ontwikkeling, of in productie in je eigen VictoriaLogs.",
+        "howTo": "Zo stel je het in",
+        "install": "Installeer het pakket in je Medusa-project.",
+        "configure": "Voeg de module toe aan medusa-config.ts en kies waar gebeurtenissen worden bewaard.",
+        "restart": "Herstart Medusa. {{name}} begint meteen met het schrijven van gebeurtenissen.",
+        "guide": "Installatiegids openen",
+        "close": "Sluiten"
       }
     }
   }

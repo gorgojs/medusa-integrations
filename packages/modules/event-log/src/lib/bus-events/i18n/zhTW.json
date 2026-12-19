@@ -1,0 +1,110 @@
+{
+  "eventLog": {
+    "bus": {
+      "source": "Medusa",
+      "events": {
+        "order_placed": {
+          "label": "訂單已建立",
+          "message": "訂單 #{{display_id}} 已建立"
+        },
+        "order_canceled": {
+          "label": "訂單已取消",
+          "message": "訂單 #{{display_id}} 已取消"
+        },
+        "order_completed": {
+          "label": "訂單已完成",
+          "message": "訂單 #{{display_id}} 已完成"
+        },
+        "order_archived": {
+          "label": "訂單已封存",
+          "message": "訂單 #{{display_id}} 已封存"
+        },
+        "order_updated": {
+          "label": "訂單已更新",
+          "message": "訂單 #{{display_id}} 已更新"
+        },
+        "order_fulfillment_created": {
+          "label": "出貨已建立",
+          "message": "訂單 #{{display_id}} 的出貨已建立"
+        },
+        "order_fulfillment_canceled": {
+          "label": "出貨已取消",
+          "message": "訂單 #{{display_id}} 的出貨已取消"
+        },
+        "order_return_requested": {
+          "label": "已請求退貨",
+          "message": "訂單 #{{display_id}} 已請求退貨"
+        },
+        "order_return_received": {
+          "label": "退貨已收到",
+          "message": "訂單 #{{display_id}} 的退貨已收到"
+        },
+        "order_claim_created": {
+          "label": "索賠已建立",
+          "message": "訂單 #{{display_id}} 的索賠已建立"
+        },
+        "order_exchange_created": {
+          "label": "換貨已建立",
+          "message": "訂單 #{{display_id}} 的換貨已建立"
+        },
+        "order_transfer_requested": {
+          "label": "已請求訂單轉移",
+          "message": "訂單 #{{display_id}} 已請求轉移"
+        },
+        "order_edit_requested": {
+          "label": "已請求訂單編輯",
+          "message": "訂單 #{{display_id}} 已請求編輯"
+        },
+        "order_edit_confirmed": {
+          "label": "訂單編輯已確認",
+          "message": "訂單 #{{display_id}} 的編輯已確認"
+        },
+        "order_edit_canceled": {
+          "label": "訂單編輯已取消",
+          "message": "訂單 #{{display_id}} 的編輯已取消"
+        },
+        "payment_captured": {
+          "label": "付款已收取",
+          "message": "訂單 #{{display_id}} 已收取付款 {{amount}} {{currency_code}}"
+        },
+        "payment_refunded": {
+          "label": "付款已退款",
+          "message": "訂單 #{{display_id}} 退款 {{amount}} {{currency_code}}"
+        },
+        "shipment_created": {
+          "label": "貨件已建立",
+          "message": "訂單 #{{display_id}} 已寄出"
+        },
+        "delivery_created": {
+          "label": "送達已建立",
+          "message": "訂單 #{{display_id}} 已送達"
+        },
+        "customer_created": {
+          "label": "顧客已建立",
+          "message": "顧客已建立"
+        },
+        "customer_deleted": {
+          "label": "顧客已刪除",
+          "message": "顧客已刪除"
+        }
+      },
+      "attributes": {
+        "order_id": "訂單",
+        "display_id": "訂單編號",
+        "payment_id": "付款",
+        "amount": "金額",
+        "currency_code": "貨幣",
+        "provider_id": "付款提供者",
+        "fulfillment_id": "出貨",
+        "return_id": "退貨",
+        "claim_id": "索賠",
+        "exchange_id": "換貨",
+        "order_change_id": "訂單變更",
+        "customer_id": "顧客",
+        "no_notification": "不傳送通知",
+        "actions": "變更內容",
+        "event_group_id": "工作流程執行"
+      }
+    }
+  }
+}

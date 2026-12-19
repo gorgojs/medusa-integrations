@@ -1,0 +1,110 @@
+{
+  "eventLog": {
+    "bus": {
+      "source": "Medusa",
+      "events": {
+        "order_placed": {
+          "label": "注文が完了しました",
+          "message": "注文 #{{display_id}} が完了しました"
+        },
+        "order_canceled": {
+          "label": "注文がキャンセルされました",
+          "message": "注文 #{{display_id}} がキャンセルされました"
+        },
+        "order_completed": {
+          "label": "注文が完結しました",
+          "message": "注文 #{{display_id}} が完結しました"
+        },
+        "order_archived": {
+          "label": "注文がアーカイブされました",
+          "message": "注文 #{{display_id}} がアーカイブされました"
+        },
+        "order_updated": {
+          "label": "注文が更新されました",
+          "message": "注文 #{{display_id}} が更新されました"
+        },
+        "order_fulfillment_created": {
+          "label": "フルフィルメントが作成されました",
+          "message": "注文 #{{display_id}} のフルフィルメントが作成されました"
+        },
+        "order_fulfillment_canceled": {
+          "label": "フルフィルメントがキャンセルされました",
+          "message": "注文 #{{display_id}} のフルフィルメントがキャンセルされました"
+        },
+        "order_return_requested": {
+          "label": "返品がリクエストされました",
+          "message": "注文 #{{display_id}} の返品がリクエストされました"
+        },
+        "order_return_received": {
+          "label": "返品を受け取りました",
+          "message": "注文 #{{display_id}} の返品を受け取りました"
+        },
+        "order_claim_created": {
+          "label": "クレームが作成されました",
+          "message": "注文 #{{display_id}} のクレームが作成されました"
+        },
+        "order_exchange_created": {
+          "label": "交換が作成されました",
+          "message": "注文 #{{display_id}} の交換が作成されました"
+        },
+        "order_transfer_requested": {
+          "label": "注文移転がリクエストされました",
+          "message": "注文 #{{display_id}} の移転がリクエストされました"
+        },
+        "order_edit_requested": {
+          "label": "注文編集がリクエストされました",
+          "message": "注文 #{{display_id}} の編集がリクエストされました"
+        },
+        "order_edit_confirmed": {
+          "label": "注文編集が確認されました",
+          "message": "注文 #{{display_id}} の編集が確認されました"
+        },
+        "order_edit_canceled": {
+          "label": "注文編集がキャンセルされました",
+          "message": "注文 #{{display_id}} の編集がキャンセルされました"
+        },
+        "payment_captured": {
+          "label": "支払いが確定されました",
+          "message": "注文 #{{display_id}} の支払い {{amount}} {{currency_code}} が確定されました"
+        },
+        "payment_refunded": {
+          "label": "支払いが返金されました",
+          "message": "注文 #{{display_id}} の返金 {{amount}} {{currency_code}}"
+        },
+        "shipment_created": {
+          "label": "出荷が作成されました",
+          "message": "注文 #{{display_id}} が配送されました"
+        },
+        "delivery_created": {
+          "label": "配達が作成されました",
+          "message": "注文 #{{display_id}} が配達されました"
+        },
+        "customer_created": {
+          "label": "顧客が作成されました",
+          "message": "顧客が作成されました"
+        },
+        "customer_deleted": {
+          "label": "顧客が削除されました",
+          "message": "顧客が削除されました"
+        }
+      },
+      "attributes": {
+        "order_id": "注文",
+        "display_id": "注文番号",
+        "payment_id": "支払い",
+        "amount": "金額",
+        "currency_code": "通貨",
+        "provider_id": "決済プロバイダー",
+        "fulfillment_id": "フルフィルメント",
+        "return_id": "返品",
+        "claim_id": "クレーム",
+        "exchange_id": "交換",
+        "order_change_id": "注文変更",
+        "customer_id": "顧客",
+        "no_notification": "通知なし",
+        "actions": "変更内容",
+        "event_group_id": "ワークフローの実行"
+      }
+    }
+  }
+}

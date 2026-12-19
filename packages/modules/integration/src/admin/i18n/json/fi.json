@@ -1,0 +1,292 @@
+{
+  "integration": {
+    "list": {
+      "title": "Integraatiot",
+      "subtitle": "Hallitse integraatioiden asetuksia",
+      "browseIntegrations": "Selaa integraatioita",
+      "learnMore": "Opi rakentamaan integraatioita",
+      "searchPlaceholder": "Etsi integraatioita",
+      "empty": "Integraatioita ei ole rekisteröity. Määritä palveluntarjoajat integraatiolisäosan options.providers-asetuksessa tiedostossa medusa-config.",
+      "emptyFiltered": "Mikään integraatio ei vastaa suodattimia.",
+      "tested": "testattu",
+      "testFailed": "testi epäonnistui",
+      "tabs": {
+        "all": "Kaikki"
+      }
+    },
+    "browse": {
+      "title": "Selaa",
+      "subtitle": "Etsi saatavilla olevia integraatioita",
+      "publish": "Lisää integraatio",
+      "learnMore": "Opi rakentamaan ja julkaisemaan oma integraatio",
+      "searchPlaceholder": "Etsi integraatioita",
+      "by": "tekijä {{author}}",
+      "installed": "Asennettu",
+      "notInstalled": "Ei asennettu",
+      "add": "Lisää",
+      "settings": "Asetukset",
+      "install_docs": "Lue ohjeet",
+      "install_empty": "Tämän integraation asennusohjeita ei ole vielä saatavilla.",
+      "install_truncated": "Nämä ohjeet ovat liian pitkiä näytettäviksi tässä — avaa dokumentaatio.",
+      "buy": "Osta",
+      "perMonth": "{{price}} / kk",
+      "from": "alkaen {{price}}"
+    },
+    "columns": {
+      "integration": "Integraatio",
+      "description": "Kuvaus",
+      "category": "Kategoria",
+      "status": "Tila"
+    },
+    "status": {
+      "notConfigured": "Ei määritetty",
+      "incomplete": "Keskeneräinen",
+      "enabled": "Käytössä",
+      "disabled": "Pois käytöstä",
+      "configured": "Määritetty",
+      "connected": "Yhdistetty",
+      "connectionFailed": "Yhteys epäonnistui"
+    },
+    "meta": {
+      "version": "v{{version}}",
+      "authorPrefix": "tekijä"
+    },
+    "labels": {
+      "category": "Kategoria"
+    },
+    "categories": {
+      "payment": "Maksu",
+      "notification": "Ilmoitus",
+      "fulfillment": "Toimitus",
+      "search": "Haku",
+      "content": "Sisältö",
+      "analytics": "Analytiikka",
+      "authentication": "Todennus",
+      "erp": "ERP",
+      "crm": "CRM",
+      "pim": "PIM",
+      "marketplace": "Markkinapaikka",
+      "feed": "Syöte",
+      "file_providers": "Tiedostopalveluntarjoajat",
+      "tax": "Vero",
+      "subscriptions": "Kestotilaukset",
+      "reviews": "Arvostelut",
+      "admin": "Admin",
+      "other": "Muut"
+    },
+    "actions": {
+      "test": "Testaa yhteys",
+      "enable": "Ota käyttöön",
+      "disable": "Poista käytöstä",
+      "delete": "Poista",
+      "edit": "Muokkaa",
+      "save": "Tallenna",
+      "cancel": "Peruuta"
+    },
+    "delete": {
+      "title": "Poista määritys",
+      "description": "Poistetaanko palvelun {{name}} tallennettu määritys? Tätä ei voi perua."
+    },
+    "form": {
+      "required": "{{field}} on pakollinen",
+      "invalidJson": "Virheellinen JSON",
+      "keepSecret": "•••••• – jätä tyhjäksi säilyttääksesi",
+      "items": "{{count}} kohdetta"
+    },
+    "toast": {
+      "saved": "Tallennettu",
+      "saveFailed": "Tallennus epäonnistui",
+      "connectionOk": "Yhteys toimii",
+      "testFailed": "Testi epäonnistui",
+      "enabled": "Otettu käyttöön",
+      "disabled": "Poistettu käytöstä",
+      "deleted": "Määritys poistettu",
+      "deleteFailed": "Poisto epäonnistui",
+      "updateFailed": "Päivitys epäonnistui"
+    },
+    "unknown": "Tuntematon integraatio \"{{id}}\".",
+    "back": "Takaisin integraatioihin",
+    "license": {
+      "title": {
+        "pending": "Tarkistetaan lisenssiä",
+        "active": "Lisenssi voimassa",
+        "renews": "Lisenssi voimassa, uusiutuu {{date}}",
+        "until": "Lisenssi voimassa {{date}} asti",
+        "ending": "Lisenssi päättyy {{when}}",
+        "ended": "Tilaus päättyi {{date}}",
+        "missing": "Lisenssiavainta ei ole asetettu",
+        "malformed": "Lisenssiavaimen muoto on väärä",
+        "invalid_key": "Lisenssiavainta ei hyväksytty",
+        "no_subscription": "Tälle paketille ei ole tilausta",
+        "domain_not_allowed": "Verkkotunnus ei kuulu projektiin",
+        "version_after_cutoff": "Versio julkaistiin tilauksen päättymisen jälkeen",
+        "version_unverifiable": "Versiota ei voitu vahvistaa",
+        "unknown": "Lisenssi hylättiin",
+        "unreachable": "Lisenssiä ei tarkistettu"
+      },
+      "hint": {
+        "pending": "Tarkistus ajetaan käynnistyksessä, ja se kestää muutaman sekunnin",
+        "ending": "Asennettu versio toimii edelleen. Uusi tilaus saadaksesi uudet versiot",
+        "ended": "Lisenssi kattaa versiot versioon {{version}} asti",
+        "missing": "Lisää GORGO_LICENSE_KEY Medusa-palvelimen ja workerin ympäristöön ja käynnistä ne uudelleen",
+        "malformed": "GORGO_LICENSE_KEY ei näytä projektiavaimelta",
+        "invalid_key": "Avain on tuntematon tai peruutettu",
+        "no_subscription": "Projektilla ”{{project}}” ei ole tilausta tälle paketille",
+        "domain_not_allowed": "{{host}} ei kuulu projektin ”{{project}}” verkkotunnuksiin",
+        "version_after_cutoff": "Asenna {{version}} tai uusi tilaus",
+        "version_unverifiable": "Tarkistus ajetaan automaattisesti uudelleen",
+        "unknown": "Lisenssipalvelu hylkäsi avaimen",
+        "unreachable": "Lisenssipalvelua ei tavoiteta. Tarkistus ajetaan uudelleen 15 minuutin kuluttua"
+      },
+      "action": {
+        "account": "Gorgo-hallintapaneeli",
+        "renew": "Uusi",
+        "getKey": "Hae avain",
+        "reissueKey": "Myönnä avain uudelleen",
+        "subscribe": "Tilaa",
+        "addDomain": "Lisää verkkotunnus"
+      },
+      "checked": "tarkistettu {{when}}",
+      "local": "paikallinen",
+      "plan": "Paketti {{name}}",
+      "recheck": "Tarkista nyt",
+      "recheckFailed": "Lisenssiä ei voitu tarkistaa"
+    },
+    "history": {
+      "title": "Muutoshistoria",
+      "empty": "Ei vielä muutoksia",
+      "viewAll": "Näytä kaikki",
+      "by": "Tekijä",
+      "shown_zero": "Näytetään {{shown}} / {{count}} muutosta",
+      "shown_one": "Näytetään {{shown}} / {{count}} muutos",
+      "shown_two": "Näytetään {{shown}} / {{count}} muutosta",
+      "shown_few": "Näytetään {{shown}} / {{count}} muutosta",
+      "shown_many": "Näytetään {{shown}} / {{count}} muutosta",
+      "shown_other": "Näytetään {{shown}} / {{count}} muutosta",
+      "events": {
+        "enabled": "Integraatio otettu käyttöön",
+        "disabled": "Integraatio poistettu käytöstä",
+        "deleted": "Asetukset poistettu",
+        "other": "Asetuksia muutettu",
+        "fieldsSet_zero": "{{count}} kenttää asetettu",
+        "fieldsSet_one": "{{count}} kenttä asetettu",
+        "fieldsSet_two": "{{count}} kenttää asetettu",
+        "fieldsSet_few": "{{count}} kenttää asetettu",
+        "fieldsSet_many": "{{count}} kenttää asetettu",
+        "fieldsSet_other": "{{count}} kenttää asetettu",
+        "fieldsChanged_zero": "{{count}} kenttää muutettu",
+        "fieldsChanged_one": "{{count}} kenttä muutettu",
+        "fieldsChanged_two": "{{count}} kenttää muutettu",
+        "fieldsChanged_few": "{{count}} kenttää muutettu",
+        "fieldsChanged_many": "{{count}} kenttää muutettu",
+        "fieldsChanged_other": "{{count}} kenttää muutettu",
+        "fieldsDeleted_zero": "{{count}} kenttää poistettu",
+        "fieldsDeleted_one": "{{count}} kenttä poistettu",
+        "fieldsDeleted_two": "{{count}} kenttää poistettu",
+        "fieldsDeleted_few": "{{count}} kenttää poistettu",
+        "fieldsDeleted_many": "{{count}} kenttää poistettu",
+        "fieldsDeleted_other": "{{count}} kenttää poistettu"
+      },
+      "types": {
+        "created": "Kentät asetettu",
+        "updated": "Kenttiä muutettu",
+        "enabled": "Integraatio otettu käyttöön",
+        "disabled": "Integraatio poistettu käytöstä",
+        "deleted": "Asetukset poistettu"
+      },
+      "secret": {
+        "set": "Arvo asetettu",
+        "replaced": "Arvo korvattu",
+        "removed": "Arvo poistettu",
+        "hidden": "Arvo piilotettu"
+      },
+      "actors": {
+        "system": "Järjestelmä",
+        "unknownUser": "Poistettu käyttäjä"
+      },
+      "fields": {
+        "title": "Nimi"
+      },
+      "truncated": "(lyhennetty)",
+      "pageSubtitle": "Kuka muutti integraatioiden asetuksia ja milloin.",
+      "emptyFiltered": "Mikään muutos ei vastaa suodattimia",
+      "search": "Haku",
+      "sort": {
+        "tooltip": "Lajittele",
+        "aToZ": "A–Ö",
+        "zToA": "Ö–A",
+        "oldestFirst": "Vanhin ensin",
+        "newestFirst": "Uusin ensin"
+      },
+      "columns": {
+        "time": "Aika",
+        "integration": "Integraatio",
+        "event": "Tapahtuma",
+        "author": "Tekijä",
+        "fields": "Kentät"
+      },
+      "filters": {
+        "integration": "Integraatio",
+        "event": "Tapahtuma",
+        "author": "Tekijä",
+        "period": "Päivämäärä",
+        "clearAll": "Tyhjennä kaikki",
+        "add": "Lisää suodatin"
+      },
+      "detail": {
+        "title": "Muutoksen tiedot",
+        "general": "Yleiset",
+        "metadata": "Metatiedot",
+        "changes": "Muutokset",
+        "integration": "Integraatio",
+        "author": "Tekijä",
+        "time": "Aika",
+        "ip": "IP-osoite",
+        "userAgent": "Asiakasohjelma",
+        "requestId": "Pyynnön tunnus",
+        "notFound": "Muutosta ei löytynyt",
+        "copyJson": "Kopioi JSON-muodossa",
+        "copied": "Kopioitu leikepöydälle",
+        "copyFailed": "Leikepöydälle kopiointi epäonnistui"
+      }
+    },
+    "eventLog": {
+      "title": "Tapahtumaloki",
+      "levels": {
+        "debug": "Debug",
+        "info": "Info",
+        "warn": "Varoitus",
+        "error": "Virhe"
+      },
+      "notInstalled": {
+        "badge": "Ei asennettu",
+        "title": "Näe kaikki, mitä {{name}} tekee",
+        "description": "Tapahtumaloki-moduuli tallentaa, mitä {{name}} on tuonut, mikä on epäonnistunut ja miksi. Asenna se nähdäksesi viimeisimmät tapahtumat täällä.",
+        "sample": {
+          "finished": {
+            "label": "Tiedonsiirto valmis",
+            "message": "Tiedonsiirto valmis (tilaukset) ajassa 74 ms"
+          },
+          "failed": {
+            "label": "Kirjautuminen epäonnistui",
+            "message": "Kirjautuminen ei onnistunut (väärä tunnus tai salasana)"
+          }
+        },
+        "setup": "Ota tapahtumaloki käyttöön"
+      },
+      "open": "Avaa tapahtumaloki",
+      "setup": {
+        "title": "Ota tapahtumaloki käyttöön",
+        "intro": "Tapahtumaloki pitää kirjaa siitä, mitä integraatiosi tekevät: jokainen tiedonsiirto palvelun {{name}} kanssa, jokainen maksun tilan muutos ja jokainen virhe syineen.",
+        "explain": "Kun se on asennettu, tällä sivulla näkyvät palvelun {{name}} viimeisimmät tapahtumat ja niiden määrät viimeisen 24 tunnin ajalta. Jokainen tapahtuma avautuu tietoineen, saman ajon tapahtumineen ja raakana JSON-muotona.",
+        "free": "Tapahtumaloki on ilmainen. Säilytä tapahtumat muistissa kehityksen aikana tai omassa VictoriaLogsissa tuotannossa.",
+        "howTo": "Näin otat sen käyttöön",
+        "install": "Asenna paketti Medusa-projektiisi.",
+        "configure": "Lisää moduuli tiedostoon medusa-config.ts ja valitse, minne tapahtumat tallennetaan.",
+        "restart": "Käynnistä Medusa uudelleen. {{name}} alkaa kirjoittaa tapahtumia heti.",
+        "guide": "Avaa käyttöönotto-opas",
+        "close": "Sulje"
+      }
+    }
+  }
+}

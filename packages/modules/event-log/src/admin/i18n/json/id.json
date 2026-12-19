@@ -1,9 +1,9 @@
 {
   "eventLog": {
     "status": {
-      "succeeded": "Succeeded",
-      "partial": "With warnings",
-      "failed": "Failed"
+      "succeeded": "Berhasil",
+      "partial": "Dengan peringatan",
+      "failed": "Gagal"
     },
     "duration": {
       "ms": "{{ms}} ms",
@@ -12,217 +12,368 @@
       "hm": "{{h}} h {{m}} min"
     },
     "page": {
-      "title": "Event Log",
-      "subtitle": "What plugins did: exchanges, imports, webhooks and errors",
-      "search": "Search messages",
-      "empty": "No events yet. They appear once a plugin runs.",
-      "emptyFiltered": "No events match your filters.",
-      "refresh": "Refresh",
-      "copyLink": "Copy link to this view",
-      "linkCopied": "Link copied",
-      "loadingMore": "Loading more events…",
-      "allShown_one": "{{formatted}} event, all shown",
-      "allShown_other": "{{formatted}} events, all shown",
-      "limitReached": "Showing the first {{shown}} of {{total}}. Narrow the filters or the period to see the rest."
+      "title": "Log Peristiwa",
+      "subtitle": "Apa yang dilakukan plugin dan kode toko: pertukaran data, pembayaran, webhook, dan kesalahan",
+      "search": "Cari pesan, peristiwa, atau ID",
+      "empty": "Belum ada peristiwa. Peristiwa muncul setelah plugin berjalan.",
+      "emptyFiltered": "Tidak ada peristiwa yang cocok dengan filter Anda.",
+      "refresh": "Segarkan",
+      "copyLink": "Salin tautan ke tampilan ini",
+      "linkCopied": "Tautan disalin",
+      "loadingMore": "Memuat peristiwa lainnya…",
+      "allShown_zero": "{{formatted}} peristiwa, semuanya ditampilkan",
+      "allShown_one": "{{formatted}} peristiwa, semuanya ditampilkan",
+      "allShown_two": "{{formatted}} peristiwa, semuanya ditampilkan",
+      "allShown_few": "{{formatted}} peristiwa, semuanya ditampilkan",
+      "allShown_many": "{{formatted}} peristiwa, semuanya ditampilkan",
+      "allShown_other": "{{formatted}} peristiwa, semuanya ditampilkan",
+      "limitReached": "Menampilkan {{shown}} pertama dari {{total}}. Persempit filter atau periode untuk melihat sisanya."
     },
     "columns": {
-      "time": "Time",
-      "source": "Source",
-      "level": "Level",
-      "event": "Event",
-      "message": "Message"
+      "time": "Waktu",
+      "source": "Sumber",
+      "level": "Tingkat",
+      "event": "Peristiwa",
+      "message": "Pesan"
     },
     "sort": {
-      "tooltip": "Sort",
-      "asc": "Ascending",
-      "desc": "Descending"
+      "tooltip": "Urutkan",
+      "asc": "Naik",
+      "desc": "Turun"
     },
     "levels": {
       "debug": "Debug",
       "info": "Info",
-      "warn": "Warning",
-      "error": "Error"
+      "warn": "Peringatan",
+      "error": "Kesalahan"
     },
     "period": {
-      "custom": "Custom",
-      "from": "From",
-      "to": "To",
-      "label": "Period",
-      "live": "Live",
-      "wholeRun": "Whole run",
-      "wholeRunHint": "The run sets the time. Remove the run filter to pick a period.",
+      "custom": "Rentang kustom",
+      "from": "Dari",
+      "to": "Sampai",
+      "label": "Periode",
+      "live": "Langsung",
+      "wholeRun": "Seluruh eksekusi",
+      "wholeRunHint": "Waktu ditentukan oleh eksekusi. Hapus filter eksekusi untuk memilih periode.",
       "presets": {
-        "15m": "Last 15 minutes",
-        "1h": "Last hour",
-        "24h": "Last 24 hours",
-        "7d": "Last 7 days",
-        "30d": "Last 30 days"
+        "15m": "15 menit terakhir",
+        "1h": "1 jam terakhir",
+        "24h": "24 jam terakhir",
+        "7d": "7 hari terakhir",
+        "30d": "30 hari terakhir"
       },
-      "now": "Now",
-      "apply": "Apply"
+      "now": "Sekarang",
+      "apply": "Terapkan"
     },
     "sources": {
-      "app": "App"
+      "app": "Aplikasi"
     },
     "event": {
-      "loading": "Loading…",
-      "notFound": "This event wasn't found. It may have expired.",
-      "instance": "Instance",
-      "status": "Result",
-      "duration": "Duration",
-      "run": "Run",
-      "showRun": "All events of this run",
-      "id": "Event ID",
-      "attributes": "Details",
-      "noAttributes": "No details",
-      "heading": "Event details",
-      "message": "Message",
-      "copyMessage": "Copy message",
-      "previous": "Newer event",
-      "next": "Older event",
-      "copyLink": "Copy link to this event",
-      "linkCopied": "Link copied",
-      "showAllEvent": "Show all such events",
-      "showAllSource": "Show all events of this source",
-      "showAllInstance": "Show all events of this instance",
-      "around": "Around this event",
-      "showInTable": "Show in table",
-      "thisEvent": "this event",
-      "copyJson": "Copy as JSON",
-      "copied": "Copied"
+      "loading": "Memuat…",
+      "notFound": "Peristiwa ini tidak ditemukan. Mungkin sudah kedaluwarsa.",
+      "instance": "Instans",
+      "status": "Hasil",
+      "duration": "Durasi",
+      "run": "Eksekusi",
+      "showRun": "Tampilkan semua peristiwa eksekusi ini",
+      "id": "ID peristiwa",
+      "attributes": "Detail",
+      "noAttributes": "Tidak ada detail",
+      "heading": "Detail peristiwa",
+      "message": "Pesan",
+      "copyMessage": "Salin pesan",
+      "previous": "Peristiwa lebih baru",
+      "next": "Peristiwa lebih lama",
+      "copyLink": "Salin tautan ke peristiwa ini",
+      "linkCopied": "Tautan disalin",
+      "showAllEvent": "Tampilkan semua peristiwa serupa",
+      "showAllSource": "Tampilkan semua peristiwa dari sumber ini",
+      "showAllInstance": "Tampilkan semua peristiwa dari instans ini",
+      "around": "Di sekitar peristiwa ini",
+      "showInTable": "Tampilkan di tabel",
+      "thisEvent": "peristiwa ini",
+      "copyJson": "Salin sebagai JSON",
+      "copied": "Tersalin",
+      "tabs": {
+        "overview": "Ringkasan",
+        "json": "JSON"
+      },
+      "jsonLabel_zero": "event.json · {{count}} kunci",
+      "jsonLabel_one": "event.json · {{count}} kunci",
+      "jsonLabel_two": "event.json · {{count}} kunci",
+      "jsonLabel_few": "event.json · {{count}} kunci",
+      "jsonLabel_many": "event.json · {{count}} kunci",
+      "jsonLabel_other": "event.json · {{count}} kunci",
+      "related": "Riwayat pesanan"
     },
     "boolean": {
-      "true": "Yes",
-      "false": "No"
+      "true": "Ya",
+      "false": "Tidak"
     },
     "banners": {
       "notConfigured": {
-        "description_one": "Plugins write their events to the server output only. {{count}} event since the last restart wasn't kept. Add a storage to medusa-config.ts:",
-        "description_other": "Plugins write their events to the server output only. {{count}} events since the last restart weren't kept. Add a storage to medusa-config.ts:"
+        "description_zero": "Plugin hanya menulis peristiwa ke output server. {{count}} peristiwa sejak restart terakhir tidak tersimpan. Tambahkan penyimpanan di medusa-config.ts:",
+        "description_one": "Plugin hanya menulis peristiwa ke output server. {{count}} peristiwa sejak restart terakhir tidak tersimpan. Tambahkan penyimpanan di medusa-config.ts:",
+        "description_two": "Plugin hanya menulis peristiwa ke output server. {{count}} peristiwa sejak restart terakhir tidak tersimpan. Tambahkan penyimpanan di medusa-config.ts:",
+        "description_few": "Plugin hanya menulis peristiwa ke output server. {{count}} peristiwa sejak restart terakhir tidak tersimpan. Tambahkan penyimpanan di medusa-config.ts:",
+        "description_many": "Plugin hanya menulis peristiwa ke output server. {{count}} peristiwa sejak restart terakhir tidak tersimpan. Tambahkan penyimpanan di medusa-config.ts:",
+        "description_other": "Plugin hanya menulis peristiwa ke output server. {{count}} peristiwa sejak restart terakhir tidak tersimpan. Tambahkan penyimpanan di medusa-config.ts:"
       },
       "inMemory": {
-        "title": "The event log is kept in the server's memory",
-        "description": "event-log-local is meant for development. In production the event log is lost on every restart, and with separate server and worker processes you only see one of them. Use event-log-victorialogs."
+        "title": "Log peristiwa disimpan di memori server",
+        "description": "event-log-local ditujukan untuk pengembangan. Di produksi, log peristiwa hilang setiap kali restart, dan dengan proses server dan worker yang terpisah Anda hanya melihat salah satunya. Gunakan event-log-victorialogs."
       },
-      "noReader": "Events are being written, but none of the storages can be read from Admin."
+      "noReader": "Peristiwa sedang ditulis, tetapi tidak ada penyimpanan yang dapat dibaca dari Admin."
+    },
+    "notices": {
+      "key_rejected": {
+        "title": "Gorgo tidak menerima kunci proyek",
+        "description": "Peristiwa tidak disimpan di Gorgo. Pastikan GORGO_LICENSE_KEY berisi kunci dari dasbor Gorgo."
+      },
+      "subscription_required": {
+        "title": "Gorgo tidak menyimpan peristiwa proyek ini",
+        "description": "Gorgo menyimpan log paket berbayar selama langganannya aktif, dan proyek ini tidak memiliki langganan tersebut. Setelah Anda berlangganan paket, peristiwanya disimpan dalam 5 menit, tanpa restart."
+      },
+      "quota_exceeded": {
+        "title": "Kuota Gorgo Logs sudah habis",
+        "description": "Peristiwa tidak disimpan sampai peristiwa lama kedaluwarsa. Paket yang lebih besar langsung menyimpannya lagi."
+      },
+      "quota_limited": {
+        "title": "Kuota Gorgo Logs hampir habis",
+        "description": "Hanya peringatan dan kesalahan yang disimpan. Paket yang lebih besar menyimpan semuanya lagi."
+      },
+      "sources_rejected": {
+        "title": "Langganan plugin telah berakhir",
+        "description": "Peristiwa dari {{sources}} tidak disimpan di Gorgo. Sisanya disimpan. Perpanjang langganan plugin agar peristiwanya disimpan lagi."
+      },
+      "sources_over_quota": {
+        "title": "Penyimpanan beberapa sumber sudah habis",
+        "description": "Peristiwa dari {{sources}} tidak disimpan di Gorgo sampai peristiwa lama keluar dari penyimpanan. Sisanya disimpan. Paket yang lebih besar menyimpannya lagi."
+      },
+      "sources_need_tariff": {
+        "title": "Peristiwa beberapa sumber tidak disimpan di Gorgo",
+        "description": "Gorgo menyimpan log paket berbayar selama langganannya aktif. Peristiwa dari {{sources}} tidak disimpan di Gorgo."
+      },
+      "actions": {
+        "subscribe": "Berlangganan",
+        "upgrade": "Ganti paket",
+        "renew": "Perpanjang",
+        "key": "Kunci proyek"
+      }
     },
     "storages": {
-      "title": "Where the event log is written",
-      "subtitle": "Set in medusa-config.ts. Every event goes to each storage.",
-      "default": "Default",
-      "ok": "Working",
-      "failing": "Failing",
-      "off": "Off",
-      "never": "never",
-      "lastError": "Last error at {{time}}: {{message}}",
-      "pick": "Storage",
-      "button": "Storages",
-      "readFrom": "Read from",
-      "manage": "Storages…",
+      "title": "Penyimpanan",
+      "subtitle": "Tempat log peristiwa ditulis. Setiap peristiwa masuk ke setiap penyimpanan, dan Admin membaca yang bawaan. Penyimpanan diatur di medusa-config.ts.",
+      "default": "Bawaan",
+      "ok": "Berfungsi",
+      "failing": "Gagal",
+      "off": "Nonaktif",
+      "never": "tidak pernah",
+      "lastError": "Gagal {{time}}: {{message}}",
+      "pick": "Penyimpanan",
+      "button": "Penyimpanan",
+      "readFrom": "Baca dari",
+      "manage": "Penyimpanan…",
       "facts": {
-        "address": "Address",
-        "keeps": "Keeps",
-        "kept": "Kept",
-        "sent": "Sent",
-        "queue": "Queue"
+        "address": "Alamat",
+        "keeps": "Menyimpan",
+        "kept": "Tersimpan",
+        "sent": "Terkirim",
+        "queue": "Antrean"
       },
-      "keepsLevel": "{{level}} and above",
-      "keptInMemory": "{{kept}} of {{capacity}} events in memory",
-      "sent_one": "{{formatted}} event · last {{last}}",
-      "sent_other": "{{formatted}} events · last {{last}}",
-      "queue": "{{queued}} waiting · {{dropped}} dropped",
-      "localNote": "Memory of this Medusa process. Events are lost on restart and aren't seen by a worker or a script. For production, add VictoriaLogs.",
-      "checkAgain": "Check again",
-      "checkedAt": "Checked {{time}}",
-      "howToAdd": "How to add a storage",
-      "close": "Close",
+      "keepsLevel": "{{level}} ke atas",
+      "keptInMemory": "{{kept}} dari {{capacity}} peristiwa di memori",
+      "sent_zero": "{{formatted}} peristiwa · terakhir {{last}}",
+      "sent_one": "{{formatted}} peristiwa · terakhir {{last}}",
+      "sent_two": "{{formatted}} peristiwa · terakhir {{last}}",
+      "sent_few": "{{formatted}} peristiwa · terakhir {{last}}",
+      "sent_many": "{{formatted}} peristiwa · terakhir {{last}}",
+      "sent_other": "{{formatted}} peristiwa · terakhir {{last}}",
+      "queue": "{{queued}} menunggu · {{dropped}} dibuang",
+      "localNote": "Memori proses Medusa ini. Peristiwa hilang saat restart dan tidak terlihat oleh worker atau skrip. Untuk produksi, tambahkan VictoriaLogs.",
+      "checkAgain": "Periksa lagi",
+      "checkedAt": "Diperiksa {{time}}",
+      "howToAdd": "Cara menambahkan penyimpanan",
+      "close": "Tutup",
       "check": {
-        "button": "Check storage",
-        "running": "Writing a test event and looking for it…",
+        "button": "Periksa penyimpanan",
+        "running": "Menulis peristiwa uji dan mencarinya…",
         "seconds": "{{s}} s",
-        "answeredIn": "Answered in {{ms}} ms",
-        "foundHint": "Admin reads what the storage writes.",
-        "queueWaits": "While the storage doesn't answer, each batch of events is retried for about half a minute and then dropped.",
-        "notReadable": "Admin can't read this storage, so the event isn't looked for.",
-        "works": "The storage works",
-        "broken": "The storage check failed",
+        "answeredIn": "Menjawab dalam {{ms}} ms",
+        "foundHint": "Admin membaca apa yang ditulis penyimpanan.",
+        "queueWaits": "Selama penyimpanan tidak menjawab, setiap kelompok peristiwa dicoba ulang sekitar setengah menit lalu dibuang.",
+        "notReadable": "Admin tidak dapat membaca penyimpanan ini, jadi peristiwa tidak dicari.",
+        "works": "Penyimpanan berfungsi",
+        "broken": "Pemeriksaan penyimpanan gagal",
         "steps": {
           "reachable": {
-            "ok": "Reachable",
-            "failed": "Not reachable",
-            "skipped": "Not checked"
+            "ok": "Dapat dijangkau",
+            "failed": "Tidak dapat dijangkau",
+            "skipped": "Tidak diperiksa"
           },
           "written": {
-            "ok": "Test event written",
-            "failed": "Test event not written",
-            "skipped": "Test event not written"
+            "ok": "Peristiwa uji tertulis",
+            "failed": "Peristiwa uji tidak tertulis",
+            "skipped": "Peristiwa uji tidak tertulis"
           },
           "found": {
-            "ok": "Found by search in {{time}}",
-            "failed": "Written, but not found",
-            "skipped": "Search not checked"
+            "ok": "Ditemukan lewat pencarian dalam {{time}}",
+            "failed": "Tertulis, tetapi tidak ditemukan",
+            "skipped": "Pencarian tidak diperiksa"
           }
         }
       }
     },
     "chart": {
-      "total_one": "{{formatted}} event",
-      "total_other": "{{formatted}} events",
-      "label": "Events per level over the period",
-      "none": "No events",
-      "now": "Now"
+      "total_zero": "{{formatted}} peristiwa",
+      "total_one": "{{formatted}} peristiwa",
+      "total_two": "{{formatted}} peristiwa",
+      "total_few": "{{formatted}} peristiwa",
+      "total_many": "{{formatted}} peristiwa",
+      "total_other": "{{formatted}} peristiwa",
+      "label": "Peristiwa per tingkat selama periode",
+      "none": "Tidak ada peristiwa",
+      "now": "Sekarang"
     },
     "filters": {
-      "all": "All",
-      "selected_one": "{{count}} selected",
-      "selected_other": "{{count}} selected"
+      "all": "Semua",
+      "selected_zero": "{{count}} dipilih",
+      "selected_one": "{{count}} dipilih",
+      "selected_two": "{{count}} dipilih",
+      "selected_few": "{{count}} dipilih",
+      "selected_many": "{{count}} dipilih",
+      "selected_other": "{{count}} dipilih"
     },
     "live": {
-      "newEvents_one": "{{count}} new event",
-      "newEvents_other": "{{count}} new events",
-      "hint": "They wait at the top while you scroll, so the rows you're reading don't move.",
-      "backToTop": "Back to top"
+      "newEvents_zero": "{{count}} peristiwa baru",
+      "newEvents_one": "{{count}} peristiwa baru",
+      "newEvents_two": "{{count}} peristiwa baru",
+      "newEvents_few": "{{count}} peristiwa baru",
+      "newEvents_many": "{{count}} peristiwa baru",
+      "newEvents_other": "{{count}} peristiwa baru",
+      "hint": "Peristiwa menunggu di bagian atas saat Anda menggulir, sehingga baris yang sedang dibaca tidak bergeser.",
+      "backToTop": "Kembali ke atas"
     },
     "export": {
-      "title": "Export",
-      "json": "Export JSON",
-      "csv": "Export CSV",
-      "running": "Exporting events…",
-      "done_one": "{{count}} event exported",
-      "done_other": "{{count}} events exported",
-      "cut": "Only the first {{limit}} are in the file. Narrow the filters to get the rest.",
-      "failed": "Couldn't export the events"
+      "title": "Ekspor",
+      "json": "Ekspor JSON",
+      "csv": "Ekspor CSV",
+      "running": "Mengekspor peristiwa…",
+      "done_zero": "{{count}} peristiwa diekspor",
+      "done_one": "{{count}} peristiwa diekspor",
+      "done_two": "{{count}} peristiwa diekspor",
+      "done_few": "{{count}} peristiwa diekspor",
+      "done_many": "{{count}} peristiwa diekspor",
+      "done_other": "{{count}} peristiwa diekspor",
+      "cut": "Hanya {{limit}} pertama yang ada di file. Persempit filter untuk mendapatkan sisanya.",
+      "failed": "Tidak dapat mengekspor peristiwa"
     },
     "empty": {
       "noMatches": {
-        "title": "No events match",
-        "description": "Nothing matches these filters in this period.",
-        "lastSeen": "Nothing matches in this period. The last matching event was {{time}}.",
-        "widen": "Show {{period}}",
-        "clear": "Clear filters"
+        "title": "Tidak ada peristiwa yang cocok",
+        "description": "Tidak ada yang cocok dengan filter ini pada periode ini.",
+        "lastSeen": "Tidak ada yang cocok pada periode ini. Peristiwa terakhir yang cocok terjadi {{time}}.",
+        "widen": "Tampilkan {{period}}",
+        "clear": "Hapus filter"
       },
       "noEvents": {
-        "title": "No events yet",
-        "description": "Plugins write here when they exchange data, take a payment or get a webhook. Store code writes through getEventLogger.",
-        "test": "Send test event",
-        "docs": "How to write events"
+        "title": "Belum ada peristiwa",
+        "description": "Plugin menulis di sini saat bertukar data, menerima pembayaran, atau menerima webhook. Kode toko menulis lewat getEventLogger.",
+        "test": "Kirim peristiwa uji",
+        "docs": "Cara menulis peristiwa"
       },
       "unavailable": {
-        "title": "Can't read events",
-        "rejected": "{{storage}} refused the request. Check its address and key in medusa-config.ts.",
-        "unreachable": "{{storage}} doesn't answer. Each batch of new events is retried for about half a minute and then dropped.",
-        "description": "Check that the storage is running and its address in medusa-config.ts.",
-        "withFallback": "Read {{fallback}} meanwhile, or check the storage.",
-        "retry": "Retry",
-        "readFallback": "Read {{fallback}}"
+        "title": "Tidak dapat membaca peristiwa",
+        "rejected": "{{storage}} menolak permintaan. Periksa alamat dan kuncinya di medusa-config.ts.",
+        "unreachable": "{{storage}} tidak menjawab. Setiap kelompok peristiwa baru dicoba ulang sekitar setengah menit lalu dibuang.",
+        "description": "Pastikan penyimpanan berjalan dan periksa alamatnya di medusa-config.ts.",
+        "withFallback": "Sementara itu baca {{fallback}}, atau periksa penyimpanan.",
+        "retry": "Coba lagi",
+        "readFallback": "Baca {{fallback}}"
       },
       "notConfigured": {
-        "title": "Nowhere to write events",
-        "docs": "Set up a storage"
+        "title": "Tidak ada tempat menulis peristiwa",
+        "docs": "Siapkan penyimpanan"
       },
       "noReader": {
-        "title": "No storage to read from"
+        "title": "Tidak ada penyimpanan untuk dibaca"
       }
+    },
+    "widget": {
+      "title": "Log Peristiwa",
+      "live": "Langsung: peristiwa baru muncul saat ditulis",
+      "periods": {
+        "24h": "24 jam terakhir",
+        "7d": "7 hari terakhir",
+        "30d": "30 hari terakhir",
+        "none": "Tidak ada peristiwa dalam 30 hari terakhir"
+      },
+      "periodHints": {
+        "24h": "Dihitung selama 24 jam terakhir, karena integrasi menulis peristiwa hari ini",
+        "7d": "Tidak ada peristiwa dalam 24 jam terakhir, jadi hitungan mencakup 7 hari terakhir",
+        "30d": "Tidak ada peristiwa dalam 7 hari terakhir, jadi hitungan mencakup 30 hari terakhir"
+      },
+      "countHint": "Tampilkan peristiwa tingkat {{level}} pada periode ini di Log Peristiwa",
+      "latest": "Peristiwa terbaru",
+      "justNow": "baru saja",
+      "shown_zero": "{{shown}} dari {{formatted}} peristiwa",
+      "shown_one": "{{shown}} dari {{formatted}} peristiwa",
+      "shown_two": "{{shown}} dari {{formatted}} peristiwa",
+      "shown_few": "{{shown}} dari {{formatted}} peristiwa",
+      "shown_many": "{{shown}} dari {{formatted}} peristiwa",
+      "shown_other": "{{shown}} dari {{formatted}} peristiwa",
+      "shownUncounted_zero": "{{formatted}} peristiwa",
+      "shownUncounted_one": "{{formatted}} peristiwa",
+      "shownUncounted_two": "{{formatted}} peristiwa",
+      "shownUncounted_few": "{{formatted}} peristiwa",
+      "shownUncounted_many": "{{formatted}} peristiwa",
+      "shownUncounted_other": "{{formatted}} peristiwa",
+      "all_zero": "Semua {{formatted}} peristiwa",
+      "all_one": "Semua {{formatted}} peristiwa",
+      "all_two": "Semua {{formatted}} peristiwa",
+      "all_few": "Semua {{formatted}} peristiwa",
+      "all_many": "Semua {{formatted}} peristiwa",
+      "all_other": "Semua {{formatted}} peristiwa",
+      "showMore": "Tampilkan {{count}} lagi",
+      "viewAll": "Lihat semua",
+      "noEvents": {
+        "title": "Belum ada peristiwa",
+        "description": "{{name}} menulis di sini saat bekerja: apa yang diimpor atau dikirim dan apa yang gagal.",
+        "docs": "Cara kerja integrasi"
+      },
+      "storageDown": {
+        "title": "Tidak dapat membaca peristiwa",
+        "unreachable": "{{storage}} tidak menjawab. Peristiwa dari {{name}} dicoba ulang sekitar setengah menit lalu dibuang.",
+        "rejected": "{{storage}} menolak permintaan. Periksa alamat dan kuncinya di medusa-config.ts.",
+        "storageAt": "{{name}} di {{address}}",
+        "unknownStorage": "Penyimpanan",
+        "retry": "Coba lagi",
+        "storages": "Penyimpanan"
+      },
+      "noStorage": {
+        "title": "Tidak ada tempat menulis peristiwa",
+        "description": "Modul Log Peristiwa belum memiliki penyimpanan, sehingga peristiwa dari {{name}} tidak disimpan.",
+        "setup": "Siapkan penyimpanan"
+      },
+      "setupStorage": {
+        "title": "Siapkan penyimpanan",
+        "intro": "Log Peristiwa sudah terpasang, tetapi belum memiliki penyimpanan, sehingga peristiwa {{name}} tidak disimpan.",
+        "explain": "Penyimpanan adalah tempat peristiwa disimpan. Tambahkan satu di medusa-config.ts, dan halaman ini akan menampilkan peristiwa terbaru beserta jumlahnya selama 24 jam terakhir.",
+        "free": "Kedua penyimpanan gratis.",
+        "choose": "Pilih penyimpanan",
+        "memory": "Di memori, untuk pengembangan: event-log-local. Tidak ada yang perlu dijalankan, tetapi peristiwa hilang setelah restart.",
+        "victorialogs": "VictoriaLogs, untuk produksi: event-log-victorialogs. Kontainer Anda sendiri menyimpan peristiwa selama waktu yang Anda tetapkan.",
+        "restart": "Restart Medusa. {{name}} langsung mulai menulis peristiwa.",
+        "guide": "Buka panduan penyimpanan",
+        "close": "Tutup"
+      }
+    },
+    "orderWidget": {
+      "empty": {
+        "title": "Belum ada peristiwa untuk pesanan ini",
+        "description": "Medusa, penyedia pembayaran, dan integrasi menulis di sini apa yang terjadi pada pesanan dan pembayarannya."
+      },
+      "storageDown": "Penyimpanan Log Peristiwa tidak menjawab, jadi peristiwa pesanan ini tidak dapat ditampilkan."
     }
   }
 }

@@ -1,228 +1,379 @@
 {
   "eventLog": {
     "status": {
-      "succeeded": "Succeeded",
-      "partial": "With warnings",
-      "failed": "Failed"
+      "succeeded": "成功",
+      "partial": "警告あり",
+      "failed": "失敗"
     },
     "duration": {
       "ms": "{{ms}} ms",
-      "s": "{{s}} s",
-      "minSec": "{{m}} min {{s}} s",
-      "hm": "{{h}} h {{m}} min"
+      "s": "{{s}} 秒",
+      "minSec": "{{m}} 分 {{s}} 秒",
+      "hm": "{{h}} 時間 {{m}} 分"
     },
     "page": {
-      "title": "Event Log",
-      "subtitle": "What plugins did: exchanges, imports, webhooks and errors",
-      "search": "Search messages",
-      "empty": "No events yet. They appear once a plugin runs.",
-      "emptyFiltered": "No events match your filters.",
-      "refresh": "Refresh",
-      "copyLink": "Copy link to this view",
-      "linkCopied": "Link copied",
-      "loadingMore": "Loading more events…",
-      "allShown_one": "{{formatted}} event, all shown",
-      "allShown_other": "{{formatted}} events, all shown",
-      "limitReached": "Showing the first {{shown}} of {{total}}. Narrow the filters or the period to see the rest."
+      "title": "イベントログ",
+      "subtitle": "プラグインとストアのコードが行ったこと：データ交換、支払い、Webhook、エラー",
+      "search": "メッセージ、イベント、IDを検索",
+      "empty": "イベントはまだありません。プラグインが動作すると表示されます。",
+      "emptyFiltered": "フィルターに一致するイベントはありません。",
+      "refresh": "更新",
+      "copyLink": "このビューのリンクをコピー",
+      "linkCopied": "リンクをコピーしました",
+      "loadingMore": "イベントをさらに読み込み中…",
+      "allShown_zero": "{{formatted}} 件のイベント、すべて表示中",
+      "allShown_one": "{{formatted}} 件のイベント、すべて表示中",
+      "allShown_two": "{{formatted}} 件のイベント、すべて表示中",
+      "allShown_few": "{{formatted}} 件のイベント、すべて表示中",
+      "allShown_many": "{{formatted}} 件のイベント、すべて表示中",
+      "allShown_other": "{{formatted}} 件のイベント、すべて表示中",
+      "limitReached": "{{total}} 件中、最初の {{shown}} 件を表示しています。残りを見るには、フィルターや期間を絞り込んでください。"
     },
     "columns": {
-      "time": "Time",
-      "source": "Source",
-      "level": "Level",
-      "event": "Event",
-      "message": "Message"
+      "time": "時刻",
+      "source": "ソース",
+      "level": "レベル",
+      "event": "イベント",
+      "message": "メッセージ"
     },
     "sort": {
-      "tooltip": "Sort",
-      "asc": "Ascending",
-      "desc": "Descending"
+      "tooltip": "並べ替え",
+      "asc": "昇順",
+      "desc": "降順"
     },
     "levels": {
       "debug": "Debug",
       "info": "Info",
-      "warn": "Warning",
-      "error": "Error"
+      "warn": "警告",
+      "error": "エラー"
     },
     "period": {
-      "custom": "Custom",
-      "from": "From",
-      "to": "To",
-      "label": "Period",
-      "live": "Live",
-      "wholeRun": "Whole run",
-      "wholeRunHint": "The run sets the time. Remove the run filter to pick a period.",
+      "custom": "期間を指定",
+      "from": "開始",
+      "to": "終了",
+      "label": "期間",
+      "live": "ライブ",
+      "wholeRun": "実行全体",
+      "wholeRunHint": "期間は実行によって決まります。期間を選ぶには、実行のフィルターを外してください。",
       "presets": {
-        "15m": "Last 15 minutes",
-        "1h": "Last hour",
-        "24h": "Last 24 hours",
-        "7d": "Last 7 days",
-        "30d": "Last 30 days"
+        "15m": "過去15分",
+        "1h": "過去1時間",
+        "24h": "過去24時間",
+        "7d": "過去7日間",
+        "30d": "過去30日間"
       },
-      "now": "Now",
-      "apply": "Apply"
+      "now": "現在",
+      "apply": "適用"
     },
     "sources": {
-      "app": "App"
+      "app": "アプリ"
     },
     "event": {
-      "loading": "Loading…",
-      "notFound": "This event wasn't found. It may have expired.",
-      "instance": "Instance",
-      "status": "Result",
-      "duration": "Duration",
-      "run": "Run",
-      "showRun": "All events of this run",
-      "id": "Event ID",
-      "attributes": "Details",
-      "noAttributes": "No details",
-      "heading": "Event details",
-      "message": "Message",
-      "copyMessage": "Copy message",
-      "previous": "Newer event",
-      "next": "Older event",
-      "copyLink": "Copy link to this event",
-      "linkCopied": "Link copied",
-      "showAllEvent": "Show all such events",
-      "showAllSource": "Show all events of this source",
-      "showAllInstance": "Show all events of this instance",
-      "around": "Around this event",
-      "showInTable": "Show in table",
-      "thisEvent": "this event",
-      "copyJson": "Copy as JSON",
-      "copied": "Copied"
+      "loading": "読み込み中…",
+      "notFound": "このイベントは見つかりませんでした。期限切れの可能性があります。",
+      "instance": "インスタンス",
+      "status": "結果",
+      "duration": "所要時間",
+      "run": "実行",
+      "showRun": "この実行のすべてのイベントを表示",
+      "id": "イベントID",
+      "attributes": "詳細",
+      "noAttributes": "詳細はありません",
+      "heading": "イベントの詳細",
+      "message": "メッセージ",
+      "copyMessage": "メッセージをコピー",
+      "previous": "新しいイベント",
+      "next": "古いイベント",
+      "copyLink": "このイベントのリンクをコピー",
+      "linkCopied": "リンクをコピーしました",
+      "showAllEvent": "同じイベントをすべて表示",
+      "showAllSource": "このソースのすべてのイベントを表示",
+      "showAllInstance": "このインスタンスのすべてのイベントを表示",
+      "around": "このイベントの前後",
+      "showInTable": "テーブルで表示",
+      "thisEvent": "このイベント",
+      "copyJson": "JSONとしてコピー",
+      "copied": "コピーしました",
+      "tabs": {
+        "overview": "概要",
+        "json": "JSON"
+      },
+      "jsonLabel_zero": "event.json · {{count}} キー",
+      "jsonLabel_one": "event.json · {{count}} キー",
+      "jsonLabel_two": "event.json · {{count}} キー",
+      "jsonLabel_few": "event.json · {{count}} キー",
+      "jsonLabel_many": "event.json · {{count}} キー",
+      "jsonLabel_other": "event.json · {{count}} キー",
+      "related": "注文履歴"
     },
     "boolean": {
-      "true": "Yes",
-      "false": "No"
+      "true": "はい",
+      "false": "いいえ"
     },
     "banners": {
       "notConfigured": {
-        "description_one": "Plugins write their events to the server output only. {{count}} event since the last restart wasn't kept. Add a storage to medusa-config.ts:",
-        "description_other": "Plugins write their events to the server output only. {{count}} events since the last restart weren't kept. Add a storage to medusa-config.ts:"
+        "description_zero": "プラグインはイベントをサーバー出力にのみ書き込みます。前回の再起動以降の {{count}} 件のイベントは保存されませんでした。medusa-config.ts にストレージを追加してください：",
+        "description_one": "プラグインはイベントをサーバー出力にのみ書き込みます。前回の再起動以降の {{count}} 件のイベントは保存されませんでした。medusa-config.ts にストレージを追加してください：",
+        "description_two": "プラグインはイベントをサーバー出力にのみ書き込みます。前回の再起動以降の {{count}} 件のイベントは保存されませんでした。medusa-config.ts にストレージを追加してください：",
+        "description_few": "プラグインはイベントをサーバー出力にのみ書き込みます。前回の再起動以降の {{count}} 件のイベントは保存されませんでした。medusa-config.ts にストレージを追加してください：",
+        "description_many": "プラグインはイベントをサーバー出力にのみ書き込みます。前回の再起動以降の {{count}} 件のイベントは保存されませんでした。medusa-config.ts にストレージを追加してください：",
+        "description_other": "プラグインはイベントをサーバー出力にのみ書き込みます。前回の再起動以降の {{count}} 件のイベントは保存されませんでした。medusa-config.ts にストレージを追加してください："
       },
       "inMemory": {
-        "title": "The event log is kept in the server's memory",
-        "description": "event-log-local is meant for development. In production the event log is lost on every restart, and with separate server and worker processes you only see one of them. Use event-log-victorialogs."
+        "title": "イベントログはサーバーのメモリに保存されています",
+        "description": "event-log-local は開発用です。本番環境では再起動のたびにイベントログが失われ、サーバーとワーカーのプロセスが別の場合は、どちらか一方のイベントしか見えません。event-log-victorialogs を使用してください。"
       },
-      "noReader": "Events are being written, but none of the storages can be read from Admin."
+      "noReader": "イベントは書き込まれていますが、Admin から読み取れるストレージがありません。"
+    },
+    "notices": {
+      "key_rejected": {
+        "title": "Gorgo がプロジェクトキーを受け付けませんでした",
+        "description": "イベントは Gorgo に保存されません。GORGO_LICENSE_KEY に Gorgo ダッシュボードのキーが設定されているか確認してください。"
+      },
+      "subscription_required": {
+        "title": "Gorgo はこのプロジェクトのイベントを保存していません",
+        "description": "Gorgo は有料パッケージのログをサブスクリプションが有効な間だけ保存します。このプロジェクトには該当するサブスクリプションがありません。パッケージを購読すると、再起動しなくても 5 分以内にイベントが保存されます。"
+      },
+      "quota_exceeded": {
+        "title": "Gorgo Logs の容量を使い切りました",
+        "description": "古いイベントが期限切れになるまで、イベントは保存されません。上位のプランにすると、すぐに保存が再開されます。"
+      },
+      "quota_limited": {
+        "title": "Gorgo Logs の容量が残りわずかです",
+        "description": "警告とエラーのみ保存されます。上位のプランにすると、すべて保存されるようになります。"
+      },
+      "sources_rejected": {
+        "title": "プラグインのサブスクリプションが終了しました",
+        "description": "{{sources}} のイベントは Gorgo に保存されません。それ以外は保存されます。保存を再開するには、プラグインのサブスクリプションを更新してください。"
+      },
+      "sources_over_quota": {
+        "title": "一部のソースのストレージを使い切りました",
+        "description": "{{sources}} のイベントは、古いイベントがストレージから削除されるまで Gorgo に保存されません。それ以外は保存されます。上位のプランにすると、再び保存されます。"
+      },
+      "sources_need_tariff": {
+        "title": "一部のソースのイベントは Gorgo に保存されません",
+        "description": "Gorgo は有料パッケージのログをサブスクリプションが有効な間だけ保存します。{{sources}} のイベントは Gorgo に保存されません。"
+      },
+      "actions": {
+        "subscribe": "購読する",
+        "upgrade": "プランを変更",
+        "renew": "更新する",
+        "key": "プロジェクトキー"
+      }
     },
     "storages": {
-      "title": "Where the event log is written",
-      "subtitle": "Set in medusa-config.ts. Every event goes to each storage.",
-      "default": "Default",
-      "ok": "Working",
-      "failing": "Failing",
-      "off": "Off",
-      "never": "never",
-      "lastError": "Last error at {{time}}: {{message}}",
-      "pick": "Storage",
-      "button": "Storages",
-      "readFrom": "Read from",
-      "manage": "Storages…",
+      "title": "ストレージ",
+      "subtitle": "イベントログの書き込み先です。すべてのイベントが各ストレージに書き込まれ、Admin は既定のストレージを読み取ります。ストレージは medusa-config.ts で設定します。",
+      "default": "既定",
+      "ok": "稼働中",
+      "failing": "エラー",
+      "off": "オフ",
+      "never": "なし",
+      "lastError": "{{time}} に失敗しました：{{message}}",
+      "pick": "ストレージ",
+      "button": "ストレージ",
+      "readFrom": "読み取り元",
+      "manage": "ストレージ…",
       "facts": {
-        "address": "Address",
-        "keeps": "Keeps",
-        "kept": "Kept",
-        "sent": "Sent",
-        "queue": "Queue"
+        "address": "アドレス",
+        "keeps": "保存対象",
+        "kept": "保存済み",
+        "sent": "送信済み",
+        "queue": "キュー"
       },
-      "keepsLevel": "{{level}} and above",
-      "keptInMemory": "{{kept}} of {{capacity}} events in memory",
-      "sent_one": "{{formatted}} event · last {{last}}",
-      "sent_other": "{{formatted}} events · last {{last}}",
-      "queue": "{{queued}} waiting · {{dropped}} dropped",
-      "localNote": "Memory of this Medusa process. Events are lost on restart and aren't seen by a worker or a script. For production, add VictoriaLogs.",
-      "checkAgain": "Check again",
-      "checkedAt": "Checked {{time}}",
-      "howToAdd": "How to add a storage",
-      "close": "Close",
+      "keepsLevel": "{{level}} 以上",
+      "keptInMemory": "メモリ内 {{kept}} / {{capacity}} 件のイベント",
+      "sent_zero": "{{formatted}} 件のイベント · 最終 {{last}}",
+      "sent_one": "{{formatted}} 件のイベント · 最終 {{last}}",
+      "sent_two": "{{formatted}} 件のイベント · 最終 {{last}}",
+      "sent_few": "{{formatted}} 件のイベント · 最終 {{last}}",
+      "sent_many": "{{formatted}} 件のイベント · 最終 {{last}}",
+      "sent_other": "{{formatted}} 件のイベント · 最終 {{last}}",
+      "queue": "待機 {{queued}} 件 · 破棄 {{dropped}} 件",
+      "localNote": "この Medusa プロセスのメモリです。再起動するとイベントは失われ、ワーカーやスクリプトからは見えません。本番環境では VictoriaLogs を追加してください。",
+      "checkAgain": "再確認",
+      "checkedAt": "{{time}} に確認",
+      "howToAdd": "ストレージの追加方法",
+      "close": "閉じる",
       "check": {
-        "button": "Check storage",
-        "running": "Writing a test event and looking for it…",
-        "seconds": "{{s}} s",
-        "answeredIn": "Answered in {{ms}} ms",
-        "foundHint": "Admin reads what the storage writes.",
-        "queueWaits": "While the storage doesn't answer, each batch of events is retried for about half a minute and then dropped.",
-        "notReadable": "Admin can't read this storage, so the event isn't looked for.",
-        "works": "The storage works",
-        "broken": "The storage check failed",
+        "button": "ストレージを確認",
+        "running": "テストイベントを書き込んで検索しています…",
+        "seconds": "{{s}} 秒",
+        "answeredIn": "{{ms}} ms で応答",
+        "foundHint": "Admin はストレージに書き込まれた内容を読み取ります。",
+        "queueWaits": "ストレージが応答しない間、イベントのバッチは約30秒間再試行され、その後破棄されます。",
+        "notReadable": "Admin はこのストレージを読み取れないため、イベントの検索は行いません。",
+        "works": "ストレージは正常に動作しています",
+        "broken": "ストレージの確認に失敗しました",
         "steps": {
           "reachable": {
-            "ok": "Reachable",
-            "failed": "Not reachable",
-            "skipped": "Not checked"
+            "ok": "接続可能",
+            "failed": "接続できません",
+            "skipped": "未確認"
           },
           "written": {
-            "ok": "Test event written",
-            "failed": "Test event not written",
-            "skipped": "Test event not written"
+            "ok": "テストイベントを書き込みました",
+            "failed": "テストイベントを書き込めませんでした",
+            "skipped": "テストイベントは書き込まれていません"
           },
           "found": {
-            "ok": "Found by search in {{time}}",
-            "failed": "Written, but not found",
-            "skipped": "Search not checked"
+            "ok": "{{time}} で検索により検出",
+            "failed": "書き込まれましたが、見つかりませんでした",
+            "skipped": "検索は未確認"
           }
         }
       }
     },
     "chart": {
-      "total_one": "{{formatted}} event",
-      "total_other": "{{formatted}} events",
-      "label": "Events per level over the period",
-      "none": "No events",
-      "now": "Now"
+      "total_zero": "{{formatted}} 件のイベント",
+      "total_one": "{{formatted}} 件のイベント",
+      "total_two": "{{formatted}} 件のイベント",
+      "total_few": "{{formatted}} 件のイベント",
+      "total_many": "{{formatted}} 件のイベント",
+      "total_other": "{{formatted}} 件のイベント",
+      "label": "期間内のレベル別イベント数",
+      "none": "イベントなし",
+      "now": "現在"
     },
     "filters": {
-      "all": "All",
-      "selected_one": "{{count}} selected",
-      "selected_other": "{{count}} selected"
+      "all": "すべて",
+      "selected_zero": "{{count}} 件選択中",
+      "selected_one": "{{count}} 件選択中",
+      "selected_two": "{{count}} 件選択中",
+      "selected_few": "{{count}} 件選択中",
+      "selected_many": "{{count}} 件選択中",
+      "selected_other": "{{count}} 件選択中"
     },
     "live": {
-      "newEvents_one": "{{count}} new event",
-      "newEvents_other": "{{count}} new events",
-      "hint": "They wait at the top while you scroll, so the rows you're reading don't move.",
-      "backToTop": "Back to top"
+      "newEvents_zero": "新しいイベント {{count}} 件",
+      "newEvents_one": "新しいイベント {{count}} 件",
+      "newEvents_two": "新しいイベント {{count}} 件",
+      "newEvents_few": "新しいイベント {{count}} 件",
+      "newEvents_many": "新しいイベント {{count}} 件",
+      "newEvents_other": "新しいイベント {{count}} 件",
+      "hint": "スクロール中は先頭で待機するため、読んでいる行は動きません。",
+      "backToTop": "先頭に戻る"
     },
     "export": {
-      "title": "Export",
-      "json": "Export JSON",
-      "csv": "Export CSV",
-      "running": "Exporting events…",
-      "done_one": "{{count}} event exported",
-      "done_other": "{{count}} events exported",
-      "cut": "Only the first {{limit}} are in the file. Narrow the filters to get the rest.",
-      "failed": "Couldn't export the events"
+      "title": "エクスポート",
+      "json": "JSONをエクスポート",
+      "csv": "CSVをエクスポート",
+      "running": "イベントをエクスポート中…",
+      "done_zero": "{{count}} 件のイベントをエクスポートしました",
+      "done_one": "{{count}} 件のイベントをエクスポートしました",
+      "done_two": "{{count}} 件のイベントをエクスポートしました",
+      "done_few": "{{count}} 件のイベントをエクスポートしました",
+      "done_many": "{{count}} 件のイベントをエクスポートしました",
+      "done_other": "{{count}} 件のイベントをエクスポートしました",
+      "cut": "ファイルには最初の {{limit}} 件のみ含まれています。残りを取得するには、フィルターを絞り込んでください。",
+      "failed": "イベントをエクスポートできませんでした"
     },
     "empty": {
       "noMatches": {
-        "title": "No events match",
-        "description": "Nothing matches these filters in this period.",
-        "lastSeen": "Nothing matches in this period. The last matching event was {{time}}.",
-        "widen": "Show {{period}}",
-        "clear": "Clear filters"
+        "title": "一致するイベントはありません",
+        "description": "この期間にフィルターに一致するものはありません。",
+        "lastSeen": "この期間に一致するものはありません。最後に一致したイベントは {{time}} でした。",
+        "widen": "{{period}} を表示",
+        "clear": "フィルターをクリア"
       },
       "noEvents": {
-        "title": "No events yet",
-        "description": "Plugins write here when they exchange data, take a payment or get a webhook. Store code writes through getEventLogger.",
-        "test": "Send test event",
-        "docs": "How to write events"
+        "title": "イベントはまだありません",
+        "description": "プラグインは、データの交換、支払いの処理、Webhook の受信時にここへ書き込みます。ストアのコードは getEventLogger を通じて書き込みます。",
+        "test": "テストイベントを送信",
+        "docs": "イベントの書き込み方法"
       },
       "unavailable": {
-        "title": "Can't read events",
-        "rejected": "{{storage}} refused the request. Check its address and key in medusa-config.ts.",
-        "unreachable": "{{storage}} doesn't answer. Each batch of new events is retried for about half a minute and then dropped.",
-        "description": "Check that the storage is running and its address in medusa-config.ts.",
-        "withFallback": "Read {{fallback}} meanwhile, or check the storage.",
-        "retry": "Retry",
-        "readFallback": "Read {{fallback}}"
+        "title": "イベントを読み取れません",
+        "rejected": "{{storage}} がリクエストを拒否しました。medusa-config.ts のアドレスとキーを確認してください。",
+        "unreachable": "{{storage}} が応答しません。新しいイベントのバッチは約30秒間再試行され、その後破棄されます。",
+        "description": "ストレージが起動していることと、medusa-config.ts のアドレスを確認してください。",
+        "withFallback": "その間は {{fallback}} を読み取るか、ストレージを確認してください。",
+        "retry": "再試行",
+        "readFallback": "{{fallback}} を読み取る"
       },
       "notConfigured": {
-        "title": "Nowhere to write events",
-        "docs": "Set up a storage"
+        "title": "イベントの書き込み先がありません",
+        "docs": "ストレージを設定"
       },
       "noReader": {
-        "title": "No storage to read from"
+        "title": "読み取れるストレージがありません"
       }
+    },
+    "widget": {
+      "title": "イベントログ",
+      "live": "ライブ：新しいイベントは書き込まれると表示されます",
+      "periods": {
+        "24h": "過去24時間",
+        "7d": "過去7日間",
+        "30d": "過去30日間",
+        "none": "過去30日間のイベントはありません"
+      },
+      "periodHints": {
+        "24h": "インテグレーションが本日イベントを書き込んだため、過去24時間で集計しています",
+        "7d": "過去24時間のイベントがないため、過去7日間で集計しています",
+        "30d": "過去7日間のイベントがないため、過去30日間で集計しています"
+      },
+      "countHint": "この期間の {{level}} イベントをイベントログで表示",
+      "latest": "最新のイベント",
+      "justNow": "たった今",
+      "shown_zero": "{{formatted}} 件中 {{shown}} 件のイベント",
+      "shown_one": "{{formatted}} 件中 {{shown}} 件のイベント",
+      "shown_two": "{{formatted}} 件中 {{shown}} 件のイベント",
+      "shown_few": "{{formatted}} 件中 {{shown}} 件のイベント",
+      "shown_many": "{{formatted}} 件中 {{shown}} 件のイベント",
+      "shown_other": "{{formatted}} 件中 {{shown}} 件のイベント",
+      "shownUncounted_zero": "{{formatted}} 件のイベント",
+      "shownUncounted_one": "{{formatted}} 件のイベント",
+      "shownUncounted_two": "{{formatted}} 件のイベント",
+      "shownUncounted_few": "{{formatted}} 件のイベント",
+      "shownUncounted_many": "{{formatted}} 件のイベント",
+      "shownUncounted_other": "{{formatted}} 件のイベント",
+      "all_zero": "全 {{formatted}} 件のイベント",
+      "all_one": "全 {{formatted}} 件のイベント",
+      "all_two": "全 {{formatted}} 件のイベント",
+      "all_few": "全 {{formatted}} 件のイベント",
+      "all_many": "全 {{formatted}} 件のイベント",
+      "all_other": "全 {{formatted}} 件のイベント",
+      "showMore": "さらに {{count}} 件を表示",
+      "viewAll": "すべて表示",
+      "noEvents": {
+        "title": "イベントはまだありません",
+        "description": "{{name}} は動作中にここへ書き込みます。取り込んだもの、送信したもの、失敗したことなどです。",
+        "docs": "インテグレーションの仕組み"
+      },
+      "storageDown": {
+        "title": "イベントを読み取れません",
+        "unreachable": "{{storage}} が応答しません。{{name}} のイベントは約30秒間再試行され、その後破棄されます。",
+        "rejected": "{{storage}} がリクエストを拒否しました。medusa-config.ts のアドレスとキーを確認してください。",
+        "storageAt": "{{address}} の {{name}}",
+        "unknownStorage": "ストレージ",
+        "retry": "再試行",
+        "storages": "ストレージ"
+      },
+      "noStorage": {
+        "title": "イベントの書き込み先がありません",
+        "description": "イベントログモジュールにストレージがないため、{{name}} のイベントは保存されません。",
+        "setup": "ストレージを設定"
+      },
+      "setupStorage": {
+        "title": "ストレージを設定",
+        "intro": "イベントログはインストールされていますが、まだストレージがないため、{{name}} のイベントは保存されません。",
+        "explain": "ストレージはイベントの保存先です。medusa-config.ts に追加すると、このページに最新のイベントと過去24時間の件数が表示されます。",
+        "free": "どちらのストレージも無料です。",
+        "choose": "ストレージを選択",
+        "memory": "メモリ内、開発用：event-log-local。何も起動する必要はありませんが、再起動するとイベントは失われます。",
+        "victorialogs": "VictoriaLogs、本番用：event-log-victorialogs。自前のコンテナで、設定した期間だけイベントを保存します。",
+        "restart": "Medusa を再起動してください。{{name}} はすぐにイベントの書き込みを開始します。",
+        "guide": "ストレージのガイドを開く",
+        "close": "閉じる"
+      }
+    },
+    "orderWidget": {
+      "empty": {
+        "title": "この注文のイベントはまだありません",
+        "description": "Medusa、決済プロバイダー、インテグレーションが、注文とその支払いに起きたことをここへ書き込みます。"
+      },
+      "storageDown": "イベントログのストレージが応答しないため、この注文のイベントを表示できません。"
     }
   }
 }

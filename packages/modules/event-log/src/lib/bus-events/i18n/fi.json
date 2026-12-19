@@ -1,0 +1,110 @@
+{
+  "eventLog": {
+    "bus": {
+      "source": "Medusa",
+      "events": {
+        "order_placed": {
+          "label": "Tilaus tehty",
+          "message": "Tilaus #{{display_id}} tehty"
+        },
+        "order_canceled": {
+          "label": "Tilaus peruutettu",
+          "message": "Tilaus #{{display_id}} peruutettu"
+        },
+        "order_completed": {
+          "label": "Tilaus valmis",
+          "message": "Tilaus #{{display_id}} valmis"
+        },
+        "order_archived": {
+          "label": "Tilaus arkistoitu",
+          "message": "Tilaus #{{display_id}} arkistoitu"
+        },
+        "order_updated": {
+          "label": "Tilaus päivitetty",
+          "message": "Tilaus #{{display_id}} päivitetty"
+        },
+        "order_fulfillment_created": {
+          "label": "Toimitus luotu",
+          "message": "Tilaukselle #{{display_id}} luotu toimitus"
+        },
+        "order_fulfillment_canceled": {
+          "label": "Toimitus peruutettu",
+          "message": "Tilauksen #{{display_id}} toimitus peruutettu"
+        },
+        "order_return_requested": {
+          "label": "Palautus pyydetty",
+          "message": "Tilaukselle #{{display_id}} pyydetty palautus"
+        },
+        "order_return_received": {
+          "label": "Palautus vastaanotettu",
+          "message": "Tilauksen #{{display_id}} palautus vastaanotettu"
+        },
+        "order_claim_created": {
+          "label": "Reklamaatio luotu",
+          "message": "Tilaukselle #{{display_id}} luotu reklamaatio"
+        },
+        "order_exchange_created": {
+          "label": "Vaihto luotu",
+          "message": "Tilaukselle #{{display_id}} luotu vaihto"
+        },
+        "order_transfer_requested": {
+          "label": "Tilauksen siirto pyydetty",
+          "message": "Tilauksen #{{display_id}} siirto pyydetty"
+        },
+        "order_edit_requested": {
+          "label": "Tilauksen muokkaus pyydetty",
+          "message": "Tilauksen #{{display_id}} muokkaus pyydetty"
+        },
+        "order_edit_confirmed": {
+          "label": "Tilauksen muokkaus vahvistettu",
+          "message": "Tilauksen #{{display_id}} muokkaus vahvistettu"
+        },
+        "order_edit_canceled": {
+          "label": "Tilauksen muokkaus peruutettu",
+          "message": "Tilauksen #{{display_id}} muokkaus peruutettu"
+        },
+        "payment_captured": {
+          "label": "Maksu veloitettu",
+          "message": "Tilauksen #{{display_id}} maksu {{amount}} {{currency_code}} veloitettu"
+        },
+        "payment_refunded": {
+          "label": "Maksu hyvitetty",
+          "message": "Tilauksen #{{display_id}} hyvitys {{amount}} {{currency_code}}"
+        },
+        "shipment_created": {
+          "label": "Lähetys luotu",
+          "message": "Tilaus #{{display_id}} lähetetty"
+        },
+        "delivery_created": {
+          "label": "Perillemeno kirjattu",
+          "message": "Tilaus #{{display_id}} toimitettu perille"
+        },
+        "customer_created": {
+          "label": "Asiakas luotu",
+          "message": "Asiakas luotu"
+        },
+        "customer_deleted": {
+          "label": "Asiakas poistettu",
+          "message": "Asiakas poistettu"
+        }
+      },
+      "attributes": {
+        "order_id": "Tilaus",
+        "display_id": "Tilausnumero",
+        "payment_id": "Maksu",
+        "amount": "Summa",
+        "currency_code": "Valuutta",
+        "provider_id": "Maksupalveluntarjoaja",
+        "fulfillment_id": "Toimitus",
+        "return_id": "Palautus",
+        "claim_id": "Reklamaatio",
+        "exchange_id": "Vaihto",
+        "order_change_id": "Tilauksen muutos",
+        "customer_id": "Asiakas",
+        "no_notification": "Ilman ilmoitusta",
+        "actions": "Muutokset",
+        "event_group_id": "Työnkulun ajo"
+      }
+    }
+  }
+}

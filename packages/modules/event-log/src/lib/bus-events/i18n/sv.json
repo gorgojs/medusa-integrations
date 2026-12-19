@@ -1,0 +1,110 @@
+{
+  "eventLog": {
+    "bus": {
+      "source": "Medusa",
+      "events": {
+        "order_placed": {
+          "label": "Beställning lagd",
+          "message": "Beställning #{{display_id}} lagd"
+        },
+        "order_canceled": {
+          "label": "Beställningen har avbrutits",
+          "message": "Beställning #{{display_id}} avbruten"
+        },
+        "order_completed": {
+          "label": "Beställning slutförd",
+          "message": "Beställning #{{display_id}} slutförd"
+        },
+        "order_archived": {
+          "label": "Beställning arkiverad",
+          "message": "Beställning #{{display_id}} arkiverad"
+        },
+        "order_updated": {
+          "label": "Beställning uppdaterad",
+          "message": "Beställning #{{display_id}} uppdaterad"
+        },
+        "order_fulfillment_created": {
+          "label": "Leverans skapad",
+          "message": "Leverans skapad för beställning #{{display_id}}"
+        },
+        "order_fulfillment_canceled": {
+          "label": "Leverans avbruten",
+          "message": "Leverans avbruten för beställning #{{display_id}}"
+        },
+        "order_return_requested": {
+          "label": "Retur begärd",
+          "message": "Retur begärd för beställning #{{display_id}}"
+        },
+        "order_return_received": {
+          "label": "Retur mottagen",
+          "message": "Retur mottagen för beställning #{{display_id}}"
+        },
+        "order_claim_created": {
+          "label": "Reklamation skapad",
+          "message": "Reklamation skapad för beställning #{{display_id}}"
+        },
+        "order_exchange_created": {
+          "label": "Byte skapat",
+          "message": "Byte skapat för beställning #{{display_id}}"
+        },
+        "order_transfer_requested": {
+          "label": "Överföring av beställning begärd",
+          "message": "Överföring av beställning #{{display_id}} begärd"
+        },
+        "order_edit_requested": {
+          "label": "Beställningsändring begärd",
+          "message": "Ändring av beställning #{{display_id}} begärd"
+        },
+        "order_edit_confirmed": {
+          "label": "Beställningsändring bekräftad",
+          "message": "Ändring av beställning #{{display_id}} bekräftad"
+        },
+        "order_edit_canceled": {
+          "label": "Beställningsändring avbruten",
+          "message": "Ändring av beställning #{{display_id}} avbruten"
+        },
+        "payment_captured": {
+          "label": "Betalningen har debiterats",
+          "message": "Betalning på {{amount}} {{currency_code}} debiterad för beställning #{{display_id}}"
+        },
+        "payment_refunded": {
+          "label": "Betalningen har återbetalats",
+          "message": "Återbetalning på {{amount}} {{currency_code}} för beställning #{{display_id}}"
+        },
+        "shipment_created": {
+          "label": "Försändelse skapad",
+          "message": "Beställning #{{display_id}} skickad"
+        },
+        "delivery_created": {
+          "label": "Leveransbekräftelse skapad",
+          "message": "Beställning #{{display_id}} levererad"
+        },
+        "customer_created": {
+          "label": "Kund skapad",
+          "message": "Kund skapad"
+        },
+        "customer_deleted": {
+          "label": "Kund borttagen",
+          "message": "Kund borttagen"
+        }
+      },
+      "attributes": {
+        "order_id": "Beställning",
+        "display_id": "Beställningsnummer",
+        "payment_id": "Betalning",
+        "amount": "Belopp",
+        "currency_code": "Valuta",
+        "provider_id": "Betalningsleverantör",
+        "fulfillment_id": "Leverans",
+        "return_id": "Retur",
+        "claim_id": "Reklamation",
+        "exchange_id": "Byte",
+        "order_change_id": "Beställningsändring",
+        "customer_id": "Kund",
+        "no_notification": "Utan avisering",
+        "actions": "Ändringar",
+        "event_group_id": "Körning av arbetsflöde"
+      }
+    }
+  }
+}

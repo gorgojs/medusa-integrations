@@ -108,49 +108,49 @@
     "back": "Kembali ke integrasi",
     "license": {
       "title": {
-        "pending": "Checking license",
-        "active": "License active",
-        "renews": "License active, renews {{date}}",
-        "until": "License until {{date}}",
-        "ending": "License ends {{when}}",
-        "ended": "Subscription ended {{date}}",
-        "missing": "License key not set",
-        "malformed": "License key has the wrong format",
-        "invalid_key": "License key not accepted",
-        "no_subscription": "No subscription for this package",
-        "domain_not_allowed": "Domain not in the project",
-        "version_after_cutoff": "Version released after the subscription ended",
-        "version_unverifiable": "Version could not be verified",
-        "unknown": "License refused",
-        "unreachable": "License not checked"
+        "pending": "Memeriksa lisensi",
+        "active": "Lisensi aktif",
+        "renews": "Lisensi aktif, diperpanjang {{date}}",
+        "until": "Lisensi sampai {{date}}",
+        "ending": "Lisensi berakhir {{when}}",
+        "ended": "Langganan berakhir {{date}}",
+        "missing": "Kunci lisensi belum diatur",
+        "malformed": "Format kunci lisensi salah",
+        "invalid_key": "Kunci lisensi tidak diterima",
+        "no_subscription": "Tidak ada langganan untuk paket ini",
+        "domain_not_allowed": "Domain tidak ada di proyek",
+        "version_after_cutoff": "Versi dirilis setelah langganan berakhir",
+        "version_unverifiable": "Versi tidak dapat diverifikasi",
+        "unknown": "Lisensi ditolak",
+        "unreachable": "Lisensi tidak diperiksa"
       },
       "hint": {
-        "pending": "The check runs at startup and takes a few seconds",
-        "ending": "The installed version keeps working. Renew to get new versions",
-        "ended": "The license covers versions up to {{version}}",
-        "missing": "Add GORGO_LICENSE_KEY to the environment of the Medusa server and worker, then restart them",
-        "malformed": "GORGO_LICENSE_KEY does not look like a project key",
-        "invalid_key": "The key is unknown or revoked",
-        "no_subscription": "Project “{{project}}” has no subscription for this package",
-        "domain_not_allowed": "{{host}} is not among the domains of project “{{project}}”",
-        "version_after_cutoff": "Install {{version}} or renew the subscription",
-        "version_unverifiable": "The check will run again automatically",
-        "unknown": "The license service refused the key",
-        "unreachable": "The license service is unreachable. The check will run again in 15 minutes"
+        "pending": "Pemeriksaan berjalan saat startup dan memakan waktu beberapa detik",
+        "ending": "Versi yang terpasang tetap berfungsi. Perpanjang untuk mendapatkan versi baru",
+        "ended": "Lisensi mencakup versi hingga {{version}}",
+        "missing": "Tambahkan GORGO_LICENSE_KEY ke environment server dan worker Medusa, lalu restart keduanya",
+        "malformed": "GORGO_LICENSE_KEY tidak terlihat seperti kunci proyek",
+        "invalid_key": "Kunci tidak dikenal atau sudah dicabut",
+        "no_subscription": "Proyek “{{project}}” tidak memiliki langganan untuk paket ini",
+        "domain_not_allowed": "{{host}} tidak termasuk domain proyek “{{project}}”",
+        "version_after_cutoff": "Pasang {{version}} atau perpanjang langganan",
+        "version_unverifiable": "Pemeriksaan akan berjalan lagi secara otomatis",
+        "unknown": "Layanan lisensi menolak kunci",
+        "unreachable": "Layanan lisensi tidak dapat dijangkau. Pemeriksaan akan berjalan lagi dalam 15 menit"
       },
       "action": {
-        "account": "Open account",
-        "renew": "Renew",
-        "getKey": "Get a key",
-        "reissueKey": "Reissue key",
-        "subscribe": "Subscribe",
-        "addDomain": "Add domain"
+        "account": "Dasbor Gorgo",
+        "renew": "Perpanjang",
+        "getKey": "Dapatkan kunci",
+        "reissueKey": "Terbitkan ulang kunci",
+        "subscribe": "Berlangganan",
+        "addDomain": "Tambah domain"
       },
-      "checked": "checked {{when}}",
-      "local": "local",
-      "plan": "paket {{name}}",
-      "recheck": "Check now",
-      "recheckFailed": "Could not check the license"
+      "checked": "diperiksa {{when}}",
+      "local": "lokal",
+      "plan": "Paket {{name}}",
+      "recheck": "Periksa sekarang",
+      "recheckFailed": "Tidak dapat memeriksa lisensi"
     },
     "history": {
       "title": "Riwayat Perubahan",
@@ -251,41 +251,41 @@
       }
     },
     "eventLog": {
-      "title": "Event Log",
+      "title": "Log Peristiwa",
       "levels": {
         "debug": "Debug",
         "info": "Info",
-        "warn": "Warning",
-        "error": "Error"
+        "warn": "Peringatan",
+        "error": "Kesalahan"
       },
       "notInstalled": {
-        "badge": "Not installed",
-        "title": "See everything {{name}} does",
-        "description": "The Event Log module keeps what {{name}} imported, what failed and why. Install it to see the latest events here.",
+        "badge": "Belum terpasang",
+        "title": "Lihat semua yang dilakukan {{name}}",
+        "description": "Modul log peristiwa menyimpan apa yang diimpor {{name}}, apa yang gagal, dan alasannya. Pasang untuk melihat peristiwa terbaru di sini.",
         "sample": {
           "finished": {
-            "label": "Exchange finished",
-            "message": "Exchange finished (orders) in 74 ms"
+            "label": "Pertukaran selesai",
+            "message": "Pertukaran (pesanan) selesai dalam 74 ms"
           },
           "failed": {
-            "label": "Sign-in failed",
-            "message": "Couldn't sign in (wrong login or password)"
+            "label": "Gagal masuk",
+            "message": "Tidak dapat masuk (login atau kata sandi salah)"
           }
         },
-        "setup": "Set up Event Log"
+        "setup": "Siapkan log peristiwa"
       },
-      "open": "Open Event Log",
+      "open": "Buka log peristiwa",
       "setup": {
-        "title": "Set up Event Log",
-        "intro": "Event Log keeps a journal of what your integrations do: every exchange with {{name}}, every payment status change, every error with its reason.",
-        "explain": "Once it's installed, this page shows the latest events of {{name}} and their counts for the last 24 hours. Every event opens with its details, the events of the same run and the raw JSON.",
-        "free": "Event Log is free. Keep events in memory while you develop, or in your own VictoriaLogs in production.",
-        "howTo": "How to set it up",
-        "install": "Install the package in your Medusa project.",
-        "configure": "Add the module to medusa-config.ts and choose where to keep events.",
-        "restart": "Restart Medusa. {{name}} starts writing events right away.",
-        "guide": "Open setup guide",
-        "close": "Close"
+        "title": "Siapkan log peristiwa",
+        "intro": "Log peristiwa menyimpan catatan tentang apa yang dilakukan integrasi Anda: setiap pertukaran dengan {{name}}, setiap perubahan status pembayaran, setiap kesalahan beserta alasannya.",
+        "explain": "Setelah terpasang, halaman ini menampilkan peristiwa terbaru {{name}} dan jumlahnya selama 24 jam terakhir. Setiap peristiwa terbuka dengan detailnya, peristiwa dari eksekusi yang sama, dan JSON mentah.",
+        "free": "Log peristiwa gratis. Simpan peristiwa di memori saat mengembangkan, atau di VictoriaLogs Anda sendiri di produksi.",
+        "howTo": "Cara menyiapkannya",
+        "install": "Pasang paket di proyek Medusa Anda.",
+        "configure": "Tambahkan modul ke medusa-config.ts dan pilih tempat menyimpan peristiwa.",
+        "restart": "Restart Medusa. {{name}} langsung mulai menulis peristiwa.",
+        "guide": "Buka panduan penyiapan",
+        "close": "Tutup"
       }
     }
   }

@@ -1,0 +1,110 @@
+{
+  "eventLog": {
+    "bus": {
+      "source": "Medusa",
+      "events": {
+        "order_placed": {
+          "label": "تم تقديم الطلب",
+          "message": "تم تقديم الطلب #{{display_id}}"
+        },
+        "order_canceled": {
+          "label": "تم إلغاء الطلب",
+          "message": "تم إلغاء الطلب #{{display_id}}"
+        },
+        "order_completed": {
+          "label": "اكتمل الطلب",
+          "message": "اكتمل الطلب #{{display_id}}"
+        },
+        "order_archived": {
+          "label": "تمت أرشفة الطلب",
+          "message": "تمت أرشفة الطلب #{{display_id}}"
+        },
+        "order_updated": {
+          "label": "تم تحديث الطلب",
+          "message": "تم تحديث الطلب #{{display_id}}"
+        },
+        "order_fulfillment_created": {
+          "label": "تم إنشاء التنفيذ",
+          "message": "تم إنشاء تنفيذ للطلب #{{display_id}}"
+        },
+        "order_fulfillment_canceled": {
+          "label": "تم إلغاء التنفيذ",
+          "message": "تم إلغاء التنفيذ للطلب #{{display_id}}"
+        },
+        "order_return_requested": {
+          "label": "تم طلب الإرجاع",
+          "message": "تم طلب إرجاع للطلب #{{display_id}}"
+        },
+        "order_return_received": {
+          "label": "تم استلام الإرجاع",
+          "message": "تم استلام الإرجاع للطلب #{{display_id}}"
+        },
+        "order_claim_created": {
+          "label": "تم إنشاء المطالبة",
+          "message": "تم إنشاء مطالبة للطلب #{{display_id}}"
+        },
+        "order_exchange_created": {
+          "label": "تم إنشاء التبادل",
+          "message": "تم إنشاء تبادل للطلب #{{display_id}}"
+        },
+        "order_transfer_requested": {
+          "label": "تم طلب نقل الطلب",
+          "message": "تم طلب نقل الطلب #{{display_id}}"
+        },
+        "order_edit_requested": {
+          "label": "تم طلب تحرير الطلب",
+          "message": "تم طلب تحرير الطلب #{{display_id}}"
+        },
+        "order_edit_confirmed": {
+          "label": "تم تأكيد تحرير الطلب",
+          "message": "تم تأكيد تحرير الطلب #{{display_id}}"
+        },
+        "order_edit_canceled": {
+          "label": "تم إلغاء تحرير الطلب",
+          "message": "تم إلغاء تحرير الطلب #{{display_id}}"
+        },
+        "payment_captured": {
+          "label": "تم استلام الدفع",
+          "message": "تم استلام دفعة بمبلغ {{amount}} {{currency_code}} للطلب #{{display_id}}"
+        },
+        "payment_refunded": {
+          "label": "تم استرداد الدفع",
+          "message": "استرداد بمبلغ {{amount}} {{currency_code}} للطلب #{{display_id}}"
+        },
+        "shipment_created": {
+          "label": "تم إنشاء الشحنة",
+          "message": "تم شحن الطلب #{{display_id}}"
+        },
+        "delivery_created": {
+          "label": "تم إنشاء التسليم",
+          "message": "تم تسليم الطلب #{{display_id}}"
+        },
+        "customer_created": {
+          "label": "تم إنشاء العميل",
+          "message": "تم إنشاء العميل"
+        },
+        "customer_deleted": {
+          "label": "تم حذف العميل",
+          "message": "تم حذف العميل"
+        }
+      },
+      "attributes": {
+        "order_id": "الطلب",
+        "display_id": "رقم الطلب",
+        "payment_id": "الدفع",
+        "amount": "المبلغ",
+        "currency_code": "العملة",
+        "provider_id": "مزود الدفع",
+        "fulfillment_id": "التنفيذ",
+        "return_id": "الإرجاع",
+        "claim_id": "المطالبة",
+        "exchange_id": "التبادل",
+        "order_change_id": "تغيير الطلب",
+        "customer_id": "العميل",
+        "no_notification": "بدون إشعار",
+        "actions": "التغييرات",
+        "event_group_id": "تشغيل سير العمل"
+      }
+    }
+  }
+}

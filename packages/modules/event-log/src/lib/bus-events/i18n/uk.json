@@ -1,0 +1,110 @@
+{
+  "eventLog": {
+    "bus": {
+      "source": "Medusa",
+      "events": {
+        "order_placed": {
+          "label": "Замовлення розміщено",
+          "message": "Замовлення #{{display_id}} розміщено"
+        },
+        "order_canceled": {
+          "label": "Замовлення скасовано",
+          "message": "Замовлення #{{display_id}} скасовано"
+        },
+        "order_completed": {
+          "label": "Замовлення завершено",
+          "message": "Замовлення #{{display_id}} завершено"
+        },
+        "order_archived": {
+          "label": "Замовлення архівовано",
+          "message": "Замовлення #{{display_id}} архівовано"
+        },
+        "order_updated": {
+          "label": "Замовлення оновлено",
+          "message": "Замовлення #{{display_id}} оновлено"
+        },
+        "order_fulfillment_created": {
+          "label": "Виконання створено",
+          "message": "Створено виконання для замовлення #{{display_id}}"
+        },
+        "order_fulfillment_canceled": {
+          "label": "Виконання скасовано",
+          "message": "Виконання для замовлення #{{display_id}} скасовано"
+        },
+        "order_return_requested": {
+          "label": "Повернення запитано",
+          "message": "Запитано повернення для замовлення #{{display_id}}"
+        },
+        "order_return_received": {
+          "label": "Повернення отримано",
+          "message": "Повернення для замовлення #{{display_id}} отримано"
+        },
+        "order_claim_created": {
+          "label": "Претензію створено",
+          "message": "Створено претензію до замовлення #{{display_id}}"
+        },
+        "order_exchange_created": {
+          "label": "Обмін створено",
+          "message": "Створено обмін для замовлення #{{display_id}}"
+        },
+        "order_transfer_requested": {
+          "label": "Передачу замовлення запитано",
+          "message": "Запитано передачу замовлення #{{display_id}}"
+        },
+        "order_edit_requested": {
+          "label": "Редагування замовлення запитано",
+          "message": "Запитано редагування замовлення #{{display_id}}"
+        },
+        "order_edit_confirmed": {
+          "label": "Редагування замовлення підтверджено",
+          "message": "Редагування замовлення #{{display_id}} підтверджено"
+        },
+        "order_edit_canceled": {
+          "label": "Редагування замовлення скасовано",
+          "message": "Редагування замовлення #{{display_id}} скасовано"
+        },
+        "payment_captured": {
+          "label": "Оплата отримана",
+          "message": "Оплату {{amount}} {{currency_code}} за замовлення #{{display_id}} отримано"
+        },
+        "payment_refunded": {
+          "label": "Оплата повернута",
+          "message": "Повернення {{amount}} {{currency_code}} за замовлення #{{display_id}}"
+        },
+        "shipment_created": {
+          "label": "Відправлення створено",
+          "message": "Замовлення #{{display_id}} відправлено"
+        },
+        "delivery_created": {
+          "label": "Доставку створено",
+          "message": "Замовлення #{{display_id}} доставлено"
+        },
+        "customer_created": {
+          "label": "Клієнта створено",
+          "message": "Клієнта створено"
+        },
+        "customer_deleted": {
+          "label": "Клієнта видалено",
+          "message": "Клієнта видалено"
+        }
+      },
+      "attributes": {
+        "order_id": "Замовлення",
+        "display_id": "Номер замовлення",
+        "payment_id": "Платіж",
+        "amount": "Сума",
+        "currency_code": "Валюта",
+        "provider_id": "Платіжний постачальник",
+        "fulfillment_id": "Виконання",
+        "return_id": "Повернення",
+        "claim_id": "Претензія",
+        "exchange_id": "Обмін",
+        "order_change_id": "Зміна замовлення",
+        "customer_id": "Клієнт",
+        "no_notification": "Без сповіщення",
+        "actions": "Зміни",
+        "event_group_id": "Запуск робочого процесу"
+      }
+    }
+  }
+}

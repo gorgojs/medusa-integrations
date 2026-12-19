@@ -108,49 +108,49 @@
     "back": "返回集成",
     "license": {
       "title": {
-        "pending": "Checking license",
-        "active": "License active",
-        "renews": "License active, renews {{date}}",
-        "until": "License until {{date}}",
-        "ending": "License ends {{when}}",
-        "ended": "Subscription ended {{date}}",
-        "missing": "License key not set",
-        "malformed": "License key has the wrong format",
-        "invalid_key": "License key not accepted",
-        "no_subscription": "No subscription for this package",
-        "domain_not_allowed": "Domain not in the project",
-        "version_after_cutoff": "Version released after the subscription ended",
-        "version_unverifiable": "Version could not be verified",
-        "unknown": "License refused",
-        "unreachable": "License not checked"
+        "pending": "正在检查许可证",
+        "active": "许可证有效",
+        "renews": "许可证有效，将于 {{date}} 续订",
+        "until": "许可证有效期至 {{date}}",
+        "ending": "许可证将在 {{when}} 到期",
+        "ended": "订阅已于 {{date}} 结束",
+        "missing": "未设置许可证密钥",
+        "malformed": "许可证密钥格式不正确",
+        "invalid_key": "许可证密钥未被接受",
+        "no_subscription": "此包没有订阅",
+        "domain_not_allowed": "域名不在项目中",
+        "version_after_cutoff": "该版本发布于订阅结束之后",
+        "version_unverifiable": "无法验证版本",
+        "unknown": "许可证被拒绝",
+        "unreachable": "未能检查许可证"
       },
       "hint": {
-        "pending": "The check runs at startup and takes a few seconds",
-        "ending": "The installed version keeps working. Renew to get new versions",
-        "ended": "The license covers versions up to {{version}}",
-        "missing": "Add GORGO_LICENSE_KEY to the environment of the Medusa server and worker, then restart them",
-        "malformed": "GORGO_LICENSE_KEY does not look like a project key",
-        "invalid_key": "The key is unknown or revoked",
-        "no_subscription": "Project “{{project}}” has no subscription for this package",
-        "domain_not_allowed": "{{host}} is not among the domains of project “{{project}}”",
-        "version_after_cutoff": "Install {{version}} or renew the subscription",
-        "version_unverifiable": "The check will run again automatically",
-        "unknown": "The license service refused the key",
-        "unreachable": "The license service is unreachable. The check will run again in 15 minutes"
+        "pending": "检查在启动时运行，需要几秒钟",
+        "ending": "已安装的版本仍可继续使用。续订后可获取新版本",
+        "ended": "许可证涵盖 {{version}} 及之前的版本",
+        "missing": "请在 Medusa 服务器和 Worker 的环境中添加 GORGO_LICENSE_KEY，然后重启",
+        "malformed": "GORGO_LICENSE_KEY 看起来不是项目密钥",
+        "invalid_key": "该密钥未知或已被撤销",
+        "no_subscription": "项目“{{project}}”没有此包的订阅",
+        "domain_not_allowed": "{{host}} 不在项目“{{project}}”的域名中",
+        "version_after_cutoff": "请安装 {{version}} 或续订",
+        "version_unverifiable": "检查将自动再次运行",
+        "unknown": "许可证服务拒绝了该密钥",
+        "unreachable": "无法连接许可证服务。将在 15 分钟后再次检查"
       },
       "action": {
-        "account": "Open account",
-        "renew": "Renew",
-        "getKey": "Get a key",
-        "reissueKey": "Reissue key",
-        "subscribe": "Subscribe",
-        "addDomain": "Add domain"
+        "account": "Gorgo 控制台",
+        "renew": "续订",
+        "getKey": "获取密钥",
+        "reissueKey": "重新签发密钥",
+        "subscribe": "订阅",
+        "addDomain": "添加域名"
       },
-      "checked": "checked {{when}}",
-      "local": "local",
+      "checked": "{{when}}检查",
+      "local": "本地",
       "plan": "{{name}} 套餐",
-      "recheck": "Check now",
-      "recheckFailed": "Could not check the license"
+      "recheck": "立即检查",
+      "recheckFailed": "无法检查许可证"
     },
     "history": {
       "title": "变更历史",
@@ -251,41 +251,41 @@
       }
     },
     "eventLog": {
-      "title": "Event Log",
+      "title": "事件日志",
       "levels": {
         "debug": "Debug",
         "info": "Info",
-        "warn": "Warning",
-        "error": "Error"
+        "warn": "警告",
+        "error": "错误"
       },
       "notInstalled": {
-        "badge": "Not installed",
-        "title": "See everything {{name}} does",
-        "description": "The Event Log module keeps what {{name}} imported, what failed and why. Install it to see the latest events here.",
+        "badge": "未安装",
+        "title": "查看 {{name}} 的所有操作",
+        "description": "事件日志模块会保存 {{name}} 导入了什么、哪里失败了以及原因。安装后即可在此查看最新事件。",
         "sample": {
           "finished": {
-            "label": "Exchange finished",
-            "message": "Exchange finished (orders) in 74 ms"
+            "label": "数据交换已完成",
+            "message": "数据交换（订单）已完成，耗时 74 ms"
           },
           "failed": {
-            "label": "Sign-in failed",
-            "message": "Couldn't sign in (wrong login or password)"
+            "label": "登录失败",
+            "message": "无法登录（登录名或密码错误）"
           }
         },
-        "setup": "Set up Event Log"
+        "setup": "设置事件日志"
       },
-      "open": "Open Event Log",
+      "open": "打开事件日志",
       "setup": {
-        "title": "Set up Event Log",
-        "intro": "Event Log keeps a journal of what your integrations do: every exchange with {{name}}, every payment status change, every error with its reason.",
-        "explain": "Once it's installed, this page shows the latest events of {{name}} and their counts for the last 24 hours. Every event opens with its details, the events of the same run and the raw JSON.",
-        "free": "Event Log is free. Keep events in memory while you develop, or in your own VictoriaLogs in production.",
-        "howTo": "How to set it up",
-        "install": "Install the package in your Medusa project.",
-        "configure": "Add the module to medusa-config.ts and choose where to keep events.",
-        "restart": "Restart Medusa. {{name}} starts writing events right away.",
-        "guide": "Open setup guide",
-        "close": "Close"
+        "title": "设置事件日志",
+        "intro": "事件日志会记录你的集成所做的操作：与 {{name}} 的每次数据交换、每次支付状态变更，以及每个错误及其原因。",
+        "explain": "安装后，此页面会显示 {{name}} 的最新事件及最近 24 小时的数量。每个事件都可以展开，查看详情、同一次运行的事件和原始 JSON。",
+        "free": "事件日志免费。开发时可将事件保存在内存中，生产环境可保存在你自己的 VictoriaLogs 中。",
+        "howTo": "如何设置",
+        "install": "在你的 Medusa 项目中安装该包。",
+        "configure": "将该模块添加到 medusa-config.ts，并选择事件的保存位置。",
+        "restart": "重启 Medusa。{{name}} 会立即开始写入事件。",
+        "guide": "打开设置指南",
+        "close": "关闭"
       }
     }
   }

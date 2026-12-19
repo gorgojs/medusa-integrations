@@ -108,49 +108,49 @@
     "back": "До інтеграцій",
     "license": {
       "title": {
-        "pending": "Checking license",
-        "active": "License active",
-        "renews": "License active, renews {{date}}",
-        "until": "License until {{date}}",
-        "ending": "License ends {{when}}",
-        "ended": "Subscription ended {{date}}",
-        "missing": "License key not set",
-        "malformed": "License key has the wrong format",
-        "invalid_key": "License key not accepted",
-        "no_subscription": "No subscription for this package",
-        "domain_not_allowed": "Domain not in the project",
-        "version_after_cutoff": "Version released after the subscription ended",
-        "version_unverifiable": "Version could not be verified",
-        "unknown": "License refused",
-        "unreachable": "License not checked"
+        "pending": "Перевірка ліцензії",
+        "active": "Ліцензія активна",
+        "renews": "Ліцензія активна, поновлення {{date}}",
+        "until": "Ліцензія діє до {{date}}",
+        "ending": "Ліцензія спливає {{when}}",
+        "ended": "Підписка закінчилася {{date}}",
+        "missing": "Ключ ліцензії не задано",
+        "malformed": "Ключ ліцензії має неправильний формат",
+        "invalid_key": "Ключ ліцензії не прийнято",
+        "no_subscription": "Немає підписки на цей пакет",
+        "domain_not_allowed": "Домену немає в проєкті",
+        "version_after_cutoff": "Версію випущено після закінчення підписки",
+        "version_unverifiable": "Не вдалося перевірити версію",
+        "unknown": "Ліцензію відхилено",
+        "unreachable": "Ліцензію не перевірено"
       },
       "hint": {
-        "pending": "The check runs at startup and takes a few seconds",
-        "ending": "The installed version keeps working. Renew to get new versions",
-        "ended": "The license covers versions up to {{version}}",
-        "missing": "Add GORGO_LICENSE_KEY to the environment of the Medusa server and worker, then restart them",
-        "malformed": "GORGO_LICENSE_KEY does not look like a project key",
-        "invalid_key": "The key is unknown or revoked",
-        "no_subscription": "Project “{{project}}” has no subscription for this package",
-        "domain_not_allowed": "{{host}} is not among the domains of project “{{project}}”",
-        "version_after_cutoff": "Install {{version}} or renew the subscription",
-        "version_unverifiable": "The check will run again automatically",
-        "unknown": "The license service refused the key",
-        "unreachable": "The license service is unreachable. The check will run again in 15 minutes"
+        "pending": "Перевірка запускається під час старту й триває кілька секунд",
+        "ending": "Встановлена версія продовжує працювати. Поновіть підписку, щоб отримувати нові версії",
+        "ended": "Ліцензія охоплює версії до {{version}}",
+        "missing": "Додайте GORGO_LICENSE_KEY у середовище сервера Medusa та воркера, потім перезапустіть їх",
+        "malformed": "GORGO_LICENSE_KEY не схожий на ключ проєкту",
+        "invalid_key": "Ключ невідомий або відкликаний",
+        "no_subscription": "У проєкту «{{project}}» немає підписки на цей пакет",
+        "domain_not_allowed": "{{host}} немає серед доменів проєкту «{{project}}»",
+        "version_after_cutoff": "Встановіть {{version}} або поновіть підписку",
+        "version_unverifiable": "Перевірка запуститься знову автоматично",
+        "unknown": "Служба ліцензій відхилила ключ",
+        "unreachable": "Служба ліцензій недоступна. Перевірка запуститься знову через 15 хвилин"
       },
       "action": {
-        "account": "Open account",
-        "renew": "Renew",
-        "getKey": "Get a key",
-        "reissueKey": "Reissue key",
-        "subscribe": "Subscribe",
-        "addDomain": "Add domain"
+        "account": "Панель Gorgo",
+        "renew": "Поновити",
+        "getKey": "Отримати ключ",
+        "reissueKey": "Випустити ключ знову",
+        "subscribe": "Підписатися",
+        "addDomain": "Додати домен"
       },
-      "checked": "checked {{when}}",
-      "local": "local",
+      "checked": "перевірено {{when}}",
+      "local": "локально",
       "plan": "тариф {{name}}",
-      "recheck": "Check now",
-      "recheckFailed": "Could not check the license"
+      "recheck": "Перевірити зараз",
+      "recheckFailed": "Не вдалося перевірити ліцензію"
     },
     "history": {
       "title": "Історія змін",
@@ -251,41 +251,41 @@
       }
     },
     "eventLog": {
-      "title": "Event Log",
+      "title": "Журнал подій",
       "levels": {
         "debug": "Debug",
         "info": "Info",
-        "warn": "Warning",
-        "error": "Error"
+        "warn": "Попередження",
+        "error": "Помилка"
       },
       "notInstalled": {
-        "badge": "Not installed",
-        "title": "See everything {{name}} does",
-        "description": "The Event Log module keeps what {{name}} imported, what failed and why. Install it to see the latest events here.",
+        "badge": "Не встановлено",
+        "title": "Усе, що робить {{name}}",
+        "description": "Модуль журналу подій зберігає, що {{name}} імпортував, що не вдалося і чому. Встановіть його, щоб бачити тут останні події.",
         "sample": {
           "finished": {
-            "label": "Exchange finished",
-            "message": "Exchange finished (orders) in 74 ms"
+            "label": "Обмін завершено",
+            "message": "Обмін завершено (замовлення) за 74 мс"
           },
           "failed": {
-            "label": "Sign-in failed",
-            "message": "Couldn't sign in (wrong login or password)"
+            "label": "Не вдалося увійти",
+            "message": "Не вдалося увійти (неправильний логін або пароль)"
           }
         },
-        "setup": "Set up Event Log"
+        "setup": "Налаштувати журнал подій"
       },
-      "open": "Open Event Log",
+      "open": "Відкрити журнал подій",
       "setup": {
-        "title": "Set up Event Log",
-        "intro": "Event Log keeps a journal of what your integrations do: every exchange with {{name}}, every payment status change, every error with its reason.",
-        "explain": "Once it's installed, this page shows the latest events of {{name}} and their counts for the last 24 hours. Every event opens with its details, the events of the same run and the raw JSON.",
-        "free": "Event Log is free. Keep events in memory while you develop, or in your own VictoriaLogs in production.",
-        "howTo": "How to set it up",
-        "install": "Install the package in your Medusa project.",
-        "configure": "Add the module to medusa-config.ts and choose where to keep events.",
-        "restart": "Restart Medusa. {{name}} starts writing events right away.",
-        "guide": "Open setup guide",
-        "close": "Close"
+        "title": "Налаштування журналу подій",
+        "intro": "Журнал подій веде облік того, що роблять ваші інтеграції: кожен обмін із {{name}}, кожна зміна статусу платежу, кожна помилка з її причиною.",
+        "explain": "Після встановлення ця сторінка показуватиме останні події {{name}} та їх кількість за останні 24 години. Кожна подія відкривається з деталями, подіями того самого запуску та сирим JSON.",
+        "free": "Журнал подій безкоштовний. Зберігайте події в пам’яті під час розробки або у власному VictoriaLogs у production.",
+        "howTo": "Як налаштувати",
+        "install": "Встановіть пакет у свій проєкт Medusa.",
+        "configure": "Додайте модуль у medusa-config.ts і виберіть, де зберігати події.",
+        "restart": "Перезапустіть Medusa. {{name}} одразу почне записувати події.",
+        "guide": "Відкрити посібник з налаштування",
+        "close": "Закрити"
       }
     }
   }

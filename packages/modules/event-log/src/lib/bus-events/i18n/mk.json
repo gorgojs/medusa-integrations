@@ -1,0 +1,110 @@
+{
+  "eventLog": {
+    "bus": {
+      "source": "Medusa",
+      "events": {
+        "order_placed": {
+          "label": "Нарачката е направена",
+          "message": "Нарачка #{{display_id}} е направена"
+        },
+        "order_canceled": {
+          "label": "Нарачката е откажана",
+          "message": "Нарачка #{{display_id}} е откажана"
+        },
+        "order_completed": {
+          "label": "Нарачката е завршена",
+          "message": "Нарачка #{{display_id}} е завршена"
+        },
+        "order_archived": {
+          "label": "Нарачката е архивирана",
+          "message": "Нарачка #{{display_id}} е архивирана"
+        },
+        "order_updated": {
+          "label": "Нарачката е ажурирана",
+          "message": "Нарачка #{{display_id}} е ажурирана"
+        },
+        "order_fulfillment_created": {
+          "label": "Исполнувањето е создадено",
+          "message": "Создадено е исполнување за нарачка #{{display_id}}"
+        },
+        "order_fulfillment_canceled": {
+          "label": "Исполнувањето е откажано",
+          "message": "Исполнувањето за нарачка #{{display_id}} е откажано"
+        },
+        "order_return_requested": {
+          "label": "Враќањето е побарано",
+          "message": "Побарано е враќање за нарачка #{{display_id}}"
+        },
+        "order_return_received": {
+          "label": "Враќањето е примено",
+          "message": "Враќањето за нарачка #{{display_id}} е примено"
+        },
+        "order_claim_created": {
+          "label": "Приговорот е создаден",
+          "message": "Создаден е приговор за нарачка #{{display_id}}"
+        },
+        "order_exchange_created": {
+          "label": "Замената е создадена",
+          "message": "Создадена е замена за нарачка #{{display_id}}"
+        },
+        "order_transfer_requested": {
+          "label": "Преносот на нарачка е побаран",
+          "message": "Побаран е пренос на нарачка #{{display_id}}"
+        },
+        "order_edit_requested": {
+          "label": "Уредувањето на нарачка е побарано",
+          "message": "Побарано е уредување на нарачка #{{display_id}}"
+        },
+        "order_edit_confirmed": {
+          "label": "Уредувањето на нарачка е потврдено",
+          "message": "Уредувањето на нарачка #{{display_id}} е потврдено"
+        },
+        "order_edit_canceled": {
+          "label": "Уредувањето на нарачка е откажано",
+          "message": "Уредувањето на нарачка #{{display_id}} е откажано"
+        },
+        "payment_captured": {
+          "label": "Плаќањето е фатено",
+          "message": "Плаќање од {{amount}} {{currency_code}} за нарачка #{{display_id}} е фатено"
+        },
+        "payment_refunded": {
+          "label": "Плаќањето е вратено",
+          "message": "Враќање на {{amount}} {{currency_code}} за нарачка #{{display_id}}"
+        },
+        "shipment_created": {
+          "label": "Пратката е создадена",
+          "message": "Нарачка #{{display_id}} е испратена"
+        },
+        "delivery_created": {
+          "label": "Доставата е создадена",
+          "message": "Нарачка #{{display_id}} е доставена"
+        },
+        "customer_created": {
+          "label": "Клиентот е создаден",
+          "message": "Клиентот е создаден"
+        },
+        "customer_deleted": {
+          "label": "Клиентот е избришан",
+          "message": "Клиентот е избришан"
+        }
+      },
+      "attributes": {
+        "order_id": "Нарачка",
+        "display_id": "Број на нарачката",
+        "payment_id": "Плаќање",
+        "amount": "Износ",
+        "currency_code": "Валута",
+        "provider_id": "Давател на плаќања",
+        "fulfillment_id": "Исполнување",
+        "return_id": "Враќање",
+        "claim_id": "Приговор",
+        "exchange_id": "Замена",
+        "order_change_id": "Измена на нарачката",
+        "customer_id": "Клиент",
+        "no_notification": "Без известување",
+        "actions": "Измени",
+        "event_group_id": "Стартување на работен тек"
+      }
+    }
+  }
+}

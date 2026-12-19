@@ -1,0 +1,110 @@
+{
+  "eventLog": {
+    "bus": {
+      "source": "Medusa",
+      "events": {
+        "order_placed": {
+          "label": "سفارش ثبت شد",
+          "message": "سفارش #{{display_id}} ثبت شد"
+        },
+        "order_canceled": {
+          "label": "سفارش لغو شد",
+          "message": "سفارش #{{display_id}} لغو شد"
+        },
+        "order_completed": {
+          "label": "سفارش تکمیل شد",
+          "message": "سفارش #{{display_id}} تکمیل شد"
+        },
+        "order_archived": {
+          "label": "سفارش بایگانی شد",
+          "message": "سفارش #{{display_id}} بایگانی شد"
+        },
+        "order_updated": {
+          "label": "سفارش به‌روزرسانی شد",
+          "message": "سفارش #{{display_id}} به‌روزرسانی شد"
+        },
+        "order_fulfillment_created": {
+          "label": "پردازش ایجاد شد",
+          "message": "پردازش برای سفارش #{{display_id}} ایجاد شد"
+        },
+        "order_fulfillment_canceled": {
+          "label": "پردازش لغو شد",
+          "message": "پردازش سفارش #{{display_id}} لغو شد"
+        },
+        "order_return_requested": {
+          "label": "درخواست مرجوعی داده شد",
+          "message": "برای سفارش #{{display_id}} درخواست مرجوعی داده شد"
+        },
+        "order_return_received": {
+          "label": "مرجوعی دریافت شد",
+          "message": "مرجوعی سفارش #{{display_id}} دریافت شد"
+        },
+        "order_claim_created": {
+          "label": "ادعا ثبت شد",
+          "message": "برای سفارش #{{display_id}} ادعا ثبت شد"
+        },
+        "order_exchange_created": {
+          "label": "تعویض ثبت شد",
+          "message": "برای سفارش #{{display_id}} تعویض ثبت شد"
+        },
+        "order_transfer_requested": {
+          "label": "درخواست انتقال سفارش ثبت شد",
+          "message": "درخواست انتقال سفارش #{{display_id}} ثبت شد"
+        },
+        "order_edit_requested": {
+          "label": "درخواست ویرایش سفارش ثبت شد",
+          "message": "درخواست ویرایش سفارش #{{display_id}} ثبت شد"
+        },
+        "order_edit_confirmed": {
+          "label": "ویرایش سفارش تأیید شد",
+          "message": "ویرایش سفارش #{{display_id}} تأیید شد"
+        },
+        "order_edit_canceled": {
+          "label": "ویرایش سفارش لغو شد",
+          "message": "ویرایش سفارش #{{display_id}} لغو شد"
+        },
+        "payment_captured": {
+          "label": "پرداخت شد",
+          "message": "پرداخت {{amount}} {{currency_code}} برای سفارش #{{display_id}} انجام شد"
+        },
+        "payment_refunded": {
+          "label": "بازپرداخت انجام شد",
+          "message": "بازپرداخت {{amount}} {{currency_code}} برای سفارش #{{display_id}}"
+        },
+        "shipment_created": {
+          "label": "مرسوله ایجاد شد",
+          "message": "سفارش #{{display_id}} ارسال شد"
+        },
+        "delivery_created": {
+          "label": "تحویل ثبت شد",
+          "message": "سفارش #{{display_id}} تحویل داده شد"
+        },
+        "customer_created": {
+          "label": "مشتری ایجاد شد",
+          "message": "مشتری ایجاد شد"
+        },
+        "customer_deleted": {
+          "label": "مشتری حذف شد",
+          "message": "مشتری حذف شد"
+        }
+      },
+      "attributes": {
+        "order_id": "سفارش",
+        "display_id": "شماره سفارش",
+        "payment_id": "پرداخت",
+        "amount": "مبلغ",
+        "currency_code": "ارز",
+        "provider_id": "ارائه‌دهنده پرداخت",
+        "fulfillment_id": "پردازش",
+        "return_id": "مرجوعی",
+        "claim_id": "ادعا",
+        "exchange_id": "تعویض",
+        "order_change_id": "تغییر سفارش",
+        "customer_id": "مشتری",
+        "no_notification": "بدون اطلاع‌رسانی",
+        "actions": "تغییرات",
+        "event_group_id": "اجرای گردش کار"
+      }
+    }
+  }
+}

@@ -1,0 +1,110 @@
+{
+  "eventLog": {
+    "bus": {
+      "source": "Medusa",
+      "events": {
+        "order_placed": {
+          "label": "Narudžba postavljena",
+          "message": "Narudžba #{{display_id}} postavljena"
+        },
+        "order_canceled": {
+          "label": "Narudžba otkazana",
+          "message": "Narudžba #{{display_id}} otkazana"
+        },
+        "order_completed": {
+          "label": "Narudžba završena",
+          "message": "Narudžba #{{display_id}} završena"
+        },
+        "order_archived": {
+          "label": "Narudžba arhivirana",
+          "message": "Narudžba #{{display_id}} arhivirana"
+        },
+        "order_updated": {
+          "label": "Narudžba ažurirana",
+          "message": "Narudžba #{{display_id}} ažurirana"
+        },
+        "order_fulfillment_created": {
+          "label": "Otprema kreirana",
+          "message": "Otprema kreirana za narudžbu #{{display_id}}"
+        },
+        "order_fulfillment_canceled": {
+          "label": "Otprema otkazana",
+          "message": "Otprema otkazana za narudžbu #{{display_id}}"
+        },
+        "order_return_requested": {
+          "label": "Povrat zatražen",
+          "message": "Povrat zatražen za narudžbu #{{display_id}}"
+        },
+        "order_return_received": {
+          "label": "Povrat zaprimljen",
+          "message": "Povrat zaprimljen za narudžbu #{{display_id}}"
+        },
+        "order_claim_created": {
+          "label": "Reklamacija kreirana",
+          "message": "Reklamacija kreirana za narudžbu #{{display_id}}"
+        },
+        "order_exchange_created": {
+          "label": "Zamjena kreirana",
+          "message": "Zamjena kreirana za narudžbu #{{display_id}}"
+        },
+        "order_transfer_requested": {
+          "label": "Prijenos narudžbe zatražen",
+          "message": "Prijenos narudžbe #{{display_id}} zatražen"
+        },
+        "order_edit_requested": {
+          "label": "Izmjena narudžbe zatražena",
+          "message": "Izmjena narudžbe #{{display_id}} zatražena"
+        },
+        "order_edit_confirmed": {
+          "label": "Izmjena narudžbe potvrđena",
+          "message": "Izmjena narudžbe #{{display_id}} potvrđena"
+        },
+        "order_edit_canceled": {
+          "label": "Izmjena narudžbe otkazana",
+          "message": "Izmjena narudžbe #{{display_id}} otkazana"
+        },
+        "payment_captured": {
+          "label": "Uplata naplaćena",
+          "message": "Uplata od {{amount}} {{currency_code}} naplaćena za narudžbu #{{display_id}}"
+        },
+        "payment_refunded": {
+          "label": "Sredstva vraćena",
+          "message": "Povrat sredstava od {{amount}} {{currency_code}} za narudžbu #{{display_id}}"
+        },
+        "shipment_created": {
+          "label": "Pošiljka kreirana",
+          "message": "Narudžba #{{display_id}} otpremljena"
+        },
+        "delivery_created": {
+          "label": "Isporuka kreirana",
+          "message": "Narudžba #{{display_id}} isporučena"
+        },
+        "customer_created": {
+          "label": "Kupac kreiran",
+          "message": "Kupac kreiran"
+        },
+        "customer_deleted": {
+          "label": "Kupac izbrisan",
+          "message": "Kupac izbrisan"
+        }
+      },
+      "attributes": {
+        "order_id": "Narudžba",
+        "display_id": "Broj narudžbe",
+        "payment_id": "Plaćanje",
+        "amount": "Iznos",
+        "currency_code": "Valuta",
+        "provider_id": "Pružatelj plaćanja",
+        "fulfillment_id": "Otprema",
+        "return_id": "Povrat",
+        "claim_id": "Reklamacija",
+        "exchange_id": "Zamjena",
+        "order_change_id": "Izmjena narudžbe",
+        "customer_id": "Kupac",
+        "no_notification": "Bez obavijesti",
+        "actions": "Izmjene",
+        "event_group_id": "Izvršavanje workflowa"
+      }
+    }
+  }
+}

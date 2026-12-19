@@ -1,228 +1,379 @@
 {
   "eventLog": {
     "status": {
-      "succeeded": "Succeeded",
-      "partial": "With warnings",
-      "failed": "Failed"
+      "succeeded": "Pavyko",
+      "partial": "Su įspėjimais",
+      "failed": "Nepavyko"
     },
     "duration": {
       "ms": "{{ms}} ms",
       "s": "{{s}} s",
-      "minSec": "{{m}} min {{s}} s",
-      "hm": "{{h}} h {{m}} min"
+      "minSec": "{{m}} min. {{s}} s",
+      "hm": "{{h}} val. {{m}} min."
     },
     "page": {
-      "title": "Event Log",
-      "subtitle": "What plugins did: exchanges, imports, webhooks and errors",
-      "search": "Search messages",
-      "empty": "No events yet. They appear once a plugin runs.",
-      "emptyFiltered": "No events match your filters.",
-      "refresh": "Refresh",
-      "copyLink": "Copy link to this view",
-      "linkCopied": "Link copied",
-      "loadingMore": "Loading more events…",
-      "allShown_one": "{{formatted}} event, all shown",
-      "allShown_other": "{{formatted}} events, all shown",
-      "limitReached": "Showing the first {{shown}} of {{total}}. Narrow the filters or the period to see the rest."
+      "title": "Įvykių žurnalas",
+      "subtitle": "Ką padarė papildiniai ir parduotuvės kodas: duomenų mainai, mokėjimai, webhook'ai ir klaidos",
+      "search": "Ieškoti pranešimų, įvykių ar ID",
+      "empty": "Įvykių dar nėra. Jie atsiranda, kai pradeda veikti papildinys.",
+      "emptyFiltered": "Nėra įvykių, atitinkančių filtrus.",
+      "refresh": "Atnaujinti",
+      "copyLink": "Kopijuoti nuorodą į šį rodinį",
+      "linkCopied": "Nuoroda nukopijuota",
+      "loadingMore": "Įkeliama daugiau įvykių…",
+      "allShown_zero": "{{formatted}} įvykių, rodomi visi",
+      "allShown_one": "{{formatted}} įvykis, rodomi visi",
+      "allShown_two": "{{formatted}} įvykių, rodomi visi",
+      "allShown_few": "{{formatted}} įvykiai, rodomi visi",
+      "allShown_many": "{{formatted}} įvykio, rodomi visi",
+      "allShown_other": "{{formatted}} įvykių, rodomi visi",
+      "limitReached": "Rodoma pirmųjų {{shown}} iš {{total}}. Susiaurinkite filtrus ar laikotarpį, kad matytumėte likusius."
     },
     "columns": {
-      "time": "Time",
-      "source": "Source",
-      "level": "Level",
-      "event": "Event",
-      "message": "Message"
+      "time": "Laikas",
+      "source": "Šaltinis",
+      "level": "Lygis",
+      "event": "Įvykis",
+      "message": "Pranešimas"
     },
     "sort": {
-      "tooltip": "Sort",
-      "asc": "Ascending",
-      "desc": "Descending"
+      "tooltip": "Rūšiuoti",
+      "asc": "Didėjimo tvarka",
+      "desc": "Mažėjimo tvarka"
     },
     "levels": {
       "debug": "Debug",
       "info": "Info",
-      "warn": "Warning",
-      "error": "Error"
+      "warn": "Įspėjimas",
+      "error": "Klaida"
     },
     "period": {
-      "custom": "Custom",
-      "from": "From",
-      "to": "To",
-      "label": "Period",
-      "live": "Live",
-      "wholeRun": "Whole run",
-      "wholeRunHint": "The run sets the time. Remove the run filter to pick a period.",
+      "custom": "Pasirinktinis intervalas",
+      "from": "Nuo",
+      "to": "Iki",
+      "label": "Laikotarpis",
+      "live": "Tiesiogiai",
+      "wholeRun": "Visas paleidimas",
+      "wholeRunHint": "Laiką nustato paleidimas. Pašalinkite paleidimo filtrą, kad galėtumėte pasirinkti laikotarpį.",
       "presets": {
-        "15m": "Last 15 minutes",
-        "1h": "Last hour",
-        "24h": "Last 24 hours",
-        "7d": "Last 7 days",
-        "30d": "Last 30 days"
+        "15m": "Per paskutines 15 minučių",
+        "1h": "Per paskutinę valandą",
+        "24h": "Per paskutines 24 valandas",
+        "7d": "Per paskutines 7 dienas",
+        "30d": "Per paskutines 30 dienų"
       },
-      "now": "Now",
-      "apply": "Apply"
+      "now": "Dabar",
+      "apply": "Pritaikyti"
     },
     "sources": {
-      "app": "App"
+      "app": "Programa"
     },
     "event": {
-      "loading": "Loading…",
-      "notFound": "This event wasn't found. It may have expired.",
-      "instance": "Instance",
-      "status": "Result",
-      "duration": "Duration",
-      "run": "Run",
-      "showRun": "All events of this run",
-      "id": "Event ID",
-      "attributes": "Details",
-      "noAttributes": "No details",
-      "heading": "Event details",
-      "message": "Message",
-      "copyMessage": "Copy message",
-      "previous": "Newer event",
-      "next": "Older event",
-      "copyLink": "Copy link to this event",
-      "linkCopied": "Link copied",
-      "showAllEvent": "Show all such events",
-      "showAllSource": "Show all events of this source",
-      "showAllInstance": "Show all events of this instance",
-      "around": "Around this event",
-      "showInTable": "Show in table",
-      "thisEvent": "this event",
-      "copyJson": "Copy as JSON",
-      "copied": "Copied"
+      "loading": "Įkeliama…",
+      "notFound": "Šio įvykio nerasta. Galbūt jo galiojimas pasibaigė.",
+      "instance": "Instancija",
+      "status": "Rezultatas",
+      "duration": "Trukmė",
+      "run": "Paleidimas",
+      "showRun": "Rodyti visus šio paleidimo įvykius",
+      "id": "Įvykio ID",
+      "attributes": "Informacija",
+      "noAttributes": "Informacijos nėra",
+      "heading": "Įvykio informacija",
+      "message": "Pranešimas",
+      "copyMessage": "Kopijuoti pranešimą",
+      "previous": "Naujesnis įvykis",
+      "next": "Senesnis įvykis",
+      "copyLink": "Kopijuoti nuorodą į šį įvykį",
+      "linkCopied": "Nuoroda nukopijuota",
+      "showAllEvent": "Rodyti visus tokius įvykius",
+      "showAllSource": "Rodyti visus šio šaltinio įvykius",
+      "showAllInstance": "Rodyti visus šios instancijos įvykius",
+      "around": "Aplink šį įvykį",
+      "showInTable": "Rodyti lentelėje",
+      "thisEvent": "šis įvykis",
+      "copyJson": "Kopijuoti kaip JSON",
+      "copied": "Nukopijuota",
+      "tabs": {
+        "overview": "Apžvalga",
+        "json": "JSON"
+      },
+      "jsonLabel_zero": "event.json · {{count}} raktų",
+      "jsonLabel_one": "event.json · {{count}} raktas",
+      "jsonLabel_two": "event.json · {{count}} raktų",
+      "jsonLabel_few": "event.json · {{count}} raktai",
+      "jsonLabel_many": "event.json · {{count}} rakto",
+      "jsonLabel_other": "event.json · {{count}} raktų",
+      "related": "Užsakymo istorija"
     },
     "boolean": {
-      "true": "Yes",
-      "false": "No"
+      "true": "Taip",
+      "false": "Ne"
     },
     "banners": {
       "notConfigured": {
-        "description_one": "Plugins write their events to the server output only. {{count}} event since the last restart wasn't kept. Add a storage to medusa-config.ts:",
-        "description_other": "Plugins write their events to the server output only. {{count}} events since the last restart weren't kept. Add a storage to medusa-config.ts:"
+        "description_zero": "Papildiniai įvykius rašo tik į serverio išvestį. {{count}} įvykių nuo paskutinio perkrovimo neišsaugota. Pridėkite saugyklą medusa-config.ts faile:",
+        "description_one": "Papildiniai įvykius rašo tik į serverio išvestį. {{count}} įvykis nuo paskutinio perkrovimo neišsaugotas. Pridėkite saugyklą medusa-config.ts faile:",
+        "description_two": "Papildiniai įvykius rašo tik į serverio išvestį. {{count}} įvykių nuo paskutinio perkrovimo neišsaugota. Pridėkite saugyklą medusa-config.ts faile:",
+        "description_few": "Papildiniai įvykius rašo tik į serverio išvestį. {{count}} įvykiai nuo paskutinio perkrovimo neišsaugoti. Pridėkite saugyklą medusa-config.ts faile:",
+        "description_many": "Papildiniai įvykius rašo tik į serverio išvestį. {{count}} įvykio nuo paskutinio perkrovimo neišsaugota. Pridėkite saugyklą medusa-config.ts faile:",
+        "description_other": "Papildiniai įvykius rašo tik į serverio išvestį. {{count}} įvykių nuo paskutinio perkrovimo neišsaugota. Pridėkite saugyklą medusa-config.ts faile:"
       },
       "inMemory": {
-        "title": "The event log is kept in the server's memory",
-        "description": "event-log-local is meant for development. In production the event log is lost on every restart, and with separate server and worker processes you only see one of them. Use event-log-victorialogs."
+        "title": "Įvykių žurnalas laikomas serverio atmintyje",
+        "description": "event-log-local skirtas kūrimui. Produkcinėje aplinkoje įvykių žurnalas dingsta kiekvieną kartą perkrovus, o kai serveris ir worker veikia atskirais procesais, matote tik vieną iš jų. Naudokite event-log-victorialogs."
       },
-      "noReader": "Events are being written, but none of the storages can be read from Admin."
+      "noReader": "Įvykiai rašomi, bet nė vienos saugyklos negalima nuskaityti iš Admin."
+    },
+    "notices": {
+      "key_rejected": {
+        "title": "Gorgo nepriėmė projekto rakto",
+        "description": "Įvykiai Gorgo nesaugomi. Patikrinkite, ar GORGO_LICENSE_KEY turi raktą iš Gorgo valdymo skydelio."
+      },
+      "subscription_required": {
+        "title": "Gorgo nesaugo šio projekto įvykių",
+        "description": "Gorgo saugo mokamų paketų žurnalus, kol galioja jų prenumerata, o šis projektas tokios prenumeratos neturi. Užsisakius paketo prenumeratą, jo įvykiai pradedami saugoti per 5 minutes, be perkrovimo."
+      },
+      "quota_exceeded": {
+        "title": "Gorgo Logs apimtis išnaudota",
+        "description": "Įvykiai nesaugomi, kol senesni nepasibaigs. Didesnis planas juos vėl pradeda saugoti iš karto."
+      },
+      "quota_limited": {
+        "title": "Gorgo Logs apimtis beveik išnaudota",
+        "description": "Saugomi tik įspėjimai ir klaidos. Didesnis planas vėl saugo viską."
+      },
+      "sources_rejected": {
+        "title": "Papildinio prenumerata baigėsi",
+        "description": "Šaltinių {{sources}} įvykiai Gorgo nesaugomi. Visi kiti saugomi. Pratęskite papildinio prenumeratą, kad jie vėl būtų saugomi."
+      },
+      "sources_over_quota": {
+        "title": "Kai kurių šaltinių saugykla išnaudota",
+        "description": "Šaltinių {{sources}} įvykiai Gorgo nesaugomi, kol senesni įvykiai nepaliks saugyklos. Visi kiti saugomi. Didesnis planas juos vėl pradeda saugoti."
+      },
+      "sources_need_tariff": {
+        "title": "Kai kurių šaltinių įvykiai Gorgo nesaugomi",
+        "description": "Gorgo saugo mokamų paketų žurnalus, kol galioja jų prenumerata. Šaltinių {{sources}} įvykiai Gorgo nesaugomi."
+      },
+      "actions": {
+        "subscribe": "Užsisakyti",
+        "upgrade": "Keisti planą",
+        "renew": "Pratęsti",
+        "key": "Projekto raktas"
+      }
     },
     "storages": {
-      "title": "Where the event log is written",
-      "subtitle": "Set in medusa-config.ts. Every event goes to each storage.",
-      "default": "Default",
-      "ok": "Working",
-      "failing": "Failing",
-      "off": "Off",
-      "never": "never",
-      "lastError": "Last error at {{time}}: {{message}}",
-      "pick": "Storage",
-      "button": "Storages",
-      "readFrom": "Read from",
-      "manage": "Storages…",
+      "title": "Saugyklos",
+      "subtitle": "Kur rašomas įvykių žurnalas. Kiekvienas įvykis patenka į kiekvieną saugyklą, o Admin skaito numatytąją. Saugyklos nustatomos medusa-config.ts faile.",
+      "default": "Numatytoji",
+      "ok": "Veikia",
+      "failing": "Sutrikusi",
+      "off": "Išjungta",
+      "never": "niekada",
+      "lastError": "Nepavyko {{time}}: {{message}}",
+      "pick": "Saugykla",
+      "button": "Saugyklos",
+      "readFrom": "Skaityti iš",
+      "manage": "Saugyklos…",
       "facts": {
-        "address": "Address",
-        "keeps": "Keeps",
-        "kept": "Kept",
-        "sent": "Sent",
-        "queue": "Queue"
+        "address": "Adresas",
+        "keeps": "Saugo",
+        "kept": "Išsaugota",
+        "sent": "Išsiųsta",
+        "queue": "Eilė"
       },
-      "keepsLevel": "{{level}} and above",
-      "keptInMemory": "{{kept}} of {{capacity}} events in memory",
-      "sent_one": "{{formatted}} event · last {{last}}",
-      "sent_other": "{{formatted}} events · last {{last}}",
-      "queue": "{{queued}} waiting · {{dropped}} dropped",
-      "localNote": "Memory of this Medusa process. Events are lost on restart and aren't seen by a worker or a script. For production, add VictoriaLogs.",
-      "checkAgain": "Check again",
-      "checkedAt": "Checked {{time}}",
-      "howToAdd": "How to add a storage",
-      "close": "Close",
+      "keepsLevel": "{{level}} ir aukštesnius",
+      "keptInMemory": "{{kept}} iš {{capacity}} įvykių atmintyje",
+      "sent_zero": "{{formatted}} įvykių · paskutinis {{last}}",
+      "sent_one": "{{formatted}} įvykis · paskutinis {{last}}",
+      "sent_two": "{{formatted}} įvykių · paskutinis {{last}}",
+      "sent_few": "{{formatted}} įvykiai · paskutinis {{last}}",
+      "sent_many": "{{formatted}} įvykio · paskutinis {{last}}",
+      "sent_other": "{{formatted}} įvykių · paskutinis {{last}}",
+      "queue": "Laukia: {{queued}} · atmesta: {{dropped}}",
+      "localNote": "Šio Medusa proceso atmintis. Perkrovus įvykiai dingsta, o worker ar scenarijus jų nemato. Produkcinei aplinkai pridėkite VictoriaLogs.",
+      "checkAgain": "Patikrinti dar kartą",
+      "checkedAt": "Patikrinta {{time}}",
+      "howToAdd": "Kaip pridėti saugyklą",
+      "close": "Uždaryti",
       "check": {
-        "button": "Check storage",
-        "running": "Writing a test event and looking for it…",
+        "button": "Patikrinti saugyklą",
+        "running": "Rašomas bandomasis įvykis ir ieškoma jo…",
         "seconds": "{{s}} s",
-        "answeredIn": "Answered in {{ms}} ms",
-        "foundHint": "Admin reads what the storage writes.",
-        "queueWaits": "While the storage doesn't answer, each batch of events is retried for about half a minute and then dropped.",
-        "notReadable": "Admin can't read this storage, so the event isn't looked for.",
-        "works": "The storage works",
-        "broken": "The storage check failed",
+        "answeredIn": "Atsakyta per {{ms}} ms",
+        "foundHint": "Admin skaito tai, ką rašo saugykla.",
+        "queueWaits": "Kol saugykla neatsako, kiekviena įvykių siunta kartojama apie pusę minutės, o paskui atmetama.",
+        "notReadable": "Admin negali skaityti šios saugyklos, todėl įvykio neieško.",
+        "works": "Saugykla veikia",
+        "broken": "Saugyklos patikra nepavyko",
         "steps": {
           "reachable": {
-            "ok": "Reachable",
-            "failed": "Not reachable",
-            "skipped": "Not checked"
+            "ok": "Pasiekiama",
+            "failed": "Nepasiekiama",
+            "skipped": "Nepatikrinta"
           },
           "written": {
-            "ok": "Test event written",
-            "failed": "Test event not written",
-            "skipped": "Test event not written"
+            "ok": "Bandomasis įvykis įrašytas",
+            "failed": "Bandomasis įvykis neįrašytas",
+            "skipped": "Bandomasis įvykis neįrašytas"
           },
           "found": {
-            "ok": "Found by search in {{time}}",
-            "failed": "Written, but not found",
-            "skipped": "Search not checked"
+            "ok": "Rasta paieška per {{time}}",
+            "failed": "Įrašyta, bet nerasta",
+            "skipped": "Paieška nepatikrinta"
           }
         }
       }
     },
     "chart": {
-      "total_one": "{{formatted}} event",
-      "total_other": "{{formatted}} events",
-      "label": "Events per level over the period",
-      "none": "No events",
-      "now": "Now"
+      "total_zero": "{{formatted}} įvykių",
+      "total_one": "{{formatted}} įvykis",
+      "total_two": "{{formatted}} įvykių",
+      "total_few": "{{formatted}} įvykiai",
+      "total_many": "{{formatted}} įvykio",
+      "total_other": "{{formatted}} įvykių",
+      "label": "Įvykiai pagal lygį per laikotarpį",
+      "none": "Įvykių nėra",
+      "now": "Dabar"
     },
     "filters": {
-      "all": "All",
-      "selected_one": "{{count}} selected",
-      "selected_other": "{{count}} selected"
+      "all": "Visi",
+      "selected_zero": "Pasirinkta: {{count}}",
+      "selected_one": "Pasirinkta: {{count}}",
+      "selected_two": "Pasirinkta: {{count}}",
+      "selected_few": "Pasirinkta: {{count}}",
+      "selected_many": "Pasirinkta: {{count}}",
+      "selected_other": "Pasirinkta: {{count}}"
     },
     "live": {
-      "newEvents_one": "{{count}} new event",
-      "newEvents_other": "{{count}} new events",
-      "hint": "They wait at the top while you scroll, so the rows you're reading don't move.",
-      "backToTop": "Back to top"
+      "newEvents_zero": "{{count}} naujų įvykių",
+      "newEvents_one": "{{count}} naujas įvykis",
+      "newEvents_two": "{{count}} naujų įvykių",
+      "newEvents_few": "{{count}} nauji įvykiai",
+      "newEvents_many": "{{count}} naujo įvykio",
+      "newEvents_other": "{{count}} naujų įvykių",
+      "hint": "Slinkdami jie lieka viršuje, kad skaitomos eilutės nejudėtų.",
+      "backToTop": "Atgal į viršų"
     },
     "export": {
-      "title": "Export",
-      "json": "Export JSON",
-      "csv": "Export CSV",
-      "running": "Exporting events…",
-      "done_one": "{{count}} event exported",
-      "done_other": "{{count}} events exported",
-      "cut": "Only the first {{limit}} are in the file. Narrow the filters to get the rest.",
-      "failed": "Couldn't export the events"
+      "title": "Eksportas",
+      "json": "Eksportuoti JSON",
+      "csv": "Eksportuoti CSV",
+      "running": "Eksportuojami įvykiai…",
+      "done_zero": "Eksportuota įvykių: {{count}}",
+      "done_one": "Eksportuota įvykių: {{count}}",
+      "done_two": "Eksportuota įvykių: {{count}}",
+      "done_few": "Eksportuota įvykių: {{count}}",
+      "done_many": "Eksportuota įvykių: {{count}}",
+      "done_other": "Eksportuota įvykių: {{count}}",
+      "cut": "Faile tik pirmieji {{limit}}. Susiaurinkite filtrus, kad gautumėte likusius.",
+      "failed": "Nepavyko eksportuoti įvykių"
     },
     "empty": {
       "noMatches": {
-        "title": "No events match",
-        "description": "Nothing matches these filters in this period.",
-        "lastSeen": "Nothing matches in this period. The last matching event was {{time}}.",
-        "widen": "Show {{period}}",
-        "clear": "Clear filters"
+        "title": "Atitinkančių įvykių nėra",
+        "description": "Per šį laikotarpį nieko, kas atitiktų šiuos filtrus.",
+        "lastSeen": "Per šį laikotarpį nieko neatitinka. Paskutinis atitinkantis įvykis buvo {{time}}.",
+        "widen": "Rodyti: {{period}}",
+        "clear": "Išvalyti filtrus"
       },
       "noEvents": {
-        "title": "No events yet",
-        "description": "Plugins write here when they exchange data, take a payment or get a webhook. Store code writes through getEventLogger.",
-        "test": "Send test event",
-        "docs": "How to write events"
+        "title": "Įvykių dar nėra",
+        "description": "Papildiniai čia rašo, kai keičiasi duomenimis, priima mokėjimą ar gauna webhook. Parduotuvės kodas rašo per getEventLogger.",
+        "test": "Siųsti bandomąjį įvykį",
+        "docs": "Kaip rašyti įvykius"
       },
       "unavailable": {
-        "title": "Can't read events",
-        "rejected": "{{storage}} refused the request. Check its address and key in medusa-config.ts.",
-        "unreachable": "{{storage}} doesn't answer. Each batch of new events is retried for about half a minute and then dropped.",
-        "description": "Check that the storage is running and its address in medusa-config.ts.",
-        "withFallback": "Read {{fallback}} meanwhile, or check the storage.",
-        "retry": "Retry",
-        "readFallback": "Read {{fallback}}"
+        "title": "Įvykių nepavyksta nuskaityti",
+        "rejected": "{{storage}} atmetė užklausą. Patikrinkite jos adresą ir raktą medusa-config.ts faile.",
+        "unreachable": "{{storage}} neatsako. Kiekviena naujų įvykių siunta kartojama apie pusę minutės, o paskui atmetama.",
+        "description": "Patikrinkite, ar saugykla veikia, ir jos adresą medusa-config.ts faile.",
+        "withFallback": "Kol kas skaitykite iš: {{fallback}} arba patikrinkite saugyklą.",
+        "retry": "Bandyti dar kartą",
+        "readFallback": "Skaityti iš: {{fallback}}"
       },
       "notConfigured": {
-        "title": "Nowhere to write events",
-        "docs": "Set up a storage"
+        "title": "Nėra kur rašyti įvykių",
+        "docs": "Nustatyti saugyklą"
       },
       "noReader": {
-        "title": "No storage to read from"
+        "title": "Nėra saugyklos, iš kurios galima skaityti"
       }
+    },
+    "widget": {
+      "title": "Įvykių žurnalas",
+      "live": "Tiesiogiai: nauji įvykiai rodomi, kai tik įrašomi",
+      "periods": {
+        "24h": "Per paskutines 24 valandas",
+        "7d": "Per paskutines 7 dienas",
+        "30d": "Per paskutines 30 dienų",
+        "none": "Per paskutines 30 dienų įvykių nėra"
+      },
+      "periodHints": {
+        "24h": "Skaičiuota per paskutines 24 valandas, nes integracija šiandien rašė įvykius",
+        "7d": "Per paskutines 24 valandas įvykių nėra, todėl skaičiai apima paskutines 7 dienas",
+        "30d": "Per paskutines 7 dienas įvykių nėra, todėl skaičiai apima paskutines 30 dienų"
+      },
+      "countHint": "Rodyti įvykių žurnale šio laikotarpio įvykius, kurių lygis: {{level}}",
+      "latest": "Naujausi įvykiai",
+      "justNow": "ką tik",
+      "shown_zero": "{{shown}} iš {{formatted}} įvykių",
+      "shown_one": "{{shown}} iš {{formatted}} įvykio",
+      "shown_two": "{{shown}} iš {{formatted}} įvykių",
+      "shown_few": "{{shown}} iš {{formatted}} įvykių",
+      "shown_many": "{{shown}} iš {{formatted}} įvykio",
+      "shown_other": "{{shown}} iš {{formatted}} įvykių",
+      "shownUncounted_zero": "{{formatted}} įvykių",
+      "shownUncounted_one": "{{formatted}} įvykis",
+      "shownUncounted_two": "{{formatted}} įvykių",
+      "shownUncounted_few": "{{formatted}} įvykiai",
+      "shownUncounted_many": "{{formatted}} įvykio",
+      "shownUncounted_other": "{{formatted}} įvykių",
+      "all_zero": "Iš viso {{formatted}} įvykių",
+      "all_one": "Iš viso {{formatted}} įvykis",
+      "all_two": "Iš viso {{formatted}} įvykiai",
+      "all_few": "Iš viso {{formatted}} įvykiai",
+      "all_many": "Iš viso {{formatted}} įvykio",
+      "all_other": "Iš viso {{formatted}} įvykių",
+      "showMore": "Rodyti dar {{count}}",
+      "viewAll": "Rodyti visus",
+      "noEvents": {
+        "title": "Įvykių dar nėra",
+        "description": "{{name}} čia rašo dirbdamas: ką importavo ar išsiuntė ir kas nepavyko.",
+        "docs": "Kaip veikia integracija"
+      },
+      "storageDown": {
+        "title": "Įvykių nepavyksta nuskaityti",
+        "unreachable": "{{storage}} neatsako. {{name}} įvykiai kartojami apie pusę minutės, o paskui atmetami.",
+        "rejected": "{{storage}} atmetė užklausą. Patikrinkite jos adresą ir raktą medusa-config.ts faile.",
+        "storageAt": "{{name}} adresu {{address}}",
+        "unknownStorage": "Saugykla",
+        "retry": "Bandyti dar kartą",
+        "storages": "Saugyklos"
+      },
+      "noStorage": {
+        "title": "Nėra kur rašyti įvykių",
+        "description": "Įvykių žurnalo modulis neturi saugyklos, todėl {{name}} įvykiai nesaugomi.",
+        "setup": "Nustatyti saugyklą"
+      },
+      "setupStorage": {
+        "title": "Nustatykite saugyklą",
+        "intro": "Įvykių žurnalas įdiegtas, bet dar neturi saugyklos, todėl {{name}} įvykių nesaugo.",
+        "explain": "Saugykla yra vieta, kur laikomi įvykiai. Pridėkite ją medusa-config.ts faile, ir šiame puslapyje matysite naujausius įvykius bei jų skaičių per paskutines 24 valandas.",
+        "free": "Abi saugyklos nemokamos.",
+        "choose": "Pasirinkite saugyklą",
+        "memory": "Atmintyje, kūrimui: event-log-local. Nieko nereikia paleisti, bet perkrovus įvykiai dingsta.",
+        "victorialogs": "VictoriaLogs, produkcinei aplinkai: event-log-victorialogs. Jūsų konteineris saugo įvykius tiek, kiek nustatysite.",
+        "restart": "Perkraukite Medusa. {{name}} iš karto pradeda rašyti įvykius.",
+        "guide": "Atidaryti saugyklos vadovą",
+        "close": "Uždaryti"
+      }
+    },
+    "orderWidget": {
+      "empty": {
+        "title": "Šio užsakymo įvykių dar nėra",
+        "description": "Medusa, mokėjimų teikėjai ir integracijos čia rašo, kas vyksta su užsakymu ir jo mokėjimais."
+      },
+      "storageDown": "Įvykių žurnalo saugykla neatsako, todėl šio užsakymo įvykių parodyti negalima."
     }
   }
 }

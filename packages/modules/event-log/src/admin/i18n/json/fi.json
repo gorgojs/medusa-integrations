@@ -1,0 +1,379 @@
+{
+  "eventLog": {
+    "status": {
+      "succeeded": "Onnistui",
+      "partial": "Varoituksin",
+      "failed": "Epäonnistui"
+    },
+    "duration": {
+      "ms": "{{ms}} ms",
+      "s": "{{s}} s",
+      "minSec": "{{m}} min {{s}} s",
+      "hm": "{{h}} h {{m}} min"
+    },
+    "page": {
+      "title": "Tapahtumaloki",
+      "subtitle": "Mitä lisäosat ja kaupan koodi ovat tehneet: tiedonsiirrot, maksut, webhookit ja virheet",
+      "search": "Hae viestejä, tapahtumia tai tunnuksia",
+      "empty": "Ei vielä tapahtumia. Ne näkyvät, kun lisäosa käynnistyy.",
+      "emptyFiltered": "Mikään tapahtuma ei vastaa suodattimia.",
+      "refresh": "Päivitä",
+      "copyLink": "Kopioi linkki tähän näkymään",
+      "linkCopied": "Linkki kopioitu",
+      "loadingMore": "Ladataan lisää tapahtumia…",
+      "allShown_zero": "{{formatted}} tapahtumaa, kaikki näkyvissä",
+      "allShown_one": "{{formatted}} tapahtuma, kaikki näkyvissä",
+      "allShown_two": "{{formatted}} tapahtumaa, kaikki näkyvissä",
+      "allShown_few": "{{formatted}} tapahtumaa, kaikki näkyvissä",
+      "allShown_many": "{{formatted}} tapahtumaa, kaikki näkyvissä",
+      "allShown_other": "{{formatted}} tapahtumaa, kaikki näkyvissä",
+      "limitReached": "Näytetään ensimmäiset {{shown}} / {{total}}. Rajaa suodattimia tai ajanjaksoa nähdäksesi loput."
+    },
+    "columns": {
+      "time": "Aika",
+      "source": "Lähde",
+      "level": "Taso",
+      "event": "Tapahtuma",
+      "message": "Viesti"
+    },
+    "sort": {
+      "tooltip": "Lajittele",
+      "asc": "Nouseva",
+      "desc": "Laskeva"
+    },
+    "levels": {
+      "debug": "Debug",
+      "info": "Info",
+      "warn": "Varoitus",
+      "error": "Virhe"
+    },
+    "period": {
+      "custom": "Mukautettu ajanjakso",
+      "from": "Alkaen",
+      "to": "Päättyen",
+      "label": "Ajanjakso",
+      "live": "Live",
+      "wholeRun": "Koko ajo",
+      "wholeRunHint": "Ajo määrää ajan. Poista ajon suodatin valitaksesi ajanjakson.",
+      "presets": {
+        "15m": "Viimeiset 15 minuuttia",
+        "1h": "Viimeinen tunti",
+        "24h": "Viimeiset 24 tuntia",
+        "7d": "Viimeiset 7 päivää",
+        "30d": "Viimeiset 30 päivää"
+      },
+      "now": "Nyt",
+      "apply": "Käytä"
+    },
+    "sources": {
+      "app": "Sovellus"
+    },
+    "event": {
+      "loading": "Ladataan…",
+      "notFound": "Tapahtumaa ei löytynyt. Se on voinut vanhentua.",
+      "instance": "Instanssi",
+      "status": "Tulos",
+      "duration": "Kesto",
+      "run": "Ajo",
+      "showRun": "Näytä kaikki tämän ajon tapahtumat",
+      "id": "Tapahtuman tunnus",
+      "attributes": "Tiedot",
+      "noAttributes": "Ei tietoja",
+      "heading": "Tapahtuman tiedot",
+      "message": "Viesti",
+      "copyMessage": "Kopioi viesti",
+      "previous": "Uudempi tapahtuma",
+      "next": "Vanhempi tapahtuma",
+      "copyLink": "Kopioi linkki tähän tapahtumaan",
+      "linkCopied": "Linkki kopioitu",
+      "showAllEvent": "Näytä kaikki vastaavat tapahtumat",
+      "showAllSource": "Näytä kaikki tämän lähteen tapahtumat",
+      "showAllInstance": "Näytä kaikki tämän instanssin tapahtumat",
+      "around": "Tämän tapahtuman ympäriltä",
+      "showInTable": "Näytä taulukossa",
+      "thisEvent": "tämä tapahtuma",
+      "copyJson": "Kopioi JSON-muodossa",
+      "copied": "Kopioitu",
+      "tabs": {
+        "overview": "Yleiskatsaus",
+        "json": "JSON"
+      },
+      "jsonLabel_zero": "event.json · {{count}} avainta",
+      "jsonLabel_one": "event.json · {{count}} avain",
+      "jsonLabel_two": "event.json · {{count}} avainta",
+      "jsonLabel_few": "event.json · {{count}} avainta",
+      "jsonLabel_many": "event.json · {{count}} avainta",
+      "jsonLabel_other": "event.json · {{count}} avainta",
+      "related": "Tilauksen historia"
+    },
+    "boolean": {
+      "true": "Kyllä",
+      "false": "Ei"
+    },
+    "banners": {
+      "notConfigured": {
+        "description_zero": "Lisäosat kirjoittavat tapahtumansa vain palvelimen tulosteeseen. {{count}} tapahtumaa viimeisen uudelleenkäynnistyksen jälkeen ei tallennettu. Lisää tallennuspaikka tiedostoon medusa-config.ts:",
+        "description_one": "Lisäosat kirjoittavat tapahtumansa vain palvelimen tulosteeseen. {{count}} tapahtuma viimeisen uudelleenkäynnistyksen jälkeen ei tallennettu. Lisää tallennuspaikka tiedostoon medusa-config.ts:",
+        "description_two": "Lisäosat kirjoittavat tapahtumansa vain palvelimen tulosteeseen. {{count}} tapahtumaa viimeisen uudelleenkäynnistyksen jälkeen ei tallennettu. Lisää tallennuspaikka tiedostoon medusa-config.ts:",
+        "description_few": "Lisäosat kirjoittavat tapahtumansa vain palvelimen tulosteeseen. {{count}} tapahtumaa viimeisen uudelleenkäynnistyksen jälkeen ei tallennettu. Lisää tallennuspaikka tiedostoon medusa-config.ts:",
+        "description_many": "Lisäosat kirjoittavat tapahtumansa vain palvelimen tulosteeseen. {{count}} tapahtumaa viimeisen uudelleenkäynnistyksen jälkeen ei tallennettu. Lisää tallennuspaikka tiedostoon medusa-config.ts:",
+        "description_other": "Lisäosat kirjoittavat tapahtumansa vain palvelimen tulosteeseen. {{count}} tapahtumaa viimeisen uudelleenkäynnistyksen jälkeen ei tallennettu. Lisää tallennuspaikka tiedostoon medusa-config.ts:"
+      },
+      "inMemory": {
+        "title": "Tapahtumaloki säilytetään palvelimen muistissa",
+        "description": "event-log-local on tarkoitettu kehitykseen. Tuotannossa tapahtumaloki katoaa jokaisessa uudelleenkäynnistyksessä, ja jos palvelin ja worker ovat erillisiä prosesseja, näet vain toisen. Käytä event-log-victorialogs-tallennuspaikkaa."
+      },
+      "noReader": "Tapahtumia kirjoitetaan, mutta mitään tallennuspaikkaa ei voi lukea Administa."
+    },
+    "notices": {
+      "key_rejected": {
+        "title": "Gorgo ei hyväksynyt projektiavainta",
+        "description": "Tapahtumia ei tallenneta Gorgolle. Tarkista, että GORGO_LICENSE_KEY sisältää avaimen Gorgo-hallintapaneelista."
+      },
+      "subscription_required": {
+        "title": "Gorgo ei tallenna tämän projektin tapahtumia",
+        "description": "Gorgo tallentaa maksullisten pakettien lokit, kun niiden tilaus on voimassa, eikä tällä projektilla ole sellaista tilausta. Kun tilaat paketin, sen tapahtumat tallennetaan 5 minuutin kuluessa ilman uudelleenkäynnistystä."
+      },
+      "quota_exceeded": {
+        "title": "Gorgo Logsin tilavuus on käytetty",
+        "description": "Tapahtumia ei tallenneta, ennen kuin vanhemmat vanhenevat. Suurempi paketti tallentaa ne taas heti."
+      },
+      "quota_limited": {
+        "title": "Gorgo Logsin tilavuus on melkein käytetty",
+        "description": "Vain varoitukset ja virheet tallennetaan. Suurempi paketti tallentaa taas kaiken."
+      },
+      "sources_rejected": {
+        "title": "Lisäosan tilaus on päättynyt",
+        "description": "Lähteiden {{sources}} tapahtumia ei tallenneta Gorgolle. Kaikki muu tallennetaan. Uusi lisäosan tilaus, niin ne tallennetaan taas."
+      },
+      "sources_over_quota": {
+        "title": "Joidenkin lähteiden tallennustila on täynnä",
+        "description": "Lähteiden {{sources}} tapahtumia ei tallenneta Gorgolle, ennen kuin vanhemmat tapahtumat poistuvat tallennustilasta. Kaikki muu tallennetaan. Suurempi paketti tallentaa ne taas."
+      },
+      "sources_need_tariff": {
+        "title": "Joidenkin lähteiden tapahtumia ei tallenneta Gorgolle",
+        "description": "Gorgo tallentaa maksullisten pakettien lokit, kun niiden tilaus on voimassa. Lähteiden {{sources}} tapahtumia ei tallenneta Gorgolle."
+      },
+      "actions": {
+        "subscribe": "Tilaa",
+        "upgrade": "Vaihda pakettia",
+        "renew": "Uusi",
+        "key": "Projektiavain"
+      }
+    },
+    "storages": {
+      "title": "Tallennuspaikat",
+      "subtitle": "Minne tapahtumaloki kirjoitetaan. Jokainen tapahtuma menee jokaiseen tallennuspaikkaan, ja Admin lukee oletuspaikkaa. Tallennuspaikat määritetään tiedostossa medusa-config.ts.",
+      "default": "Oletus",
+      "ok": "Toimii",
+      "failing": "Virhe",
+      "off": "Pois",
+      "never": "ei koskaan",
+      "lastError": "Epäonnistui {{time}}: {{message}}",
+      "pick": "Tallennuspaikka",
+      "button": "Tallennuspaikat",
+      "readFrom": "Lue paikasta",
+      "manage": "Tallennuspaikat…",
+      "facts": {
+        "address": "Osoite",
+        "keeps": "Tallentaa",
+        "kept": "Tallennettu",
+        "sent": "Lähetetty",
+        "queue": "Jono"
+      },
+      "keepsLevel": "{{level}} ja ylempi",
+      "keptInMemory": "{{kept}} / {{capacity}} tapahtumaa muistissa",
+      "sent_zero": "{{formatted}} tapahtumaa · viimeksi {{last}}",
+      "sent_one": "{{formatted}} tapahtuma · viimeksi {{last}}",
+      "sent_two": "{{formatted}} tapahtumaa · viimeksi {{last}}",
+      "sent_few": "{{formatted}} tapahtumaa · viimeksi {{last}}",
+      "sent_many": "{{formatted}} tapahtumaa · viimeksi {{last}}",
+      "sent_other": "{{formatted}} tapahtumaa · viimeksi {{last}}",
+      "queue": "{{queued}} odottaa · {{dropped}} hylätty",
+      "localNote": "Tämän Medusa-prosessin muisti. Tapahtumat katoavat uudelleenkäynnistyksessä, eikä worker tai skripti näe niitä. Lisää tuotantoa varten VictoriaLogs.",
+      "checkAgain": "Tarkista uudelleen",
+      "checkedAt": "Tarkistettu {{time}}",
+      "howToAdd": "Näin lisäät tallennuspaikan",
+      "close": "Sulje",
+      "check": {
+        "button": "Tarkista tallennuspaikka",
+        "running": "Kirjoitetaan testitapahtumaa ja etsitään sitä…",
+        "seconds": "{{s}} s",
+        "answeredIn": "Vastasi ajassa {{ms}} ms",
+        "foundHint": "Admin lukee sen, minkä tallennuspaikka kirjoittaa.",
+        "queueWaits": "Kun tallennuspaikka ei vastaa, jokaista tapahtumaerää yritetään uudelleen noin puoli minuuttia, minkä jälkeen se hylätään.",
+        "notReadable": "Admin ei voi lukea tätä tallennuspaikkaa, joten tapahtumaa ei etsitä.",
+        "works": "Tallennuspaikka toimii",
+        "broken": "Tallennuspaikan tarkistus epäonnistui",
+        "steps": {
+          "reachable": {
+            "ok": "Tavoitettavissa",
+            "failed": "Ei tavoitettavissa",
+            "skipped": "Ei tarkistettu"
+          },
+          "written": {
+            "ok": "Testitapahtuma kirjoitettu",
+            "failed": "Testitapahtumaa ei kirjoitettu",
+            "skipped": "Testitapahtumaa ei kirjoitettu"
+          },
+          "found": {
+            "ok": "Löytyi haulla ajassa {{time}}",
+            "failed": "Kirjoitettu, mutta ei löytynyt",
+            "skipped": "Hakua ei tarkistettu"
+          }
+        }
+      }
+    },
+    "chart": {
+      "total_zero": "{{formatted}} tapahtumaa",
+      "total_one": "{{formatted}} tapahtuma",
+      "total_two": "{{formatted}} tapahtumaa",
+      "total_few": "{{formatted}} tapahtumaa",
+      "total_many": "{{formatted}} tapahtumaa",
+      "total_other": "{{formatted}} tapahtumaa",
+      "label": "Tapahtumat tasoittain ajanjaksolla",
+      "none": "Ei tapahtumia",
+      "now": "Nyt"
+    },
+    "filters": {
+      "all": "Kaikki",
+      "selected_zero": "{{count}} valittu",
+      "selected_one": "{{count}} valittu",
+      "selected_two": "{{count}} valittu",
+      "selected_few": "{{count}} valittu",
+      "selected_many": "{{count}} valittu",
+      "selected_other": "{{count}} valittu"
+    },
+    "live": {
+      "newEvents_zero": "{{count}} uutta tapahtumaa",
+      "newEvents_one": "{{count}} uusi tapahtuma",
+      "newEvents_two": "{{count}} uutta tapahtumaa",
+      "newEvents_few": "{{count}} uutta tapahtumaa",
+      "newEvents_many": "{{count}} uutta tapahtumaa",
+      "newEvents_other": "{{count}} uutta tapahtumaa",
+      "hint": "Ne odottavat ylhäällä, kun vierität, joten lukemasi rivit eivät liiku.",
+      "backToTop": "Takaisin ylös"
+    },
+    "export": {
+      "title": "Vie",
+      "json": "Vie JSON",
+      "csv": "Vie CSV",
+      "running": "Viedään tapahtumia…",
+      "done_zero": "{{count}} tapahtumaa viety",
+      "done_one": "{{count}} tapahtuma viety",
+      "done_two": "{{count}} tapahtumaa viety",
+      "done_few": "{{count}} tapahtumaa viety",
+      "done_many": "{{count}} tapahtumaa viety",
+      "done_other": "{{count}} tapahtumaa viety",
+      "cut": "Tiedostossa on vain ensimmäiset {{limit}}. Rajaa suodattimia saadaksesi loput.",
+      "failed": "Tapahtumien vienti epäonnistui"
+    },
+    "empty": {
+      "noMatches": {
+        "title": "Ei vastaavia tapahtumia",
+        "description": "Mikään ei vastaa näitä suodattimia tällä ajanjaksolla.",
+        "lastSeen": "Mikään ei vastaa tällä ajanjaksolla. Viimeinen vastaava tapahtuma oli {{time}}.",
+        "widen": "Näytä {{period}}",
+        "clear": "Tyhjennä suodattimet"
+      },
+      "noEvents": {
+        "title": "Ei vielä tapahtumia",
+        "description": "Lisäosat kirjoittavat tänne, kun ne siirtävät tietoja, käsittelevät maksun tai saavat webhookin. Kaupan koodi kirjoittaa funktiolla getEventLogger.",
+        "test": "Lähetä testitapahtuma",
+        "docs": "Näin kirjoitat tapahtumia"
+      },
+      "unavailable": {
+        "title": "Tapahtumia ei voi lukea",
+        "rejected": "{{storage}} hylkäsi pyynnön. Tarkista sen osoite ja avain tiedostossa medusa-config.ts.",
+        "unreachable": "{{storage}} ei vastaa. Jokaista uusien tapahtumien erää yritetään uudelleen noin puoli minuuttia, minkä jälkeen se hylätään.",
+        "description": "Tarkista, että tallennuspaikka on käynnissä, ja sen osoite tiedostossa medusa-config.ts.",
+        "withFallback": "Lue sillä välin {{fallback}} tai tarkista tallennuspaikka.",
+        "retry": "Yritä uudelleen",
+        "readFallback": "Lue {{fallback}}"
+      },
+      "notConfigured": {
+        "title": "Ei paikkaa, johon tapahtumat kirjoitetaan",
+        "docs": "Ota tallennuspaikka käyttöön"
+      },
+      "noReader": {
+        "title": "Ei tallennuspaikkaa, josta lukea"
+      }
+    },
+    "widget": {
+      "title": "Tapahtumaloki",
+      "live": "Live: uudet tapahtumat näkyvät heti, kun ne kirjoitetaan",
+      "periods": {
+        "24h": "Viimeiset 24 tuntia",
+        "7d": "Viimeiset 7 päivää",
+        "30d": "Viimeiset 30 päivää",
+        "none": "Ei tapahtumia viimeisen 30 päivän aikana"
+      },
+      "periodHints": {
+        "24h": "Laskettu viimeisten 24 tunnin ajalta, koska integraatio on kirjoittanut tapahtumia tänään",
+        "7d": "Ei tapahtumia viimeisten 24 tunnin aikana, joten luvut kattavat viimeiset 7 päivää",
+        "30d": "Ei tapahtumia viimeisten 7 päivän aikana, joten luvut kattavat viimeiset 30 päivää"
+      },
+      "countHint": "Näytä tämän ajanjakson tason {{level}} tapahtumat tapahtumalokissa",
+      "latest": "Viimeisimmät tapahtumat",
+      "justNow": "juuri nyt",
+      "shown_zero": "{{shown}} / {{formatted}} tapahtumaa",
+      "shown_one": "{{shown}} / {{formatted}} tapahtuma",
+      "shown_two": "{{shown}} / {{formatted}} tapahtumaa",
+      "shown_few": "{{shown}} / {{formatted}} tapahtumaa",
+      "shown_many": "{{shown}} / {{formatted}} tapahtumaa",
+      "shown_other": "{{shown}} / {{formatted}} tapahtumaa",
+      "shownUncounted_zero": "{{formatted}} tapahtumaa",
+      "shownUncounted_one": "{{formatted}} tapahtuma",
+      "shownUncounted_two": "{{formatted}} tapahtumaa",
+      "shownUncounted_few": "{{formatted}} tapahtumaa",
+      "shownUncounted_many": "{{formatted}} tapahtumaa",
+      "shownUncounted_other": "{{formatted}} tapahtumaa",
+      "all_zero": "Kaikki {{formatted}} tapahtumaa",
+      "all_one": "{{formatted}} tapahtuma",
+      "all_two": "Kaikki {{formatted}} tapahtumaa",
+      "all_few": "Kaikki {{formatted}} tapahtumaa",
+      "all_many": "Kaikki {{formatted}} tapahtumaa",
+      "all_other": "Kaikki {{formatted}} tapahtumaa",
+      "showMore": "Näytä {{count}} lisää",
+      "viewAll": "Näytä kaikki",
+      "noEvents": {
+        "title": "Ei vielä tapahtumia",
+        "description": "{{name}} kirjoittaa tänne työskennellessään: mitä se on tuonut tai lähettänyt ja mikä on epäonnistunut.",
+        "docs": "Näin integraatio toimii"
+      },
+      "storageDown": {
+        "title": "Tapahtumia ei voi lukea",
+        "unreachable": "{{storage}} ei vastaa. Palvelun {{name}} tapahtumia yritetään uudelleen noin puoli minuuttia, minkä jälkeen ne hylätään.",
+        "rejected": "{{storage}} hylkäsi pyynnön. Tarkista sen osoite ja avain tiedostossa medusa-config.ts.",
+        "storageAt": "{{name}} osoitteessa {{address}}",
+        "unknownStorage": "Tallennuspaikka",
+        "retry": "Yritä uudelleen",
+        "storages": "Tallennuspaikat"
+      },
+      "noStorage": {
+        "title": "Ei paikkaa, johon tapahtumat kirjoitetaan",
+        "description": "Tapahtumaloki-moduulilla ei ole tallennuspaikkaa, joten palvelun {{name}} tapahtumia ei tallenneta.",
+        "setup": "Ota tallennuspaikka käyttöön"
+      },
+      "setupStorage": {
+        "title": "Ota tallennuspaikka käyttöön",
+        "intro": "Tapahtumaloki on asennettu, mutta sillä ei ole vielä tallennuspaikkaa, joten se ei tallenna palvelun {{name}} tapahtumia.",
+        "explain": "Tallennuspaikka on paikka, jossa tapahtumat säilyvät. Lisää sellainen tiedostoon medusa-config.ts, niin tällä sivulla näkyvät viimeisimmät tapahtumat ja niiden määrät viimeisen 24 tunnin ajalta.",
+        "free": "Molemmat tallennuspaikat ovat ilmaisia.",
+        "choose": "Valitse tallennuspaikka",
+        "memory": "Muistissa, kehitykseen: event-log-local. Mitään ei tarvitse ajaa, mutta tapahtumat katoavat uudelleenkäynnistyksessä.",
+        "victorialogs": "VictoriaLogs, tuotantoon: event-log-victorialogs. Oma konttisi säilyttää tapahtumat niin kauan kuin määrität.",
+        "restart": "Käynnistä Medusa uudelleen. {{name}} alkaa kirjoittaa tapahtumia heti.",
+        "guide": "Avaa tallennuspaikan opas",
+        "close": "Sulje"
+      }
+    },
+    "orderWidget": {
+      "empty": {
+        "title": "Tälle tilaukselle ei ole vielä tapahtumia",
+        "description": "Medusa, maksupalveluntarjoajat ja integraatiot kirjoittavat tänne, mitä tilaukselle ja sen maksuille tapahtuu."
+      },
+      "storageDown": "Tapahtumalokin tallennuspaikka ei vastaa, joten tämän tilauksen tapahtumia ei voi näyttää."
+    }
+  }
+}

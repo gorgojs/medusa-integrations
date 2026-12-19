@@ -8,6 +8,7 @@ import en from "./json/en.json" with { type: "json" }
 import enGB from "./json/enGB.json" with { type: "json" }
 import es from "./json/es.json" with { type: "json" }
 import fa from "./json/fa.json" with { type: "json" }
+import fi from "./json/fi.json" with { type: "json" }
 import fr from "./json/fr.json" with { type: "json" }
 import he from "./json/he.json" with { type: "json" }
 import hr from "./json/hr.json" with { type: "json" }
@@ -33,8 +34,7 @@ import vi from "./json/vi.json" with { type: "json" }
 import zhCN from "./json/zhCN.json" with { type: "json" }
 import zhTW from "./json/zhTW.json" with { type: "json" }
 // Texts of Medusa's events, next to their catalog, where the server reads them too.
-import busEn from "../../lib/bus-events/i18n/en.json" with { type: "json" }
-import busRu from "../../lib/bus-events/i18n/ru.json" with { type: "json" }
+import { BUS_EVENTS_TEXTS } from "../../lib/bus-events/i18n"
 
 type Tree = { [key: string]: unknown }
 
@@ -51,39 +51,15 @@ function deepMerge(a: Tree, b: Tree): Tree {
   return out
 }
 
-export default {
-  ar: { translation: ar },
-  bg: { translation: bg },
-  bs: { translation: bs },
-  cs: { translation: cs },
-  de: { translation: de },
-  el: { translation: el },
-  en: { translation: deepMerge(en, busEn) },
-  enGB: { translation: enGB },
-  es: { translation: es },
-  fa: { translation: fa },
-  fr: { translation: fr },
-  he: { translation: he },
-  hr: { translation: hr },
-  hu: { translation: hu },
-  id: { translation: id },
-  it: { translation: it },
-  ja: { translation: ja },
-  ko: { translation: ko },
-  lt: { translation: lt },
-  mk: { translation: mk },
-  mn: { translation: mn },
-  nl: { translation: nl },
-  pl: { translation: pl },
-  ptBR: { translation: ptBR },
-  ptPT: { translation: ptPT },
-  ro: { translation: ro },
-  ru: { translation: deepMerge(ru, busRu) },
-  sv: { translation: sv },
-  th: { translation: th },
-  tr: { translation: tr },
-  uk: { translation: uk },
-  vi: { translation: vi },
-  zhCN: { translation: zhCN },
-  zhTW: { translation: zhTW },
+/** The module's texts in every language Medusa Admin offers, by its language codes. */
+const LOCALES = {
+  ar, bg, bs, cs, de, el, en, enGB, es, fa, fi, fr, he, hr, hu, id, it, ja, ko, lt, mk, mn, nl, pl,
+  ptBR, ptPT, ro, ru, sv, th, tr, uk, vi, zhCN, zhTW,
 }
+
+export default Object.fromEntries(
+  Object.entries(LOCALES).map(([code, texts]) => [
+    code,
+    { translation: deepMerge(texts, BUS_EVENTS_TEXTS[code as keyof typeof LOCALES]) },
+  ])
+)

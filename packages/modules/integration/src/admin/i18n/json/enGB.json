@@ -108,26 +108,26 @@
     "back": "Back to integrations",
     "license": {
       "title": {
-        "pending": "Checking license",
-        "active": "License active",
-        "renews": "License active, renews {{date}}",
-        "until": "License until {{date}}",
-        "ending": "License ends {{when}}",
+        "pending": "Checking licence",
+        "active": "Licence active",
+        "renews": "Licence active, renews {{date}}",
+        "until": "Licence until {{date}}",
+        "ending": "Licence ends {{when}}",
         "ended": "Subscription ended {{date}}",
-        "missing": "License key not set",
-        "malformed": "License key has the wrong format",
-        "invalid_key": "License key not accepted",
+        "missing": "Licence key not set",
+        "malformed": "Licence key has the wrong format",
+        "invalid_key": "Licence key not accepted",
         "no_subscription": "No subscription for this package",
         "domain_not_allowed": "Domain not in the project",
         "version_after_cutoff": "Version released after the subscription ended",
         "version_unverifiable": "Version could not be verified",
-        "unknown": "License refused",
-        "unreachable": "License not checked"
+        "unknown": "Licence refused",
+        "unreachable": "Licence not checked"
       },
       "hint": {
         "pending": "The check runs at startup and takes a few seconds",
         "ending": "The installed version keeps working. Renew to get new versions",
-        "ended": "The license covers versions up to {{version}}",
+        "ended": "The licence covers versions up to {{version}}",
         "missing": "Add GORGO_LICENSE_KEY to the environment of the Medusa server and worker, then restart them",
         "malformed": "GORGO_LICENSE_KEY does not look like a project key",
         "invalid_key": "The key is unknown or revoked",
@@ -135,11 +135,11 @@
         "domain_not_allowed": "{{host}} is not among the domains of project “{{project}}”",
         "version_after_cutoff": "Install {{version}} or renew the subscription",
         "version_unverifiable": "The check will run again automatically",
-        "unknown": "The license service refused the key",
-        "unreachable": "The license service is unreachable. The check will run again in 15 minutes"
+        "unknown": "The licence service refused the key",
+        "unreachable": "The licence service is unreachable. The check will run again in 15 minutes"
       },
       "action": {
-        "account": "Open account",
+        "account": "Gorgo dashboard",
         "renew": "Renew",
         "getKey": "Get a key",
         "reissueKey": "Reissue key",
@@ -150,7 +150,7 @@
       "local": "local",
       "plan": "{{name}} plan",
       "recheck": "Check now",
-      "recheckFailed": "Could not check the license"
+      "recheckFailed": "Could not check the licence"
     },
     "history": {
       "title": "Change History",

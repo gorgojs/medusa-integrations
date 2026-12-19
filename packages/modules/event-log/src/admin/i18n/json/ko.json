@@ -1,228 +1,379 @@
 {
   "eventLog": {
     "status": {
-      "succeeded": "Succeeded",
-      "partial": "With warnings",
-      "failed": "Failed"
+      "succeeded": "성공",
+      "partial": "경고 있음",
+      "failed": "실패"
     },
     "duration": {
-      "ms": "{{ms}} ms",
-      "s": "{{s}} s",
-      "minSec": "{{m}} min {{s}} s",
-      "hm": "{{h}} h {{m}} min"
+      "ms": "{{ms}}ms",
+      "s": "{{s}}초",
+      "minSec": "{{m}}분 {{s}}초",
+      "hm": "{{h}}시간 {{m}}분"
     },
     "page": {
-      "title": "Event Log",
-      "subtitle": "What plugins did: exchanges, imports, webhooks and errors",
-      "search": "Search messages",
-      "empty": "No events yet. They appear once a plugin runs.",
-      "emptyFiltered": "No events match your filters.",
-      "refresh": "Refresh",
-      "copyLink": "Copy link to this view",
-      "linkCopied": "Link copied",
-      "loadingMore": "Loading more events…",
-      "allShown_one": "{{formatted}} event, all shown",
-      "allShown_other": "{{formatted}} events, all shown",
-      "limitReached": "Showing the first {{shown}} of {{total}}. Narrow the filters or the period to see the rest."
+      "title": "이벤트 로그",
+      "subtitle": "플러그인과 스토어 코드가 수행한 작업: 데이터 교환, 결제, 웹훅, 오류",
+      "search": "메시지, 이벤트, ID 검색",
+      "empty": "아직 이벤트가 없습니다. 플러그인이 실행되면 표시됩니다.",
+      "emptyFiltered": "필터와 일치하는 이벤트가 없습니다.",
+      "refresh": "새로고침",
+      "copyLink": "이 보기의 링크 복사",
+      "linkCopied": "링크가 복사되었습니다",
+      "loadingMore": "이벤트를 더 불러오는 중…",
+      "allShown_zero": "이벤트 {{formatted}}개, 모두 표시됨",
+      "allShown_one": "이벤트 {{formatted}}개, 모두 표시됨",
+      "allShown_two": "이벤트 {{formatted}}개, 모두 표시됨",
+      "allShown_few": "이벤트 {{formatted}}개, 모두 표시됨",
+      "allShown_many": "이벤트 {{formatted}}개, 모두 표시됨",
+      "allShown_other": "이벤트 {{formatted}}개, 모두 표시됨",
+      "limitReached": "{{total}}개 중 처음 {{shown}}개를 표시하고 있습니다. 나머지를 보려면 필터나 기간을 좁히세요."
     },
     "columns": {
-      "time": "Time",
-      "source": "Source",
-      "level": "Level",
-      "event": "Event",
-      "message": "Message"
+      "time": "시간",
+      "source": "소스",
+      "level": "레벨",
+      "event": "이벤트",
+      "message": "메시지"
     },
     "sort": {
-      "tooltip": "Sort",
-      "asc": "Ascending",
-      "desc": "Descending"
+      "tooltip": "정렬",
+      "asc": "오름차순",
+      "desc": "내림차순"
     },
     "levels": {
       "debug": "Debug",
       "info": "Info",
-      "warn": "Warning",
-      "error": "Error"
+      "warn": "경고",
+      "error": "오류"
     },
     "period": {
-      "custom": "Custom",
-      "from": "From",
-      "to": "To",
-      "label": "Period",
-      "live": "Live",
-      "wholeRun": "Whole run",
-      "wholeRunHint": "The run sets the time. Remove the run filter to pick a period.",
+      "custom": "직접 지정",
+      "from": "시작",
+      "to": "종료",
+      "label": "기간",
+      "live": "실시간",
+      "wholeRun": "전체 실행",
+      "wholeRunHint": "기간은 실행에 따라 정해집니다. 기간을 선택하려면 실행 필터를 제거하세요.",
       "presets": {
-        "15m": "Last 15 minutes",
-        "1h": "Last hour",
-        "24h": "Last 24 hours",
-        "7d": "Last 7 days",
-        "30d": "Last 30 days"
+        "15m": "최근 15분",
+        "1h": "최근 1시간",
+        "24h": "최근 24시간",
+        "7d": "최근 7일",
+        "30d": "최근 30일"
       },
-      "now": "Now",
-      "apply": "Apply"
+      "now": "현재",
+      "apply": "적용"
     },
     "sources": {
-      "app": "App"
+      "app": "앱"
     },
     "event": {
-      "loading": "Loading…",
-      "notFound": "This event wasn't found. It may have expired.",
-      "instance": "Instance",
-      "status": "Result",
-      "duration": "Duration",
-      "run": "Run",
-      "showRun": "All events of this run",
-      "id": "Event ID",
-      "attributes": "Details",
-      "noAttributes": "No details",
-      "heading": "Event details",
-      "message": "Message",
-      "copyMessage": "Copy message",
-      "previous": "Newer event",
-      "next": "Older event",
-      "copyLink": "Copy link to this event",
-      "linkCopied": "Link copied",
-      "showAllEvent": "Show all such events",
-      "showAllSource": "Show all events of this source",
-      "showAllInstance": "Show all events of this instance",
-      "around": "Around this event",
-      "showInTable": "Show in table",
-      "thisEvent": "this event",
-      "copyJson": "Copy as JSON",
-      "copied": "Copied"
+      "loading": "로딩 중…",
+      "notFound": "이벤트를 찾을 수 없습니다. 만료되었을 수 있습니다.",
+      "instance": "인스턴스",
+      "status": "결과",
+      "duration": "소요 시간",
+      "run": "실행",
+      "showRun": "이 실행의 모든 이벤트 보기",
+      "id": "이벤트 ID",
+      "attributes": "상세 정보",
+      "noAttributes": "상세 정보 없음",
+      "heading": "이벤트 상세 정보",
+      "message": "메시지",
+      "copyMessage": "메시지 복사",
+      "previous": "최신 이벤트",
+      "next": "이전 이벤트",
+      "copyLink": "이 이벤트의 링크 복사",
+      "linkCopied": "링크가 복사되었습니다",
+      "showAllEvent": "같은 이벤트 모두 보기",
+      "showAllSource": "이 소스의 모든 이벤트 보기",
+      "showAllInstance": "이 인스턴스의 모든 이벤트 보기",
+      "around": "이 이벤트 전후",
+      "showInTable": "표에서 보기",
+      "thisEvent": "이 이벤트",
+      "copyJson": "JSON으로 복사",
+      "copied": "복사됨",
+      "tabs": {
+        "overview": "개요",
+        "json": "JSON"
+      },
+      "jsonLabel_zero": "event.json · 키 {{count}}개",
+      "jsonLabel_one": "event.json · 키 {{count}}개",
+      "jsonLabel_two": "event.json · 키 {{count}}개",
+      "jsonLabel_few": "event.json · 키 {{count}}개",
+      "jsonLabel_many": "event.json · 키 {{count}}개",
+      "jsonLabel_other": "event.json · 키 {{count}}개",
+      "related": "주문 내역"
     },
     "boolean": {
-      "true": "Yes",
-      "false": "No"
+      "true": "예",
+      "false": "아니오"
     },
     "banners": {
       "notConfigured": {
-        "description_one": "Plugins write their events to the server output only. {{count}} event since the last restart wasn't kept. Add a storage to medusa-config.ts:",
-        "description_other": "Plugins write their events to the server output only. {{count}} events since the last restart weren't kept. Add a storage to medusa-config.ts:"
+        "description_zero": "플러그인이 이벤트를 서버 출력에만 기록합니다. 마지막 재시작 이후의 이벤트 {{count}}개는 저장되지 않았습니다. medusa-config.ts에 스토리지를 추가하세요:",
+        "description_one": "플러그인이 이벤트를 서버 출력에만 기록합니다. 마지막 재시작 이후의 이벤트 {{count}}개는 저장되지 않았습니다. medusa-config.ts에 스토리지를 추가하세요:",
+        "description_two": "플러그인이 이벤트를 서버 출력에만 기록합니다. 마지막 재시작 이후의 이벤트 {{count}}개는 저장되지 않았습니다. medusa-config.ts에 스토리지를 추가하세요:",
+        "description_few": "플러그인이 이벤트를 서버 출력에만 기록합니다. 마지막 재시작 이후의 이벤트 {{count}}개는 저장되지 않았습니다. medusa-config.ts에 스토리지를 추가하세요:",
+        "description_many": "플러그인이 이벤트를 서버 출력에만 기록합니다. 마지막 재시작 이후의 이벤트 {{count}}개는 저장되지 않았습니다. medusa-config.ts에 스토리지를 추가하세요:",
+        "description_other": "플러그인이 이벤트를 서버 출력에만 기록합니다. 마지막 재시작 이후의 이벤트 {{count}}개는 저장되지 않았습니다. medusa-config.ts에 스토리지를 추가하세요:"
       },
       "inMemory": {
-        "title": "The event log is kept in the server's memory",
-        "description": "event-log-local is meant for development. In production the event log is lost on every restart, and with separate server and worker processes you only see one of them. Use event-log-victorialogs."
+        "title": "이벤트 로그가 서버 메모리에 저장되어 있습니다",
+        "description": "event-log-local은 개발용입니다. 프로덕션에서는 재시작할 때마다 이벤트 로그가 사라지고, 서버와 워커 프로세스가 분리되어 있으면 둘 중 하나의 이벤트만 보입니다. event-log-victorialogs를 사용하세요."
       },
-      "noReader": "Events are being written, but none of the storages can be read from Admin."
+      "noReader": "이벤트가 기록되고 있지만, Admin에서 읽을 수 있는 스토리지가 없습니다."
+    },
+    "notices": {
+      "key_rejected": {
+        "title": "Gorgo가 프로젝트 키를 받아들이지 않았습니다",
+        "description": "이벤트가 Gorgo에 저장되지 않습니다. GORGO_LICENSE_KEY에 Gorgo 대시보드의 키가 설정되어 있는지 확인하세요."
+      },
+      "subscription_required": {
+        "title": "Gorgo가 이 프로젝트의 이벤트를 저장하지 않습니다",
+        "description": "Gorgo는 유료 패키지의 로그를 구독이 활성화된 동안에만 저장하는데, 이 프로젝트에는 해당 구독이 없습니다. 패키지를 구독하면 재시작 없이 5분 이내에 이벤트가 저장됩니다."
+      },
+      "quota_exceeded": {
+        "title": "Gorgo Logs 용량을 모두 사용했습니다",
+        "description": "오래된 이벤트가 만료될 때까지 이벤트가 저장되지 않습니다. 더 큰 요금제로 변경하면 바로 다시 저장됩니다."
+      },
+      "quota_limited": {
+        "title": "Gorgo Logs 용량이 거의 소진되었습니다",
+        "description": "경고와 오류만 저장됩니다. 더 큰 요금제로 변경하면 모든 이벤트가 다시 저장됩니다."
+      },
+      "sources_rejected": {
+        "title": "플러그인 구독이 종료되었습니다",
+        "description": "{{sources}}의 이벤트는 Gorgo에 저장되지 않습니다. 나머지는 저장됩니다. 다시 저장하려면 플러그인 구독을 갱신하세요."
+      },
+      "sources_over_quota": {
+        "title": "일부 소스의 스토리지를 모두 사용했습니다",
+        "description": "{{sources}}의 이벤트는 오래된 이벤트가 스토리지에서 삭제될 때까지 Gorgo에 저장되지 않습니다. 나머지는 저장됩니다. 더 큰 요금제로 변경하면 다시 저장됩니다."
+      },
+      "sources_need_tariff": {
+        "title": "일부 소스의 이벤트가 Gorgo에 저장되지 않습니다",
+        "description": "Gorgo는 유료 패키지의 로그를 구독이 활성화된 동안에만 저장합니다. {{sources}}의 이벤트는 Gorgo에 저장되지 않습니다."
+      },
+      "actions": {
+        "subscribe": "구독",
+        "upgrade": "요금제 변경",
+        "renew": "갱신",
+        "key": "프로젝트 키"
+      }
     },
     "storages": {
-      "title": "Where the event log is written",
-      "subtitle": "Set in medusa-config.ts. Every event goes to each storage.",
-      "default": "Default",
-      "ok": "Working",
-      "failing": "Failing",
-      "off": "Off",
-      "never": "never",
-      "lastError": "Last error at {{time}}: {{message}}",
-      "pick": "Storage",
-      "button": "Storages",
-      "readFrom": "Read from",
-      "manage": "Storages…",
+      "title": "스토리지",
+      "subtitle": "이벤트 로그를 기록하는 위치입니다. 모든 이벤트가 각 스토리지에 기록되며, Admin은 기본 스토리지를 읽습니다. 스토리지는 medusa-config.ts에서 설정합니다.",
+      "default": "기본",
+      "ok": "작동 중",
+      "failing": "오류",
+      "off": "꺼짐",
+      "never": "없음",
+      "lastError": "{{time}}에 실패: {{message}}",
+      "pick": "스토리지",
+      "button": "스토리지",
+      "readFrom": "읽기 위치",
+      "manage": "스토리지…",
       "facts": {
-        "address": "Address",
-        "keeps": "Keeps",
-        "kept": "Kept",
-        "sent": "Sent",
-        "queue": "Queue"
+        "address": "주소",
+        "keeps": "저장 대상",
+        "kept": "저장됨",
+        "sent": "전송됨",
+        "queue": "대기열"
       },
-      "keepsLevel": "{{level}} and above",
-      "keptInMemory": "{{kept}} of {{capacity}} events in memory",
-      "sent_one": "{{formatted}} event · last {{last}}",
-      "sent_other": "{{formatted}} events · last {{last}}",
-      "queue": "{{queued}} waiting · {{dropped}} dropped",
-      "localNote": "Memory of this Medusa process. Events are lost on restart and aren't seen by a worker or a script. For production, add VictoriaLogs.",
-      "checkAgain": "Check again",
-      "checkedAt": "Checked {{time}}",
-      "howToAdd": "How to add a storage",
-      "close": "Close",
+      "keepsLevel": "{{level}} 이상",
+      "keptInMemory": "메모리에 이벤트 {{kept}}/{{capacity}}개",
+      "sent_zero": "이벤트 {{formatted}}개 · 마지막 {{last}}",
+      "sent_one": "이벤트 {{formatted}}개 · 마지막 {{last}}",
+      "sent_two": "이벤트 {{formatted}}개 · 마지막 {{last}}",
+      "sent_few": "이벤트 {{formatted}}개 · 마지막 {{last}}",
+      "sent_many": "이벤트 {{formatted}}개 · 마지막 {{last}}",
+      "sent_other": "이벤트 {{formatted}}개 · 마지막 {{last}}",
+      "queue": "대기 {{queued}}개 · 삭제 {{dropped}}개",
+      "localNote": "이 Medusa 프로세스의 메모리입니다. 재시작하면 이벤트가 사라지며 워커나 스크립트에서는 보이지 않습니다. 프로덕션에서는 VictoriaLogs를 추가하세요.",
+      "checkAgain": "다시 확인",
+      "checkedAt": "{{time}}에 확인함",
+      "howToAdd": "스토리지 추가 방법",
+      "close": "닫기",
       "check": {
-        "button": "Check storage",
-        "running": "Writing a test event and looking for it…",
-        "seconds": "{{s}} s",
-        "answeredIn": "Answered in {{ms}} ms",
-        "foundHint": "Admin reads what the storage writes.",
-        "queueWaits": "While the storage doesn't answer, each batch of events is retried for about half a minute and then dropped.",
-        "notReadable": "Admin can't read this storage, so the event isn't looked for.",
-        "works": "The storage works",
-        "broken": "The storage check failed",
+        "button": "스토리지 확인",
+        "running": "테스트 이벤트를 기록하고 검색하는 중…",
+        "seconds": "{{s}}초",
+        "answeredIn": "{{ms}}ms 만에 응답",
+        "foundHint": "Admin은 스토리지에 기록된 내용을 읽습니다.",
+        "queueWaits": "스토리지가 응답하지 않는 동안 이벤트 묶음을 약 30초간 다시 시도한 뒤 삭제합니다.",
+        "notReadable": "Admin이 이 스토리지를 읽을 수 없어 이벤트를 검색하지 않습니다.",
+        "works": "스토리지가 정상 작동합니다",
+        "broken": "스토리지 확인에 실패했습니다",
         "steps": {
           "reachable": {
-            "ok": "Reachable",
-            "failed": "Not reachable",
-            "skipped": "Not checked"
+            "ok": "연결 가능",
+            "failed": "연결할 수 없음",
+            "skipped": "확인하지 않음"
           },
           "written": {
-            "ok": "Test event written",
-            "failed": "Test event not written",
-            "skipped": "Test event not written"
+            "ok": "테스트 이벤트 기록됨",
+            "failed": "테스트 이벤트를 기록하지 못함",
+            "skipped": "테스트 이벤트가 기록되지 않음"
           },
           "found": {
-            "ok": "Found by search in {{time}}",
-            "failed": "Written, but not found",
-            "skipped": "Search not checked"
+            "ok": "검색으로 {{time}}에 발견됨",
+            "failed": "기록되었지만 찾을 수 없음",
+            "skipped": "검색을 확인하지 않음"
           }
         }
       }
     },
     "chart": {
-      "total_one": "{{formatted}} event",
-      "total_other": "{{formatted}} events",
-      "label": "Events per level over the period",
-      "none": "No events",
-      "now": "Now"
+      "total_zero": "이벤트 {{formatted}}개",
+      "total_one": "이벤트 {{formatted}}개",
+      "total_two": "이벤트 {{formatted}}개",
+      "total_few": "이벤트 {{formatted}}개",
+      "total_many": "이벤트 {{formatted}}개",
+      "total_other": "이벤트 {{formatted}}개",
+      "label": "기간별 레벨당 이벤트 수",
+      "none": "이벤트 없음",
+      "now": "현재"
     },
     "filters": {
-      "all": "All",
-      "selected_one": "{{count}} selected",
-      "selected_other": "{{count}} selected"
+      "all": "전체",
+      "selected_zero": "{{count}}개 선택됨",
+      "selected_one": "{{count}}개 선택됨",
+      "selected_two": "{{count}}개 선택됨",
+      "selected_few": "{{count}}개 선택됨",
+      "selected_many": "{{count}}개 선택됨",
+      "selected_other": "{{count}}개 선택됨"
     },
     "live": {
-      "newEvents_one": "{{count}} new event",
-      "newEvents_other": "{{count}} new events",
-      "hint": "They wait at the top while you scroll, so the rows you're reading don't move.",
-      "backToTop": "Back to top"
+      "newEvents_zero": "새 이벤트 {{count}}개",
+      "newEvents_one": "새 이벤트 {{count}}개",
+      "newEvents_two": "새 이벤트 {{count}}개",
+      "newEvents_few": "새 이벤트 {{count}}개",
+      "newEvents_many": "새 이벤트 {{count}}개",
+      "newEvents_other": "새 이벤트 {{count}}개",
+      "hint": "스크롤하는 동안 맨 위에서 대기하므로 읽고 있는 행이 움직이지 않습니다.",
+      "backToTop": "맨 위로"
     },
     "export": {
-      "title": "Export",
-      "json": "Export JSON",
-      "csv": "Export CSV",
-      "running": "Exporting events…",
-      "done_one": "{{count}} event exported",
-      "done_other": "{{count}} events exported",
-      "cut": "Only the first {{limit}} are in the file. Narrow the filters to get the rest.",
-      "failed": "Couldn't export the events"
+      "title": "내보내기",
+      "json": "JSON 내보내기",
+      "csv": "CSV 내보내기",
+      "running": "이벤트를 내보내는 중…",
+      "done_zero": "이벤트 {{count}}개를 내보냈습니다",
+      "done_one": "이벤트 {{count}}개를 내보냈습니다",
+      "done_two": "이벤트 {{count}}개를 내보냈습니다",
+      "done_few": "이벤트 {{count}}개를 내보냈습니다",
+      "done_many": "이벤트 {{count}}개를 내보냈습니다",
+      "done_other": "이벤트 {{count}}개를 내보냈습니다",
+      "cut": "파일에는 처음 {{limit}}개만 들어 있습니다. 나머지를 받으려면 필터를 좁히세요.",
+      "failed": "이벤트를 내보내지 못했습니다"
     },
     "empty": {
       "noMatches": {
-        "title": "No events match",
-        "description": "Nothing matches these filters in this period.",
-        "lastSeen": "Nothing matches in this period. The last matching event was {{time}}.",
-        "widen": "Show {{period}}",
-        "clear": "Clear filters"
+        "title": "일치하는 이벤트 없음",
+        "description": "이 기간에 필터와 일치하는 항목이 없습니다.",
+        "lastSeen": "이 기간에 일치하는 항목이 없습니다. 마지막으로 일치한 이벤트는 {{time}}입니다.",
+        "widen": "{{period}} 보기",
+        "clear": "필터 지우기"
       },
       "noEvents": {
-        "title": "No events yet",
-        "description": "Plugins write here when they exchange data, take a payment or get a webhook. Store code writes through getEventLogger.",
-        "test": "Send test event",
-        "docs": "How to write events"
+        "title": "아직 이벤트가 없습니다",
+        "description": "플러그인은 데이터를 교환하거나, 결제를 처리하거나, 웹훅을 받을 때 여기에 기록합니다. 스토어 코드는 getEventLogger로 기록합니다.",
+        "test": "테스트 이벤트 보내기",
+        "docs": "이벤트 기록 방법"
       },
       "unavailable": {
-        "title": "Can't read events",
-        "rejected": "{{storage}} refused the request. Check its address and key in medusa-config.ts.",
-        "unreachable": "{{storage}} doesn't answer. Each batch of new events is retried for about half a minute and then dropped.",
-        "description": "Check that the storage is running and its address in medusa-config.ts.",
-        "withFallback": "Read {{fallback}} meanwhile, or check the storage.",
-        "retry": "Retry",
-        "readFallback": "Read {{fallback}}"
+        "title": "이벤트를 읽을 수 없습니다",
+        "rejected": "{{storage}}이(가) 요청을 거부했습니다. medusa-config.ts의 주소와 키를 확인하세요.",
+        "unreachable": "{{storage}}이(가) 응답하지 않습니다. 새 이벤트 묶음은 약 30초간 다시 시도한 뒤 삭제됩니다.",
+        "description": "스토리지가 실행 중인지, 그리고 medusa-config.ts의 주소를 확인하세요.",
+        "withFallback": "그동안 {{fallback}}을(를) 읽거나 스토리지를 확인하세요.",
+        "retry": "다시 시도",
+        "readFallback": "{{fallback}} 읽기"
       },
       "notConfigured": {
-        "title": "Nowhere to write events",
-        "docs": "Set up a storage"
+        "title": "이벤트를 기록할 곳이 없습니다",
+        "docs": "스토리지 설정"
       },
       "noReader": {
-        "title": "No storage to read from"
+        "title": "읽을 수 있는 스토리지가 없습니다"
       }
+    },
+    "widget": {
+      "title": "이벤트 로그",
+      "live": "실시간: 새 이벤트가 기록되는 대로 표시됩니다",
+      "periods": {
+        "24h": "최근 24시간",
+        "7d": "최근 7일",
+        "30d": "최근 30일",
+        "none": "최근 30일 동안 이벤트가 없습니다"
+      },
+      "periodHints": {
+        "24h": "통합이 오늘 이벤트를 기록했으므로 최근 24시간 기준으로 집계했습니다",
+        "7d": "최근 24시간 동안 이벤트가 없어 최근 7일 기준으로 집계했습니다",
+        "30d": "최근 7일 동안 이벤트가 없어 최근 30일 기준으로 집계했습니다"
+      },
+      "countHint": "이 기간의 {{level}} 이벤트를 이벤트 로그에서 보기",
+      "latest": "최근 이벤트",
+      "justNow": "방금",
+      "shown_zero": "이벤트 {{formatted}}개 중 {{shown}}개",
+      "shown_one": "이벤트 {{formatted}}개 중 {{shown}}개",
+      "shown_two": "이벤트 {{formatted}}개 중 {{shown}}개",
+      "shown_few": "이벤트 {{formatted}}개 중 {{shown}}개",
+      "shown_many": "이벤트 {{formatted}}개 중 {{shown}}개",
+      "shown_other": "이벤트 {{formatted}}개 중 {{shown}}개",
+      "shownUncounted_zero": "이벤트 {{formatted}}개",
+      "shownUncounted_one": "이벤트 {{formatted}}개",
+      "shownUncounted_two": "이벤트 {{formatted}}개",
+      "shownUncounted_few": "이벤트 {{formatted}}개",
+      "shownUncounted_many": "이벤트 {{formatted}}개",
+      "shownUncounted_other": "이벤트 {{formatted}}개",
+      "all_zero": "전체 이벤트 {{formatted}}개",
+      "all_one": "전체 이벤트 {{formatted}}개",
+      "all_two": "전체 이벤트 {{formatted}}개",
+      "all_few": "전체 이벤트 {{formatted}}개",
+      "all_many": "전체 이벤트 {{formatted}}개",
+      "all_other": "전체 이벤트 {{formatted}}개",
+      "showMore": "{{count}}개 더 보기",
+      "viewAll": "모두 보기",
+      "noEvents": {
+        "title": "아직 이벤트가 없습니다",
+        "description": "{{name}}이(가) 작동하면서 가져온 항목, 전송한 항목, 실패한 항목을 여기에 기록합니다.",
+        "docs": "통합 작동 방식"
+      },
+      "storageDown": {
+        "title": "이벤트를 읽을 수 없습니다",
+        "unreachable": "{{storage}}이(가) 응답하지 않습니다. {{name}}의 이벤트는 약 30초간 다시 시도한 뒤 삭제됩니다.",
+        "rejected": "{{storage}}이(가) 요청을 거부했습니다. medusa-config.ts의 주소와 키를 확인하세요.",
+        "storageAt": "{{address}}의 {{name}}",
+        "unknownStorage": "스토리지",
+        "retry": "다시 시도",
+        "storages": "스토리지"
+      },
+      "noStorage": {
+        "title": "이벤트를 기록할 곳이 없습니다",
+        "description": "이벤트 로그 모듈에 스토리지가 없어 {{name}}의 이벤트가 저장되지 않습니다.",
+        "setup": "스토리지 설정"
+      },
+      "setupStorage": {
+        "title": "스토리지 설정",
+        "intro": "이벤트 로그가 설치되어 있지만 아직 스토리지가 없어 {{name}}의 이벤트를 저장하지 않습니다.",
+        "explain": "스토리지는 이벤트가 저장되는 곳입니다. medusa-config.ts에 추가하면 이 페이지에 최근 이벤트와 지난 24시간 동안의 개수가 표시됩니다.",
+        "free": "두 스토리지 모두 무료입니다.",
+        "choose": "스토리지 선택",
+        "memory": "메모리, 개발용: event-log-local. 따로 실행할 것은 없지만 재시작하면 이벤트가 사라집니다.",
+        "victorialogs": "VictoriaLogs, 프로덕션용: event-log-victorialogs. 직접 운영하는 컨테이너가 설정한 기간 동안 이벤트를 보관합니다.",
+        "restart": "Medusa를 재시작하세요. {{name}}이(가) 바로 이벤트를 기록하기 시작합니다.",
+        "guide": "스토리지 가이드 열기",
+        "close": "닫기"
+      }
+    },
+    "orderWidget": {
+      "empty": {
+        "title": "이 주문의 이벤트가 아직 없습니다",
+        "description": "Medusa, 결제 제공자, 통합이 주문과 결제에 일어난 일을 여기에 기록합니다."
+      },
+      "storageDown": "이벤트 로그 스토리지가 응답하지 않아 이 주문의 이벤트를 표시할 수 없습니다."
     }
   }
 }

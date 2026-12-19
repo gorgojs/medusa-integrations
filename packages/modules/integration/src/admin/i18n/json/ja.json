@@ -108,49 +108,49 @@
     "back": "インテグレーションに戻る",
     "license": {
       "title": {
-        "pending": "Checking license",
-        "active": "License active",
-        "renews": "License active, renews {{date}}",
-        "until": "License until {{date}}",
-        "ending": "License ends {{when}}",
-        "ended": "Subscription ended {{date}}",
-        "missing": "License key not set",
-        "malformed": "License key has the wrong format",
-        "invalid_key": "License key not accepted",
-        "no_subscription": "No subscription for this package",
-        "domain_not_allowed": "Domain not in the project",
-        "version_after_cutoff": "Version released after the subscription ended",
-        "version_unverifiable": "Version could not be verified",
-        "unknown": "License refused",
-        "unreachable": "License not checked"
+        "pending": "ライセンスを確認中",
+        "active": "ライセンスは有効です",
+        "renews": "ライセンスは有効です。{{date}} に更新されます",
+        "until": "ライセンスの有効期限：{{date}}",
+        "ending": "ライセンスは {{when}} に終了します",
+        "ended": "サブスクリプションは {{date}} に終了しました",
+        "missing": "ライセンスキーが設定されていません",
+        "malformed": "ライセンスキーの形式が正しくありません",
+        "invalid_key": "ライセンスキーが受け付けられませんでした",
+        "no_subscription": "このパッケージのサブスクリプションがありません",
+        "domain_not_allowed": "ドメインがプロジェクトに含まれていません",
+        "version_after_cutoff": "サブスクリプション終了後にリリースされたバージョンです",
+        "version_unverifiable": "バージョンを確認できませんでした",
+        "unknown": "ライセンスが拒否されました",
+        "unreachable": "ライセンスを確認できませんでした"
       },
       "hint": {
-        "pending": "The check runs at startup and takes a few seconds",
-        "ending": "The installed version keeps working. Renew to get new versions",
-        "ended": "The license covers versions up to {{version}}",
-        "missing": "Add GORGO_LICENSE_KEY to the environment of the Medusa server and worker, then restart them",
-        "malformed": "GORGO_LICENSE_KEY does not look like a project key",
-        "invalid_key": "The key is unknown or revoked",
-        "no_subscription": "Project “{{project}}” has no subscription for this package",
-        "domain_not_allowed": "{{host}} is not among the domains of project “{{project}}”",
-        "version_after_cutoff": "Install {{version}} or renew the subscription",
-        "version_unverifiable": "The check will run again automatically",
-        "unknown": "The license service refused the key",
-        "unreachable": "The license service is unreachable. The check will run again in 15 minutes"
+        "pending": "確認は起動時に実行され、数秒かかります",
+        "ending": "インストール済みのバージョンは引き続き動作します。新しいバージョンを入手するには更新してください",
+        "ended": "ライセンスの対象はバージョン {{version}} までです",
+        "missing": "Medusa サーバーとワーカーの環境に GORGO_LICENSE_KEY を追加し、再起動してください",
+        "malformed": "GORGO_LICENSE_KEY はプロジェクトキーの形式ではありません",
+        "invalid_key": "キーが不明か、無効化されています",
+        "no_subscription": "プロジェクト「{{project}}」には、このパッケージのサブスクリプションがありません",
+        "domain_not_allowed": "{{host}} はプロジェクト「{{project}}」のドメインに含まれていません",
+        "version_after_cutoff": "{{version}} をインストールするか、サブスクリプションを更新してください",
+        "version_unverifiable": "確認は自動的に再実行されます",
+        "unknown": "ライセンスサービスがキーを拒否しました",
+        "unreachable": "ライセンスサービスに接続できません。15分後に再確認します"
       },
       "action": {
-        "account": "Open account",
-        "renew": "Renew",
-        "getKey": "Get a key",
-        "reissueKey": "Reissue key",
-        "subscribe": "Subscribe",
-        "addDomain": "Add domain"
+        "account": "Gorgo ダッシュボード",
+        "renew": "更新",
+        "getKey": "キーを取得",
+        "reissueKey": "キーを再発行",
+        "subscribe": "購読する",
+        "addDomain": "ドメインを追加"
       },
-      "checked": "checked {{when}}",
-      "local": "local",
+      "checked": "{{when}} に確認",
+      "local": "ローカル",
       "plan": "{{name}} プラン",
-      "recheck": "Check now",
-      "recheckFailed": "Could not check the license"
+      "recheck": "今すぐ確認",
+      "recheckFailed": "ライセンスを確認できませんでした"
     },
     "history": {
       "title": "変更履歴",
@@ -251,41 +251,41 @@
       }
     },
     "eventLog": {
-      "title": "Event Log",
+      "title": "イベントログ",
       "levels": {
         "debug": "Debug",
         "info": "Info",
-        "warn": "Warning",
-        "error": "Error"
+        "warn": "警告",
+        "error": "エラー"
       },
       "notInstalled": {
-        "badge": "Not installed",
-        "title": "See everything {{name}} does",
-        "description": "The Event Log module keeps what {{name}} imported, what failed and why. Install it to see the latest events here.",
+        "badge": "未インストール",
+        "title": "{{name}} の動作をすべて確認",
+        "description": "イベントログモジュールは、{{name}} が取り込んだもの、失敗したこと、その理由を保存します。インストールすると、最新のイベントがここに表示されます。",
         "sample": {
           "finished": {
-            "label": "Exchange finished",
-            "message": "Exchange finished (orders) in 74 ms"
+            "label": "データ交換が完了しました",
+            "message": "データ交換（注文）が 74 ms で完了しました"
           },
           "failed": {
-            "label": "Sign-in failed",
-            "message": "Couldn't sign in (wrong login or password)"
+            "label": "サインインに失敗しました",
+            "message": "サインインできませんでした（ログインまたはパスワードが正しくありません）"
           }
         },
-        "setup": "Set up Event Log"
+        "setup": "イベントログを設定"
       },
-      "open": "Open Event Log",
+      "open": "イベントログを開く",
       "setup": {
-        "title": "Set up Event Log",
-        "intro": "Event Log keeps a journal of what your integrations do: every exchange with {{name}}, every payment status change, every error with its reason.",
-        "explain": "Once it's installed, this page shows the latest events of {{name}} and their counts for the last 24 hours. Every event opens with its details, the events of the same run and the raw JSON.",
-        "free": "Event Log is free. Keep events in memory while you develop, or in your own VictoriaLogs in production.",
-        "howTo": "How to set it up",
-        "install": "Install the package in your Medusa project.",
-        "configure": "Add the module to medusa-config.ts and choose where to keep events.",
-        "restart": "Restart Medusa. {{name}} starts writing events right away.",
-        "guide": "Open setup guide",
-        "close": "Close"
+        "title": "イベントログを設定",
+        "intro": "イベントログは、インテグレーションの動作を記録します。{{name}} とのすべてのデータ交換、支払いステータスの変更、そしてすべてのエラーとその理由です。",
+        "explain": "インストールすると、このページに {{name}} の最新のイベントと過去24時間の件数が表示されます。各イベントを開くと、詳細、同じ実行のイベント、元の JSON を確認できます。",
+        "free": "イベントログは無料です。開発中はイベントをメモリに保存し、本番環境では自前の VictoriaLogs に保存できます。",
+        "howTo": "設定方法",
+        "install": "Medusa プロジェクトにパッケージをインストールします。",
+        "configure": "medusa-config.ts にモジュールを追加し、イベントの保存先を選択します。",
+        "restart": "Medusa を再起動してください。{{name}} はすぐにイベントの書き込みを開始します。",
+        "guide": "セットアップガイドを開く",
+        "close": "閉じる"
       }
     }
   }

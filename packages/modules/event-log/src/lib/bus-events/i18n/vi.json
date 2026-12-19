@@ -1,0 +1,110 @@
+{
+  "eventLog": {
+    "bus": {
+      "source": "Medusa",
+      "events": {
+        "order_placed": {
+          "label": "Đơn hàng đã đặt",
+          "message": "Đơn hàng #{{display_id}} đã đặt"
+        },
+        "order_canceled": {
+          "label": "Đơn hàng đã hủy",
+          "message": "Đơn hàng #{{display_id}} đã hủy"
+        },
+        "order_completed": {
+          "label": "Đơn hàng đã hoàn tất",
+          "message": "Đơn hàng #{{display_id}} đã hoàn tất"
+        },
+        "order_archived": {
+          "label": "Đơn hàng đã lưu trữ",
+          "message": "Đơn hàng #{{display_id}} đã lưu trữ"
+        },
+        "order_updated": {
+          "label": "Đơn hàng đã cập nhật",
+          "message": "Đơn hàng #{{display_id}} đã cập nhật"
+        },
+        "order_fulfillment_created": {
+          "label": "Xử lý giao hàng đã tạo",
+          "message": "Đã tạo xử lý giao hàng cho đơn hàng #{{display_id}}"
+        },
+        "order_fulfillment_canceled": {
+          "label": "Giao hàng đã hủy",
+          "message": "Đã hủy giao hàng của đơn hàng #{{display_id}}"
+        },
+        "order_return_requested": {
+          "label": "Đã yêu cầu trả hàng",
+          "message": "Đã yêu cầu trả hàng cho đơn hàng #{{display_id}}"
+        },
+        "order_return_received": {
+          "label": "Trả hàng đã nhận",
+          "message": "Đã nhận hàng trả của đơn hàng #{{display_id}}"
+        },
+        "order_claim_created": {
+          "label": "Khiếu nại đã tạo",
+          "message": "Đã tạo khiếu nại cho đơn hàng #{{display_id}}"
+        },
+        "order_exchange_created": {
+          "label": "Đổi hàng đã tạo",
+          "message": "Đã tạo đổi hàng cho đơn hàng #{{display_id}}"
+        },
+        "order_transfer_requested": {
+          "label": "Yêu cầu chuyển đơn hàng đã tạo",
+          "message": "Đã yêu cầu chuyển đơn hàng #{{display_id}}"
+        },
+        "order_edit_requested": {
+          "label": "Yêu cầu chỉnh sửa đơn hàng đã tạo",
+          "message": "Đã yêu cầu chỉnh sửa đơn hàng #{{display_id}}"
+        },
+        "order_edit_confirmed": {
+          "label": "Chỉnh sửa đơn hàng đã xác nhận",
+          "message": "Đã xác nhận chỉnh sửa đơn hàng #{{display_id}}"
+        },
+        "order_edit_canceled": {
+          "label": "Chỉnh sửa đơn hàng đã hủy",
+          "message": "Đã hủy chỉnh sửa đơn hàng #{{display_id}}"
+        },
+        "payment_captured": {
+          "label": "Thanh toán đã ghi nhận",
+          "message": "Đã ghi nhận thanh toán {{amount}} {{currency_code}} cho đơn hàng #{{display_id}}"
+        },
+        "payment_refunded": {
+          "label": "Thanh toán đã hoàn tiền",
+          "message": "Hoàn tiền {{amount}} {{currency_code}} cho đơn hàng #{{display_id}}"
+        },
+        "shipment_created": {
+          "label": "Vận đơn đã tạo",
+          "message": "Đơn hàng #{{display_id}} đã gửi"
+        },
+        "delivery_created": {
+          "label": "Lượt giao hàng đã tạo",
+          "message": "Đơn hàng #{{display_id}} đã giao"
+        },
+        "customer_created": {
+          "label": "Khách hàng đã tạo",
+          "message": "Đã tạo khách hàng"
+        },
+        "customer_deleted": {
+          "label": "Khách hàng đã xóa",
+          "message": "Đã xóa khách hàng"
+        }
+      },
+      "attributes": {
+        "order_id": "Đơn hàng",
+        "display_id": "Số đơn hàng",
+        "payment_id": "Thanh toán",
+        "amount": "Số tiền",
+        "currency_code": "Tiền tệ",
+        "provider_id": "Nhà cung cấp thanh toán",
+        "fulfillment_id": "Xử lý giao hàng",
+        "return_id": "Trả hàng",
+        "claim_id": "Khiếu nại",
+        "exchange_id": "Đổi hàng",
+        "order_change_id": "Thay đổi đơn hàng",
+        "customer_id": "Khách hàng",
+        "no_notification": "Không thông báo",
+        "actions": "Thay đổi",
+        "event_group_id": "Lần chạy luồng công việc"
+      }
+    }
+  }
+}

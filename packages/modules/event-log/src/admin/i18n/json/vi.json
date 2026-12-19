@@ -1,9 +1,9 @@
 {
   "eventLog": {
     "status": {
-      "succeeded": "Succeeded",
-      "partial": "With warnings",
-      "failed": "Failed"
+      "succeeded": "Thành công",
+      "partial": "Có cảnh báo",
+      "failed": "Thất bại"
     },
     "duration": {
       "ms": "{{ms}} ms",
@@ -12,217 +12,368 @@
       "hm": "{{h}} h {{m}} min"
     },
     "page": {
-      "title": "Event Log",
-      "subtitle": "What plugins did: exchanges, imports, webhooks and errors",
-      "search": "Search messages",
-      "empty": "No events yet. They appear once a plugin runs.",
-      "emptyFiltered": "No events match your filters.",
-      "refresh": "Refresh",
-      "copyLink": "Copy link to this view",
-      "linkCopied": "Link copied",
-      "loadingMore": "Loading more events…",
-      "allShown_one": "{{formatted}} event, all shown",
-      "allShown_other": "{{formatted}} events, all shown",
-      "limitReached": "Showing the first {{shown}} of {{total}}. Narrow the filters or the period to see the rest."
+      "title": "Nhật ký sự kiện",
+      "subtitle": "Những gì plugin và mã cửa hàng đã làm: trao đổi dữ liệu, thanh toán, webhook và lỗi",
+      "search": "Tìm tin nhắn, sự kiện hoặc ID",
+      "empty": "Chưa có sự kiện nào. Sự kiện xuất hiện khi một plugin chạy.",
+      "emptyFiltered": "Không có sự kiện nào khớp với bộ lọc của bạn.",
+      "refresh": "Làm mới",
+      "copyLink": "Sao chép liên kết đến chế độ xem này",
+      "linkCopied": "Đã sao chép liên kết",
+      "loadingMore": "Đang tải thêm sự kiện…",
+      "allShown_zero": "{{formatted}} sự kiện, đã hiển thị tất cả",
+      "allShown_one": "{{formatted}} sự kiện, đã hiển thị tất cả",
+      "allShown_two": "{{formatted}} sự kiện, đã hiển thị tất cả",
+      "allShown_few": "{{formatted}} sự kiện, đã hiển thị tất cả",
+      "allShown_many": "{{formatted}} sự kiện, đã hiển thị tất cả",
+      "allShown_other": "{{formatted}} sự kiện, đã hiển thị tất cả",
+      "limitReached": "Đang hiển thị {{shown}} đầu tiên trong tổng số {{total}}. Hãy thu hẹp bộ lọc hoặc khoảng thời gian để xem phần còn lại."
     },
     "columns": {
-      "time": "Time",
-      "source": "Source",
-      "level": "Level",
-      "event": "Event",
-      "message": "Message"
+      "time": "Thời gian",
+      "source": "Nguồn",
+      "level": "Mức độ",
+      "event": "Sự kiện",
+      "message": "Thông báo"
     },
     "sort": {
-      "tooltip": "Sort",
-      "asc": "Ascending",
-      "desc": "Descending"
+      "tooltip": "Sắp xếp",
+      "asc": "Tăng dần",
+      "desc": "Giảm dần"
     },
     "levels": {
       "debug": "Debug",
       "info": "Info",
-      "warn": "Warning",
-      "error": "Error"
+      "warn": "Cảnh báo",
+      "error": "Lỗi"
     },
     "period": {
-      "custom": "Custom",
-      "from": "From",
-      "to": "To",
-      "label": "Period",
-      "live": "Live",
-      "wholeRun": "Whole run",
-      "wholeRunHint": "The run sets the time. Remove the run filter to pick a period.",
+      "custom": "Khoảng tùy chỉnh",
+      "from": "Từ",
+      "to": "Đến",
+      "label": "Khoảng thời gian",
+      "live": "Trực tiếp",
+      "wholeRun": "Toàn bộ lần chạy",
+      "wholeRunHint": "Lần chạy quyết định thời gian. Hãy bỏ bộ lọc lần chạy để chọn khoảng thời gian.",
       "presets": {
-        "15m": "Last 15 minutes",
-        "1h": "Last hour",
-        "24h": "Last 24 hours",
-        "7d": "Last 7 days",
-        "30d": "Last 30 days"
+        "15m": "15 phút qua",
+        "1h": "1 giờ qua",
+        "24h": "24 giờ qua",
+        "7d": "7 ngày qua",
+        "30d": "30 ngày qua"
       },
-      "now": "Now",
-      "apply": "Apply"
+      "now": "Bây giờ",
+      "apply": "Áp dụng"
     },
     "sources": {
-      "app": "App"
+      "app": "Ứng dụng"
     },
     "event": {
-      "loading": "Loading…",
-      "notFound": "This event wasn't found. It may have expired.",
+      "loading": "Đang tải…",
+      "notFound": "Không tìm thấy sự kiện này. Có thể nó đã hết hạn.",
       "instance": "Instance",
-      "status": "Result",
-      "duration": "Duration",
-      "run": "Run",
-      "showRun": "All events of this run",
-      "id": "Event ID",
-      "attributes": "Details",
-      "noAttributes": "No details",
-      "heading": "Event details",
-      "message": "Message",
-      "copyMessage": "Copy message",
-      "previous": "Newer event",
-      "next": "Older event",
-      "copyLink": "Copy link to this event",
-      "linkCopied": "Link copied",
-      "showAllEvent": "Show all such events",
-      "showAllSource": "Show all events of this source",
-      "showAllInstance": "Show all events of this instance",
-      "around": "Around this event",
-      "showInTable": "Show in table",
-      "thisEvent": "this event",
-      "copyJson": "Copy as JSON",
-      "copied": "Copied"
+      "status": "Kết quả",
+      "duration": "Thời lượng",
+      "run": "Lần chạy",
+      "showRun": "Hiển thị tất cả sự kiện của lần chạy này",
+      "id": "ID sự kiện",
+      "attributes": "Chi tiết",
+      "noAttributes": "Không có chi tiết",
+      "heading": "Chi tiết sự kiện",
+      "message": "Thông báo",
+      "copyMessage": "Sao chép thông báo",
+      "previous": "Sự kiện mới hơn",
+      "next": "Sự kiện cũ hơn",
+      "copyLink": "Sao chép liên kết đến sự kiện này",
+      "linkCopied": "Đã sao chép liên kết",
+      "showAllEvent": "Hiển thị tất cả sự kiện như vậy",
+      "showAllSource": "Hiển thị tất cả sự kiện của nguồn này",
+      "showAllInstance": "Hiển thị tất cả sự kiện của instance này",
+      "around": "Xung quanh sự kiện này",
+      "showInTable": "Hiển thị trong bảng",
+      "thisEvent": "sự kiện này",
+      "copyJson": "Sao chép dưới dạng JSON",
+      "copied": "Đã sao chép",
+      "tabs": {
+        "overview": "Tổng quan",
+        "json": "JSON"
+      },
+      "jsonLabel_zero": "event.json · {{count}} khóa",
+      "jsonLabel_one": "event.json · {{count}} khóa",
+      "jsonLabel_two": "event.json · {{count}} khóa",
+      "jsonLabel_few": "event.json · {{count}} khóa",
+      "jsonLabel_many": "event.json · {{count}} khóa",
+      "jsonLabel_other": "event.json · {{count}} khóa",
+      "related": "Lịch sử đơn hàng"
     },
     "boolean": {
-      "true": "Yes",
-      "false": "No"
+      "true": "Có",
+      "false": "Không"
     },
     "banners": {
       "notConfigured": {
-        "description_one": "Plugins write their events to the server output only. {{count}} event since the last restart wasn't kept. Add a storage to medusa-config.ts:",
-        "description_other": "Plugins write their events to the server output only. {{count}} events since the last restart weren't kept. Add a storage to medusa-config.ts:"
+        "description_zero": "Các plugin chỉ ghi sự kiện vào đầu ra của máy chủ. {{count}} sự kiện kể từ lần khởi động lại gần nhất không được lưu. Hãy thêm một bộ lưu trữ vào medusa-config.ts:",
+        "description_one": "Các plugin chỉ ghi sự kiện vào đầu ra của máy chủ. {{count}} sự kiện kể từ lần khởi động lại gần nhất không được lưu. Hãy thêm một bộ lưu trữ vào medusa-config.ts:",
+        "description_two": "Các plugin chỉ ghi sự kiện vào đầu ra của máy chủ. {{count}} sự kiện kể từ lần khởi động lại gần nhất không được lưu. Hãy thêm một bộ lưu trữ vào medusa-config.ts:",
+        "description_few": "Các plugin chỉ ghi sự kiện vào đầu ra của máy chủ. {{count}} sự kiện kể từ lần khởi động lại gần nhất không được lưu. Hãy thêm một bộ lưu trữ vào medusa-config.ts:",
+        "description_many": "Các plugin chỉ ghi sự kiện vào đầu ra của máy chủ. {{count}} sự kiện kể từ lần khởi động lại gần nhất không được lưu. Hãy thêm một bộ lưu trữ vào medusa-config.ts:",
+        "description_other": "Các plugin chỉ ghi sự kiện vào đầu ra của máy chủ. {{count}} sự kiện kể từ lần khởi động lại gần nhất không được lưu. Hãy thêm một bộ lưu trữ vào medusa-config.ts:"
       },
       "inMemory": {
-        "title": "The event log is kept in the server's memory",
-        "description": "event-log-local is meant for development. In production the event log is lost on every restart, and with separate server and worker processes you only see one of them. Use event-log-victorialogs."
+        "title": "Nhật ký sự kiện được lưu trong bộ nhớ của máy chủ",
+        "description": "event-log-local dành cho phát triển. Trong môi trường production, nhật ký sự kiện bị mất sau mỗi lần khởi động lại, và khi máy chủ và worker chạy thành các tiến trình riêng, bạn chỉ thấy một trong hai. Hãy dùng event-log-victorialogs."
       },
-      "noReader": "Events are being written, but none of the storages can be read from Admin."
+      "noReader": "Sự kiện đang được ghi, nhưng Admin không đọc được bộ lưu trữ nào."
+    },
+    "notices": {
+      "key_rejected": {
+        "title": "Gorgo không chấp nhận khóa dự án",
+        "description": "Sự kiện không được lưu tại Gorgo. Hãy kiểm tra GORGO_LICENSE_KEY có chứa khóa từ bảng điều khiển Gorgo hay không."
+      },
+      "subscription_required": {
+        "title": "Gorgo không lưu sự kiện của dự án này",
+        "description": "Gorgo lưu nhật ký của các gói trả phí khi đăng ký của gói còn hiệu lực, và dự án này không có đăng ký như vậy. Sau khi bạn đăng ký một gói, sự kiện của gói được lưu trong vòng 5 phút mà không cần khởi động lại."
+      },
+      "quota_exceeded": {
+        "title": "Dung lượng Gorgo Logs đã hết",
+        "description": "Sự kiện không được lưu cho đến khi các sự kiện cũ hết hạn. Gói lớn hơn sẽ lưu lại ngay."
+      },
+      "quota_limited": {
+        "title": "Dung lượng Gorgo Logs gần hết",
+        "description": "Chỉ cảnh báo và lỗi được lưu. Gói lớn hơn sẽ lưu lại mọi thứ."
+      },
+      "sources_rejected": {
+        "title": "Đăng ký plugin đã kết thúc",
+        "description": "Sự kiện của {{sources}} không được lưu tại Gorgo. Mọi sự kiện khác vẫn được lưu. Hãy gia hạn đăng ký plugin để lưu lại chúng."
+      },
+      "sources_over_quota": {
+        "title": "Dung lượng lưu của một số nguồn đã hết",
+        "description": "Sự kiện của {{sources}} không được lưu tại Gorgo cho đến khi các sự kiện cũ rời khỏi bộ lưu trữ. Mọi sự kiện khác vẫn được lưu. Gói lớn hơn sẽ lưu lại chúng."
+      },
+      "sources_need_tariff": {
+        "title": "Sự kiện của một số nguồn không được lưu tại Gorgo",
+        "description": "Gorgo lưu nhật ký của các gói trả phí khi đăng ký của gói còn hiệu lực. Sự kiện của {{sources}} không được lưu tại Gorgo."
+      },
+      "actions": {
+        "subscribe": "Đăng ký",
+        "upgrade": "Đổi gói",
+        "renew": "Gia hạn",
+        "key": "Khóa dự án"
+      }
     },
     "storages": {
-      "title": "Where the event log is written",
-      "subtitle": "Set in medusa-config.ts. Every event goes to each storage.",
-      "default": "Default",
-      "ok": "Working",
-      "failing": "Failing",
-      "off": "Off",
-      "never": "never",
-      "lastError": "Last error at {{time}}: {{message}}",
-      "pick": "Storage",
-      "button": "Storages",
-      "readFrom": "Read from",
-      "manage": "Storages…",
+      "title": "Bộ lưu trữ",
+      "subtitle": "Nơi nhật ký sự kiện được ghi. Mỗi sự kiện được ghi vào từng bộ lưu trữ, và Admin đọc bộ mặc định. Các bộ lưu trữ được thiết lập trong medusa-config.ts.",
+      "default": "Mặc định",
+      "ok": "Hoạt động",
+      "failing": "Lỗi",
+      "off": "Tắt",
+      "never": "chưa bao giờ",
+      "lastError": "Lỗi {{time}}: {{message}}",
+      "pick": "Bộ lưu trữ",
+      "button": "Bộ lưu trữ",
+      "readFrom": "Đọc từ",
+      "manage": "Bộ lưu trữ…",
       "facts": {
-        "address": "Address",
-        "keeps": "Keeps",
-        "kept": "Kept",
-        "sent": "Sent",
-        "queue": "Queue"
+        "address": "Địa chỉ",
+        "keeps": "Lưu",
+        "kept": "Đã lưu",
+        "sent": "Đã gửi",
+        "queue": "Hàng đợi"
       },
-      "keepsLevel": "{{level}} and above",
-      "keptInMemory": "{{kept}} of {{capacity}} events in memory",
-      "sent_one": "{{formatted}} event · last {{last}}",
-      "sent_other": "{{formatted}} events · last {{last}}",
-      "queue": "{{queued}} waiting · {{dropped}} dropped",
-      "localNote": "Memory of this Medusa process. Events are lost on restart and aren't seen by a worker or a script. For production, add VictoriaLogs.",
-      "checkAgain": "Check again",
-      "checkedAt": "Checked {{time}}",
-      "howToAdd": "How to add a storage",
-      "close": "Close",
+      "keepsLevel": "{{level}} trở lên",
+      "keptInMemory": "{{kept}} trên {{capacity}} sự kiện trong bộ nhớ",
+      "sent_zero": "{{formatted}} sự kiện · gần nhất {{last}}",
+      "sent_one": "{{formatted}} sự kiện · gần nhất {{last}}",
+      "sent_two": "{{formatted}} sự kiện · gần nhất {{last}}",
+      "sent_few": "{{formatted}} sự kiện · gần nhất {{last}}",
+      "sent_many": "{{formatted}} sự kiện · gần nhất {{last}}",
+      "sent_other": "{{formatted}} sự kiện · gần nhất {{last}}",
+      "queue": "{{queued}} đang chờ · {{dropped}} đã bỏ",
+      "localNote": "Bộ nhớ của tiến trình Medusa này. Sự kiện mất khi khởi động lại và worker hay script không thấy được. Cho production, hãy thêm VictoriaLogs.",
+      "checkAgain": "Kiểm tra lại",
+      "checkedAt": "Đã kiểm tra {{time}}",
+      "howToAdd": "Cách thêm bộ lưu trữ",
+      "close": "Đóng",
       "check": {
-        "button": "Check storage",
-        "running": "Writing a test event and looking for it…",
+        "button": "Kiểm tra bộ lưu trữ",
+        "running": "Đang ghi sự kiện thử và tìm lại…",
         "seconds": "{{s}} s",
-        "answeredIn": "Answered in {{ms}} ms",
-        "foundHint": "Admin reads what the storage writes.",
-        "queueWaits": "While the storage doesn't answer, each batch of events is retried for about half a minute and then dropped.",
-        "notReadable": "Admin can't read this storage, so the event isn't looked for.",
-        "works": "The storage works",
-        "broken": "The storage check failed",
+        "answeredIn": "Phản hồi sau {{ms}} ms",
+        "foundHint": "Admin đọc những gì bộ lưu trữ ghi.",
+        "queueWaits": "Khi bộ lưu trữ không phản hồi, mỗi lô sự kiện được thử lại khoảng nửa phút rồi bị bỏ.",
+        "notReadable": "Admin không đọc được bộ lưu trữ này nên không tìm sự kiện.",
+        "works": "Bộ lưu trữ hoạt động",
+        "broken": "Kiểm tra bộ lưu trữ thất bại",
         "steps": {
           "reachable": {
-            "ok": "Reachable",
-            "failed": "Not reachable",
-            "skipped": "Not checked"
+            "ok": "Kết nối được",
+            "failed": "Không kết nối được",
+            "skipped": "Chưa kiểm tra"
           },
           "written": {
-            "ok": "Test event written",
-            "failed": "Test event not written",
-            "skipped": "Test event not written"
+            "ok": "Đã ghi sự kiện thử",
+            "failed": "Chưa ghi được sự kiện thử",
+            "skipped": "Chưa ghi được sự kiện thử"
           },
           "found": {
-            "ok": "Found by search in {{time}}",
-            "failed": "Written, but not found",
-            "skipped": "Search not checked"
+            "ok": "Tìm thấy bằng tìm kiếm sau {{time}}",
+            "failed": "Đã ghi nhưng không tìm thấy",
+            "skipped": "Chưa kiểm tra tìm kiếm"
           }
         }
       }
     },
     "chart": {
-      "total_one": "{{formatted}} event",
-      "total_other": "{{formatted}} events",
-      "label": "Events per level over the period",
-      "none": "No events",
-      "now": "Now"
+      "total_zero": "{{formatted}} sự kiện",
+      "total_one": "{{formatted}} sự kiện",
+      "total_two": "{{formatted}} sự kiện",
+      "total_few": "{{formatted}} sự kiện",
+      "total_many": "{{formatted}} sự kiện",
+      "total_other": "{{formatted}} sự kiện",
+      "label": "Sự kiện theo mức độ trong khoảng thời gian",
+      "none": "Không có sự kiện",
+      "now": "Bây giờ"
     },
     "filters": {
-      "all": "All",
-      "selected_one": "{{count}} selected",
-      "selected_other": "{{count}} selected"
+      "all": "Tất cả",
+      "selected_zero": "Đã chọn {{count}}",
+      "selected_one": "Đã chọn {{count}}",
+      "selected_two": "Đã chọn {{count}}",
+      "selected_few": "Đã chọn {{count}}",
+      "selected_many": "Đã chọn {{count}}",
+      "selected_other": "Đã chọn {{count}}"
     },
     "live": {
-      "newEvents_one": "{{count}} new event",
-      "newEvents_other": "{{count}} new events",
-      "hint": "They wait at the top while you scroll, so the rows you're reading don't move.",
-      "backToTop": "Back to top"
+      "newEvents_zero": "{{count}} sự kiện mới",
+      "newEvents_one": "{{count}} sự kiện mới",
+      "newEvents_two": "{{count}} sự kiện mới",
+      "newEvents_few": "{{count}} sự kiện mới",
+      "newEvents_many": "{{count}} sự kiện mới",
+      "newEvents_other": "{{count}} sự kiện mới",
+      "hint": "Chúng chờ ở trên cùng khi bạn cuộn, nên các dòng bạn đang đọc không bị dịch chuyển.",
+      "backToTop": "Về đầu trang"
     },
     "export": {
-      "title": "Export",
-      "json": "Export JSON",
-      "csv": "Export CSV",
-      "running": "Exporting events…",
-      "done_one": "{{count}} event exported",
-      "done_other": "{{count}} events exported",
-      "cut": "Only the first {{limit}} are in the file. Narrow the filters to get the rest.",
-      "failed": "Couldn't export the events"
+      "title": "Xuất",
+      "json": "Xuất JSON",
+      "csv": "Xuất CSV",
+      "running": "Đang xuất sự kiện…",
+      "done_zero": "Đã xuất {{count}} sự kiện",
+      "done_one": "Đã xuất {{count}} sự kiện",
+      "done_two": "Đã xuất {{count}} sự kiện",
+      "done_few": "Đã xuất {{count}} sự kiện",
+      "done_many": "Đã xuất {{count}} sự kiện",
+      "done_other": "Đã xuất {{count}} sự kiện",
+      "cut": "Tệp chỉ chứa {{limit}} sự kiện đầu tiên. Hãy thu hẹp bộ lọc để lấy phần còn lại.",
+      "failed": "Không thể xuất sự kiện"
     },
     "empty": {
       "noMatches": {
-        "title": "No events match",
-        "description": "Nothing matches these filters in this period.",
-        "lastSeen": "Nothing matches in this period. The last matching event was {{time}}.",
-        "widen": "Show {{period}}",
-        "clear": "Clear filters"
+        "title": "Không có sự kiện khớp",
+        "description": "Không có gì khớp với các bộ lọc này trong khoảng thời gian này.",
+        "lastSeen": "Không có gì khớp trong khoảng thời gian này. Sự kiện khớp gần nhất xảy ra {{time}}.",
+        "widen": "Hiển thị {{period}}",
+        "clear": "Xóa bộ lọc"
       },
       "noEvents": {
-        "title": "No events yet",
-        "description": "Plugins write here when they exchange data, take a payment or get a webhook. Store code writes through getEventLogger.",
-        "test": "Send test event",
-        "docs": "How to write events"
+        "title": "Chưa có sự kiện nào",
+        "description": "Plugin ghi vào đây khi trao đổi dữ liệu, nhận thanh toán hoặc nhận webhook. Mã cửa hàng ghi qua getEventLogger.",
+        "test": "Gửi sự kiện thử",
+        "docs": "Cách ghi sự kiện"
       },
       "unavailable": {
-        "title": "Can't read events",
-        "rejected": "{{storage}} refused the request. Check its address and key in medusa-config.ts.",
-        "unreachable": "{{storage}} doesn't answer. Each batch of new events is retried for about half a minute and then dropped.",
-        "description": "Check that the storage is running and its address in medusa-config.ts.",
-        "withFallback": "Read {{fallback}} meanwhile, or check the storage.",
-        "retry": "Retry",
-        "readFallback": "Read {{fallback}}"
+        "title": "Không đọc được sự kiện",
+        "rejected": "{{storage}} đã từ chối yêu cầu. Hãy kiểm tra địa chỉ và khóa trong medusa-config.ts.",
+        "unreachable": "{{storage}} không phản hồi. Mỗi lô sự kiện mới được thử lại khoảng nửa phút rồi bị bỏ.",
+        "description": "Hãy kiểm tra bộ lưu trữ đang chạy và địa chỉ của nó trong medusa-config.ts.",
+        "withFallback": "Trong lúc này hãy đọc {{fallback}} hoặc kiểm tra bộ lưu trữ.",
+        "retry": "Thử lại",
+        "readFallback": "Đọc {{fallback}}"
       },
       "notConfigured": {
-        "title": "Nowhere to write events",
-        "docs": "Set up a storage"
+        "title": "Không có nơi để ghi sự kiện",
+        "docs": "Thiết lập bộ lưu trữ"
       },
       "noReader": {
-        "title": "No storage to read from"
+        "title": "Không có bộ lưu trữ để đọc"
       }
+    },
+    "widget": {
+      "title": "Nhật ký sự kiện",
+      "live": "Trực tiếp: sự kiện mới xuất hiện ngay khi được ghi",
+      "periods": {
+        "24h": "24 giờ qua",
+        "7d": "7 ngày qua",
+        "30d": "30 ngày qua",
+        "none": "Không có sự kiện trong 30 ngày qua"
+      },
+      "periodHints": {
+        "24h": "Đếm trong 24 giờ qua vì tích hợp đã ghi sự kiện hôm nay",
+        "7d": "Không có sự kiện trong 24 giờ qua nên số liệu tính trong 7 ngày qua",
+        "30d": "Không có sự kiện trong 7 ngày qua nên số liệu tính trong 30 ngày qua"
+      },
+      "countHint": "Hiển thị sự kiện mức {{level}} của khoảng thời gian này trong Nhật ký sự kiện",
+      "latest": "Sự kiện mới nhất",
+      "justNow": "vừa xong",
+      "shown_zero": "{{shown}} trên {{formatted}} sự kiện",
+      "shown_one": "{{shown}} trên {{formatted}} sự kiện",
+      "shown_two": "{{shown}} trên {{formatted}} sự kiện",
+      "shown_few": "{{shown}} trên {{formatted}} sự kiện",
+      "shown_many": "{{shown}} trên {{formatted}} sự kiện",
+      "shown_other": "{{shown}} trên {{formatted}} sự kiện",
+      "shownUncounted_zero": "{{formatted}} sự kiện",
+      "shownUncounted_one": "{{formatted}} sự kiện",
+      "shownUncounted_two": "{{formatted}} sự kiện",
+      "shownUncounted_few": "{{formatted}} sự kiện",
+      "shownUncounted_many": "{{formatted}} sự kiện",
+      "shownUncounted_other": "{{formatted}} sự kiện",
+      "all_zero": "Tất cả {{formatted}} sự kiện",
+      "all_one": "Tất cả {{formatted}} sự kiện",
+      "all_two": "Tất cả {{formatted}} sự kiện",
+      "all_few": "Tất cả {{formatted}} sự kiện",
+      "all_many": "Tất cả {{formatted}} sự kiện",
+      "all_other": "Tất cả {{formatted}} sự kiện",
+      "showMore": "Hiển thị thêm {{count}}",
+      "viewAll": "Xem tất cả",
+      "noEvents": {
+        "title": "Chưa có sự kiện nào",
+        "description": "{{name}} ghi vào đây khi hoạt động: đã nhập hoặc gửi gì và điều gì thất bại.",
+        "docs": "Tích hợp hoạt động như thế nào"
+      },
+      "storageDown": {
+        "title": "Không đọc được sự kiện",
+        "unreachable": "{{storage}} không phản hồi. Sự kiện từ {{name}} được thử lại khoảng nửa phút rồi bị bỏ.",
+        "rejected": "{{storage}} đã từ chối yêu cầu. Hãy kiểm tra địa chỉ và khóa trong medusa-config.ts.",
+        "storageAt": "{{name}} tại {{address}}",
+        "unknownStorage": "Bộ lưu trữ",
+        "retry": "Thử lại",
+        "storages": "Bộ lưu trữ"
+      },
+      "noStorage": {
+        "title": "Không có nơi để ghi sự kiện",
+        "description": "Module Nhật ký sự kiện chưa có bộ lưu trữ nên sự kiện từ {{name}} không được lưu.",
+        "setup": "Thiết lập bộ lưu trữ"
+      },
+      "setupStorage": {
+        "title": "Thiết lập bộ lưu trữ",
+        "intro": "Nhật ký sự kiện đã được cài đặt nhưng chưa có bộ lưu trữ nên không lưu sự kiện của {{name}}.",
+        "explain": "Bộ lưu trữ là nơi sự kiện được giữ. Hãy thêm một bộ vào medusa-config.ts, và trang này sẽ hiển thị các sự kiện mới nhất cùng số lượng trong 24 giờ qua.",
+        "free": "Cả hai bộ lưu trữ đều miễn phí.",
+        "choose": "Chọn bộ lưu trữ",
+        "memory": "Trong bộ nhớ, cho phát triển: event-log-local. Không cần chạy thêm gì, nhưng sự kiện mất sau khi khởi động lại.",
+        "victorialogs": "VictoriaLogs, cho production: event-log-victorialogs. Container của riêng bạn giữ sự kiện trong thời gian bạn đặt.",
+        "restart": "Khởi động lại Medusa. {{name}} bắt đầu ghi sự kiện ngay.",
+        "guide": "Mở hướng dẫn về bộ lưu trữ",
+        "close": "Đóng"
+      }
+    },
+    "orderWidget": {
+      "empty": {
+        "title": "Chưa có sự kiện nào cho đơn hàng này",
+        "description": "Medusa, nhà cung cấp thanh toán và các tích hợp ghi vào đây những gì xảy ra với đơn hàng và các khoản thanh toán của nó."
+      },
+      "storageDown": "Bộ lưu trữ của Nhật ký sự kiện không phản hồi nên không thể hiển thị sự kiện của đơn hàng này."
     }
   }
 }

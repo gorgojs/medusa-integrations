@@ -1,0 +1,110 @@
+{
+  "eventLog": {
+    "bus": {
+      "source": "Medusa",
+      "events": {
+        "order_placed": {
+          "label": "Sipariş verildi",
+          "message": "#{{display_id}} numaralı sipariş verildi"
+        },
+        "order_canceled": {
+          "label": "Sipariş iptal edildi",
+          "message": "#{{display_id}} numaralı sipariş iptal edildi"
+        },
+        "order_completed": {
+          "label": "Sipariş tamamlandı",
+          "message": "#{{display_id}} numaralı sipariş tamamlandı"
+        },
+        "order_archived": {
+          "label": "Sipariş arşivlendi",
+          "message": "#{{display_id}} numaralı sipariş arşivlendi"
+        },
+        "order_updated": {
+          "label": "Sipariş güncellendi",
+          "message": "#{{display_id}} numaralı sipariş güncellendi"
+        },
+        "order_fulfillment_created": {
+          "label": "Tamamlama oluşturuldu",
+          "message": "#{{display_id}} numaralı sipariş için tamamlama oluşturuldu"
+        },
+        "order_fulfillment_canceled": {
+          "label": "Tamamlama iptal edildi",
+          "message": "#{{display_id}} numaralı sipariş için tamamlama iptal edildi"
+        },
+        "order_return_requested": {
+          "label": "İade talep edildi",
+          "message": "#{{display_id}} numaralı sipariş için iade talep edildi"
+        },
+        "order_return_received": {
+          "label": "İade alındı",
+          "message": "#{{display_id}} numaralı sipariş için iade alındı"
+        },
+        "order_claim_created": {
+          "label": "Talep oluşturuldu",
+          "message": "#{{display_id}} numaralı sipariş için talep oluşturuldu"
+        },
+        "order_exchange_created": {
+          "label": "Değişim oluşturuldu",
+          "message": "#{{display_id}} numaralı sipariş için değişim oluşturuldu"
+        },
+        "order_transfer_requested": {
+          "label": "Sipariş devri talep edildi",
+          "message": "#{{display_id}} numaralı siparişin devri talep edildi"
+        },
+        "order_edit_requested": {
+          "label": "Sipariş düzenleme talep edildi",
+          "message": "#{{display_id}} numaralı siparişin düzenlenmesi talep edildi"
+        },
+        "order_edit_confirmed": {
+          "label": "Sipariş düzenlemesi onaylandı",
+          "message": "#{{display_id}} numaralı siparişin düzenlemesi onaylandı"
+        },
+        "order_edit_canceled": {
+          "label": "Sipariş düzenlemesi iptal edildi",
+          "message": "#{{display_id}} numaralı siparişin düzenlemesi iptal edildi"
+        },
+        "payment_captured": {
+          "label": "Ödeme alındı",
+          "message": "#{{display_id}} numaralı sipariş için {{amount}} {{currency_code}} tutarında ödeme alındı"
+        },
+        "payment_refunded": {
+          "label": "Ödeme iade edildi",
+          "message": "#{{display_id}} numaralı sipariş için {{amount}} {{currency_code}} iade edildi"
+        },
+        "shipment_created": {
+          "label": "Sevkiyat oluşturuldu",
+          "message": "#{{display_id}} numaralı sipariş gönderildi"
+        },
+        "delivery_created": {
+          "label": "Teslimat oluşturuldu",
+          "message": "#{{display_id}} numaralı sipariş teslim edildi"
+        },
+        "customer_created": {
+          "label": "Müşteri oluşturuldu",
+          "message": "Müşteri oluşturuldu"
+        },
+        "customer_deleted": {
+          "label": "Müşteri silindi",
+          "message": "Müşteri silindi"
+        }
+      },
+      "attributes": {
+        "order_id": "Sipariş",
+        "display_id": "Sipariş numarası",
+        "payment_id": "Ödeme",
+        "amount": "Miktar",
+        "currency_code": "Para Birimi",
+        "provider_id": "Ödeme sağlayıcısı",
+        "fulfillment_id": "Tamamlama",
+        "return_id": "İade",
+        "claim_id": "Talep",
+        "exchange_id": "Değişim",
+        "order_change_id": "Sipariş değişikliği",
+        "customer_id": "Müşteri",
+        "no_notification": "Bildirimsiz",
+        "actions": "Değişiklikler",
+        "event_group_id": "İş akışı çalıştırması"
+      }
+    }
+  }
+}

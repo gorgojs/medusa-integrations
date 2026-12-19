@@ -1,228 +1,379 @@
 {
   "eventLog": {
     "status": {
-      "succeeded": "Succeeded",
-      "partial": "With warnings",
-      "failed": "Failed"
+      "succeeded": "Geslaagd",
+      "partial": "Met waarschuwingen",
+      "failed": "Mislukt"
     },
     "duration": {
       "ms": "{{ms}} ms",
       "s": "{{s}} s",
       "minSec": "{{m}} min {{s}} s",
-      "hm": "{{h}} h {{m}} min"
+      "hm": "{{h}} u {{m}} min"
     },
     "page": {
-      "title": "Event Log",
-      "subtitle": "What plugins did: exchanges, imports, webhooks and errors",
-      "search": "Search messages",
-      "empty": "No events yet. They appear once a plugin runs.",
-      "emptyFiltered": "No events match your filters.",
-      "refresh": "Refresh",
-      "copyLink": "Copy link to this view",
-      "linkCopied": "Link copied",
-      "loadingMore": "Loading more events…",
-      "allShown_one": "{{formatted}} event, all shown",
-      "allShown_other": "{{formatted}} events, all shown",
-      "limitReached": "Showing the first {{shown}} of {{total}}. Narrow the filters or the period to see the rest."
+      "title": "Gebeurtenislogboek",
+      "subtitle": "Wat plugins en winkelcode hebben gedaan: uitwisselingen, betalingen, webhooks en fouten",
+      "search": "Zoek berichten, gebeurtenissen of ID's",
+      "empty": "Nog geen gebeurtenissen. Ze verschijnen zodra een plugin draait.",
+      "emptyFiltered": "Geen gebeurtenissen komen overeen met je filters.",
+      "refresh": "Vernieuwen",
+      "copyLink": "Link naar deze weergave kopiëren",
+      "linkCopied": "Link gekopieerd",
+      "loadingMore": "Meer gebeurtenissen laden…",
+      "allShown_zero": "{{formatted}} gebeurtenissen, alle getoond",
+      "allShown_one": "{{formatted}} gebeurtenis, alle getoond",
+      "allShown_two": "{{formatted}} gebeurtenissen, alle getoond",
+      "allShown_few": "{{formatted}} gebeurtenissen, alle getoond",
+      "allShown_many": "{{formatted}} gebeurtenissen, alle getoond",
+      "allShown_other": "{{formatted}} gebeurtenissen, alle getoond",
+      "limitReached": "De eerste {{shown}} van {{total}} worden getoond. Beperk de filters of de periode om de rest te zien."
     },
     "columns": {
-      "time": "Time",
-      "source": "Source",
-      "level": "Level",
-      "event": "Event",
-      "message": "Message"
+      "time": "Tijd",
+      "source": "Bron",
+      "level": "Niveau",
+      "event": "Gebeurtenis",
+      "message": "Bericht"
     },
     "sort": {
-      "tooltip": "Sort",
-      "asc": "Ascending",
-      "desc": "Descending"
+      "tooltip": "Sorteren",
+      "asc": "Oplopend",
+      "desc": "Aflopend"
     },
     "levels": {
       "debug": "Debug",
       "info": "Info",
-      "warn": "Warning",
-      "error": "Error"
+      "warn": "Waarschuwing",
+      "error": "Fout"
     },
     "period": {
-      "custom": "Custom",
-      "from": "From",
-      "to": "To",
-      "label": "Period",
+      "custom": "Aangepast bereik",
+      "from": "Van",
+      "to": "Tot",
+      "label": "Periode",
       "live": "Live",
-      "wholeRun": "Whole run",
-      "wholeRunHint": "The run sets the time. Remove the run filter to pick a period.",
+      "wholeRun": "Hele uitvoering",
+      "wholeRunHint": "De uitvoering bepaalt de tijd. Verwijder het uitvoeringsfilter om een periode te kiezen.",
       "presets": {
-        "15m": "Last 15 minutes",
-        "1h": "Last hour",
-        "24h": "Last 24 hours",
-        "7d": "Last 7 days",
-        "30d": "Last 30 days"
+        "15m": "Laatste 15 minuten",
+        "1h": "Laatste uur",
+        "24h": "Laatste 24 uur",
+        "7d": "Laatste 7 dagen",
+        "30d": "Laatste 30 dagen"
       },
-      "now": "Now",
-      "apply": "Apply"
+      "now": "Nu",
+      "apply": "Toepassen"
     },
     "sources": {
       "app": "App"
     },
     "event": {
-      "loading": "Loading…",
-      "notFound": "This event wasn't found. It may have expired.",
-      "instance": "Instance",
-      "status": "Result",
-      "duration": "Duration",
-      "run": "Run",
-      "showRun": "All events of this run",
-      "id": "Event ID",
+      "loading": "Laden…",
+      "notFound": "Deze gebeurtenis is niet gevonden. Mogelijk is hij verlopen.",
+      "instance": "Instantie",
+      "status": "Resultaat",
+      "duration": "Duur",
+      "run": "Uitvoering",
+      "showRun": "Alle gebeurtenissen van deze uitvoering tonen",
+      "id": "Gebeurtenis-ID",
       "attributes": "Details",
-      "noAttributes": "No details",
-      "heading": "Event details",
-      "message": "Message",
-      "copyMessage": "Copy message",
-      "previous": "Newer event",
-      "next": "Older event",
-      "copyLink": "Copy link to this event",
-      "linkCopied": "Link copied",
-      "showAllEvent": "Show all such events",
-      "showAllSource": "Show all events of this source",
-      "showAllInstance": "Show all events of this instance",
-      "around": "Around this event",
-      "showInTable": "Show in table",
-      "thisEvent": "this event",
-      "copyJson": "Copy as JSON",
-      "copied": "Copied"
+      "noAttributes": "Geen details",
+      "heading": "Gebeurtenisdetails",
+      "message": "Bericht",
+      "copyMessage": "Bericht kopiëren",
+      "previous": "Nieuwere gebeurtenis",
+      "next": "Oudere gebeurtenis",
+      "copyLink": "Link naar deze gebeurtenis kopiëren",
+      "linkCopied": "Link gekopieerd",
+      "showAllEvent": "Alle van dit soort gebeurtenissen tonen",
+      "showAllSource": "Alle gebeurtenissen van deze bron tonen",
+      "showAllInstance": "Alle gebeurtenissen van deze instantie tonen",
+      "around": "Rond deze gebeurtenis",
+      "showInTable": "In tabel tonen",
+      "thisEvent": "deze gebeurtenis",
+      "copyJson": "Kopiëren als JSON",
+      "copied": "Gekopieerd",
+      "tabs": {
+        "overview": "Overzicht",
+        "json": "JSON"
+      },
+      "jsonLabel_zero": "event.json · {{count}} sleutels",
+      "jsonLabel_one": "event.json · {{count}} sleutel",
+      "jsonLabel_two": "event.json · {{count}} sleutels",
+      "jsonLabel_few": "event.json · {{count}} sleutels",
+      "jsonLabel_many": "event.json · {{count}} sleutels",
+      "jsonLabel_other": "event.json · {{count}} sleutels",
+      "related": "Bestelgeschiedenis"
     },
     "boolean": {
-      "true": "Yes",
-      "false": "No"
+      "true": "Ja",
+      "false": "Nee"
     },
     "banners": {
       "notConfigured": {
-        "description_one": "Plugins write their events to the server output only. {{count}} event since the last restart wasn't kept. Add a storage to medusa-config.ts:",
-        "description_other": "Plugins write their events to the server output only. {{count}} events since the last restart weren't kept. Add a storage to medusa-config.ts:"
+        "description_zero": "Plugins schrijven hun gebeurtenissen alleen naar de serveruitvoer. {{count}} gebeurtenissen sinds de laatste herstart zijn niet bewaard. Voeg een opslag toe in medusa-config.ts:",
+        "description_one": "Plugins schrijven hun gebeurtenissen alleen naar de serveruitvoer. {{count}} gebeurtenis sinds de laatste herstart is niet bewaard. Voeg een opslag toe in medusa-config.ts:",
+        "description_two": "Plugins schrijven hun gebeurtenissen alleen naar de serveruitvoer. {{count}} gebeurtenissen sinds de laatste herstart zijn niet bewaard. Voeg een opslag toe in medusa-config.ts:",
+        "description_few": "Plugins schrijven hun gebeurtenissen alleen naar de serveruitvoer. {{count}} gebeurtenissen sinds de laatste herstart zijn niet bewaard. Voeg een opslag toe in medusa-config.ts:",
+        "description_many": "Plugins schrijven hun gebeurtenissen alleen naar de serveruitvoer. {{count}} gebeurtenissen sinds de laatste herstart zijn niet bewaard. Voeg een opslag toe in medusa-config.ts:",
+        "description_other": "Plugins schrijven hun gebeurtenissen alleen naar de serveruitvoer. {{count}} gebeurtenissen sinds de laatste herstart zijn niet bewaard. Voeg een opslag toe in medusa-config.ts:"
       },
       "inMemory": {
-        "title": "The event log is kept in the server's memory",
-        "description": "event-log-local is meant for development. In production the event log is lost on every restart, and with separate server and worker processes you only see one of them. Use event-log-victorialogs."
+        "title": "Het gebeurtenislogboek staat in het geheugen van de server",
+        "description": "event-log-local is bedoeld voor ontwikkeling. In productie gaat het gebeurtenislogboek bij elke herstart verloren, en bij aparte server- en workerprocessen zie je er maar één van. Gebruik event-log-victorialogs."
       },
-      "noReader": "Events are being written, but none of the storages can be read from Admin."
+      "noReader": "Gebeurtenissen worden geschreven, maar geen van de opslagen kan vanuit Admin worden gelezen."
+    },
+    "notices": {
+      "key_rejected": {
+        "title": "Gorgo heeft de projectsleutel niet geaccepteerd",
+        "description": "Gebeurtenissen worden niet bij Gorgo bewaard. Controleer of GORGO_LICENSE_KEY de sleutel uit het Gorgo-dashboard bevat."
+      },
+      "subscription_required": {
+        "title": "Gorgo bewaart de gebeurtenissen van dit project niet",
+        "description": "Gorgo bewaart de logs van betaalde pakketten zolang hun abonnement actief is, en dit project heeft zo'n abonnement niet. Zodra je een pakket abonneert, worden de gebeurtenissen binnen 5 minuten bewaard, zonder herstart."
+      },
+      "quota_exceeded": {
+        "title": "Het volume van Gorgo Logs is op",
+        "description": "Gebeurtenissen worden niet bewaard totdat oudere verlopen. Met een groter abonnement worden ze meteen weer bewaard."
+      },
+      "quota_limited": {
+        "title": "Het volume van Gorgo Logs is bijna op",
+        "description": "Alleen waarschuwingen en fouten worden bewaard. Met een groter abonnement wordt weer alles bewaard."
+      },
+      "sources_rejected": {
+        "title": "Het abonnement van de plugin is afgelopen",
+        "description": "Gebeurtenissen van {{sources}} worden niet bij Gorgo bewaard. Al het andere wel. Verleng het abonnement van de plugin om ze weer te bewaren."
+      },
+      "sources_over_quota": {
+        "title": "De opslag van sommige bronnen is vol",
+        "description": "Gebeurtenissen van {{sources}} worden niet bij Gorgo bewaard totdat oudere gebeurtenissen de opslag verlaten. Al het andere wel. Met een groter abonnement worden ze weer bewaard."
+      },
+      "sources_need_tariff": {
+        "title": "Gebeurtenissen van sommige bronnen worden niet bij Gorgo bewaard",
+        "description": "Gorgo bewaart de logs van betaalde pakketten zolang hun abonnement actief is. Gebeurtenissen van {{sources}} worden niet bij Gorgo bewaard."
+      },
+      "actions": {
+        "subscribe": "Abonneren",
+        "upgrade": "Abonnement wijzigen",
+        "renew": "Verlengen",
+        "key": "Projectsleutel"
+      }
     },
     "storages": {
-      "title": "Where the event log is written",
-      "subtitle": "Set in medusa-config.ts. Every event goes to each storage.",
-      "default": "Default",
-      "ok": "Working",
-      "failing": "Failing",
-      "off": "Off",
-      "never": "never",
-      "lastError": "Last error at {{time}}: {{message}}",
-      "pick": "Storage",
-      "button": "Storages",
-      "readFrom": "Read from",
-      "manage": "Storages…",
+      "title": "Opslagen",
+      "subtitle": "Waar het gebeurtenislogboek naartoe wordt geschreven. Elke gebeurtenis gaat naar elke opslag, en Admin leest de standaardopslag. Opslagen stel je in via medusa-config.ts.",
+      "default": "Standaard",
+      "ok": "Werkt",
+      "failing": "Storing",
+      "off": "Uit",
+      "never": "nooit",
+      "lastError": "Mislukt {{time}}: {{message}}",
+      "pick": "Opslag",
+      "button": "Opslagen",
+      "readFrom": "Lezen uit",
+      "manage": "Opslagen…",
       "facts": {
-        "address": "Address",
-        "keeps": "Keeps",
-        "kept": "Kept",
-        "sent": "Sent",
-        "queue": "Queue"
+        "address": "Adres",
+        "keeps": "Bewaart",
+        "kept": "Bewaard",
+        "sent": "Verzonden",
+        "queue": "Wachtrij"
       },
-      "keepsLevel": "{{level}} and above",
-      "keptInMemory": "{{kept}} of {{capacity}} events in memory",
-      "sent_one": "{{formatted}} event · last {{last}}",
-      "sent_other": "{{formatted}} events · last {{last}}",
-      "queue": "{{queued}} waiting · {{dropped}} dropped",
-      "localNote": "Memory of this Medusa process. Events are lost on restart and aren't seen by a worker or a script. For production, add VictoriaLogs.",
-      "checkAgain": "Check again",
-      "checkedAt": "Checked {{time}}",
-      "howToAdd": "How to add a storage",
-      "close": "Close",
+      "keepsLevel": "{{level}} en hoger",
+      "keptInMemory": "{{kept}} van {{capacity}} gebeurtenissen in het geheugen",
+      "sent_zero": "{{formatted}} gebeurtenissen · laatste {{last}}",
+      "sent_one": "{{formatted}} gebeurtenis · laatste {{last}}",
+      "sent_two": "{{formatted}} gebeurtenissen · laatste {{last}}",
+      "sent_few": "{{formatted}} gebeurtenissen · laatste {{last}}",
+      "sent_many": "{{formatted}} gebeurtenissen · laatste {{last}}",
+      "sent_other": "{{formatted}} gebeurtenissen · laatste {{last}}",
+      "queue": "{{queued}} wachtend · {{dropped}} verworpen",
+      "localNote": "Geheugen van dit Medusa-proces. Gebeurtenissen gaan bij een herstart verloren en zijn niet zichtbaar voor een worker of een script. Voeg voor productie VictoriaLogs toe.",
+      "checkAgain": "Opnieuw controleren",
+      "checkedAt": "Gecontroleerd {{time}}",
+      "howToAdd": "Een opslag toevoegen",
+      "close": "Sluiten",
       "check": {
-        "button": "Check storage",
-        "running": "Writing a test event and looking for it…",
+        "button": "Opslag controleren",
+        "running": "Testgebeurtenis wordt geschreven en gezocht…",
         "seconds": "{{s}} s",
-        "answeredIn": "Answered in {{ms}} ms",
-        "foundHint": "Admin reads what the storage writes.",
-        "queueWaits": "While the storage doesn't answer, each batch of events is retried for about half a minute and then dropped.",
-        "notReadable": "Admin can't read this storage, so the event isn't looked for.",
-        "works": "The storage works",
-        "broken": "The storage check failed",
+        "answeredIn": "Antwoord na {{ms}} ms",
+        "foundHint": "Admin leest wat de opslag schrijft.",
+        "queueWaits": "Zolang de opslag niet antwoordt, wordt elke batch gebeurtenissen ongeveer een halve minuut opnieuw geprobeerd en daarna verworpen.",
+        "notReadable": "Admin kan deze opslag niet lezen, dus de gebeurtenis wordt niet gezocht.",
+        "works": "De opslag werkt",
+        "broken": "De controle van de opslag is mislukt",
         "steps": {
           "reachable": {
-            "ok": "Reachable",
-            "failed": "Not reachable",
-            "skipped": "Not checked"
+            "ok": "Bereikbaar",
+            "failed": "Niet bereikbaar",
+            "skipped": "Niet gecontroleerd"
           },
           "written": {
-            "ok": "Test event written",
-            "failed": "Test event not written",
-            "skipped": "Test event not written"
+            "ok": "Testgebeurtenis geschreven",
+            "failed": "Testgebeurtenis niet geschreven",
+            "skipped": "Testgebeurtenis niet geschreven"
           },
           "found": {
-            "ok": "Found by search in {{time}}",
-            "failed": "Written, but not found",
-            "skipped": "Search not checked"
+            "ok": "Gevonden via zoeken in {{time}}",
+            "failed": "Geschreven, maar niet gevonden",
+            "skipped": "Zoeken niet gecontroleerd"
           }
         }
       }
     },
     "chart": {
-      "total_one": "{{formatted}} event",
-      "total_other": "{{formatted}} events",
-      "label": "Events per level over the period",
-      "none": "No events",
-      "now": "Now"
+      "total_zero": "{{formatted}} gebeurtenissen",
+      "total_one": "{{formatted}} gebeurtenis",
+      "total_two": "{{formatted}} gebeurtenissen",
+      "total_few": "{{formatted}} gebeurtenissen",
+      "total_many": "{{formatted}} gebeurtenissen",
+      "total_other": "{{formatted}} gebeurtenissen",
+      "label": "Gebeurtenissen per niveau in de periode",
+      "none": "Geen gebeurtenissen",
+      "now": "Nu"
     },
     "filters": {
-      "all": "All",
-      "selected_one": "{{count}} selected",
-      "selected_other": "{{count}} selected"
+      "all": "Alle",
+      "selected_zero": "{{count}} geselecteerd",
+      "selected_one": "{{count}} geselecteerd",
+      "selected_two": "{{count}} geselecteerd",
+      "selected_few": "{{count}} geselecteerd",
+      "selected_many": "{{count}} geselecteerd",
+      "selected_other": "{{count}} geselecteerd"
     },
     "live": {
-      "newEvents_one": "{{count}} new event",
-      "newEvents_other": "{{count}} new events",
-      "hint": "They wait at the top while you scroll, so the rows you're reading don't move.",
-      "backToTop": "Back to top"
+      "newEvents_zero": "{{count}} nieuwe gebeurtenissen",
+      "newEvents_one": "{{count}} nieuwe gebeurtenis",
+      "newEvents_two": "{{count}} nieuwe gebeurtenissen",
+      "newEvents_few": "{{count}} nieuwe gebeurtenissen",
+      "newEvents_many": "{{count}} nieuwe gebeurtenissen",
+      "newEvents_other": "{{count}} nieuwe gebeurtenissen",
+      "hint": "Ze wachten bovenaan terwijl je scrolt, zodat de rijen die je leest niet verschuiven.",
+      "backToTop": "Terug naar boven"
     },
     "export": {
-      "title": "Export",
-      "json": "Export JSON",
-      "csv": "Export CSV",
-      "running": "Exporting events…",
-      "done_one": "{{count}} event exported",
-      "done_other": "{{count}} events exported",
-      "cut": "Only the first {{limit}} are in the file. Narrow the filters to get the rest.",
-      "failed": "Couldn't export the events"
+      "title": "Exporteren",
+      "json": "JSON exporteren",
+      "csv": "CSV exporteren",
+      "running": "Gebeurtenissen exporteren…",
+      "done_zero": "{{count}} gebeurtenissen geëxporteerd",
+      "done_one": "{{count}} gebeurtenis geëxporteerd",
+      "done_two": "{{count}} gebeurtenissen geëxporteerd",
+      "done_few": "{{count}} gebeurtenissen geëxporteerd",
+      "done_many": "{{count}} gebeurtenissen geëxporteerd",
+      "done_other": "{{count}} gebeurtenissen geëxporteerd",
+      "cut": "Alleen de eerste {{limit}} staan in het bestand. Beperk de filters om de rest te krijgen.",
+      "failed": "De gebeurtenissen konden niet worden geëxporteerd"
     },
     "empty": {
       "noMatches": {
-        "title": "No events match",
-        "description": "Nothing matches these filters in this period.",
-        "lastSeen": "Nothing matches in this period. The last matching event was {{time}}.",
-        "widen": "Show {{period}}",
-        "clear": "Clear filters"
+        "title": "Geen overeenkomende gebeurtenissen",
+        "description": "In deze periode komt niets overeen met deze filters.",
+        "lastSeen": "In deze periode komt niets overeen. De laatste overeenkomende gebeurtenis was {{time}}.",
+        "widen": "{{period}} tonen",
+        "clear": "Filters wissen"
       },
       "noEvents": {
-        "title": "No events yet",
-        "description": "Plugins write here when they exchange data, take a payment or get a webhook. Store code writes through getEventLogger.",
-        "test": "Send test event",
-        "docs": "How to write events"
+        "title": "Nog geen gebeurtenissen",
+        "description": "Plugins schrijven hier wanneer ze gegevens uitwisselen, een betaling afhandelen of een webhook ontvangen. Winkelcode schrijft via getEventLogger.",
+        "test": "Testgebeurtenis verzenden",
+        "docs": "Gebeurtenissen schrijven"
       },
       "unavailable": {
-        "title": "Can't read events",
-        "rejected": "{{storage}} refused the request. Check its address and key in medusa-config.ts.",
-        "unreachable": "{{storage}} doesn't answer. Each batch of new events is retried for about half a minute and then dropped.",
-        "description": "Check that the storage is running and its address in medusa-config.ts.",
-        "withFallback": "Read {{fallback}} meanwhile, or check the storage.",
-        "retry": "Retry",
-        "readFallback": "Read {{fallback}}"
+        "title": "Gebeurtenissen kunnen niet worden gelezen",
+        "rejected": "{{storage}} heeft het verzoek geweigerd. Controleer het adres en de sleutel in medusa-config.ts.",
+        "unreachable": "{{storage}} antwoordt niet. Elke batch nieuwe gebeurtenissen wordt ongeveer een halve minuut opnieuw geprobeerd en daarna verworpen.",
+        "description": "Controleer of de opslag draait en wat het adres is in medusa-config.ts.",
+        "withFallback": "Lees ondertussen {{fallback}} of controleer de opslag.",
+        "retry": "Opnieuw proberen",
+        "readFallback": "{{fallback}} lezen"
       },
       "notConfigured": {
-        "title": "Nowhere to write events",
-        "docs": "Set up a storage"
+        "title": "Nergens om gebeurtenissen naartoe te schrijven",
+        "docs": "Een opslag instellen"
       },
       "noReader": {
-        "title": "No storage to read from"
+        "title": "Geen opslag om uit te lezen"
       }
+    },
+    "widget": {
+      "title": "Gebeurtenislogboek",
+      "live": "Live: nieuwe gebeurtenissen verschijnen zodra ze worden geschreven",
+      "periods": {
+        "24h": "Laatste 24 uur",
+        "7d": "Laatste 7 dagen",
+        "30d": "Laatste 30 dagen",
+        "none": "Geen gebeurtenissen in de laatste 30 dagen"
+      },
+      "periodHints": {
+        "24h": "Geteld over de laatste 24 uur, omdat de integratie vandaag gebeurtenissen heeft geschreven",
+        "7d": "Geen gebeurtenissen in de laatste 24 uur, dus de aantallen gelden voor de laatste 7 dagen",
+        "30d": "Geen gebeurtenissen in de laatste 7 dagen, dus de aantallen gelden voor de laatste 30 dagen"
+      },
+      "countHint": "{{level}}-gebeurtenissen van deze periode tonen in het gebeurtenislogboek",
+      "latest": "Laatste gebeurtenissen",
+      "justNow": "zojuist",
+      "shown_zero": "{{shown}} van {{formatted}} gebeurtenissen",
+      "shown_one": "{{shown}} van {{formatted}} gebeurtenis",
+      "shown_two": "{{shown}} van {{formatted}} gebeurtenissen",
+      "shown_few": "{{shown}} van {{formatted}} gebeurtenissen",
+      "shown_many": "{{shown}} van {{formatted}} gebeurtenissen",
+      "shown_other": "{{shown}} van {{formatted}} gebeurtenissen",
+      "shownUncounted_zero": "{{formatted}} gebeurtenissen",
+      "shownUncounted_one": "{{formatted}} gebeurtenis",
+      "shownUncounted_two": "{{formatted}} gebeurtenissen",
+      "shownUncounted_few": "{{formatted}} gebeurtenissen",
+      "shownUncounted_many": "{{formatted}} gebeurtenissen",
+      "shownUncounted_other": "{{formatted}} gebeurtenissen",
+      "all_zero": "Alle {{formatted}} gebeurtenissen",
+      "all_one": "{{formatted}} gebeurtenis",
+      "all_two": "Alle {{formatted}} gebeurtenissen",
+      "all_few": "Alle {{formatted}} gebeurtenissen",
+      "all_many": "Alle {{formatted}} gebeurtenissen",
+      "all_other": "Alle {{formatted}} gebeurtenissen",
+      "showMore": "{{count}} meer tonen",
+      "viewAll": "Alles tonen",
+      "noEvents": {
+        "title": "Nog geen gebeurtenissen",
+        "description": "{{name}} schrijft hier terwijl het werkt: wat het heeft geïmporteerd of verzonden en wat is mislukt.",
+        "docs": "Hoe de integratie werkt"
+      },
+      "storageDown": {
+        "title": "Gebeurtenissen kunnen niet worden gelezen",
+        "unreachable": "{{storage}} antwoordt niet. Gebeurtenissen van {{name}} worden ongeveer een halve minuut opnieuw geprobeerd en daarna verworpen.",
+        "rejected": "{{storage}} heeft het verzoek geweigerd. Controleer het adres en de sleutel in medusa-config.ts.",
+        "storageAt": "{{name}} op {{address}}",
+        "unknownStorage": "De opslag",
+        "retry": "Opnieuw proberen",
+        "storages": "Opslagen"
+      },
+      "noStorage": {
+        "title": "Nergens om gebeurtenissen naartoe te schrijven",
+        "description": "De module Gebeurtenislogboek heeft geen opslag, dus gebeurtenissen van {{name}} worden niet bewaard.",
+        "setup": "Een opslag instellen"
+      },
+      "setupStorage": {
+        "title": "Een opslag instellen",
+        "intro": "Het gebeurtenislogboek is geïnstalleerd, maar heeft nog geen opslag en bewaart dus de gebeurtenissen van {{name}} niet.",
+        "explain": "Een opslag is waar gebeurtenissen blijven. Voeg er een toe in medusa-config.ts, en deze pagina toont de laatste gebeurtenissen en hun aantallen voor de laatste 24 uur.",
+        "free": "Beide opslagen zijn gratis.",
+        "choose": "Kies een opslag",
+        "memory": "In het geheugen, voor ontwikkeling: event-log-local. Er hoeft niets te draaien, maar gebeurtenissen zijn na een herstart weg.",
+        "victorialogs": "VictoriaLogs, voor productie: event-log-victorialogs. Je eigen container bewaart gebeurtenissen zo lang als je instelt.",
+        "restart": "Herstart Medusa. {{name}} begint meteen met het schrijven van gebeurtenissen.",
+        "guide": "Opslaggids openen",
+        "close": "Sluiten"
+      }
+    },
+    "orderWidget": {
+      "empty": {
+        "title": "Nog geen gebeurtenissen voor deze bestelling",
+        "description": "Medusa, betaalproviders en integraties schrijven hier wat er met de bestelling en de betalingen gebeurt."
+      },
+      "storageDown": "De opslag van het gebeurtenislogboek antwoordt niet, dus de gebeurtenissen van deze bestelling kunnen niet worden getoond."
     }
   }
 }

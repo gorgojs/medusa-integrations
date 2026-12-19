@@ -108,49 +108,49 @@
     "back": "Интеграциуд руу буцах",
     "license": {
       "title": {
-        "pending": "Checking license",
-        "active": "License active",
-        "renews": "License active, renews {{date}}",
-        "until": "License until {{date}}",
-        "ending": "License ends {{when}}",
-        "ended": "Subscription ended {{date}}",
-        "missing": "License key not set",
-        "malformed": "License key has the wrong format",
-        "invalid_key": "License key not accepted",
-        "no_subscription": "No subscription for this package",
-        "domain_not_allowed": "Domain not in the project",
-        "version_after_cutoff": "Version released after the subscription ended",
-        "version_unverifiable": "Version could not be verified",
-        "unknown": "License refused",
-        "unreachable": "License not checked"
+        "pending": "Лицензийг шалгаж байна",
+        "active": "Лиценз идэвхтэй",
+        "renews": "Лиценз идэвхтэй, {{date}}-д сунгагдана",
+        "until": "Лиценз {{date}} хүртэл",
+        "ending": "Лиценз {{when}} дуусна",
+        "ended": "Гишүүнчлэл {{date}}-д дууссан",
+        "missing": "Лицензийн түлхүүр тохируулаагүй",
+        "malformed": "Лицензийн түлхүүрийн формат буруу",
+        "invalid_key": "Лицензийн түлхүүрийг хүлээн аваагүй",
+        "no_subscription": "Энэ багцад гишүүнчлэл алга",
+        "domain_not_allowed": "Домэйн төсөлд байхгүй",
+        "version_after_cutoff": "Хувилбар гишүүнчлэл дууссаны дараа гарсан",
+        "version_unverifiable": "Хувилбарыг шалгаж чадсангүй",
+        "unknown": "Лиценз татгалзагдсан",
+        "unreachable": "Лиценз шалгагдаагүй"
       },
       "hint": {
-        "pending": "The check runs at startup and takes a few seconds",
-        "ending": "The installed version keeps working. Renew to get new versions",
-        "ended": "The license covers versions up to {{version}}",
-        "missing": "Add GORGO_LICENSE_KEY to the environment of the Medusa server and worker, then restart them",
-        "malformed": "GORGO_LICENSE_KEY does not look like a project key",
-        "invalid_key": "The key is unknown or revoked",
-        "no_subscription": "Project “{{project}}” has no subscription for this package",
-        "domain_not_allowed": "{{host}} is not among the domains of project “{{project}}”",
-        "version_after_cutoff": "Install {{version}} or renew the subscription",
-        "version_unverifiable": "The check will run again automatically",
-        "unknown": "The license service refused the key",
-        "unreachable": "The license service is unreachable. The check will run again in 15 minutes"
+        "pending": "Шалгалт эхлэх үед ажиллаж хэдэн секунд үргэлжилнэ",
+        "ending": "Суулгасан хувилбар үргэлжлүүлэн ажиллана. Шинэ хувилбар авахын тулд гишүүнчлэлээ сунгана уу",
+        "ended": "Лиценз {{version}} хүртэлх хувилбарыг хамарна",
+        "missing": "GORGO_LICENSE_KEY-г Medusa сервер болон worker-ийн орчинд нэмээд дахин эхлүүлнэ үү",
+        "malformed": "GORGO_LICENSE_KEY нь төслийн түлхүүртэй адилгүй байна",
+        "invalid_key": "Түлхүүр тодорхойгүй эсвэл цуцлагдсан",
+        "no_subscription": "«{{project}}» төсөлд энэ багцад гишүүнчлэл алга",
+        "domain_not_allowed": "{{host}} нь «{{project}}» төслийн домэйнд ороогүй байна",
+        "version_after_cutoff": "{{version}}-г суулгана уу эсвэл гишүүнчлэлээ сунгана уу",
+        "version_unverifiable": "Шалгалт автоматаар дахин ажиллана",
+        "unknown": "Лицензийн үйлчилгээ түлхүүрийг няцаалаа",
+        "unreachable": "Лицензийн үйлчилгээнд холбогдох боломжгүй. Шалгалт 15 минутын дараа дахин ажиллана"
       },
       "action": {
-        "account": "Open account",
-        "renew": "Renew",
-        "getKey": "Get a key",
-        "reissueKey": "Reissue key",
-        "subscribe": "Subscribe",
-        "addDomain": "Add domain"
+        "account": "Gorgo-гийн хяналтын самбар",
+        "renew": "Сунгах",
+        "getKey": "Түлхүүр авах",
+        "reissueKey": "Түлхүүрийг дахин олгох",
+        "subscribe": "Гишүүнчлэл авах",
+        "addDomain": "Домэйн нэмэх"
       },
-      "checked": "checked {{when}}",
-      "local": "local",
-      "plan": "{{name}} багц",
-      "recheck": "Check now",
-      "recheckFailed": "Could not check the license"
+      "checked": "{{when}} шалгасан",
+      "local": "локал",
+      "plan": "{{name}} төлөвлөгөө",
+      "recheck": "Одоо шалгах",
+      "recheckFailed": "Лицензийг шалгаж чадсангүй"
     },
     "history": {
       "title": "Өөрчлөлтийн түүх",
@@ -251,41 +251,41 @@
       }
     },
     "eventLog": {
-      "title": "Event Log",
+      "title": "Үйл явдлын бүртгэл",
       "levels": {
         "debug": "Debug",
         "info": "Info",
-        "warn": "Warning",
-        "error": "Error"
+        "warn": "Анхааруулга",
+        "error": "Алдаа"
       },
       "notInstalled": {
-        "badge": "Not installed",
-        "title": "See everything {{name}} does",
-        "description": "The Event Log module keeps what {{name}} imported, what failed and why. Install it to see the latest events here.",
+        "badge": "Суулгаагүй",
+        "title": "{{name}}-ийн хийдэг бүхнийг харах",
+        "description": "Үйл явдлын бүртгэлийн модуль {{name}} юуг импортолсон, юу амжилтгүй болсон, яагаад гэдгийг хадгална. Сүүлийн үйл явдлыг эндээс харахын тулд суулгана уу.",
         "sample": {
           "finished": {
-            "label": "Exchange finished",
-            "message": "Exchange finished (orders) in 74 ms"
+            "label": "Солилцоо дууссан",
+            "message": "Солилцоо (захиалга) 74 мс-д дууссан"
           },
           "failed": {
-            "label": "Sign-in failed",
-            "message": "Couldn't sign in (wrong login or password)"
+            "label": "Нэвтэрч чадсангүй",
+            "message": "Нэвтэрч чадсангүй (нэвтрэх нэр эсвэл нууц үг буруу)"
           }
         },
-        "setup": "Set up Event Log"
+        "setup": "Үйл явдлын бүртгэл тохируулах"
       },
-      "open": "Open Event Log",
+      "open": "Үйл явдлын бүртгэлийг нээх",
       "setup": {
-        "title": "Set up Event Log",
-        "intro": "Event Log keeps a journal of what your integrations do: every exchange with {{name}}, every payment status change, every error with its reason.",
-        "explain": "Once it's installed, this page shows the latest events of {{name}} and their counts for the last 24 hours. Every event opens with its details, the events of the same run and the raw JSON.",
-        "free": "Event Log is free. Keep events in memory while you develop, or in your own VictoriaLogs in production.",
-        "howTo": "How to set it up",
-        "install": "Install the package in your Medusa project.",
-        "configure": "Add the module to medusa-config.ts and choose where to keep events.",
-        "restart": "Restart Medusa. {{name}} starts writing events right away.",
-        "guide": "Open setup guide",
-        "close": "Close"
+        "title": "Үйл явдлын бүртгэл тохируулах",
+        "intro": "Үйл явдлын бүртгэл таны интеграци юу хийснийг тэмдэглэнэ: {{name}}-тэй хийсэн солилцоо бүр, төлбөрийн төлөв өөрчлөгдөх бүр, алдаа бүрийг шалтгаантай нь.",
+        "explain": "Суулгасны дараа энэ хуудас {{name}}-ийн сүүлийн үйл явдлууд болон сүүлийн 24 цагийн тоог харуулна. Үйл явдал бүр дэлгэрэнгүй, нэг ажиллуулалтын үйл явдлууд болон түүхий JSON-той нээгдэнэ.",
+        "free": "Үйл явдлын бүртгэл үнэгүй. Хөгжүүлэлтийн үед үйл явдлыг санах ойд, production-д өөрийн VictoriaLogs-д хадгална уу.",
+        "howTo": "Хэрхэн тохируулах вэ",
+        "install": "Пакетыг өөрийн Medusa төсөлд суулгана уу.",
+        "configure": "Модулийг medusa-config.ts-д нэмж, үйл явдлыг хаана хадгалахаа сонгоно уу.",
+        "restart": "Medusa-г дахин эхлүүлнэ үү. {{name}} үйл явдал бичиж шууд эхэлнэ.",
+        "guide": "Тохируулгын зааврыг нээх",
+        "close": "Хаах"
       }
     }
   }
