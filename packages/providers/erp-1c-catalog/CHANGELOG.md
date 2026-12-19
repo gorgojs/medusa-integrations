@@ -1,5 +1,11 @@
 # @gorgo/medusa-1c
 
+## 0.5.1
+
+### Refactoring
+
+- move the package to packages/providers/erp-1c-catalog by [@gorgohead](https://github.com/gorgohead) in [`b1252f3`](https://github.com/gorgojs/medusa-integrations/commit/b1252f3b7e5efdd1e8e16c9601d3b3694a98507e)
+
 ## 0.5.0
 
 ### Features
