@@ -5,13 +5,13 @@ description: "Reference of the event catalog a source declares with defineEvents
 
 # {frontmatter.title}
 
-This reference lists what a source declares about its events in a catalog, for developers of plugins, integrations and store code that write to the event log.
+This reference lists the fields of an event catalog, which a source declares with `defineEvents`.
 
-A catalog is optional. An event without one is still stored and shown with its raw message and attributes. With one, the Admin shows a readable name and message in the admin user's language, renders each attribute by its type, links ids to their pages and offers filters on the attributes marked `facet`.
+A catalog is optional. An event without one is stored and shown with its raw message and attributes. With one, the Admin shows a translated name and message, renders each attribute by its type, links ids to their pages and offers filters on `facet` attributes.
 
 ## Declaring a Catalog
 
-Declare a catalog with `defineEvents`, which `@gorgo/event-logger`, `@gorgo/medusa-event-log` and `@gorgo/medusa-integration` all export:
+Declare a catalog with `defineEvents`, which `@gorgo/event-logger`, `@gorgo/medusa-event-log` and `@gorgo/medusa-integration` export:
 
 ```ts title="src/event-log/catalog.ts"
 import { defineEvents } from "@gorgo/medusa-event-log"
@@ -35,30 +35,26 @@ export const loyaltyEvents = defineEvents({
 })
 ```
 
-`translations` holds the texts of the keys, which the writer's `translations` option takes. Refer to [Translations](#translations) for how to fill them in. `defineEvents` returns the catalog with its literal types, so a writer made with it checks the declared attribute keys against their declared types and still takes undeclared keys. It also checks the catalog when the file loads and throws on a mistake, so a typo fails at startup rather than as a blank cell in the Admin.
-
-Pass the catalog to `getEventLogger` as `events`, or to an Integration Module descriptor as `events`.
+`defineEvents` keeps the catalog's literal types, so a writer checks declared attribute keys against their types and still takes undeclared keys. It also validates the catalog when the file loads and throws on a mistake, so a typo fails at startup. Pass the catalog as `events` to `getEventLogger` or to an Integration Module descriptor, and `translations` as described in [Translations](#translations).
 
 ---
 
 ## Event Names
 
-The catalog's keys are event names. A name is `<area>.<action>` in lowercase, with at least one dot, in the past tense, such as `payment.captured`, `exchange.catalog.imported`, `order-edit.confirmed`. Letters, digits, `_` and `-` are allowed after the first letter of each part.
-
-A run's events are named after the run, `<run>.started` and `<run>.finished`. Declare them in the catalog to give them texts.
+The catalog's keys are event names. A name is `<area>.<action>` in lowercase with at least one dot, and by convention in the past tense, such as `payment.captured` or `order-edit.confirmed`. Each part starts with a letter and may continue with letters, digits, `_` and `-`. Declare a run's `<run>.started` and `<run>.finished` events to give them texts.
 
 ---
 
 ## Event Fields
 
-Each event of the catalog accepts these fields:
+Each event accepts these fields:
 
 <MedusaTypeList sectionTitle="EventDef" types={[
   {
     name: "label",
     type: "string",
     optional: true,
-    description: "The i18n key of the event's name, such as `store.eventLog.events.customersRecalculated.label`. Without it, the Admin shows the event's name.",
+    description: "The i18n key of the event's name. Without it, the Admin shows the event's name.",
     expandable: false,
     children: []
   },
@@ -66,7 +62,7 @@ Each event of the catalog accepts these fields:
     name: "message",
     type: "string",
     optional: true,
-    description: "The i18n key of the event's message. The Admin interpolates the event's attributes into it (`{{customers}}`), and falls back to the message the writer gave when the key or a variable it needs is missing.",
+    description: "The i18n key of the event's message, with attributes as `{{customers}}`. The Admin falls back to the writer's message when the key or a variable is missing.",
     expandable: false,
     children: []
   },
@@ -74,7 +70,7 @@ Each event of the catalog accepts these fields:
     name: "level",
     type: "\"debug\" | \"info\" | \"warn\" | \"error\"",
     optional: true,
-    description: "The level the event is usually written at. It is documentation only, and the writer still sets the level.",
+    description: "The level the event is usually written at. Documentation only.",
     expandable: false,
     children: []
   },
@@ -87,8 +83,6 @@ Each event of the catalog accepts these fields:
     children: []
   }
 ]}/>
-
-The i18n keys point at the Admin's i18n. The Admin reads them from its default `translation` namespace, so a plugin exports these texts under `translation` in its Admin i18n. Pass the same texts to the writer's `translations` option for readers outside the Admin.
 
 ---
 
@@ -125,7 +119,7 @@ Each attribute accepts these fields:
     name: "entity",
     type: "EventEntityKind",
     optional: true,
-    description: "For `entity`, which entity the id belongs to, one of `order`, `product`, `customer`, `collection`, `category`, `region`, `sales_channel` or `stock_location`. Required for `entity`.",
+    description: "For `entity`, the kind of entity, one of `order`, `product`, `customer`, `collection`, `category`, `region`, `sales_channel` or `stock_location`. Required for `entity`.",
     expandable: false,
     children: []
   },
@@ -142,7 +136,7 @@ Each attribute accepts these fields:
     name: "values",
     type: "Record<string, string>",
     optional: true,
-    description: "For `code` and a `list` of codes, the i18n key of each known value, such as `{ high_total: \"store.eventLog.reasons.high_total\" }`. A value missing here is shown as written. A facet with values is offered as a choice.",
+    description: "For `code` and a `list` of codes, the i18n key of each known value. A value missing here is shown as written. A facet with values is offered as a choice.",
     expandable: false,
     children: []
   }
@@ -154,12 +148,12 @@ Each attribute accepts these fields:
 
 | Type | Holds | Facet |
 | --- | --- | --- |
-| `count` | A whole number of things: created, skipped, orders | Yes, compared as a number |
+| `count` | A whole number, such as created, skipped or ordered items | Yes, compared as a number |
 | `number` | Any other number, such as an amount | Yes, compared as a number |
 | `duration` | Milliseconds | Yes, compared as a number |
 | `bytes` | A size in bytes | Yes, compared as a number |
 | `boolean` | `true` or `false` | Yes |
-| `code` | A short machine value: a status, a reason, a file name, an SKU | Yes |
+| `code` | A short machine value, such as a status, a reason, a file name or an SKU | Yes |
 | `entity` | An id of a store entity, shown as a link to its page | Yes |
 | `text` | Free text, such as an error message | No |
 | `list` | A list of short values | No |
@@ -170,25 +164,17 @@ Each attribute accepts these fields:
 
 ## Translations
 
-Translations hold the text of every i18n key the catalog points at, by language. Pass them as `translations` to `getEventLogger`, to `registerEventSource` or to an Integration Module descriptor. The module keeps them in the database with the catalog and hands them to the storages, so a reader outside the Admin, such as Gorgo's cloud, shows the events with the same texts. The Admin reads these texts from its own i18n, as [Event Fields](#event-fields) describes.
+Translations hold the text of every i18n key the catalog points at, by language. Pass them as `translations` to `getEventLogger`, `registerEventSource` or an Integration Module descriptor. The module stores them with the catalog and hands them to the storages, so readers outside the Admin, such as the Gorgo dashboard, show the same texts. The Admin uses its own i18n instead.
 
-Their type is `EventTranslations`, which `@gorgo/event-logger`, `@gorgo/medusa-event-log` and `@gorgo/medusa-integration` export along with `EventTranslationTree`:
+The type is `EventTranslations`, exported with `EventTranslationTree` by `@gorgo/event-logger`, `@gorgo/medusa-event-log` and `@gorgo/medusa-integration`. Fill it in by these rules:
 
-```ts
-type EventTranslationTree = { [key: string]: string | EventTranslationTree }
+- Use a language code as the top-level key, such as `en` or `ru`, with the same keys in every language.
+- Split each i18n key at its dots and nest the parts. `store.eventLog.events.customersRecalculated.label` becomes the path `store` → `eventLog` → `events` → `customersRecalculated` → `label`, and the string at its end is the text.
+- Give a text to every key the catalog names, that is each event's `label` and `message`, each attribute's `label`, each key in `values`, and the source's `label` when it's a key.
+- Write `{{customers}}` in a message where the attribute's value goes. For a code with `values`, the Admin substitutes its translated label. It joins a list with commas and writes an object as JSON.
+- Keep every value a string or a nested object.
 
-type EventTranslations = Record<string, EventTranslationTree>
-```
-
-Fill them in by these rules:
-
-- Use a language code as the top-level key, such as `en` or `ru`, and give each language the same keys.
-- Split each i18n key at its dots and nest the parts. The key `store.eventLog.events.customersRecalculated.label` is the path `store` → `eventLog` → `events` → `customersRecalculated` → `label`, and the string at its end is the text.
-- Give a text to every key the catalog names: each event's `label` and `message`, each attribute's `label`, each key in `values`, and the source's `label` when it is a key.
-- In a message, write `{{customers}}` where the value of the `customers` attribute goes. The Admin puts a code with `values` in as its translated label, joins a list with commas and writes an object as JSON.
-- Keep every value a string or a nested object. A number or an array doesn't fit `EventTranslationTree`, so TypeScript rejects the file.
-
-Keep each language in its own JSON file and import the files as they are. TypeScript checks them against `EventTranslations` without a cast. For the catalog in [Declaring a Catalog](#declaring-a-catalog), the files look like this:
+Keep each language in its own JSON file and import the files as they are. For the catalog above, the English file looks like this:
 
 ```json title="src/event-log/i18n/en.json"
 {
@@ -209,26 +195,7 @@ Keep each language in its own JSON file and import the files as they are. TypeSc
 }
 ```
 
-```json title="src/event-log/i18n/ru.json"
-{
-  "store": {
-    "eventLog": {
-      "events": {
-        "customersRecalculated": {
-          "label": "Лояльность пересчитана",
-          "message": "Лояльность пересчитана для {{customers}} покупателей, пропущено {{skipped}}"
-        }
-      },
-      "attributes": {
-        "customers": "Покупатели",
-        "skipped": "Пропущено"
-      }
-    }
-  }
-}
-```
-
-The Admin needs the same files under its default `translation` namespace in the plugin's or the store's `src/admin/i18n/index.ts`:
+To show the texts in the Admin, register the same files under the `translation` namespace in the plugin's or the store's `src/admin/i18n/index.ts`:
 
 ```ts title="src/admin/i18n/index.ts"
 import en from "../../event-log/i18n/en.json"
@@ -240,7 +207,7 @@ export default {
 }
 ```
 
-When a key has no text, the Admin shows the event's name instead of its `label`, the attribute's key instead of its `label`, the code as written instead of its value's label, and the message the writer gave instead of the translated one.
+A key without a text falls back to the behaviour described in the field tables above.
 
 ---
 
@@ -255,7 +222,7 @@ When a key has no text, the Admin shows the event's name instead of its `label`,
 - an `entity` attribute has no `entity`;
 - two events of the catalog declare one facet key with different types.
 
-A filter on a key has to mean the same thing for every event. Across the catalogs of different sources, a key declared as a facet with different types isn't offered as a filter at all.
+When the catalogs of different sources declare one facet key with different types, the Admin doesn't offer a filter on it.
 
 ## References
 

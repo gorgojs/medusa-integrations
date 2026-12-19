@@ -1,13 +1,11 @@
 ---
 title: "Запись событий интеграции"
-description: "Как провайдер Модуля интеграций объявляет свои события в дескрипторе, записывает их под своей интеграцией и показывает на странице интеграции в панели администратора Medusa."
+description: "Как объявить события интеграции в дескрипторе, записывать их от имени интеграции и показать на её странице в Medusa Admin."
 ---
 
 # {frontmatter.title}
 
-В этом руководстве вы узнаете, как пакет с провайдером [Модуля интеграций](/medusa-modules/integration) пишет в журнал событий, чтобы его события появлялись на странице интеграции в панели администратора.
-
-Всё, что пишет такой пакет, от платёжного провайдера до подписчиков и задач, попадает под один источник `integration:<identifier>`. Панель администратора называет источник отображаемым именем интеграции, фильтрует журнал по её инстансам и показывает последние события на её странице.
+В этом руководстве вы узнаете, как пакет с провайдером [Модуля интеграций](/medusa-modules/integration) пишет в журнал событий, чтобы его события появлялись на странице интеграции в Admin.
 
 <Prerequisites items={[
   {
@@ -15,20 +13,20 @@ description: "Как провайдер Модуля интеграций объ
     link: "/medusa-modules/integration/create-integration-module-provider"
   },
   {
-    text: "Модуль журнала событий установлен в приложении Medusa, чтобы видеть события в панели администратора",
+    text: "Модуль журнала событий установлен в приложении Medusa, чтобы видеть события в Admin",
     link: "/medusa-modules/event-log#установка"
   }
 ]}/>
 
 ## Пример
 
-Это руководство построено на плагине ЮKassa, `@gorgo/medusa-payment-yookassa`. Его каталог событий находится в `src/providers/payment-yookassa/journal-events.ts`, дескриптор в `src/providers/integration-yookassa/services/yookassa-integration.ts`, а платёжный провайдер записывает шаги платежа, полученные вебхуки и запросы, которые ЮKassa отклоняет.
+Это руководство построено на плагине ЮKassa, `@gorgo/medusa-payment-yookassa`. Его каталог событий находится в `src/providers/payment-yookassa/journal-events.ts`, а дескриптор в `src/providers/integration-yookassa/services/yookassa-integration.ts`.
 
 ---
 
 ## Шаг 1: Объявите события в дескрипторе
 
-Объявите каталог через `defineEvents`, который реэкспортирует `@gorgo/medusa-integration`, и передайте его в поле дескриптора `events`, а его тексты в `translations`:
+Объявите каталог через `defineEvents` и передайте его в поле дескриптора `events`, а тексты каталога в `translations`:
 
 ```ts title="src/providers/integration-acme/services/acme-integration.ts"
 import { AbstractIntegrationProviderService, defineEvents, defineIntegration } from "@gorgo/medusa-integration"
@@ -64,13 +62,13 @@ export default class AcmeIntegrationProvider extends AbstractIntegrationProvider
 }
 ```
 
-При старте Medusa Модуль интеграций объявляет журналу `events` и `translations` каждого зарегистрированного провайдера, по одному разу на идентификатор, сколько бы инстансов у него ни было. Панель администратора знает события интеграции ещё до первой записи, поэтому `registerEventSource` не нужен. Все типы атрибутов перечислены в справочнике [Каталог событий](/medusa-modules/event-log/event-catalog).
+При запуске Модуль интеграций передаёт в журнал событий `events` и `translations` каждого зарегистрированного провайдера, поэтому `registerEventSource` вызывать не нужно. Все типы атрибутов перечислены в справочнике [Каталог событий](/medusa-modules/event-log/event-catalog).
 
 ---
 
-## Шаг 2: Добавьте тексты в панель администратора
+## Шаг 2: Добавьте тексты в Admin
 
-Панель администратора читает имена и сообщения событий из пространства имён по умолчанию `translation`, а собственные тексты интеграции находятся в пространстве имён `gorgo`. Экспортируйте тексты каталога под ключом `translation` в i18n плагина для панели администратора:
+Admin читает имена и сообщения событий из пространства имён `translation`, а собственные тексты интеграции находятся в `gorgo`. Экспортируйте тексты каталога под ключом `translation`:
 
 ```ts title="src/admin/i18n/index.ts"
 import en from "./json/en.json" with { type: "json" }
@@ -84,23 +82,20 @@ export default {
 }
 ```
 
-Те же JSON-файлы передаются в `translations` дескриптора, поэтому сервер и панель администратора читают один набор текстов. Без записи `translation` панель администратора показывает вместо переведённых текстов имя события, например `payment.captured`, и сообщение, которое передал логгер.
-
-Панель администратора загружает i18n пакета, только если пакет указан в `plugins` в `medusa-config.ts`. Платёжному провайдеру, который подключён только в `providers` модуля платежей, тоже нужна запись в `plugins`, как в [примере](#пример).
+Эти же JSON-файлы вы передаёте в `translations` дескриптора. Без записи `translation` Admin показывает имя события и сообщение, которое передал логгер. Medusa загружает переводы плагина для Admin, только если плагин указан в `plugins` в `medusa-config.ts`.
 
 ---
 
-## Шаг 3: Пишите под интеграцией
+## Шаг 3: Запишите события от имени интеграции
 
-В провайдере, который выполняет работу, получите логгер с идентификатором интеграции и инстансом, от имени которого он работает:
+В провайдере получите логгер с идентификатором интеграции и инстансом, от имени которого он работает:
 
 ```ts title="src/providers/payment-acme/service.ts"
 import type { CapturePaymentInput, CapturePaymentOutput } from "@medusajs/framework/types"
 import { AbstractPaymentProvider } from "@medusajs/framework/utils"
-import { getEventLogger, packageInfo, type EventLogger } from "@gorgo/medusa-integration"
+import { getEventLogger, type EventLogger } from "@gorgo/medusa-integration"
 import { acmeEvents } from "../integration-acme/services/acme-integration"
-
-const PACKAGE = packageInfo(__dirname)
+import { captureAcmePayment } from "./client"
 
 export default class AcmePaymentProvider extends AbstractPaymentProvider {
   static identifier = "acme"
@@ -112,13 +107,11 @@ export default class AcmePaymentProvider extends AbstractPaymentProvider {
       integration: "acme",
       instanceId: options.id ?? null,
       events: acmeEvents,
-      package: PACKAGE,
-      prefix: "[Acme]",
     })
   }
 
   async capturePayment(input: CapturePaymentInput): Promise<CapturePaymentOutput> {
-    const payment = await this.capture(input) // ваш вызов API Acme
+    const payment = await captureAcmePayment(input) // ваш вызов API Acme
     this.log_.event("payment.captured", {
       payment_session_id: input.data?.session_id as string | undefined,
       amount: payment.amount,
@@ -131,9 +124,7 @@ export default class AcmePaymentProvider extends AbstractPaymentProvider {
 }
 ```
 
-Событие записывается под `integration:acme`, а инстанс попадает в `instanceId`. Записывайте `payment_session_id` в событиях платёжного провайдера, и событие появится в [истории заказа](/medusa-modules/event-log/order-history), которому принадлежит сессия. `prefix` заменяет `[integration:acme]` в начале строк вывода сервера.
-
-Используйте тот же `{ integration: "acme" }` в подписчиках, задачах и API-роутах пакета, чтобы всё, что делает пакет, было видно на странице интеграции.
+Событие записывается от имени `integration:acme`, а инстанс попадает в `instanceId`. Благодаря `payment_session_id` оно появляется и в [истории заказа](/medusa-modules/event-log/order-history) этой сессии. Используйте тот же `{ integration: "acme" }` в подписчиках, задачах и API-роутах пакета, чтобы всё, что делает пакет, было видно на странице интеграции.
 
 ---
 
@@ -141,11 +132,10 @@ export default class AcmePaymentProvider extends AbstractPaymentProvider {
 
 Проведите платёж через провайдер, затем откройте страницу интеграции в разделе **Настройки → Интеграции**.
 
-Раздел **Журнал событий** показывает последние события интеграции и их число по уровням за выбранный период, а новые события появляются по мере записи. **Смотреть все** открывает **Настройки → Журнал событий** с фильтром по интеграции и её инстансу.
+Раздел **Журнал событий** показывает последние события интеграции и число событий каждого уровня за последние 24 часа или за 7 или 30 дней, если интеграция пишет редко. **Смотреть все** открывает **Настройки → Журнал событий** с фильтром по интеграции и её инстансу.
 
 ![Раздел журнала событий на странице интеграции Т-Касса с числом событий по уровням и последними событиями](/static/event-log/ru/integration-event-log.webp)
 
-Если модуль журнала событий не установлен, раздел помечен **Не установлен** и показывает примеры событий, которые в нём были бы, а логгер провайдера, как и раньше, пишет строки в вывод сервера.
 
 ## Материалы
 

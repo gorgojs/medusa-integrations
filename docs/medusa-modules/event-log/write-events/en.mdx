@@ -1,6 +1,6 @@
 ---
 title: "Write Events to the Event Log"
-description: "Learn how to write events to the event log from a plugin or your store's code with getEventLogger, group them into runs and declare a source before it writes."
+description: "Learn how to write events to the event log with getEventLogger from a plugin or your store's code, group them into runs and declare a source."
 ---
 
 # {frontmatter.title}
@@ -22,7 +22,7 @@ For what an event, a source and a run are, refer to [Event Log Concepts](/medusa
 
 ## Get a Writer
 
-`getEventLogger` returns a writer for one [source](/medusa-modules/event-log/concepts#sources). Your store's code imports it from `@gorgo/medusa-event-log`. A plugin imports it from `@gorgo/event-logger`, a package without dependencies, so the plugin doesn't depend on the module and works in a store without it:
+`getEventLogger` returns a writer for one [source](/medusa-modules/event-log/concepts#sources). Store code imports it from `@gorgo/medusa-event-log`. A plugin imports it from `@gorgo/event-logger`, which has no dependencies, so the plugin works in a store without the module:
 
 <CodeTabs>
   <CodeTab label="yarn" value="yarn">
@@ -37,29 +37,22 @@ For what an event, a source and a run are, refer to [Event Log Concepts](/medusa
   </CodeTab>
 </CodeTabs>
 
-Both packages export the same `getEventLogger`, `defineEvents` and `registerEventSource`. Pass the writer a container and a source:
+Pass `getEventLogger` a container and a source:
 
 ```ts title="src/subscribers/order-placed.ts"
 import { getEventLogger } from "@gorgo/medusa-event-log"
-import { orderEvents, translations } from "../event-log/catalog"
+import { orderEvents } from "../event-log/catalog"
 
 const log = getEventLogger(container, {
   app: "orders",
   label: "Orders",
   events: orderEvents,
-  translations,
 })
 ```
 
-The writer writes under the source `app:orders`, which the Admin names **Orders**. The `events` catalog types the names and attributes the writer takes, and `translations` holds the texts of the catalog's keys for readers outside the Admin. Refer to [Event Logger](/medusa-modules/event-log/event-logger) for every option.
+The writer writes under the source `app:orders`, which the Admin names **Orders**. `events` is the [catalog](/medusa-modules/event-log/event-catalog) that types event names and attributes. Use `{ plugin: "<package name>" }` for a plugin, and refer to [Write an Integration's Events](/medusa-modules/event-log/integration-events) for `{ integration }`. Refer to [Event Logger](/medusa-modules/event-log/event-logger) for every option.
 
-The source is one of these:
-
-- `{ app: true }` or `{ app: "<area>" }` – your store's code, or one part of it;
-- `{ plugin: "<package name>" }` – a plugin;
-- `{ integration: "<identifier>" }` – a package with an Integration Module provider. Refer to [Write an Integration's Events](/medusa-modules/event-log/integration-events).
-
-Without the module in `medusa-config.ts`, the writer prints its lines to the server output only, and the first event it writes prints one line on how to turn the log on.
+Without the module in `medusa-config.ts`, the writer prints to the server output only.
 
 ---
 
@@ -82,9 +75,7 @@ log.event(
 )
 ```
 
-The writer also prints the message to the server output, prefixed with `[app:orders]`. Without `message`, the event's name is the message, and the Admin shows the catalog's translated message when the catalog has one and its key is in your Admin i18n, as [Event Catalog](/medusa-modules/event-log/event-catalog#event-fields) describes. An event that isn't in the catalog is still written. A catalog grows after the code that writes the event, so the writer never refuses one.
-
-`event` returns nothing and doesn't wait for the storage. Writing only queues the event and never throws, so a storage that is down never fails your code.
+The message goes to the server output too, and defaults to the event's name. An event that isn't in the catalog is still written. `event` returns nothing, doesn't wait for the storage and never throws, so a storage that is down doesn't fail your code.
 
 ---
 
@@ -92,22 +83,20 @@ The writer also prints the message to the server output, prefixed with `[app:ord
 
 `debug`, `info`, `warn` and `error` print a line to the server output, as Medusa's logger does. Some of them go to the log too:
 
-- `warn` and `error` always go to the log. Without an event name, they're written as `log.written`.
-- `info` goes to the log only with an event name in `details.event`. Progress lines of a long exchange stay in the server output.
-- `debug` goes to the log, which keeps it only when the module's [`level` or `levels`](/medusa-modules/event-log/module-options#level-and-levels) option turns `debug` on.
-
-For example:
+- `warn` and `error` always go to the log, as `log.written` without an event name.
+- `info` goes to the log only with `details.event`.
+- `debug` goes to the log, which keeps it only when the [`level` or `levels`](/medusa-modules/event-log/module-options#level-and-levels) option turns it on.
 
 ```ts title="src/jobs/sync-brands.ts"
 log.info(`Fetched page ${page} of ${pages}`)
 
-log.warn(`${skipped} brands have no handle, skipped`, {
+log.warn(`${skipped} brands have no handle`, {
   event: "brands.sync.skipped",
   attributes: { skipped },
 })
 ```
 
-The first line stays in the server output. The second one goes to the log as the event `brands.sync.skipped` at the `warn` level, with `skipped` in its attributes. To print a line only to the server output, use `log.stdout.info(…)` and its siblings.
+The `info` line stays in the server output. The `warn` line is also the event `brands.sync.skipped` with `skipped` as an attribute. Use `log.stdout.info(…)` to print to the server output only.
 
 ---
 
@@ -116,18 +105,18 @@ The first line stays in the server output. The second one goes to the log as the
 `with` returns the same writer, adding attributes to every event it writes:
 
 ```ts title="src/jobs/sync-brands.ts"
-const syncLog = log.with({ mode: "full", channel: "web" })
+const syncLog = log.with({ mode: "full" })
 
 syncLog.event("brands.sync.finished", { synced: 120 })
 ```
 
-The event carries `mode`, `channel` and `synced`. An attribute given to a call wins over one given to `with`. The new writer shares its run with the writer it came from.
+The event carries `mode` and `synced`. An attribute passed to a call wins over one passed to `with`.
 
 ---
 
 ## Group Events into a Run
 
-A run groups the events of one piece of work under one run id, and its closing event carries the result, the duration and the number of problems.
+A run groups the events of one piece of work. Refer to [Runs](/medusa-modules/event-log/concepts#runs) for what it records.
 
 ### A Run Around a Function
 
@@ -135,30 +124,17 @@ A run groups the events of one piece of work under one run id, and its closing e
 
 ```ts title="src/jobs/recalculate-loyalty.ts"
 import type { MedusaContainer } from "@medusajs/framework/types"
-import { Modules } from "@medusajs/framework/utils"
 import { getEventLogger } from "@gorgo/medusa-event-log"
-import { loyaltyEvents, translations } from "../event-log/catalog"
 
 export default async function recalculateLoyaltyJob(container: MedusaContainer) {
-  const log = getEventLogger(container, {
-    app: "loyalty",
-    label: "Loyalty",
-    events: loyaltyEvents,
-    translations,
-  })
-  const customerService = container.resolve(Modules.CUSTOMER)
+  const log = getEventLogger(container, { app: "loyalty" })
 
   await log
     .group("loyalty.recalculate", async (run) => {
-      const customers = await customerService.listCustomers({}, { select: ["id", "email"] })
-      const skipped = customers.filter((customer) => !customer.email).length
+      const skipped = await recalculate()
       if (skipped) {
-        run.warn(`${skipped} customers have no email, skipped`, { attributes: { skipped } })
+        run.warn(`${skipped} customers have no email, skipped`)
       }
-      run.event("loyalty.customers.recalculated", {
-        customers: customers.length - skipped,
-        skipped,
-      })
     })
     .catch(() => undefined)
 }
@@ -169,13 +145,11 @@ export const config = {
 }
 ```
 
-The run writes `loyalty.recalculate.started` first and `loyalty.recalculate.finished` last. The closing event is `succeeded` when nothing went wrong, `partial` when a `warn` or an `error` was written inside, as the warning about skipped customers here, and `failed` with the error's message when the function throws. `group` throws the error on, so the job catches it. The failure is already in the log.
-
-A writer has one run at a time. For work that runs in parallel, get a writer for each piece.
+`recalculate` stands for your own code. The run writes `loyalty.recalculate.started` and `loyalty.recalculate.finished`. The warning makes the result `partial`. When the function throws, `group` writes a `failed` result and rethrows the error. The example catches it with `.catch` so the job doesn't fail. A writer has one run at a time, so get a writer for each piece of parallel work. Refer to [Event Logger](/medusa-modules/event-log/event-logger#runs) for the results.
 
 ### A Run Across Requests
 
-Some work starts in one request and ends in another, such as an exchange in which an ERP calls the store several times. `startRun` opens the run and returns it, and `finishRun` closes it:
+For work that spans requests, such as an exchange in which an ERP calls the store several times, `startRun` returns the run and `finishRun` closes it:
 
 ```ts title="src/api/erp/exchange/route.ts"
 const SOURCE = { plugin: "@acme/medusa-erp" }
@@ -191,17 +165,17 @@ log.event("exchange.catalog.imported", { created: 40, updated: 12 })
 log.finishRun()
 ```
 
-`startRun` returns an `EventRun` object with the run's id, name, start time and count of problems. `saveExchange` and `loadExchange` stand for wherever your code keeps the exchange's state. Keep the run there, and pass it as `run` to the writer there. Without a status, `finishRun` closes the run as `partial` when problems were written and as `succeeded` otherwise. Pass `"failed"`, `"partial"` or `"succeeded"` to set it yourself.
+`saveExchange` and `loadExchange` stand for wherever your code keeps the exchange's state. Pass the stored `EventRun` as `run` to the next writer. Without a status, `finishRun` closes the run as `partial` when it has problems and as `succeeded` otherwise.
 
 ---
 
 ## Write from Other Kinds of Code
 
-`getEventLogger` takes anything with `resolve`, or the object Medusa passes to a provider's constructor.
+`getEventLogger` takes any object with a `resolve` method, or the object Medusa passes to a provider's constructor.
 
 ### A Workflow Step
 
-A step gets the container in its second argument:
+Pass the container from the step's second argument:
 
 ```ts title="src/workflows/sync-brands/steps/send-brands.ts"
 import { createStep, StepResponse } from "@medusajs/framework/workflows-sdk"
@@ -209,25 +183,23 @@ import { getEventLogger } from "@gorgo/medusa-event-log"
 
 export const sendBrandsStep = createStep("send-brands", async (brands: { id: string }[], { container }) => {
   const log = getEventLogger(container, { app: "brands" })
-  // ... send the brands
   log.event("brands.sent", { sent: brands.length })
   return new StepResponse(brands.length)
 })
 ```
 
-The event is written when the step runs, so a step that runs and is then compensated still leaves its event in the log. Write a separate event from the compensation function when the reader needs to know.
+The event stays in the log if the step is compensated later. Write a separate event from the compensation function to record that.
 
 ### An API Route
 
-A route passes `req.scope`:
+Pass `req.scope`:
 
 ```ts title="src/api/admin/brands/sync/route.ts"
 import type { AuthenticatedMedusaRequest, MedusaResponse } from "@medusajs/framework/http"
 import { getEventLogger } from "@gorgo/medusa-event-log"
 
 export const POST = async (req: AuthenticatedMedusaRequest, res: MedusaResponse) => {
-  const log = getEventLogger(req.scope, { app: "brands" })
-  log.event("brands.sync.requested")
+  getEventLogger(req.scope, { app: "brands" }).event("brands.sync.requested")
   res.json({ ok: true })
 }
 ```
@@ -236,7 +208,7 @@ The writer finds Medusa's logger and the module in the request's scope.
 
 ### A Provider
 
-A payment, fulfillment or other provider gets its dependencies in the constructor, and the module isn't among them, since a provider's container can't see other modules. Pass the dependencies to `getEventLogger`, which finds the module that published itself for the process:
+A provider's container can't see other modules, so the Event Log Module isn't among its dependencies. Pass the dependencies to `getEventLogger`, which finds the module registered for the process:
 
 ```ts title="src/providers/acme-payment/service.ts"
 import { AbstractPaymentProvider } from "@medusajs/framework/utils"
@@ -257,28 +229,27 @@ export default class AcmePaymentProvider extends AbstractPaymentProvider {
 }
 ```
 
-The provider keeps one writer for the life of the process. `packageInfo(__dirname)` reads the name and version of the package the file belongs to, so the Admin and other readers know which version wrote an event. A provider of the [Integration Module](/medusa-modules/integration) writes under its integration instead, as [Write an Integration's Events](/medusa-modules/event-log/integration-events) describes.
+The provider keeps one writer for the life of the process. `packageInfo(__dirname)` reads the package's name and version, so the Admin shows which version wrote an event. A provider of the [Integration Module](/medusa-modules/integration) writes under its integration instead. Refer to [Write an Integration's Events](/medusa-modules/event-log/integration-events).
 
 ---
 
 ## Declare a Source Before It Writes
 
-A writer registers its source's catalog the first time it's made. A provider that makes its writer late, for example on the first payment, is unknown to the Admin until then, and so are its events' names in the filters. `registerEventSource` declares the source when your package loads:
+A writer registers its source's catalog when you create it. A provider that makes its writer late, for example on the first payment, stays unknown to the Admin until then. `registerEventSource` declares the source when your package loads:
 
 ```ts title="src/providers/acme-payment/index.ts"
 import { registerEventSource, packageInfo } from "@gorgo/event-logger"
-import { acmeEvents, translations } from "./event-log"
+import { acmeEvents } from "./event-log"
 
 registerEventSource({
   plugin: "@acme/medusa-payment-acme",
   label: "Acme",
   events: acmeEvents,
-  translations,
   package: packageInfo(__dirname),
 })
 ```
 
-It needs no container and never throws. A source declared before the module starts waits for it, and the module takes it over when it loads. An Integration Module provider doesn't need it, because the Integration Module declares the `events` and `translations` of every descriptor when Medusa starts.
+It needs no container and never throws, and a source declared before the module starts is registered when the module loads. An Integration Module provider doesn't need it, because the module declares every descriptor's `events` and `translations` at startup.
 
 ## References
 
@@ -296,7 +267,7 @@ It needs no container and never throws. A source declared before the module star
     href: "/medusa-modules/event-log/order-history"
   },
   {
-    title: "What the Event Log Never Stores",
+    title: "Sensitive Data in the Event Log",
     href: "/medusa-modules/event-log/sensitive-data"
   },
   {

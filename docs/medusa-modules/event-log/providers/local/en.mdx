@@ -5,11 +5,11 @@ description: "Keep the latest events in the memory of the Medusa process with th
 
 # {frontmatter.title}
 
-The Memory storage provider keeps the latest events in the memory of the Medusa process, readable in the Admin with the same filters as VictoriaLogs. It needs nothing to run, which makes it the storage for a first look and for tests.
+The Memory storage provider keeps the latest events in the memory of the Medusa process. It needs nothing to run, so it suits development and tests.
 
 <Note type="warning">
 
-Don't use the Memory storage in production. The log is lost on every restart, and with a separate server and worker, the Admin sees only the events of the server. With `NODE_ENV=production`, the provider prints a warning when it starts, and the Event Log page shows a banner.
+Don't use the Memory storage in production. The log is lost on every restart, and each process keeps its own events, so the Admin sees only those of the server. With `NODE_ENV=production`, the provider logs a warning at startup and the Event Log page shows a banner.
 
 </Note>
 
@@ -28,9 +28,6 @@ module.exports = defineConfig({
           {
             resolve: "@gorgo/medusa-event-log/providers/event-log-local",
             id: "local",
-            options: {
-              max_events: 5000,
-            },
           },
         ],
       },
@@ -39,7 +36,7 @@ module.exports = defineConfig({
 })
 ```
 
-The provider keeps the newest `max_events` events and drops the oldest past that.
+Set `max_events` in `options` to change how many events it keeps.
 
 ---
 
@@ -49,7 +46,7 @@ The provider keeps the newest `max_events` events and drops the oldest past that
   {
     name: "max_events",
     type: "number",
-    description: "How many of the latest events are kept. A positive number.",
+    description: "The number of latest events to keep. Older events are dropped. Must be 1 or more; a fractional value is rounded down. Medusa doesn't start with an invalid value.",
     optional: true,
     defaultValue: "5000",
     expandable: false,
@@ -63,9 +60,5 @@ The provider keeps the newest `max_events` events and drops the oldest past that
   {
     title: "Event Log Storage Providers",
     href: "/medusa-modules/event-log/providers"
-  },
-  {
-    title: "VictoriaLogs Storage Provider",
-    href: "/medusa-modules/event-log/providers/victorialogs"
   }
 ]}/>

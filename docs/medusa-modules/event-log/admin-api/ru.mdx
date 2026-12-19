@@ -5,13 +5,13 @@ description: "Справочник по API-роутам Admin модуля жу
 
 # {frontmatter.title}
 
-В этом справочнике перечислены API-роуты Admin модуля журнала событий. Он нужен разработчикам, которые читают журнал из виджета, скрипта или другого инструмента.
+В этом справочнике перечислены API-роуты Admin модуля журнала событий. Medusa Admin использует их на странице **Журнал событий**. Их можно вызывать и из собственных виджетов и скриптов.
 
-Каждому роуту нужен авторизованный администратор или секретный API-ключ, как любому другому роуту под `/admin`. Роуты только читают журнал. События пишутся через [`getEventLogger`](/medusa-modules/event-log/write-events) и никогда через API.
+Как и любому роуту под `/admin`, им нужен авторизованный администратор или секретный API-ключ. Роуты читают журнал, кроме проверки хранилища, которая записывает тестовое событие. События код пишет через [`getEventLogger`](/medusa-modules/event-log/write-events). Роуты списка, гистограммы и потока отвечают `400` на значение вне диапазона или дату в неверном формате.
 
 ## Вызов роутов
 
-В виджете или на странице панели администратора вызывайте роут через JS SDK Medusa:
+В виджете или на странице Admin вызывайте роут через JS SDK Medusa:
 
 ```ts title="src/admin/lib/order-problems.ts"
 import type { AdminLogListResponse } from "@gorgo/medusa-event-log"
@@ -22,7 +22,7 @@ const { events, next, state } = await sdk.client.fetch<AdminLogListResponse>("/a
 })
 ```
 
-В `events` окажутся десять самых новых предупреждений и ошибок источника `app:orders`. Перед тем как их показывать, проверьте `state`. Если он не `ok`, `events` пуст, потому что хранилище не удалось прочитать, а не потому, что ничего не записано.
+Перед показом `events` проверьте `state`. Если он не `ok`, `events` пуст, потому что хранилище не удалось прочитать.
 
 ---
 
@@ -41,45 +41,45 @@ const { events, next, state } = await sdk.client.fetch<AdminLogListResponse>("/a
 
 <MedusaTypeList sectionTitle="Query" types={[
   { name: "source", type: "string | string[]", description: "Источники, например `integration:yookassa` или `app:orders`.", optional: true, expandable: false, children: [] },
-  { name: "level", type: "string | string[]", description: "Уровни `debug`, `info`, `warn`, `error`.", optional: true, expandable: false, children: [] },
+  { name: "level", type: "string | string[]", description: "`debug`, `info`, `warn` или `error`.", optional: true, expandable: false, children: [] },
   { name: "event", type: "string | string[]", description: "Имена событий.", optional: true, expandable: false, children: [] },
   { name: "run_id", type: "string", description: "События одного запуска.", optional: true, expandable: false, children: [] },
   { name: "instance", type: "string", description: "События одного инстанса. Пустое значение оставляет события, записанные без инстанса.", optional: true, expandable: false, children: [] },
   { name: "finished", type: "\"true\" | \"false\"", description: "С `true` только события, которые закрывают запуск.", optional: true, expandable: false, children: [] },
   { name: "q", type: "string", description: "Слова сообщения или часть имени события без учёта регистра либо точный id события или запуска.", optional: true, expandable: false, children: [] },
   { name: "related", type: "string", description: "`order:<id>`, [история заказа](/medusa-modules/event-log/order-history).", optional: true, expandable: false, children: [] },
-  { name: "attr", type: "object", description: "Фильтры по атрибутам, которые каталоги отметили как `facet`, например `attr[status]=succeeded`, `attr[reason][0]=a&attr[reason][1]=b` или диапазон по числовому атрибуту через `gt`, `gte`, `lt` и `lte`, `attr[amount][gte]=1000`. Любой другой ключ, как и диапазон по нечисловому атрибуту, отклоняется с ответом `400`.", optional: true, expandable: false, children: [] },
+  { name: "attr", type: "object", description: "Фильтры по атрибутам, которые каталоги отметили как `facet`: `attr[status]=succeeded`, `attr[reason][0]=a&attr[reason][1]=b` или диапазон по числовому атрибуту, `attr[amount][gte]=1000`, через `gt`, `gte`, `lt` и `lte`. Любой другой ключ и диапазон по нечисловому атрибуту получают `400`.", optional: true, expandable: false, children: [] },
   { name: "start", type: "string", description: "Начало периода, дата в ISO 8601 с часовым поясом.", optional: true, expandable: false, children: [] },
-  { name: "end", type: "string", description: "Конец периода.", optional: true, expandable: false, children: [] },
+  { name: "end", type: "string", description: "Конец периода, в том же формате.", optional: true, expandable: false, children: [] },
   { name: "order", type: "string", description: "`time`, `source`, `level` или `event`, с `-` впереди для сортировки по убыванию.", optional: true, defaultValue: "-time", expandable: false, children: [] },
   { name: "limit", type: "number", description: "Событий на странице, от 1 до 100.", optional: true, defaultValue: "20", expandable: false, children: [] },
   { name: "cursor", type: "string", description: "`next` предыдущей страницы. Только с сортировкой по умолчанию и без `offset`.", optional: true, expandable: false, children: [] },
-  { name: "offset", type: "number", description: "Сколько событий пропустить, для страницы отсортированного списка.", optional: true, expandable: false, children: [] },
+  { name: "offset", type: "number", description: "Сколько событий пропустить, от 0 до 100000, для страницы отсортированного списка.", optional: true, expandable: false, children: [] },
   { name: "storage", type: "string", description: "`id` хранилища, если нужно не хранилище по умолчанию.", optional: true, expandable: false, children: [] }
 ]}/>
 
-Ответ имеет вид `{ events, next, limit, count, state, storage }`. `next` содержит курсор следующей страницы или `null` на последней. `count` содержит число подходящих событий или `null`, если хранилище не умеет считать. `storage` содержит id прочитанного хранилища.
-
-`state` говорит, ответило ли хранилище:
+Ответ имеет вид `{ events, next, limit, count, state, storage }`. `next` равен `null` на последней странице, `count` равен `null`, если хранилище не умеет считать, а `storage` содержит `id` прочитанного хранилища. Роут отвечает `200` при любом `state`, а при не `ok` возвращает пустой `events`:
 
 - `ok` – хранилище ответило;
-- `not_configured` – хранилище, из которого можно читать, не настроено, или `storage` указывает на хранилище, из которого читать нельзя;
+- `not_configured` – читаемого хранилища нет, или `storage` указывает на хранилище, которое прочитать нельзя;
 - `rejected` – хранилище отклонило запрос, например из-за неверного ключа;
 - `unreachable` – хранилище не ответило.
 
-В каждом из этих состояний роут отвечает `200`, а при состоянии, отличном от `ok`, `events` пуст.
-
 ### Получение события
 
-`GET /admin/event-log/:id` возвращает `{ event }`, событие со всеми атрибутами. Принимает параметр запроса `storage`. Роут отвечает `404`, если в хранилище нет события с таким id, и `500`, если хранилище не удаётся прочитать.
+`GET /admin/event-log/:id` возвращает `{ event }` и принимает `storage`. Если в хранилище нет такого события, роут отвечает `404`, а если хранилище не удалось прочитать, то `500`.
 
 ### Подсчёт событий по интервалам
 
-`GET /admin/event-log/histogram` принимает фильтры списка и возвращает `{ buckets, step_ms, start, end, state }`. Без `start` период равен 24 часам до `end`. Роут выбирает круглую длину интервала, при которой в период помещается около 60 интервалов, и каждый элемент `buckets` содержит свой `time` и `counts` по уровням. Если у хранилища нет метода `histogram`, `state` равен `unsupported`, а `buckets` пуст. Остальные состояния те же, что у списка.
+`GET /admin/event-log/histogram` принимает фильтры списка и `storage` и возвращает `{ buckets, step_ms, start, end, state }`. Если `start` не задан, период составляют 24 часа до `end`, а если не задан `end`, он равен текущему времени. Роут выбирает круглую длину интервала, при которой получается около 60 интервалов. `buckets` содержит все интервалы от старого к новому, включая пустые, каждый со своими `time` и `counts` по уровням. Если хранилище не умеет считать по времени, `state` равен `unsupported`, а `buckets` пуст, иначе состояния те же, что у списка.
 
 ### Поток новых событий
 
-`GET /admin/event-log/stream` принимает фильтры списка и держит ответ открытым как Server-Sent Events. Сначала роут отправляет `ready`, когда начинает слушать, затем событие `log` на каждое подходящее событие в момент записи, ещё до того, как его получило хранилище, и каждые 25 секунд комментарий, чтобы прокси не закрывали соединение.
+`GET /admin/event-log/stream` принимает фильтры списка и `storage` и держит ответ открытым как Server-Sent Events. Роут отправляет:
+
+- `ready`, когда начинает слушать;
+- `log` на каждое подходящее событие в момент записи, ещё до того, как его получило хранилище; событие передаётся в поле данных;
+- комментарий каждые 25 секунд, чтобы прокси не закрывали соединение.
 
 В потоке только события процесса, который его обслуживает. Процесс держит не больше 100 открытых потоков, а сверх этого роут отвечает `503`.
 
@@ -91,7 +91,7 @@ const { events, next, state } = await sdk.client.fetch<AdminLogListResponse>("/a
 | --- | --- | --- |
 | `GET` | `/admin/event-log/schema` | Возвращает каталоги, фильтры и названия всех источников. |
 
-`GET /admin/event-log/schema` возвращает `{ catalogs, facets, labels }`. В `catalogs` [каталог событий](/medusa-modules/event-log/event-catalog) каждого источника, в `facets` атрибуты, по которым список умеет фильтровать, с их типами, а в `labels` название каждого источника, который его передал. Роут читает базу данных и память процесса, а не хранилище.
+`GET /admin/event-log/schema` возвращает `{ catalogs, facets, labels }`: [каталог событий](/medusa-modules/event-log/event-catalog) каждого источника, атрибуты, по которым список умеет фильтровать, с их типами, и название каждого источника, который его передал. Роут читает базу данных и память процесса, а не хранилище.
 
 ---
 
@@ -104,32 +104,34 @@ const { events, next, state } = await sdk.client.fetch<AdminLogListResponse>("/a
 
 ### Список хранилищ
 
-`GET /admin/event-log/storages` возвращает `{ storages, unstored }`. `unstored` содержит число событий, записанных с момента запуска, пока хранилище не было настроено. У каждого хранилища такие поля:
+`GET /admin/event-log/storages` возвращает `{ storages, unstored }`, где `unstored` считает события, записанные с момента запуска, пока хранилище не было настроено. У каждого хранилища такие поля:
 
 <MedusaTypeList sectionTitle="storage" types={[
-  { name: "id", type: "string", description: "`id` записи хранилища в `medusa-config.ts`.", optional: false, expandable: false, children: [] },
+  { name: "id", type: "string", description: "Его `id` в `medusa-config.ts`.", optional: false, expandable: false, children: [] },
   { name: "provider", type: "string", description: "Идентификатор провайдера, например `event-log-victorialogs`.", optional: false, expandable: false, children: [] },
-  { name: "readable", type: "boolean", description: "Может ли панель администратора читать из него.", optional: false, expandable: false, children: [] },
-  { name: "is_default", type: "boolean", description: "Читает ли панель администратора из него по умолчанию.", optional: false, expandable: false, children: [] },
-  { name: "enabled", type: "boolean", description: "Получает ли хранилище события.", optional: false, expandable: false, children: [] },
-  { name: "detail", type: "string | null", description: "Почему хранилище выключено, или примечание о нём.", optional: false, expandable: false, children: [] },
-  { name: "address", type: "string | null", description: "Где находится хранилище, без учётных данных.", optional: false, expandable: false, children: [] },
+  { name: "readable", type: "boolean", description: "Может ли Admin его читать.", optional: false, expandable: false, children: [] },
+  { name: "is_default", type: "boolean", description: "Читает ли Admin его по умолчанию.", optional: false, expandable: false, children: [] },
+  { name: "enabled", type: "boolean", description: "Получает ли оно события.", optional: false, expandable: false, children: [] },
+  { name: "detail", type: "string | null", description: "Причина, по которой хранилище выключено, или примечание.", optional: false, expandable: false, children: [] },
+  { name: "address", type: "string | null", description: "Адрес хранилища без учётных данных.", optional: false, expandable: false, children: [] },
   { name: "kept", type: "number | null", description: "Сколько событий хранится сейчас, для хранилища фиксированного размера.", optional: false, expandable: false, children: [] },
-  { name: "capacity", type: "number | null", description: "Сколько событий вмещает хранилище фиксированного размера.", optional: false, expandable: false, children: [] },
-  { name: "level", type: "string", description: "Минимальный уровень, который хранит журнал, из параметра модуля `level`.", optional: false, expandable: false, children: [] },
-  { name: "queued", type: "number", description: "События, ожидающие отправки, и те, что отправляются сейчас.", optional: false, expandable: false, children: [] },
+  { name: "capacity", type: "number | null", description: "Его размер, для хранилища фиксированного размера.", optional: false, expandable: false, children: [] },
+  { name: "level", type: "string", description: "Параметр модуля `level`.", optional: false, expandable: false, children: [] },
+  { name: "queued", type: "number", description: "События в ожидании или в отправке.", optional: false, expandable: false, children: [] },
   { name: "sent", type: "number", description: "События, отправленные с момента запуска.", optional: false, expandable: false, children: [] },
-  { name: "dropped", type: "number", description: "События, отброшенные с момента запуска после повторов или сверх лимита очереди.", optional: false, expandable: false, children: [] },
-  { name: "last_success_at", type: "string | null", description: "Когда последний раз удалось отправить порцию.", optional: false, expandable: false, children: [] },
+  { name: "dropped", type: "number", description: "События, отброшенные после повторов или сверх лимита очереди.", optional: false, expandable: false, children: [] },
+  { name: "last_success_at", type: "string | null", description: "Когда порция ушла в последний раз.", optional: false, expandable: false, children: [] },
   { name: "last_error", type: "{ at: string; message: string } | null", description: "Последняя неудачная отправка.", optional: false, expandable: false, children: [] },
-  { name: "notices", type: "object[]", description: "Баннеры, которые провайдер просит показать в панели администратора.", optional: false, expandable: false, children: [] }
+  { name: "notices", type: "object[]", description: "Баннеры для Admin, каждый с `level`, `code` и `message`.", optional: false, expandable: false, children: [] }
 ]}/>
 
-Счётчики относятся к процессу, который отвечает. При отдельных сервере и воркере очереди воркера в них нет.
+Счётчики относятся к процессу, который отвечает, поэтому очередь отдельного воркера в них не входит.
 
 ### Проверка хранилища
 
-`POST /admin/event-log/storages/:id/send-test` проверяет хранилище в три шага. Сначала спрашивает, отвечает ли хранилище, затем пишет тестовое событие `event_log.test_sent` прямо в него, минуя очередь, и до десяти секунд ищет событие по id. Возвращает `{ ok, detail, event_id, steps }`. У каждого из шагов `steps`, `reachable`, `written` и `found`, есть `state` со значением `ok`, `failed` или `skipped`, время в `ms` и причина в `detail`, если шаг не удался. Шаг после неудачного пропускается, как и `found` для хранилища, которое панель администратора не может читать.
+`POST /admin/event-log/storages/:id/send-test` проверяет, отвечает ли хранилище, записывает в него тестовое событие `event_log.test_sent` напрямую, минуя очередь, и до десяти секунд ищет это событие по id.
+
+Роут возвращает `{ ok, detail, event_id, steps }`. У каждого элемента `steps` есть `step` со значением `reachable`, `written` или `found`, `state` со значением `ok`, `failed` или `skipped`, время в `ms` и причина в `detail`, если шаг не удался. Шаг после неудачного пропускается, как и `found` для хранилища, которое не умеет отдавать событие по id. Для незарегистрированного или выключенного хранилища роут отвечает `200` с `ok: false`, `detail` и пустым `steps`.
 
 ## Материалы
 

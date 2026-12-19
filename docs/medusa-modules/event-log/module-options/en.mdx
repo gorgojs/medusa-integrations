@@ -5,28 +5,26 @@ description: "The options you can pass when you register the Event Log Module in
 
 # {frontmatter.title}
 
-In this document, you'll learn about the options of the Event Log Module. You can pass these options when you register the module as a plugin in `medusa-config.ts`.
+In this document, you'll learn about the options you pass when you register the Event Log Module as a plugin in `medusa-config.ts`.
 
 ## All Module Options
 
-The options are typed as `EventLogModuleOptions`, which `@gorgo/medusa-event-log` exports. The table lists its properties:
+The options are typed as `EventLogModuleOptions`, which `@gorgo/medusa-event-log` exports:
 
 | Option | Description | Required | Default |
 | --- | --- | --- | --- |
 | [`providers`](#providers) | The storages the log is written to. | No | `[]` |
 | [`level`](#level-and-levels) | The lowest level the log keeps from any source. | No | `"info"` |
-| [`levels`](#level-and-levels) | The lowest level per source, over `level`. | No | `{}` |
+| [`levels`](#level-and-levels) | The lowest level per source. | No | `{}` |
 | [`events`](#events) | The events of Medusa's event bus written to the log. | No | A short list of order and payment events |
 
-The module checks the options when Medusa starts. A mistake in them, such as two storages with one `id` or a level that doesn't exist, stops the start with an error that names it.
+The module validates `providers`, `level` and `levels` when Medusa starts, and a mistake stops the start with an error that names it. An unusable entry of `events` is skipped with a warning.
 
 ---
 
 ## providers
 
-The `providers` option is an array of [storage providers](/medusa-modules/event-log/providers). Every event goes to each of them, and the Admin reads from one.
-
-For example:
+The `providers` option is an array of [storage providers](/medusa-modules/event-log/providers). Every event goes to each of them, and the Admin reads from one:
 
 ```ts title="medusa-config.ts"
 module.exports = defineConfig({
@@ -50,24 +48,22 @@ module.exports = defineConfig({
 })
 ```
 
-Each entry of `providers` accepts the following properties:
+Each entry accepts:
 
-- `resolve`: The package path of the storage provider, or a relative path to your own.
-- `id`: A string that names this storage in the Admin. Two storages can't share an `id`, and without one the provider's identifier is used.
-- `options`: The provider's own options, such as `url` for VictoriaLogs. Refer to [Event Log Storage Providers](/medusa-modules/event-log/providers) for the options of each provider.
-- `is_default`: Whether the Admin reads from this storage. You need it only when more than one storage can be read from.
+- `resolve`: The package path of the provider, or a relative path to your own.
+- `id`: A string that names the storage in the Admin, unique among storages. Without one, the provider's identifier is used.
+- `options`: The provider's own options. Refer to [Event Log Storage Providers](/medusa-modules/event-log/providers) for each provider's.
+- `is_default`: Whether the Admin reads from this storage. Required on exactly one readable storage when there are several, and only an entry with an `id` can take it.
 
-A storage the Admin can read from is called readable. One readable storage is the default by itself. With several, mark exactly one with `is_default: true`, otherwise Medusa doesn't start. A storage that can't be read from can't be the default.
-
-Without `providers`, the module keeps nothing. Writers still print their lines to the server output, the first event written prints a line on how to add a storage, and the **Settings → Event Log** page says that no storage is set up.
+One readable storage is the default by itself, and a storage that isn't readable can't be the default. Without `providers`, the module keeps nothing, writers still print to the server output, and **Settings → Event Log** shows **Nowhere to write events**.
 
 ---
 
 ## level and levels
 
-The `level` option is the lowest level the log keeps from any source. Events have one of four levels, `debug`, `info`, `warn` and `error`. By default the log keeps `info` and above, so `debug` events reach the module and are dropped.
+The `level` option is the lowest level the log keeps from any source. An event has one of four levels, `debug`, `info`, `warn` or `error`. By default the log keeps `info` and above and drops `debug`.
 
-The `levels` option sets the lowest level for one [source](/medusa-modules/event-log/concepts#sources) and wins over `level`. Use it to turn `debug` on for one source while you look for a problem. The key is the exact source, such as `app:orders` or `integration:yookassa`, and `app` doesn't cover `app:orders`:
+The `levels` option sets the lowest level for one [source](/medusa-modules/event-log/concepts#sources) and wins over `level`. Use it to turn `debug` on for one source. The key is the exact source, such as `app:orders` or `integration:yookassa`, so `app` doesn't cover `app:orders`:
 
 ```ts title="medusa-config.ts"
 module.exports = defineConfig({
@@ -76,33 +72,28 @@ module.exports = defineConfig({
     {
       resolve: "@gorgo/medusa-event-log",
       options: {
-        level: "info",
         levels: {
           "app:orders": "debug",
         },
-        providers: [
-          // ...
-        ],
       },
     },
   ],
 })
 ```
 
-With this configuration, the log keeps every event your `app:orders` code writes, `debug` included, and `info` and above from every other source. A dropped event costs nothing, because the module checks the level before it does anything else with the event. A level other than the four above stops the start with an error.
+This keeps `debug` and above from `app:orders` and `info` and above from every other source.
 
 ---
 
 ## events
 
-The `events` option names the events of Medusa's event bus that the module writes to the log under the source `medusa`. It accepts the following values:
+The `events` option names the events of Medusa's event bus that the module writes under the source `medusa`. It accepts:
 
-- an array of event names, including your own, such as `"brand.synced"`;
-- `<area>.*` in the array, for every core event of an area, such as `"order.*"`;
-- `true` or no value, for the default list of order and payment events;
+- An array of event names, including your own, such as `"brand.synced"`. An entry of the form `<area>.*`, such as `"order.*"`, stands for every core event of that area.
+- `true` or no value, for the default list of order and payment events.
 - `false`, to write none of them.
 
-For example:
+For example, to write the order events and two others:
 
 ```ts title="medusa-config.ts"
 module.exports = defineConfig({
@@ -112,18 +103,17 @@ module.exports = defineConfig({
       resolve: "@gorgo/medusa-event-log",
       options: {
         events: ["order.*", "payment.captured", "payment.refunded", "customer.created"],
-        providers: [
-          // ...
-        ],
       },
     },
   ],
 })
 ```
 
-The module never writes authentication, user, invite and payment webhook events, whatever the list says, and skips an entry it can't use with a warning in the server output instead of failing the start. Refer to [Write Medusa's Events to the Event Log](/medusa-modules/event-log/medusa-events) for the default list and what each event carries.
+The module never writes authentication, user, invite and payment webhook events. Refer to [Write Medusa's Events to the Event Log](/medusa-modules/event-log/medusa-events) for the default list and what each event carries.
 
-`<area>.*` covers the core events of Medusa 2.22.1. List an event that a later Medusa version added by its name. The module reads `events` before Medusa loads it, from the plugin entry whose `resolve` is exactly `@gorgo/medusa-event-log`. Registered by a path or an alias, the plugin writes the default list.
+`<area>.*` covers the core events of Medusa 2.22.1, so list a newer event by name. The module reads `events` only from the plugin entry whose `resolve` is exactly `@gorgo/medusa-event-log`, and writes the default list for a plugin registered by a path or an alias.
+
+Restart Medusa after you change `events`, because the module reads the list when it loads.
 
 ## References
 

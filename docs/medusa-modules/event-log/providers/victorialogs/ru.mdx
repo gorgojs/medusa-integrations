@@ -5,9 +5,7 @@ description: "Хранение журнала событий в своём Victo
 
 # {frontmatter.title}
 
-Провайдер хранилища VictoriaLogs хранит журнал событий в [VictoriaLogs](https://docs.victoriametrics.com/victorialogs/), открытой базе логов, которую вы запускаете сами. Журнал переживает перезапуски, и в него пишет каждый процесс приложения, поэтому отдельный воркер и скрипт `medusa exec` пишут в тот же журнал, который читает панель администратора.
-
-Провайдер пишет события в формате OTLP в `<url>/insert/opentelemetry/v1/logs` и читает их на LogsQL из `<url>/select/logsql/query`.
+Провайдер хранилища VictoriaLogs хранит журнал событий в [VictoriaLogs](https://docs.victoriametrics.com/victorialogs/), открытой базе логов, которую вы запускаете сами. Журнал переживает перезапуски, и в него пишет каждый процесс, включая воркер и скрипт `medusa exec`. Провайдер отправляет OTLP (protobuf) в `<url>/insert/opentelemetry/v1/logs` и читает запросами LogsQL из `<url>/select/logsql/query`.
 
 ## Регистрация хранилища VictoriaLogs
 
@@ -26,9 +24,6 @@ module.exports = defineConfig({
             id: "victorialogs",
             options: {
               url: process.env.VICTORIALOGS_URL,
-              headers: {
-                Authorization: `Bearer ${process.env.VICTORIALOGS_TOKEN}`,
-              },
             },
           },
         ],
@@ -38,7 +33,7 @@ module.exports = defineConfig({
 })
 ```
 
-Заголовки `headers` здесь нужны для прокси с аутентификацией перед VictoriaLogs, например vmauth. Сам VictoriaLogs хранит журнал столько, сколько задаёт его флаг `-retentionPeriod`. Локальная установка описана в руководстве [Локальный запуск VictoriaLogs в Docker](/medusa-modules/event-log/victorialogs-docker).
+VictoriaLogs хранит журнал столько, сколько задаёт флаг `-retentionPeriod`. Локальная установка описана в руководстве [Локальный запуск VictoriaLogs в Docker](/medusa-modules/event-log/victorialogs-docker).
 
 ---
 
@@ -56,7 +51,7 @@ module.exports = defineConfig({
   {
     name: "headers",
     type: "Record<string, string>",
-    description: "Заголовки, которые отправляются с каждым запросом.",
+    description: "Заголовки, которые отправляются с каждым запросом, например `{ Authorization: 'Bearer …' }` для прокси с аутентификацией.",
     optional: true,
     expandable: false,
     children: []
@@ -76,15 +71,11 @@ module.exports = defineConfig({
 
 ## Неудачная запись
 
-Запись, на которую VictoriaLogs ответил статусом `408`, `429` или `5xx` либо не ответил вовсе, повторяется. При любом другом статусе ошибки порция сразу отбрасывается, потому что повтор закончится так же. Панель администратора показывает адрес хранилища без пользователя, пароля и строки запроса.
+Модуль повторяет запись, когда VictoriaLogs отвечает `408`, `429` или `5xx` либо не отвечает. Любой другой статус ошибки сразу отбрасывает порцию. Расписание повторов описано в документе [Основные концепции журнала событий](/medusa-modules/event-log/concepts#путь-события).
 
 ## Материалы
 
 <CardList items={[
-  {
-    title: "Провайдеры хранилищ журнала событий",
-    href: "/medusa-modules/event-log/providers"
-  },
   {
     title: "Локальный запуск VictoriaLogs в Docker",
     href: "/medusa-modules/event-log/victorialogs-docker"

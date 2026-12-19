@@ -5,13 +5,7 @@ description: "Справочник по методам сервиса модул
 
 # {frontmatter.title}
 
-В этом справочнике перечислены методы сервиса модуля журнала событий. Он нужен разработчикам, которые читают журнал из своего кода или которым нужно то, чего нет в `getEventLogger`.
-
-Для записи событий используйте не сервис, а [`getEventLogger`](/medusa-modules/event-log/write-events). Он выводит строку в вывод сервера, хранит источник и запуск и работает в магазине без модуля.
-
-## Получение сервиса
-
-Получите сервис из контейнера по ключу модуля `EVENT_LOG_MODULE`:
+В этом справочнике перечислены методы `EventLogModuleService`. Сервис нужен, чтобы читать журнал из своего кода. В API-роуте, подписчике или шаге воркфлоу получите его из контейнера по ключу `EVENT_LOG_MODULE`:
 
 ```ts title="src/api/admin/order-problems/route.ts"
 import type { AuthenticatedMedusaRequest, MedusaResponse } from "@medusajs/framework/http"
@@ -30,7 +24,13 @@ export const GET = async (req: AuthenticatedMedusaRequest, res: MedusaResponse) 
 }
 ```
 
-`EVENT_LOG_MODULE` равен `gorgoEventLog`. Запрос читает хранилище по умолчанию и возвращает 50 самых новых предупреждений и ошибок за последние сутки. Если хранилище для чтения не настроено или не может ответить, он бросает `EventLogStorageUnavailable`, поэтому перехватывайте ошибку там, где пустой список подходит лучше.
+`EVENT_LOG_MODULE` равен `gorgoEventLog`. `query` читает хранилище по умолчанию. Если читаемого хранилища нет или оно не может ответить, метод выбрасывает `EventLogStorageUnavailable`. Перехватывайте ошибку там, где допустим пустой список.
+
+<Note type="warning">
+
+Для записи событий используйте [`getEventLogger`](/medusa-modules/event-log/write-events), а не `emit`. `getEventLogger` также пишет в вывод сервера, отслеживает запуск и работает без модуля.
+
+</Note>
 
 ---
 
@@ -38,28 +38,28 @@ export const GET = async (req: AuthenticatedMedusaRequest, res: MedusaResponse) 
 
 | Метод | Возвращает | Описание |
 | --- | --- | --- |
-| `emit(event)` | `string \| undefined` | Ставит событие в очередь каждого хранилища и возвращает его id. Никогда не бросает ошибок и не ждёт сети. Возвращает `undefined`, если уровень события не сохраняется или у события нет имени или источника. |
+| `emit(event)` | `string \| undefined` | Ставит событие в очередь каждого хранилища и возвращает его id. Не выбрасывает исключений и не ждёт сети. Возвращает `undefined`, если уровень не сохраняется или нет имени либо источника. |
 | `registerCatalog(source, catalog, meta?)` | `void` | Объявляет каталог источника, с `label`, `translations` и `package` в `meta`. |
 | `flush()` | `Promise<void>` | Отправляет все события из очередей в их хранилища и дописывает источники. |
 
-`emit` принимает `name`, `source`, `level`, `message`, `time`, `instanceId`, `runId`, `status`, `durationMs` и `attributes` события. Модуль добавляет id и маскирует атрибуты так же, как для `getEventLogger`.
+`emit` принимает `name`, `source`, `level`, `message`, `time`, `instanceId`, `runId`, `status`, `durationMs` и `attributes` и маскирует атрибуты так же, как [`getEventLogger`](/medusa-modules/event-log/sensitive-data).
 
 ---
 
 ## Чтение
 
-Каждый метод чтения последним аргументом принимает необязательный `storageId`, чтобы читать не хранилище по умолчанию.
+Каждый метод чтения принимает необязательный `storageId`, чтобы прочитать другое хранилище вместо хранилища по умолчанию.
 
 | Метод | Возвращает | Описание |
 | --- | --- | --- |
 | `query(query, storageId?)` | `Promise<{ events, next? }>` | Одна страница событий, подходящих под `LogQuery`. |
-| `get(id, storageId?)` | `Promise<LogEvent \| null>` | Одно событие по id. |
+| `get(id, storageId?)` | `Promise<LogEvent \| null>` | Одно событие по id. Как и `query`, выбрасывает `EventLogStorageUnavailable`. |
 | `count(query, storageId?)` | `Promise<number \| null>` | Сколько событий подходит, или `null`, если хранилище не умеет считать. |
 | `histogram(query, storageId?)` | `Promise<LogHistogramBucket[] \| null>` | События по уровням в интервалах длиной `query.stepMs`, или `null`, если хранилище этого не умеет. |
-| `subscribe(listener)` | `(() => void) \| undefined` | Вызывает `listener` с `LogRecord` каждого события, которое этот процесс дальше запишет в хранилище, поэтому без хранилища не вызывает его никогда. Возвращает функцию, которая отменяет подписку, или `undefined`, если слушателей уже 100. |
-| `schema(extra?)` | `Promise<LogSchema>` | Каталоги, фильтры и названия всех источников вместе с каталогами из `extra`. Каталогов интеграций здесь нет, их добавляет роут панели администратора из Модуля интеграций. |
+| `subscribe(listener)` | `(() => void) \| undefined` | Вызывает `listener` с `LogRecord` каждого события, которое этот процесс записывает в хранилище. Возвращает функцию отмены подписки или `undefined`, если слушателей уже 100. |
+| `schema(extra?)` | `Promise<LogSchema>` | Каталоги, фильтры и названия всех источников вместе с `extra`. Каталогов интеграций здесь нет, их добавляет роут Admin. |
 
-`LogQuery` принимает `from`, `to`, `level`, `source`, `event`, `runId`, `instance`, `finished`, `text`, `facets`, `anyFacets`, которому подходит событие, совпавшее хотя бы с одним из его фильтров, `limit` (от 1 до 100), `cursor`, `order` и `offset`, те же фильтры, что и [`GET /admin/event-log`](/medusa-modules/event-log/admin-api#список-событий).
+`LogQuery` принимает фильтры [`GET /admin/event-log`](/medusa-modules/event-log/admin-api#список-событий) в camelCase: `from` и `to` для периода, `level`, `source` и `event` массивами, `runId`, `text` вместо `q`, `facets` и `anyFacets`. `order` задаётся как `{ field, desc }`, а `limit` обязателен.
 
 ---
 
@@ -68,14 +68,14 @@ export const GET = async (req: AuthenticatedMedusaRequest, res: MedusaResponse) 
 | Метод | Возвращает | Описание |
 | --- | --- | --- |
 | `listStorages()` | `LogStorageState[]` | Хранилища с состоянием их очередей в этом процессе. |
-| `testStorage(storageId)` | `Promise<LogStorageCheck>` | Проверяет хранилище тестовым событием, как **Проверить хранилище** в панели администратора. |
+| `testStorage(storageId)` | `Promise<LogStorageCheck>` | Проверяет хранилище тестовым событием, как **Проверить хранилище**. Для незарегистрированного или выключенного хранилища возвращает `ok: false` без `steps`. |
 | `unstoredCount()` | `number` | События, записанные с момента запуска, пока хранилище не было настроено. |
 
 ---
 
 ## Источники
 
-У сервиса также есть методы, которые Medusa создаёт для его модели данных [`EventLogSource`](/medusa-modules/event-log/data-models), например `listEventLogSources`. Эти записи модуль пишет сам, когда объявляется источник. Читайте их, но не изменяйте.
+Medusa также создаёт методы модели данных [`EventLogSource`](/medusa-modules/event-log/data-models), например `listEventLogSources`. Читайте их, но не изменяйте записи.
 
 ## Материалы
 

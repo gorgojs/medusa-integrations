@@ -1,13 +1,11 @@
 ---
 title: "Write an Integration's Events"
-description: "Learn how an Integration Module provider declares its events in the descriptor, writes them under its integration and shows them on the integration's page in Medusa Admin."
+description: "Learn how to declare an integration's events in its descriptor, write them under the integration and show them on its page in Medusa Admin."
 ---
 
 # {frontmatter.title}
 
 In this guide, you'll learn how a package with an [Integration Module](/medusa-modules/integration) provider writes to the event log, so its events show on the integration's page in the Admin.
-
-Everything such a package writes, from its payment provider to its subscribers and jobs, goes under one source, `integration:<identifier>`. The Admin names the source by the integration's display name, filters the log by its instances and shows its latest events on its page.
 
 <Prerequisites items={[
   {
@@ -22,13 +20,13 @@ Everything such a package writes, from its payment provider to its subscribers a
 
 ## Example
 
-The YooKassa plugin, `@gorgo/medusa-payment-yookassa`, is the model for this guide. Its catalog is in `src/providers/payment-yookassa/journal-events.ts`, its descriptor in `src/providers/integration-yookassa/services/yookassa-integration.ts`, and its payment provider writes the steps of a payment, the webhooks it gets and the requests YooKassa refuses.
+The YooKassa plugin, `@gorgo/medusa-payment-yookassa`, is the model for this guide. Its catalog is in `src/providers/payment-yookassa/journal-events.ts` and its descriptor in `src/providers/integration-yookassa/services/yookassa-integration.ts`.
 
 ---
 
 ## Step 1: Declare the Events in the Descriptor
 
-Declare the catalog with `defineEvents`, which `@gorgo/medusa-integration` re-exports, and put it in the descriptor's `events` field, with its texts in `translations`:
+Declare the catalog with `defineEvents` and put it in the descriptor's `events` field, with its texts in `translations`:
 
 ```ts title="src/providers/integration-acme/services/acme-integration.ts"
 import { AbstractIntegrationProviderService, defineEvents, defineIntegration } from "@gorgo/medusa-integration"
@@ -64,13 +62,13 @@ export default class AcmeIntegrationProvider extends AbstractIntegrationProvider
 }
 ```
 
-When Medusa starts, the Integration Module declares the `events` and `translations` of every registered provider to the event log, once per identifier however many instances it has. The Admin knows the integration's events before the first one is written, so there's no need for `registerEventSource`. Refer to [Event Catalog](/medusa-modules/event-log/event-catalog) for every attribute type.
+At startup, the Integration Module declares the `events` and `translations` of every registered provider to the event log, so you don't call `registerEventSource`. Refer to [Event Catalog](/medusa-modules/event-log/event-catalog) for every attribute type.
 
 ---
 
 ## Step 2: Add the Texts to the Admin
 
-The Admin reads the names and messages of events from its default `translation` namespace, while an integration's own texts are in the `gorgo` namespace. Export the catalog's texts under `translation` in the plugin's Admin i18n:
+The Admin reads event names and messages from its `translation` namespace, while an integration's own texts are in `gorgo`. Export the catalog's texts under `translation`:
 
 ```ts title="src/admin/i18n/index.ts"
 import en from "./json/en.json" with { type: "json" }
@@ -84,23 +82,20 @@ export default {
 }
 ```
 
-The same JSON files feed the descriptor's `translations`, so the server and the Admin read one set of texts. Without the `translation` entry, the Admin shows the event's name, such as `payment.captured`, and the message the writer gave instead of the translated texts.
-
-The Admin loads a package's i18n only when the package is in `plugins` in `medusa-config.ts`. A payment provider registered only under the Payment Module's `providers` needs a `plugins` entry too, as the [example](#example) has.
+The same JSON files feed the descriptor's `translations`. Without the `translation` entry, the Admin shows the event's name and the message the writer gave. Medusa loads a plugin's Admin translations only when the plugin is in `plugins` in `medusa-config.ts`.
 
 ---
 
 ## Step 3: Write Under the Integration
 
-In the provider that does the work, get a writer with the integration's identifier and the instance it runs as:
+In the provider, get a writer with the integration's identifier and the instance it runs as:
 
 ```ts title="src/providers/payment-acme/service.ts"
 import type { CapturePaymentInput, CapturePaymentOutput } from "@medusajs/framework/types"
 import { AbstractPaymentProvider } from "@medusajs/framework/utils"
-import { getEventLogger, packageInfo, type EventLogger } from "@gorgo/medusa-integration"
+import { getEventLogger, type EventLogger } from "@gorgo/medusa-integration"
 import { acmeEvents } from "../integration-acme/services/acme-integration"
-
-const PACKAGE = packageInfo(__dirname)
+import { captureAcmePayment } from "./client"
 
 export default class AcmePaymentProvider extends AbstractPaymentProvider {
   static identifier = "acme"
@@ -112,13 +107,11 @@ export default class AcmePaymentProvider extends AbstractPaymentProvider {
       integration: "acme",
       instanceId: options.id ?? null,
       events: acmeEvents,
-      package: PACKAGE,
-      prefix: "[Acme]",
     })
   }
 
   async capturePayment(input: CapturePaymentInput): Promise<CapturePaymentOutput> {
-    const payment = await this.capture(input) // your call to Acme's API
+    const payment = await captureAcmePayment(input) // your call to Acme's API
     this.log_.event("payment.captured", {
       payment_session_id: input.data?.session_id as string | undefined,
       amount: payment.amount,
@@ -131,9 +124,7 @@ export default class AcmePaymentProvider extends AbstractPaymentProvider {
 }
 ```
 
-The event is written under `integration:acme`, with the instance in `instanceId`. Write `payment_session_id` in a payment provider's events, and the event shows in the [history of the order](/medusa-modules/event-log/order-history) that the session belongs to. The `prefix` replaces `[integration:acme]` at the start of the server output lines.
-
-Use the same `{ integration: "acme" }` in the package's subscribers, jobs and API routes, so everything the package does shows on the integration's page.
+The event is written under `integration:acme`, with the instance in `instanceId`. With `payment_session_id`, it also shows in the [history of the order](/medusa-modules/event-log/order-history) of that session. Use the same `{ integration: "acme" }` in the package's subscribers, jobs and API routes, so everything the package does shows on the integration's page.
 
 ---
 
@@ -141,11 +132,10 @@ Use the same `{ integration: "acme" }` in the package's subscribers, jobs and AP
 
 Run a payment through the provider, then open the integration's page under **Settings → Integrations**.
 
-The **Event Log** section shows the integration's latest events and their counts per level for the period you pick, and new events appear as they're written. **View all** opens **Settings → Event Log** filtered by the integration and its instance.
+The **Event Log** section shows the integration's latest events and the count of each level over the last 24 hours, or over 7 or 30 days when it writes rarely. **View all** opens **Settings → Event Log** filtered by the integration and its instance.
 
 ![Event Log section on the T-Kassa integration's page with the counts per level and the latest events](/static/event-log/en/integration-event-log.webp)
 
-Without the Event Log Module installed, the section is marked **Not installed** and shows sample events of what it would hold, and the provider's writer prints its lines to the server output as before.
 
 ## References
 

@@ -7,11 +7,11 @@ description: "Learn what an Event Log storage provider is, which providers ship 
 
 In this document, you'll learn what an Event Log storage provider is and which providers ship with the Event Log Module.
 
-## What's a Storage Provider
+## What a Storage Provider Is
 
-A storage provider decides where the event log is kept. You register one or more of them in the `providers` option of the module, and every event goes to each of them. The Admin reads from one storage, the default one.
+A storage provider writes the event log to a storage and, if the Admin can read it, answers the Admin's queries. You register providers in the `providers` option of the module. Every event goes to each of them, and the Admin reads one, the default storage.
 
-```mermaid alt="An event goes from a writer to the Event Log Module, which sends it to every registered storage, and the Admin reads from the default storage"
+```mermaid alt="Diagram showcasing how the module sends an event to every storage while the Admin reads the default one"
 flowchart LR
   W[Writer] --> M[Event Log Module]
   M --> V[VictoriaLogs]
@@ -19,25 +19,23 @@ flowchart LR
   A[Admin] -. reads .-> V
 ```
 
-Refer to [Event Log Module Options](/medusa-modules/event-log/module-options#providers) for every property of a `providers` entry.
+Refer to [Event Log Module Options](/medusa-modules/event-log/module-options#providers) for the properties of a `providers` entry.
 
 ---
 
 ## Available Providers
 
-| Provider | Keeps the log in | For |
+| Provider | Keeps the log in | Use it for |
 | --- | --- | --- |
 | [VictoriaLogs](/medusa-modules/event-log/providers/victorialogs) | Your VictoriaLogs | Production and development |
 | [Gorgo](/medusa-modules/event-log/providers/gorgo) | Gorgo Logs | Any store, free on the Start plan |
 | [Memory](/medusa-modules/event-log/providers/local) | The memory of the Medusa process | Development and tests |
 
-The Admin can read from all three.
-
 ---
 
 ## Use Several Storages
 
-Register several storages to keep the same events in more than one place, for example in your VictoriaLogs and at Gorgo. When more than one storage can be read, mark the one the Admin reads with `is_default: true`:
+To keep the same events in several places, register several storages and mark the one the Admin reads with `is_default: true`:
 
 ```ts title="medusa-config.ts"
 module.exports = defineConfig({
@@ -66,13 +64,13 @@ module.exports = defineConfig({
 })
 ```
 
-A storage that fails doesn't stop the others. To read another storage in the Admin, choose it with the button with the storage's name in the header of **Settings → Event Log**. Refer to [View the Event Log](/medusa-modules/event-log/view-event-log#check-a-storage) for how to check a storage from there.
+A storage that fails doesn't stop the others. Refer to [View the Event Log in Medusa Admin](/medusa-modules/event-log/view-event-log#check-a-storage) to read or check another storage in the Admin.
 
 ---
 
-## Your Own Storage
+## How to Create a Custom Storage Provider
 
-To keep the log anywhere else, write a provider that extends `AbstractEventLogProvider`. Refer to [How to Create an Event Log Storage Provider](/medusa-modules/event-log/create-event-log-provider).
+To keep the log elsewhere, extend `AbstractEventLogProvider`. Refer to [How to Create an Event Log Storage Provider](/medusa-modules/event-log/create-event-log-provider) for the steps.
 
 ## References
 
@@ -80,18 +78,6 @@ To keep the log anywhere else, write a provider that extends `AbstractEventLogPr
   {
     title: "Event Log Module Options",
     href: "/medusa-modules/event-log/module-options"
-  },
-  {
-    title: "VictoriaLogs Storage Provider",
-    href: "/medusa-modules/event-log/providers/victorialogs"
-  },
-  {
-    title: "Gorgo Storage Provider",
-    href: "/medusa-modules/event-log/providers/gorgo"
-  },
-  {
-    title: "Memory Storage Provider",
-    href: "/medusa-modules/event-log/providers/local"
   },
   {
     title: "How to Create an Event Log Storage Provider",

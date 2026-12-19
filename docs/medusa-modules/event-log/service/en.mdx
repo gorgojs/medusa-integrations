@@ -5,13 +5,7 @@ description: "Reference of the methods of the Event Log Module's service, which 
 
 # {frontmatter.title}
 
-This reference lists the methods of the Event Log Module's service, for developers who read the log from their own code or need what `getEventLogger` doesn't offer.
-
-To write events, use [`getEventLogger`](/medusa-modules/event-log/write-events) instead of the service. It prints the line to the server output, keeps the source and the run, and works in a store without the module.
-
-## Resolving the Service
-
-Resolve the service from the container by the module's key, `EVENT_LOG_MODULE`:
+This reference lists the methods of `EventLogModuleService`. Use it to read the log from your own code. In an API route, subscriber or workflow step, resolve it from the container by the `EVENT_LOG_MODULE` key:
 
 ```ts title="src/api/admin/order-problems/route.ts"
 import type { AuthenticatedMedusaRequest, MedusaResponse } from "@medusajs/framework/http"
@@ -30,7 +24,13 @@ export const GET = async (req: AuthenticatedMedusaRequest, res: MedusaResponse) 
 }
 ```
 
-`EVENT_LOG_MODULE` is `gorgoEventLog`. The query reads the default storage and returns the newest 50 warnings and errors of the last day. It throws an `EventLogStorageUnavailable` when no readable storage is set up or the storage can't answer, so catch it where an empty list is the better answer.
+`EVENT_LOG_MODULE` is `gorgoEventLog`. `query` reads the default storage. It throws `EventLogStorageUnavailable` when no readable storage is set up or the storage can't answer. Catch the error where an empty list is an acceptable result.
+
+<Note type="warning">
+
+To write events, use [`getEventLogger`](/medusa-modules/event-log/write-events) instead of `emit`. `getEventLogger` also prints to the server output, tracks the run and works without the module.
+
+</Note>
 
 ---
 
@@ -38,28 +38,28 @@ export const GET = async (req: AuthenticatedMedusaRequest, res: MedusaResponse) 
 
 | Method | Returns | Description |
 | --- | --- | --- |
-| `emit(event)` | `string \| undefined` | Queues an event for every storage and returns its id. Never throws, never waits for the network. Returns `undefined` when the event's level isn't kept or it has no name or source. |
+| `emit(event)` | `string \| undefined` | Queues an event for every storage and returns its id. Never throws or waits for the network. Returns `undefined` when the level isn't kept or the name or source is missing. |
 | `registerCatalog(source, catalog, meta?)` | `void` | Declares a source's catalog, with its `label`, `translations` and `package` in `meta`. |
 | `flush()` | `Promise<void>` | Sends every queued event to its storages and finishes saving the sources. |
 
-`emit` takes the event's `name`, `source`, `level`, `message`, `time`, `instanceId`, `runId`, `status`, `durationMs` and `attributes`. The module adds the id and masks the attributes, as it does for `getEventLogger`.
+`emit` takes `name`, `source`, `level`, `message`, `time`, `instanceId`, `runId`, `status`, `durationMs` and `attributes`, and masks the attributes as [`getEventLogger`](/medusa-modules/event-log/sensitive-data) does.
 
 ---
 
 ## Reading
 
-Each reading method takes an optional `storageId` as its last argument, to read a storage other than the default one.
+Each reading method takes an optional `storageId` to read a storage other than the default.
 
 | Method | Returns | Description |
 | --- | --- | --- |
 | `query(query, storageId?)` | `Promise<{ events, next? }>` | One page of events that match a `LogQuery`. |
-| `get(id, storageId?)` | `Promise<LogEvent \| null>` | One event by its id. |
+| `get(id, storageId?)` | `Promise<LogEvent \| null>` | One event by its id. Throws `EventLogStorageUnavailable` like `query`. |
 | `count(query, storageId?)` | `Promise<number \| null>` | How many events match, or `null` when the storage can't count. |
 | `histogram(query, storageId?)` | `Promise<LogHistogramBucket[] \| null>` | Events per level in slices of `query.stepMs`, or `null` when the storage can't tell. |
-| `subscribe(listener)` | `(() => void) \| undefined` | Calls `listener` with the `LogRecord` of every event this process writes to a storage from now on, so never while no storage is set up. Returns the function that stops it, or `undefined` past 100 listeners. |
-| `schema(extra?)` | `Promise<LogSchema>` | The catalogs, facets and names of every source, merged with the catalogs in `extra`. The integrations' catalogs aren't included. The Admin route adds them from the Integration Module. |
+| `subscribe(listener)` | `(() => void) \| undefined` | Calls `listener` with the `LogRecord` of every event this process writes to a storage. Returns the function that stops it, or `undefined` past 100 listeners. |
+| `schema(extra?)` | `Promise<LogSchema>` | The catalogs, facets and names of every source, merged with `extra`. Integration catalogs aren't included, and the Admin route adds them. |
 
-`LogQuery` takes `from`, `to`, `level`, `source`, `event`, `runId`, `instance`, `finished`, `text`, `facets`, `anyFacets`, which matches an event that fits at least one of its filters, `limit` (1 to 100), `cursor`, `order` and `offset`, the same filters as [`GET /admin/event-log`](/medusa-modules/event-log/admin-api#list-events).
+`LogQuery` takes the filters of [`GET /admin/event-log`](/medusa-modules/event-log/admin-api#list-events) in camel case: `from` and `to` for the period, `level`, `source` and `event` as arrays, `runId`, `text` for `q`, `facets` and `anyFacets`. `order` is `{ field, desc }`, and `limit` is required.
 
 ---
 
@@ -68,14 +68,14 @@ Each reading method takes an optional `storageId` as its last argument, to read 
 | Method | Returns | Description |
 | --- | --- | --- |
 | `listStorages()` | `LogStorageState[]` | The storages with the state of their queues in this process. |
-| `testStorage(storageId)` | `Promise<LogStorageCheck>` | Checks a storage with a test event, as **Check storage** in the Admin does. |
+| `testStorage(storageId)` | `Promise<LogStorageCheck>` | Checks a storage with a test event, as **Check storage** does. For an unregistered or disabled storage, returns `ok: false` without `steps`. |
 | `unstoredCount()` | `number` | Events written since the start while no storage was set up. |
 
 ---
 
 ## Sources
 
-The service also has the methods Medusa generates for its [`EventLogSource`](/medusa-modules/event-log/data-models) data model, such as `listEventLogSources`. The module writes these records itself when a source is declared. Read them, and don't change them.
+Medusa also generates the methods of the [`EventLogSource`](/medusa-modules/event-log/data-models) data model, such as `listEventLogSources`. Read them, and don't change the records.
 
 ## References
 

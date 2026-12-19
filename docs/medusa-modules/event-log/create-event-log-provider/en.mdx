@@ -1,19 +1,13 @@
 ---
 title: "How to Create an Event Log Storage Provider"
-description: "Learn how to create a storage provider for the Event Log Module, the methods you must implement, and how to test it with the conformance suite."
+description: "Learn how to create a storage provider for the Event Log Module, the methods you implement, and how to test it with the conformance suite."
 ---
 
 # {frontmatter.title}
 
 In this document, you'll learn how to create a storage provider for the Event Log Module and the methods you implement in it.
 
-A storage provider moves batches of events to a storage and, if the Admin should read from it, answers queries. The module checks levels, masks secrets, buffers events, sends batches and retries them.
-
-<Note type="default" title="">
-
-For where a storage sits in the path of an event, refer to [Event Log Concepts](/medusa-modules/event-log/concepts#how-an-event-travels).
-
-</Note>
+A storage provider writes batches of events to a storage and, if the Admin reads it, answers queries. The module handles levels, masking and the queue. Refer to [Event Log Concepts](/medusa-modules/event-log/concepts#how-an-event-travels) for where a storage sits in an event's path.
 
 <Prerequisites items={[
   {
@@ -24,9 +18,7 @@ For where a storage sits in the path of an event, refer to [Event Log Concepts](
 
 ## Implementation Example
 
-The VictoriaLogs provider, `src/providers/event-log-victorialogs/service.ts` in `@gorgo/medusa-event-log`, is a complete readable storage. It writes OTLP, reads with LogsQL, counts events, draws the volume chart and checks the storage. Read it as the model for a storage the Admin reads.
-
-This guide builds a smaller provider that sends events to an HTTP endpoint of your own and isn't read by the Admin.
+For a complete readable storage, see the VictoriaLogs provider, `src/providers/event-log-victorialogs/service.ts` in `@gorgo/medusa-event-log`. This guide builds a smaller one that sends events to your own HTTP endpoint and can't be read by the Admin.
 
 ---
 
@@ -55,23 +47,11 @@ export default class AcmeEventLogProvider extends AbstractEventLogProvider<AcmeO
 }
 ```
 
-The base class keeps the options of the `medusa-config.ts` entry in `this.options_`, typed as `AcmeOptions`. Options come in snake case, as for Medusa's own providers. The class is still missing `export`, the one method every storage implements.
-
-### identifier
-
-The static `identifier` names the provider in the Admin's storage cards and in the module's errors. Start it with `event-log-`.
-
-#### Example
-
-```ts title="src/modules/event-log-acme/service.ts"
-static identifier = "event-log-acme"
-```
-
-The `id` of the `medusa-config.ts` entry names one registered storage, so a project can register the same provider twice with different ids.
+The base class keeps the entry's options in `this.options_`, in snake case, as for Medusa's providers. The `static identifier` starts with `event-log-` and is used as the storage's `id` when the entry has none. The `export` method, the only one every storage implements, is next.
 
 ### validateOptions
 
-Medusa calls the static `validateOptions` with the entry's options before it registers the provider. Throw to refuse them, and Medusa doesn't start.
+Medusa calls the static `validateOptions` before it registers the provider, and a thrown error stops Medusa from starting.
 
 #### Example
 
@@ -83,22 +63,16 @@ static validateOptions(options: Record<string, unknown> | undefined): void {
 }
 ```
 
-The error's message is what the developer sees in the server output, so name the option and what's wrong with it.
-
 ### export
 
-The module calls `export` with a batch of up to 1,000 records and the resource of the process that writes, `{ "service.name": "medusa" }`. Write the batch to the storage and resolve. The module sends one batch at a time per storage.
-
-<Note type="default" title="">
-
-Throw an `Error` to have the module retry the batch, for example when the storage doesn't answer. Throw an `EventLogExportRejected` to drop it, when the storage would refuse it again, such as on a wrong key.
-
-</Note>
+The module calls `export` with a batch of up to 1,000 records and the resource of the writing process, one batch at a time. Throw an `Error` to have the module retry the batch. Throw `EventLogExportRejected` to drop it when the storage would reject it again.
 
 #### Example
 
+Add the error class and the record types to the file's import:
+
 ```ts title="src/modules/event-log-acme/service.ts"
-import { AbstractEventLogProvider, EventLogExportRejected, type LogRecord, type LogResource } from "@gorgo/medusa-event-log"
+import { EventLogExportRejected, type LogRecord, type LogResource } from "@gorgo/medusa-event-log"
 
 async export(records: LogRecord[], resource: LogResource): Promise<void> {
   const response = await fetch(`${this.options_.url}/events`, {
@@ -116,11 +90,11 @@ async export(records: LogRecord[], resource: LogResource): Promise<void> {
 }
 ```
 
-Each `LogRecord` holds the event's `id`, a ULID, its `time` in milliseconds, `level`, `name`, `message`, `source`, `instanceId`, `runId`, `status`, `durationMs` and `attributes`. The module has already masked and cut it, so the provider stores it as it is.
+A `LogRecord` has `id` (a ULID), `time` (milliseconds), `level`, `name`, `message`, `source`, `instanceId`, `runId`, `status`, `durationMs` and `attributes`. It is already masked and cut. `resource` is `{ "service.name": "medusa" }`. Refer to [Event Log Concepts](/medusa-modules/event-log/concepts#how-an-event-travels) for how the module retries.
 
 ### enabled
 
-The module checks `enabled` when it starts to decide whether the provider gets batches, and the Admin reads it again each time it lists the storages, so keep it free of network calls. A provider that returns `{ ok: false }` gets no batches and shows as off in the Admin, with `detail` as the reason. Without it, the provider is enabled.
+Medusa calls `enabled` at startup to determine whether the provider receives batches. When it returns `{ ok: false }`, the provider receives none and appears as off in the Admin, with `detail` as the reason. Don't make network calls in it.
 
 #### Example
 
@@ -130,11 +104,9 @@ enabled() {
 }
 ```
 
-A `detail` on an enabled provider is shown in the Admin as a note, as `event-log-local` does in production.
-
 ### describe and notices
 
-`describe` returns what the storage's card in the Admin shows, which is its `address` and, for a storage with a fixed size, how many events it has `kept` of its `capacity`. `notices` returns banners for the Admin. The Admin calls both on every look at the storages, so they must not go to the network.
+`describe` returns the `address` shown on the storage's card, and `notices` returns banners for the Admin. Neither may go to the network.
 
 #### Example
 
@@ -144,11 +116,11 @@ describe() {
 }
 ```
 
-Never return credentials from `describe`. The address above leaves out any user, password or query string the URL may hold.
+Don't return credentials from `describe`. The example returns only the origin, without user, password or query string. A `LogNotice` has a `level`, a `code` and a `message`, and optionally `sources` and an `action` with a `code` and `href`.
 
 ### check
 
-`check` makes one round trip to the storage for **Check storage** in the Admin. It returns `{ ok: true }`, or `{ ok: false, detail }` with the reason.
+`check` makes one round trip to the storage for **Check storage** in the Admin.
 
 #### Example
 
@@ -164,22 +136,22 @@ async check() {
 }
 ```
 
-After `check`, the Admin's check writes a test event through `export`. A storage without `get` stops there.
+It returns `{ ok: true }`, or `{ ok: false, detail }` with the reason. The Admin's check then writes a test event with `export` and, if the provider has `get`, looks for it.
 
 ### Reading Methods
 
-A storage the Admin reads implements `query` and `get`, and optionally `count` and `histogram`:
+A storage the Admin reads implements `query` and `get`, and optionally `count` and `histogram`.
 
-- `query(query)` returns `{ events, next? }`, one page of events that match a `LogQuery`, newest first unless `query.order` says otherwise. `next` is the id of the last event, for the next page.
-- `get(id)` returns one event by its id, or `null`.
+- `query(query)` returns `{ events, next? }`, a page of the events that match a `LogQuery`, newest first unless `query.order` sets another order. `next` is the id of the last event.
+- `get(id)` returns one event, or `null`.
 - `count(query)` returns how many events match. Without it, the Admin shows no total.
-- `histogram(query)` returns the number of events per level in slices of `query.stepMs`. Without it, the Admin shows no chart.
+- `histogram(query)` returns events per level in slices of `query.stepMs`. Without it, the Admin shows no chart.
 
-Throw an `EventLogStorageUnavailable` from them when the storage can't answer, and the Admin says the storage is unavailable. `recordToEvent` turns a `LogRecord` into the event shape these methods return. Refer to the VictoriaLogs provider for a full implementation.
+Throw `EventLogStorageUnavailable` when the storage can't answer. Pass `"rejected"` as the second argument if it rejected the request. `recordToEvent` turns a `LogRecord` into the event these methods return.
 
 ### onSource and shutdown
 
-`onSource(info)` gets every source the log knows when the provider starts, then each new or changed one, with its catalog, translations, label and package. Implement it when the storage's readers aren't the Admin and need the catalogs too. `shutdown()` is called when Medusa stops, after the queue is sent.
+`onSource(info)` receives each source's catalog and translations at startup and whenever they change. Implement it if the storage needs them, as the Gorgo provider does for translations. The module doesn't await it and ignores what it throws. `shutdown()` runs when Medusa stops, after the queue is sent.
 
 ---
 
@@ -240,9 +212,14 @@ When the project has more than one readable storage, mark exactly one with `is_d
 
 ## 5. Test the Provider
 
-Start Medusa, open **Settings → Event Log** in the Admin, and choose **Storages…** in the menu of the button with the storage's name. The **acme** card shows how many events were sent, and **Check storage** runs `check` and writes a test event.
+To check the provider:
 
-A readable storage can also be tested against the contract every storage keeps, with the conformance suite in `@gorgo/medusa-event-log/testing`:
+1. Start Medusa.
+2. Go to **Settings → Event Log**.
+3. Click the storage button and choose **Storages…**.
+4. Click **Check storage** on the **acme** card.
+
+A readable storage can also be tested with the conformance suite in `@gorgo/medusa-event-log/testing`, from a Jest spec:
 
 ```ts title="src/modules/event-log-acme/__tests__/conformance.spec.ts"
 import { runEventLogProviderConformance } from "@gorgo/medusa-event-log/testing"
@@ -255,7 +232,7 @@ runEventLogProviderConformance(
 )
 ```
 
-The suite writes events under a source of its own and checks that they come back, that each filter narrows the same way, that facets compare numbers as numbers, that pages continue without gaps or repeats, and that an event is found by its id. `settle` waits until written events are readable, for a storage that makes them searchable after a delay.
+The suite writes events under a source of its own and checks that they come back, filter and page correctly, and are found by id. `settle` waits until written events are readable, for a storage that indexes them after a delay.
 
 ## References
 
