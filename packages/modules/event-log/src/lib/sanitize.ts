@@ -16,7 +16,7 @@ function normalizeKey(key: string): string {
 }
 
 // A key that contains one of these is masked: `secretKey`, `refresh_token`, `x-api-key`,
-// `Set-Cookie`, `terminalPassword`, `customer_email`.
+// `Set-Cookie`, `terminalPassword`, `client_secret`.
 const DENIED_FRAGMENTS = [
   "token",
   "secret",
@@ -30,8 +30,6 @@ const DENIED_FRAGMENTS = [
   "cookie",
   "license",
   "credential",
-  "email",
-  "phone",
 ].map(normalizeKey)
 
 // Too short or too common to match inside other words (`pan` is in `company`), so these are

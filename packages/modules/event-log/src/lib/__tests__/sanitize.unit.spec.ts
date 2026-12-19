@@ -51,24 +51,34 @@ describe("sanitizeAttributes", () => {
     "ExpDate",
     "RebillId",
     "cvv",
-    "email",
-    "Email",
-    "customer_email",
-    "phone",
-    "Phone",
-    "billing.phone",
   ])("masks %s", (key) => {
     expect(isDeniedKey(key)).toBe(true)
   })
 
-  it.each(["company", "span", "expand", "sku", "status", "amount", "id", "order_id", "payment_id", "key", "name"])(
+  it.each([
+    "company",
+    "span",
+    "expand",
+    "sku",
+    "status",
+    "amount",
+    "id",
+    "order_id",
+    "payment_id",
+    "key",
+    "name",
+    "email",
+    "customer_email",
+    "phone",
+    "billing.phone",
+  ])(
     "keeps %s",
     (key) => {
       expect(isDeniedKey(key)).toBe(false)
     }
   )
 
-  it("masks the secrets and card data of a T-Kassa request and webhook", () => {
+  it("masks the secrets and card data of a T-Kassa request and webhook, and keeps the buyer's contacts", () => {
     const out = sanitizeAttributes({
       request: {
         TerminalKey: "DemoTerminal",
@@ -83,7 +93,7 @@ describe("sanitizeAttributes", () => {
         TerminalKey: "DemoTerminal",
         Password: REDACTED,
         Amount: 1000,
-        Receipt: { Email: REDACTED, Phone: REDACTED, Taxation: "osn" },
+        Receipt: { Email: "buyer@example.com", Phone: "+79990000000", Taxation: "osn" },
       },
       webhook: { Status: "CONFIRMED", Pan: REDACTED, CardId: REDACTED, RebillId: REDACTED, Token: REDACTED },
     })
