@@ -39,17 +39,21 @@ A paid Gorgo plugin writes its logs while the project's subscription to it is ac
 
 ## Storage of Other Sources
 
-Every other source writes to Gorgo Logs on any plan. Start splits the storage in two. Free Gorgo plugins, such as the payment plugins, have storage of their own, and Medusa events, third-party plugins and your own code share the second one. Pro keeps both in its common storage.
+Every other source writes to Gorgo Logs on any plan. Start splits the storage in two. Free Gorgo plugins, such as the payment plugins, have storage of their own, and Medusa events, third-party plugins and your own code share the second one. Pro keeps both in its common volume, and [logs over plan](#logs-over-plan) bill beyond it.
 
-When one storage is used up, its sources stop writing until older records leave the retention period, and the other sources keep writing. The Medusa Admin shows which sources are affected.
+On Start, when one storage is used up, its sources stop writing until older records leave the retention period, and the other sources keep writing. The Medusa Admin shows which sources are affected.
 
 ---
 
-## Extra Log Storage
+## Logs Over Plan
 
-A project on Pro can buy more log storage by the unit. The table of plans lists what a unit adds and what it costs. Click **Buy more** next to the add-on in the **Plan** section and pay by card. New units apply at once, and the first payment covers only the days left until Pro renews. After that the add-on renews together with Pro.
+Pro includes 1 GB of written logs per billing period. Beyond it, each started GB costs 50 ₽, $0.50 or €0.50 depending on the region, and Gorgo adds the amount to the order of the next Pro renewal. Nothing is charged while the project stays within the included volume.
 
-**Remove one** drops a unit from the next renewal, and every paid unit lasts until then. The last unit shows **Turn off** instead. When Pro stops renewing, the add-on stops renewing too.
+The spend cap limits how much a project can spend over its plan. It is 20 GB by default. To change it, open the project in the [Gorgo Dashboard](/licensing/dashboard) and set a value from 0 to 200 GB on the project page. With a cap of 0, Pro keeps the 1 GB as a hard limit.
+
+When the project reaches the cap, Gorgo Logs accepts only `warn` and `error` records until you raise the cap or the next billing period starts. After 110 % of the cap, the gateway answers `402` and keeps nothing. The Medusa Admin shows a notice with a link to the project page.
+
+---
 
 ## Next Steps
 

@@ -28,7 +28,7 @@ Start is a free plan that every project begins on. It keeps the events of all so
 | Medusa's own events, other plugins and your code | 50 MB |
 | A paid Gorgo plugin with an active subscription | Outside these two volumes |
 
-When a group's volume runs low, Gorgo keeps only warnings and errors. When it's used up, Gorgo keeps nothing until older events expire. A larger plan keeps events longer and holds more of them.
+When a group's volume runs low, Gorgo keeps only warnings and errors. When it's used up, Gorgo keeps nothing until older events expire. A larger plan keeps events longer and holds more of them. On Pro, logs beyond the included volume are billed up to the project's spend cap. Refer to [Project Plans](/licensing/plans#logs-over-plan).
 
 Gorgo keeps the events of a paid plugin only while the project's subscription to it is active. The provider leaves them out afterwards, so they don't leave your server. The module masks every event before it goes to Gorgo. Refer to [Sensitive Data in the Event Log](/medusa-modules/event-log/sensitive-data) for what it masks.
 
@@ -86,6 +86,7 @@ If Gorgo rejects the key or stops keeping events, the **Event Log** page and the
 | Gorgo didn't accept the project key | Copy the key from the project in the dashboard. Nothing is kept until then. |
 | Gorgo doesn't keep this project's events | Subscribe to a paid package. |
 | The Gorgo Logs volume is almost used up | Only warnings and errors are kept. Change the plan. |
+| The Gorgo Logs spend cap is reached | Only warnings and errors are kept until you change the spend cap or the next billing period starts. |
 | The Gorgo Logs volume is used up | Nothing is kept until older events expire. Change the plan. |
 | The storage of some sources is used up | Events of the listed sources aren't kept. Change the plan. |
 | The plugin's subscription has ended | Events of that plugin aren't kept. Renew the subscription. |
