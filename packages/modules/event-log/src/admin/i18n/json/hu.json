@@ -142,6 +142,10 @@
         "title": "A Gorgo Logs kerete majdnem elfogyott",
         "description": "Csak a figyelmeztetések és a hibák őrződnek meg. Egy nagyobb csomag újra mindent megőriz."
       },
+      "quota_cap": {
+        "title": "A Gorgo Logs költési korlátja elérte a határt",
+        "description": "Csak a figyelmeztetések és a hibák kerülnek mentésre, amíg meg nem emeli a költési korlátot, vagy el nem kezdődik a következő számlázási időszak."
+      },
       "sources_rejected": {
         "title": "A bővítmény előfizetése lejárt",
         "description": "Ezeknek a forrásoknak az eseményeit a Gorgo nem őrzi meg: {{sources}}. Az összes többit igen. Újítsa meg a bővítmény előfizetését, hogy újra megőrizzük őket."
@@ -157,6 +161,7 @@
       "actions": {
         "subscribe": "Előfizetés",
         "upgrade": "Csomag módosítása",
+        "cap": "Költési korlát módosítása",
         "renew": "Megújítás",
         "key": "Projektkulcs"
       }

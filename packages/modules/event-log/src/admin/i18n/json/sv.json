@@ -142,6 +142,10 @@
         "title": "Volymen för Gorgo Logs är nästan slut",
         "description": "Bara varningar och fel sparas. En större plan sparar allt igen."
       },
+      "quota_cap": {
+        "title": "Utgiftstaket för Gorgo Logs är nått",
+        "description": "Bara varningar och fel sparas tills du höjer utgiftstaket eller nästa faktureringsperiod börjar."
+      },
       "sources_rejected": {
         "title": "Pluginets prenumeration har upphört",
         "description": "Händelser från {{sources}} sparas inte hos Gorgo. Allt annat sparas. Förnya pluginets prenumeration för att spara dem igen."
@@ -157,6 +161,7 @@
       "actions": {
         "subscribe": "Prenumerera",
         "upgrade": "Byt plan",
+        "cap": "Ändra utgiftstak",
         "renew": "Förnya",
         "key": "Projektnyckel"
       }

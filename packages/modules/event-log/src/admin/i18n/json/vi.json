@@ -142,6 +142,10 @@
         "title": "Dung lượng Gorgo Logs gần hết",
         "description": "Chỉ cảnh báo và lỗi được lưu. Gói lớn hơn sẽ lưu lại mọi thứ."
       },
+      "quota_cap": {
+        "title": "Đã đạt hạn mức chi tiêu của Gorgo Logs",
+        "description": "Chỉ cảnh báo và lỗi được lưu cho đến khi bạn nâng hạn mức chi tiêu hoặc kỳ thanh toán tiếp theo bắt đầu."
+      },
       "sources_rejected": {
         "title": "Đăng ký plugin đã kết thúc",
         "description": "Sự kiện của {{sources}} không được lưu tại Gorgo. Mọi sự kiện khác vẫn được lưu. Hãy gia hạn đăng ký plugin để lưu lại chúng."
@@ -157,6 +161,7 @@
       "actions": {
         "subscribe": "Đăng ký",
         "upgrade": "Đổi gói",
+        "cap": "Đổi hạn mức chi tiêu",
         "renew": "Gia hạn",
         "key": "Khóa dự án"
       }

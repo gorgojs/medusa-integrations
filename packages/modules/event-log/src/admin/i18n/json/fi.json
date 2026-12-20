@@ -142,6 +142,10 @@
         "title": "Gorgo Logsin tilavuus on melkein käytetty",
         "description": "Vain varoitukset ja virheet tallennetaan. Suurempi paketti tallentaa taas kaiken."
       },
+      "quota_cap": {
+        "title": "Gorgo Logsin kulukatto on saavutettu",
+        "description": "Vain varoitukset ja virheet tallennetaan, kunnes nostat kulukattoa tai seuraava laskutuskausi alkaa."
+      },
       "sources_rejected": {
         "title": "Lisäosan tilaus on päättynyt",
         "description": "Lähteiden {{sources}} tapahtumia ei tallenneta Gorgolle. Kaikki muu tallennetaan. Uusi lisäosan tilaus, niin ne tallennetaan taas."
@@ -157,6 +161,7 @@
       "actions": {
         "subscribe": "Tilaa",
         "upgrade": "Vaihda pakettia",
+        "cap": "Muuta kulukattoa",
         "renew": "Uusi",
         "key": "Projektiavain"
       }

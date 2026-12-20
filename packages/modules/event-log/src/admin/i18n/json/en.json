@@ -142,6 +142,10 @@
         "title": "The Gorgo Logs volume is almost used up",
         "description": "Only warnings and errors are kept. A larger plan keeps everything again."
       },
+      "quota_cap": {
+        "title": "The Gorgo Logs spend cap is reached",
+        "description": "Only warnings and errors are kept until you raise the spend cap or the next billing period starts."
+      },
       "sources_rejected": {
         "title": "The plugin's subscription has ended",
         "description": "Events of {{sources}} aren't kept at Gorgo. Everything else is. Renew the plugin's subscription to keep them again."
@@ -157,6 +161,7 @@
       "actions": {
         "subscribe": "Subscribe",
         "upgrade": "Change plan",
+        "cap": "Change spend cap",
         "renew": "Renew",
         "key": "Project key"
       }

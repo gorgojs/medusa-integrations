@@ -142,6 +142,10 @@
         "title": "O volume do Gorgo Logs está quase totalmente usado",
         "description": "Apenas avisos e erros são mantidos. Um plano maior volta a manter tudo."
       },
+      "quota_cap": {
+        "title": "O limite de gastos do Gorgo Logs foi atingido",
+        "description": "Apenas avisos e erros são mantidos até você aumentar o limite de gastos ou começar o próximo período de cobrança."
+      },
       "sources_rejected": {
         "title": "A assinatura do plugin terminou",
         "description": "Os eventos de {{sources}} não são mantidos na Gorgo. Todo o resto é. Renove a assinatura do plugin para voltar a mantê-los."
@@ -157,6 +161,7 @@
       "actions": {
         "subscribe": "Assinar",
         "upgrade": "Alterar plano",
+        "cap": "Alterar limite de gastos",
         "renew": "Renovar",
         "key": "Chave do projeto"
       }

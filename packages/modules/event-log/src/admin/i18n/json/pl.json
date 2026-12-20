@@ -142,6 +142,10 @@
         "title": "Limit Gorgo Logs jest prawie wyczerpany",
         "description": "Przechowywane są tylko ostrzeżenia i błędy. Większy plan znów przechowuje wszystko."
       },
+      "quota_cap": {
+        "title": "Osiągnięto limit wydatków Gorgo Logs",
+        "description": "Zapisywane są tylko ostrzeżenia i błędy, dopóki nie podniesiesz limitu wydatków lub nie zacznie się kolejny okres rozliczeniowy."
+      },
       "sources_rejected": {
         "title": "Subskrypcja wtyczki wygasła",
         "description": "Zdarzenia z: {{sources}} nie są przechowywane w Gorgo. Pozostałe są. Odnów subskrypcję wtyczki, aby znów je przechowywać."
@@ -157,6 +161,7 @@
       "actions": {
         "subscribe": "Subskrybuj",
         "upgrade": "Zmień plan",
+        "cap": "Zmień limit wydatków",
         "renew": "Odnów",
         "key": "Klucz projektu"
       }

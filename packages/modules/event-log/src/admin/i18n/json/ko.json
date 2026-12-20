@@ -142,6 +142,10 @@
         "title": "Gorgo Logs 용량이 거의 소진되었습니다",
         "description": "경고와 오류만 저장됩니다. 더 큰 요금제로 변경하면 모든 이벤트가 다시 저장됩니다."
       },
+      "quota_cap": {
+        "title": "Gorgo Logs 지출 한도에 도달했습니다",
+        "description": "지출 한도를 올리거나 다음 청구 기간이 시작될 때까지 경고와 오류만 저장됩니다."
+      },
       "sources_rejected": {
         "title": "플러그인 구독이 종료되었습니다",
         "description": "{{sources}}의 이벤트는 Gorgo에 저장되지 않습니다. 나머지는 저장됩니다. 다시 저장하려면 플러그인 구독을 갱신하세요."
@@ -157,6 +161,7 @@
       "actions": {
         "subscribe": "구독",
         "upgrade": "요금제 변경",
+        "cap": "지출 한도 변경",
         "renew": "갱신",
         "key": "프로젝트 키"
       }

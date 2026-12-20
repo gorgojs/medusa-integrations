@@ -142,6 +142,10 @@
         "title": "Le volume de Gorgo Logs est presque épuisé",
         "description": "Seuls les avertissements et les erreurs sont conservés. Une offre supérieure conserve de nouveau tout."
       },
+      "quota_cap": {
+        "title": "Le plafond de dépenses de Gorgo Logs est atteint",
+        "description": "Seuls les avertissements et les erreurs sont conservés jusqu'à ce que vous releviez le plafond de dépenses ou que la prochaine période de facturation commence."
+      },
       "sources_rejected": {
         "title": "L'abonnement du plugin est terminé",
         "description": "Les événements de {{sources}} ne sont pas conservés chez Gorgo. Tous les autres le sont. Renouvelez l'abonnement du plugin pour les conserver de nouveau."
@@ -157,6 +161,7 @@
       "actions": {
         "subscribe": "S'abonner",
         "upgrade": "Changer d'offre",
+        "cap": "Modifier le plafond",
         "renew": "Renouveler",
         "key": "Clé du projet"
       }

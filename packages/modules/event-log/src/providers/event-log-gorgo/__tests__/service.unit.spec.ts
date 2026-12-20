@@ -473,4 +473,46 @@ describe("event-log-gorgo: subscription", () => {
     await instance.export([record], {})
     expect(instance.notices()).toEqual([expect.objectContaining({ code: "quota_limited" })])
   })
+
+  it("points the upgrade button to the project page the gateway names", async () => {
+    const { instance } = gateway([{ headers: { "Gorgo-Event-Log-Quota": "limited", "Gorgo-Event-Log-Project-Url": "https://app.gorgojs.com/projects/p1" } }])
+    await instance.export([record], {})
+    expect(instance.notices()).toEqual([
+      expect.objectContaining({ code: "quota_limited", action: { code: "upgrade", href: "https://app.gorgojs.com/projects/p1" } }),
+    ])
+  })
+
+  it("accepts http only for localhost and falls back to the dashboard otherwise", async () => {
+    const local = gateway([{ headers: { "Gorgo-Event-Log-Quota": "limited", "Gorgo-Event-Log-Project-Url": "http://localhost:3000/p" } }])
+    await local.instance.export([record], {})
+    expect(local.instance.notices()).toEqual([expect.objectContaining({ action: { code: "upgrade", href: "http://localhost:3000/p" } })])
+
+    for (const bad of ["http://evil.example/p", "javascript:alert(1)", "not a url"]) {
+      const { instance } = gateway([{ headers: { "Gorgo-Event-Log-Quota": "limited", "Gorgo-Event-Log-Project-Url": bad } }])
+      await instance.export([record], {})
+      expect(instance.notices()).toEqual([expect.objectContaining({ action: { code: "upgrade", href: expect.stringMatching(/^https:\/\/app\.gorgojs\./) } })])
+    }
+  })
+
+  it("speaks about the spend cap when the gateway says the cap is reached", async () => {
+    const { instance } = gateway([
+      { headers: { "Gorgo-Event-Log-Quota": "limited", "Gorgo-Event-Log-Quota-Limit": "cap", "Gorgo-Event-Log-Project-Url": "https://app.gorgojs.com/projects/p1" } },
+    ])
+    await instance.export([record], {})
+    expect(instance.notices()).toEqual([
+      expect.objectContaining({ code: "quota_cap", action: { code: "cap", href: "https://app.gorgojs.com/projects/p1" } }),
+    ])
+  })
+
+  it("falls back to the dashboard for the cap notice without a project url", async () => {
+    const { instance } = gateway([{ headers: { "Gorgo-Event-Log-Quota": "limited", "Gorgo-Event-Log-Quota-Limit": "cap" } }])
+    await instance.export([record], {})
+    expect(instance.notices()).toEqual([expect.objectContaining({ code: "quota_cap", action: expect.objectContaining({ code: "cap" }) })])
+  })
+
+  it("keeps the old notice when the gateway sends neither header", async () => {
+    const { instance } = gateway([{ headers: { "Gorgo-Event-Log-Quota": "limited" } }])
+    await instance.export([record], {})
+    expect(instance.notices()).toEqual([expect.objectContaining({ code: "quota_limited", action: { code: "upgrade", href: expect.stringMatching(/^https:\/\/app\.gorgojs\./) } })])
+  })
 })

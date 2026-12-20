@@ -142,6 +142,10 @@
         "title": "Das Volumen von Gorgo Logs ist fast aufgebraucht",
         "description": "Es werden nur Warnungen und Fehler gespeichert. Mit einem größeren Tarif wird wieder alles gespeichert."
       },
+      "quota_cap": {
+        "title": "Das Ausgabenlimit von Gorgo Logs ist erreicht",
+        "description": "Es werden nur Warnungen und Fehler gespeichert, bis Sie das Ausgabenlimit erhöhen oder der nächste Abrechnungszeitraum beginnt."
+      },
       "sources_rejected": {
         "title": "Das Abonnement des Plugins ist abgelaufen",
         "description": "Ereignisse von {{sources}} werden nicht bei Gorgo gespeichert. Alles andere wird gespeichert. Verlängern Sie das Abonnement des Plugins, um sie wieder zu speichern."
@@ -157,6 +161,7 @@
       "actions": {
         "subscribe": "Abonnieren",
         "upgrade": "Tarif ändern",
+        "cap": "Ausgabenlimit ändern",
         "renew": "Verlängern",
         "key": "Projektschlüssel"
       }

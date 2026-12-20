@@ -142,6 +142,10 @@
         "title": "Gorgo Logs 的容量即将用完",
         "description": "目前只保存警告和错误。升级到更大的套餐后会恢复保存全部事件。"
       },
+      "quota_cap": {
+        "title": "已达到 Gorgo Logs 的支出上限",
+        "description": "在您提高支出上限或下一个计费周期开始之前，仅保留警告和错误。"
+      },
       "sources_rejected": {
         "title": "插件的订阅已结束",
         "description": "{{sources}} 的事件不会保存到 Gorgo，其余事件正常保存。续订插件后会恢复保存。"
@@ -157,6 +161,7 @@
       "actions": {
         "subscribe": "订阅",
         "upgrade": "更改套餐",
+        "cap": "更改支出上限",
         "renew": "续订",
         "key": "项目密钥"
       }

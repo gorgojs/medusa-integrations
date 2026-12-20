@@ -142,6 +142,10 @@
         "title": "Het volume van Gorgo Logs is bijna op",
         "description": "Alleen waarschuwingen en fouten worden bewaard. Met een groter abonnement wordt weer alles bewaard."
       },
+      "quota_cap": {
+        "title": "Het bestedingslimiet van Gorgo Logs is bereikt",
+        "description": "Alleen waarschuwingen en fouten worden bewaard totdat u het bestedingslimiet verhoogt of de volgende factuurperiode begint."
+      },
       "sources_rejected": {
         "title": "Het abonnement van de plugin is afgelopen",
         "description": "Gebeurtenissen van {{sources}} worden niet bij Gorgo bewaard. Al het andere wel. Verleng het abonnement van de plugin om ze weer te bewaren."
@@ -157,6 +161,7 @@
       "actions": {
         "subscribe": "Abonneren",
         "upgrade": "Abonnement wijzigen",
+        "cap": "Bestedingslimiet wijzigen",
         "renew": "Verlengen",
         "key": "Projectsleutel"
       }

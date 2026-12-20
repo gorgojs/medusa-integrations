@@ -142,6 +142,10 @@
         "title": "Objem Gorgo Logs je téměř vyčerpán",
         "description": "Ukládají se jen varování a chyby. Větší tarif opět ukládá všechno."
       },
+      "quota_cap": {
+        "title": "Byl dosažen limit výdajů Gorgo Logs",
+        "description": "Ukládají se pouze varování a chyby, dokud nezvýšíte limit výdajů nebo nezačne další zúčtovací období."
+      },
       "sources_rejected": {
         "title": "Předplatné pluginu skončilo",
         "description": "Události zdrojů {{sources}} se v Gorgo neukládají. Všechny ostatní ano. Obnovte předplatné pluginu, aby se ukládaly znovu."
@@ -157,6 +161,7 @@
       "actions": {
         "subscribe": "Předplatit",
         "upgrade": "Změnit tarif",
+        "cap": "Změnit limit výdajů",
         "renew": "Obnovit",
         "key": "Klíč projektu"
       }

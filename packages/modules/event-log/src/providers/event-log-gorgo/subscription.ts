@@ -18,7 +18,22 @@ export const QUOTA_EXCEEDED = "quota_exceeded"
 export const HEADER = {
   rejected: "gorgo-event-log-rejected",
   quota: "gorgo-event-log-quota",
+  quotaLimit: "gorgo-event-log-quota-limit",
+  projectUrl: "gorgo-event-log-project-url",
 } as const
+
+/** The project page the gateway names, if it is a safe link: https, or http on localhost. */
+export function parseProjectUrl(value: string | null): string | undefined {
+  if (!value) return undefined
+  try {
+    const url = new URL(value.trim())
+    const local = url.hostname === "localhost" || url.hostname === "127.0.0.1" || url.hostname === "[::1]"
+    if (url.protocol === "https:" || (url.protocol === "http:" && local)) return url.toString()
+  } catch {
+    // not a URL
+  }
+  return undefined
+}
 
 type Coverage = "active" | "ended" | "none"
 
@@ -78,6 +93,8 @@ export class Subscription {
   private readonly rejected = new Map<string, { reason: string; until: number }>()
   private readonly packages = new Map<string, string>()
   private quotaLimited = false
+  private spendCap = false
+  private projectUrl: string | undefined
 
   constructor(
     private readonly logger: SubscriptionLogger | undefined,
@@ -115,6 +132,7 @@ export class Subscription {
   /** Reads the gateway's answer to a batch. Returns the reason to drop it, if any. */
   onResponse(status: number, headers: Headers, body: string): BlockReason | undefined {
     const now = this.now()
+    this.projectUrl = parseProjectUrl(headers.get(HEADER.projectUrl))
     if (status === 401) return this.setBlock("key_rejected", now)
     if (status === 402) {
       return this.setBlock(/quota_exceeded/.test(body) ? "quota_exceeded" : "subscription_required", now)
@@ -130,6 +148,7 @@ export class Subscription {
       this.rejected.set(source, { reason, until: now + BLOCK_MS })
     }
     this.quotaLimited = headers.get(HEADER.quota) === "limited"
+    this.spendCap = this.quotaLimited && headers.get(HEADER.quotaLimit) === "cap"
     return undefined
   }
 
@@ -177,7 +196,9 @@ export class Subscription {
     const notices: LogNotice[] = []
     const blocked = this.blocked() ?? (this.block ? this.block.reason : undefined)
     if (blocked) {
-      notices.push({ level: "error", code: blocked, message: BLOCK_MESSAGE[blocked], action: BLOCK_ACTION[blocked](this.cabinet()) })
+      const action = BLOCK_ACTION[blocked](this.cabinet())
+      if (blocked === "quota_exceeded" && this.projectUrl) action.href = this.projectUrl
+      notices.push({ level: "error", code: blocked, message: BLOCK_MESSAGE[blocked], action })
     }
 
     const sources = this.sourcesWithEndedPlugin()
@@ -206,15 +227,23 @@ export class Subscription {
         code: "sources_over_quota",
         message: `Events of ${overQuota.join(", ")} are not kept at Gorgo: the storage of these sources on the project's plan is used up.`,
         sources: overQuota,
-        action: { code: "upgrade", href: this.cabinet() },
+        action: { code: "upgrade", href: this.projectUrl ?? this.cabinet() },
       })
     }
-    if (!blocked && this.quotaLimited) {
+    if (!blocked && this.spendCap) {
+      notices.push({
+        level: "warning",
+        code: "quota_cap",
+        message:
+          "The spend cap of the Gorgo Logs volume is reached: only warnings and errors are kept until the cap is raised or the next billing period starts.",
+        action: { code: "cap", href: this.projectUrl ?? this.cabinet() },
+      })
+    } else if (!blocked && this.quotaLimited) {
       notices.push({
         level: "warning",
         code: "quota_limited",
         message: "The Gorgo Logs quota is almost used up: only warnings and errors are kept.",
-        action: { code: "upgrade", href: this.cabinet() },
+        action: { code: "upgrade", href: this.projectUrl ?? this.cabinet() },
       })
     }
     return notices

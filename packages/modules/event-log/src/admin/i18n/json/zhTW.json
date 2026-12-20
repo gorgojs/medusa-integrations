@@ -142,6 +142,10 @@
         "title": "Gorgo Logs 的容量即將用完",
         "description": "目前只保存警告與錯誤。升級為更大的方案後會恢復保存全部事件。"
       },
+      "quota_cap": {
+        "title": "已達到 Gorgo Logs 的支出上限",
+        "description": "在您提高支出上限或下一個計費週期開始之前，僅保留警告和錯誤。"
+      },
       "sources_rejected": {
         "title": "外掛的訂閱已結束",
         "description": "{{sources}} 的事件不會保存到 Gorgo，其餘事件則正常保存。續訂外掛後即可恢復保存。"
@@ -157,6 +161,7 @@
       "actions": {
         "subscribe": "訂閱",
         "upgrade": "變更方案",
+        "cap": "變更支出上限",
         "renew": "續訂",
         "key": "專案金鑰"
       }

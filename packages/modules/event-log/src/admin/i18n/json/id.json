@@ -142,6 +142,10 @@
         "title": "Kuota Gorgo Logs hampir habis",
         "description": "Hanya peringatan dan kesalahan yang disimpan. Paket yang lebih besar menyimpan semuanya lagi."
       },
+      "quota_cap": {
+        "title": "Batas pengeluaran Gorgo Logs tercapai",
+        "description": "Hanya peringatan dan error yang disimpan sampai Anda menaikkan batas pengeluaran atau periode penagihan berikutnya dimulai."
+      },
       "sources_rejected": {
         "title": "Langganan plugin telah berakhir",
         "description": "Peristiwa dari {{sources}} tidak disimpan di Gorgo. Sisanya disimpan. Perpanjang langganan plugin agar peristiwanya disimpan lagi."
@@ -157,6 +161,7 @@
       "actions": {
         "subscribe": "Berlangganan",
         "upgrade": "Ganti paket",
+        "cap": "Ubah batas pengeluaran",
         "renew": "Perpanjang",
         "key": "Kunci proyek"
       }
