@@ -1,5 +1,22 @@
 # @gorgo/medusa-integration
 
+## 2.3.3
+
+### Bug Fixes
+
+- draw license and storage notices on the neutral plate like a medusa alert by [@gorgohead](https://github.com/gorgohead) in [`30fce83`](https://github.com/gorgojs/medusa-integrations/commit/30fce837f32f6b847b07bdde81c734d7c09ba9a4)
+
+- send the key actions to /key in the cabinet the key was issued in by [@gorgohead](https://github.com/gorgohead) in [`6170592`](https://github.com/gorgojs/medusa-integrations/commit/6170592f3bbf9b60adfc70f60aa3924e2fd137e4)
+
+- link the license block to the cabinet the key was issued in by [@KaneFlak](https://github.com/KaneFlak) in [`e5ae318`](https://github.com/gorgojs/medusa-integrations/commit/e5ae318af05ba85925f4317c89f10f813a63499d)
+
+- send the key action to the cabinet's /key instead of /tokens by [@gorgohead](https://github.com/gorgohead) in [`529b05e`](https://github.com/gorgojs/medusa-integrations/commit/529b05eb5e968bf5a6153666f2622535b77e2ea2)
+
+### Dependencies
+
+- Updated dependencies:
+  - @gorgo/license@1.2.1
+
 ## 2.3.2
 
 ### Bug Fixes

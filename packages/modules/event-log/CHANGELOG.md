@@ -1,5 +1,22 @@
 # @gorgo/medusa-event-log
 
+## 0.1.4
+
+### Bug Fixes
+
+- draw license and storage notices on the neutral plate like a medusa alert by [@gorgohead](https://github.com/gorgohead) in [`30fce83`](https://github.com/gorgojs/medusa-integrations/commit/30fce837f32f6b847b07bdde81c734d7c09ba9a4)
+
+- send the backend host to gorgo logs instead of the environment by [@PoSayDone](https://github.com/PoSayDone) in [`9f845d6`](https://github.com/gorgojs/medusa-integrations/commit/9f845d63c9e120ffbedcb33b0e667dc32d0c8acd)
+
+- send the key action to the cabinet's /key instead of /tokens by [@gorgohead](https://github.com/gorgohead) in [`529b05e`](https://github.com/gorgojs/medusa-integrations/commit/529b05eb5e968bf5a6153666f2622535b77e2ea2)
+
+- link the quota notice to the project page and name the spend cap by [@gorgohead](https://github.com/gorgohead) in [`6b282cc`](https://github.com/gorgojs/medusa-integrations/commit/6b282cc6970d4b0bbbc517b237c687583eed6d05)
+
+### Dependencies
+
+- Updated dependencies:
+  - @gorgo/license@1.2.1
+
 ## 0.1.3
 
 ### Bug Fixes
