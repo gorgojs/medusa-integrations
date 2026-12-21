@@ -4,7 +4,7 @@ import type { LicenseStateEntry } from "../../modules/integration/types"
 export const GORGO_CABINET_URL = "https://app.gorgojs.com"
 
 /** The cabinet sends this on to the key of the merchant's project. For a key that names no project. */
-export const GORGO_TOKENS_URL = `${GORGO_CABINET_URL}/tokens`
+export const GORGO_KEY_URL = `${GORGO_CABINET_URL}/key`
 
 /** A subscription that will not renew turns orange this many days before it ends. */
 const ENDING_SOON_DAYS = 3
@@ -121,12 +121,12 @@ export function describeLicense(
         case "malformed":
           return view("red", text(`title.${entry.reason}`), {
             hint: text(`hint.${entry.reason}`),
-            action: action("action.getKey", GORGO_TOKENS_URL),
+            action: action("action.getKey", GORGO_KEY_URL),
           })
         case "invalid_key":
           return view("red", text("title.invalid_key"), {
             hint: text("hint.invalid_key"),
-            action: action("action.reissueKey", GORGO_TOKENS_URL),
+            action: action("action.reissueKey", GORGO_KEY_URL),
           })
         case "no_subscription":
           return view("red", text("title.no_subscription"), {

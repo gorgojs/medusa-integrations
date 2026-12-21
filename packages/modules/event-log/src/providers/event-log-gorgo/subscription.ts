@@ -5,7 +5,7 @@ import type { LogNotice, LogNoticeAction, LogRecord } from "../../types"
 export const BLOCK_MS = 5 * 60 * 1000
 
 const BLOCK_ACTION: Record<"key_rejected" | "subscription_required" | "quota_exceeded", (cabinet: string) => LogNoticeAction> = {
-  key_rejected: (cabinet) => ({ code: "key", href: `${cabinet}/tokens` }),
+  key_rejected: (cabinet) => ({ code: "key", href: `${cabinet}/key` }),
   subscription_required: (cabinet) => ({ code: "subscribe", href: cabinet }),
   quota_exceeded: (cabinet) => ({ code: "upgrade", href: cabinet }),
 }

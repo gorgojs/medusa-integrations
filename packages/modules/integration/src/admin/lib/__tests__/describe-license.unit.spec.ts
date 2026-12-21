@@ -2,7 +2,7 @@ import { describe, expect, it } from "@jest/globals"
 import {
   describeLicense,
   GORGO_CABINET_URL,
-  GORGO_TOKENS_URL,
+  GORGO_KEY_URL,
   licenseFormat,
   type LicenseFormat,
 } from "../describe-license"
@@ -133,7 +133,7 @@ describe("describeLicense", () => {
       tone: "red",
       title: { key: key(`title.${reason}`) },
       hint: { key: key(`hint.${reason}`) },
-      action: { key: key(action), href: GORGO_TOKENS_URL },
+      action: { key: key(action), href: GORGO_KEY_URL },
     })
   })
 
