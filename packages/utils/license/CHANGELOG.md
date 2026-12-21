@@ -1,5 +1,11 @@
 # @gorgo/license
 
+## 1.2.1
+
+### Bug Fixes
+
+- add licenseCabinetUrl for the cabinet the key was issued in by [@KaneFlak](https://github.com/KaneFlak) in [`2d4f344`](https://github.com/gorgojs/medusa-integrations/commit/2d4f344fc22000112f34fd7deb76347d5d4b8c02)
+
 ## 1.2.0
 
 ### Features
