@@ -1,5 +1,6 @@
 export {
   configureLicense,
+  licenseCabinetUrl,
   licenseState,
   licenseStates,
   recheckLicense,

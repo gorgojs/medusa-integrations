@@ -3,15 +3,14 @@ import { processIdentity } from "./process"
 import { runtimeOf } from "./runtime"
 import type { HostSource } from "./runtime"
 
+/** The ru cabinet issues `gorgo_live_ru_…` and checks it on api.gorgojs.ru, every other key is global. */
+const domainOf = (license: string): "ru" | "com" => (license.startsWith("gorgo_live_ru_") ? "ru" : "com")
+
 /**
  * Hardcoded on purpose. An address read from the environment would let a merchant point the check
- * at a server of their own that approves everything. Only the domain follows the key: the ru
- * cabinet issues `gorgo_live_ru_…` and checks it on api.gorgojs.ru, every other key is global.
+ * at a server of their own that approves everything. Only the domain follows the key.
  */
-const verifyUrlFor = (license: string): string => {
-  const domain = license.startsWith("gorgo_live_ru_") ? "ru" : "com"
-  return `https://api.gorgojs.${domain}/v1/licenses/check`
-}
+const verifyUrlFor = (license: string): string => `https://api.gorgojs.${domainOf(license)}/v1/licenses/check`
 
 const TOKEN_RE = /^gorgo_live_(ru_)?[a-f0-9]{16,128}$/
 
@@ -549,6 +548,18 @@ export function registerLicensedPackage(input: RegisterLicensedPackageInput): st
     return name
   } catch {
     return undefined
+  }
+}
+
+/**
+ * The Gorgo cabinet the key belongs to, for links in the admin. It is only a link, so unlike the
+ * check's address `GORGO_CABINET_URL` may replace it, as in the event log.
+ */
+export function licenseCabinetUrl(): string {
+  try {
+    return (process.env.GORGO_CABINET_URL || `https://app.gorgojs.${domainOf(licenseKey())}`).replace(/\/+$/, "")
+  } catch {
+    return "https://app.gorgojs.com"
   }
 }
 

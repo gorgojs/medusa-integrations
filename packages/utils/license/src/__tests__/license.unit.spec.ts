@@ -3,6 +3,7 @@ import { tmpdir } from "node:os"
 import path from "node:path"
 import {
   configureLicense,
+  licenseCabinetUrl,
   licenseState,
   licenseStates,
   recheckLicense,
@@ -102,6 +103,7 @@ beforeEach(() => {
   }
   delete process.env.GORGO_LICENSE_KEY
   delete process.env.GORGO_LICENSE_URL
+  delete process.env.GORGO_CABINET_URL
   delete process.env.MEDUSA_BACKEND_URL
   delete process.env.MEDUSA_WORKER_MODE
 })
@@ -637,6 +639,34 @@ describe("when the service does not answer", () => {
     registerLicensedPackage({ packageName: TKASSA, packageVersion: "0.10.1" })
     await flush(2_000)
     expect(calls.map((c) => c.url)).toEqual([VERIFY_URL])
+  })
+})
+
+describe("licenseCabinetUrl", () => {
+  it("opens the cabinet the key was issued in", () => {
+    setup()
+    expect(licenseCabinetUrl()).toBe("https://app.gorgojs.com")
+    resetLicenseStatesForTests()
+    setup({ license: RU_TOKEN })
+    expect(licenseCabinetUrl()).toBe("https://app.gorgojs.ru")
+  })
+
+  it("reads the key from GORGO_LICENSE_KEY when no key is configured", () => {
+    process.env.GORGO_LICENSE_KEY = RU_TOKEN
+    expect(licenseCabinetUrl()).toBe("https://app.gorgojs.ru")
+  })
+
+  it("follows the prefix of a malformed key and opens the global cabinet without a key", () => {
+    setup({ license: "gorgo_live_ru_not-hex" })
+    expect(licenseCabinetUrl()).toBe("https://app.gorgojs.ru")
+    resetLicenseStatesForTests()
+    expect(licenseCabinetUrl()).toBe("https://app.gorgojs.com")
+  })
+
+  it("takes another cabinet from GORGO_CABINET_URL, as the event log does", () => {
+    process.env.GORGO_CABINET_URL = "https://app.staging.gorgojs.com/"
+    setup({ license: RU_TOKEN })
+    expect(licenseCabinetUrl()).toBe("https://app.staging.gorgojs.com")
   })
 })
 
