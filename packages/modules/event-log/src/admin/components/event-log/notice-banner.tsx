@@ -2,13 +2,7 @@ import { ArrowUpRightOnBox } from "@medusajs/icons"
 import { Button, Text, clx } from "@medusajs/ui"
 import type { LogNotice } from "../../../types"
 
-/** Errors and warnings are tinted like an `Alert`, info sits on the neutral background. */
-const SURFACE: Record<LogNotice["level"], string> = {
-  error: "bg-ui-tag-red-bg border-ui-tag-red-border",
-  warning: "bg-ui-tag-orange-bg border-ui-tag-orange-border",
-  info: "bg-ui-bg-subtle border-ui-border-base",
-}
-
+/** Every level sits on the neutral plate like Medusa's `Alert`, only the square carries the color. */
 const SQUARE: Record<LogNotice["level"], string> = {
   error: "bg-ui-tag-red-icon",
   warning: "bg-ui-tag-orange-icon",
@@ -27,7 +21,7 @@ export type NoticeBannerProps = {
  * like the license summary on an integration's page, so the two read as one family.
  */
 export const NoticeBanner = ({ level, title, description, action }: NoticeBannerProps) => (
-  <div className={clx("flex flex-wrap items-center gap-x-4 gap-y-2 rounded-lg border px-4 py-3", SURFACE[level])}>
+  <div className="flex flex-wrap items-center gap-x-4 gap-y-2 rounded-lg border border-ui-border-base bg-ui-bg-subtle px-4 py-3">
     <div className="flex min-w-0 flex-1 flex-col gap-y-0.5">
       <div className="flex items-center gap-x-1">
         <span role="presentation" className="flex h-5 w-[15px] shrink-0 items-center justify-center">

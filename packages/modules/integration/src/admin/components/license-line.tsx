@@ -1,18 +1,10 @@
-import { Text, Tooltip, clx } from "@medusajs/ui"
+import { Text, Tooltip } from "@medusajs/ui"
 import { useTranslation } from "react-i18next"
 import { LicenseSquare } from "./license-square"
 import { useDescribeLicense, useLicenseDetails } from "../lib/license"
-import type { LicenseTone } from "../lib/describe-license"
 import type { LicenseStateEntry } from "../../modules/integration/types"
 
-const TEXT: Record<LicenseTone, string> = {
-  green: "text-ui-fg-subtle",
-  grey: "text-ui-fg-subtle",
-  orange: "text-ui-tag-orange-text",
-  red: "text-ui-tag-red-text",
-}
-
-/** A paid integration's license as one line under its name in Settings → Integrations. */
+/** A paid integration's license as one line under its name in Settings → Integrations. Only the square carries the tone. */
 export const LicenseLine = ({ entry }: { entry: LicenseStateEntry }) => {
   const { t } = useTranslation("gorgo")
   const view = useDescribeLicense()(entry)
@@ -22,7 +14,7 @@ export const LicenseLine = ({ entry }: { entry: LicenseStateEntry }) => {
   const line = (
     <div className="flex w-fit items-start gap-x-1">
       <LicenseSquare tone={view.tone} />
-      <Text size="xsmall" leading="compact" className={clx("whitespace-normal", TEXT[view.tone])}>
+      <Text size="xsmall" leading="compact" className="whitespace-normal text-ui-fg-subtle">
         {t(view.line.key, view.line.values ?? {})}
       </Text>
     </div>
