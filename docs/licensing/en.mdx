@@ -1,7 +1,6 @@
 ---
 title: "Paid Plugin Licensing"
 description: "How licensing works for paid Gorgo plugins: what a subscription gives you, how to get a project key and install a plugin, and what stays yours after the subscription ends."
-draft: true
 ---
 
 # {frontmatter.title}
@@ -13,12 +12,6 @@ A license for a paid Gorgo plugin comes with a subscription, which you take out 
 The open-source [integration plugins](/medusa-integrations), the [Integration Module](/medusa-modules/integration) and the [DTC Starter](/medusa-starters/dtc) are distributed under the MIT license and installed from npm, so you don't need the dashboard for them.
 
 The dashboard is for paid plugins. They are published to the private `registry.gorgojs.com` registry under the `@gorgo-store` scope, such as `@gorgo-store/medusa-erp-1c`, and installed with a project key.
-
-<Note type="success" title="Beta">
-
-Paid plugins are currently available to beta participants. Each plugin's page explains how to join, such as [1C:Enterprise](/medusa-integrations/1c-enterprise).
-
-</Note>
 
 ---
 
@@ -40,6 +33,8 @@ The first three steps are described in [Gorgo Dashboard](/licensing/dashboard), 
 - **Versions stay yours** – every version released before the end of the paid period stays yours for good, and the registry keeps serving it.
 - **The store keeps running** – the license check runs in the background. If it fails, the plugin writes a warning to the log, and its features keep working.
 - **New versions** – while the subscription is active, you get every new version, in which we fix reported bugs and add new features.
+- **Logs in Gorgo Logs** – while the subscription is active, the plugin writes its logs to Gorgo Logs on any [plan](/licensing/plans#logs-of-paid-plugins), the free Start included.
+- **Support** – while the subscription is active, we answer questions about how the plugin works.
 
 Answers to other questions, such as refunds and who can work with the plugin, are in [Subscription FAQ](/licensing/faq).
 

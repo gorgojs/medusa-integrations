@@ -1,7 +1,6 @@
 ---
 title: "Установка платного плагина"
 description: "Как подключить реестр Gorgo с ключом проекта и установить платный плагин в магазин на Medusa."
-draft: true
 ---
 
 # {frontmatter.title}
@@ -10,7 +9,7 @@ draft: true
 
 Для установки нужны:
 
-- аккаунт в [кабинете Gorgo](https://app.gorgojs.com), зарегистрироваться можно по почте или через GitHub;
+- аккаунт в [кабинете Gorgo](https://app.gorgojs.ru), зарегистрироваться можно по почте или через GitHub;
 - проект в кабинете с доменами ваших окружений, подробнее в разделе [Проекты и окружения](/licensing/dashboard#проекты-и-окружения);
 - подписка на плагин для этого проекта.
 
@@ -36,26 +35,26 @@ npm, pnpm и Yarn файл `.env` не читают, поэтому перед �
 
 ## Шаг 2: Подключите реестр
 
-Платные плагины опубликованы не в общем реестре npm, а в реестре `registry.gorgojs.com`. Укажите менеджеру пакетов этот реестр для пакетов `@gorgo-store`. Yarn 2 и новее читает настройки из `.yarnrc.yml`, npm и pnpm из `.npmrc`:
+Платные плагины опубликованы не в общем реестре npm, а в реестре `registry.gorgojs.ru`. Укажите менеджеру пакетов этот реестр для пакетов `@gorgo-store`. Yarn 2 и новее читает настройки из `.yarnrc.yml`, npm и pnpm из `.npmrc`:
 
 <CodeTabs>
   <CodeTab label="yarn" value="yarn">
     ```yaml title=".yarnrc.yml"
     npmScopes:
       gorgo-store:
-        npmRegistryServer: "https://registry.gorgojs.com"
+        npmRegistryServer: "https://registry.gorgojs.ru"
         npmAuthToken: "${GORGO_LICENSE_KEY}"
     ```
   </CodeTab>
   <CodeTab label="pnpm" value="pnpm">
     ```text title=".npmrc"
-    @gorgo-store:registry=https://registry.gorgojs.com/
+    @gorgo-store:registry=https://registry.gorgojs.ru/
     ```
   </CodeTab>
   <CodeTab label="npm" value="npm">
     ```text title=".npmrc"
-    @gorgo-store:registry=https://registry.gorgojs.com/
-    //registry.gorgojs.com/:_authToken=${GORGO_LICENSE_KEY}
+    @gorgo-store:registry=https://registry.gorgojs.ru/
+    //registry.gorgojs.ru/:_authToken=${GORGO_LICENSE_KEY}
     ```
   </CodeTab>
 </CodeTabs>
@@ -69,7 +68,7 @@ npm, pnpm и Yarn файл `.env` не читают, поэтому перед �
 Для pnpm выполните эту команду на своей машине и в CI до установки зависимостей:
 
 ```bash
-pnpm config set //registry.gorgojs.com/:_authToken "$GORGO_LICENSE_KEY"
+pnpm config set //registry.gorgojs.ru/:_authToken "$GORGO_LICENSE_KEY"
 ```
 
 ---
