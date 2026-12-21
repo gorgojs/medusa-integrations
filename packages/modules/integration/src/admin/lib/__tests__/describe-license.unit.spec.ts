@@ -133,7 +133,7 @@ describe("describeLicense", () => {
       tone: "red",
       title: { key: key(`title.${reason}`) },
       hint: { key: key(`hint.${reason}`) },
-      action: { key: key(action), href: `${CABINET}/tokens` },
+      action: { key: key(action), href: `${CABINET}/key` },
     })
   })
 
@@ -201,7 +201,7 @@ describe("describeLicense", () => {
   it("links to the cabinet the key belongs to, such as the ru one", () => {
     const ru = "https://app.gorgojs.ru"
     expect(describeAt(entry({ state: "failed", reason: "invalid_key", project: null, cabinet_url: ru })).action?.href).toBe(
-      `${ru}/tokens`,
+      `${ru}/key`,
     )
     expect(describeAt(entry({ state: "failed", reason: "unknown", project: null, cabinet_url: ru })).action?.href).toBe(ru)
   })

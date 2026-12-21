@@ -87,7 +87,7 @@ export function describeLicense(
   const checked = entry.checked_at ? format.ago(entry.checked_at) : undefined
   const projectUrl = entry.project?.url?.startsWith("https://") ? entry.project.url : entry.cabinet_url
   // The cabinet sends this on to the key of the merchant's project. For a key that names no project.
-  const tokensUrl = `${entry.cabinet_url}/tokens`
+  const keyUrl = `${entry.cabinet_url}/key`
   const latest = entry.latest_allowed_version
 
   const view = (
@@ -117,12 +117,12 @@ export function describeLicense(
         case "malformed":
           return view("red", text(`title.${entry.reason}`), {
             hint: text(`hint.${entry.reason}`),
-            action: action("action.getKey", tokensUrl),
+            action: action("action.getKey", keyUrl),
           })
         case "invalid_key":
           return view("red", text("title.invalid_key"), {
             hint: text("hint.invalid_key"),
-            action: action("action.reissueKey", tokensUrl),
+            action: action("action.reissueKey", keyUrl),
           })
         case "no_subscription":
           return view("red", text("title.no_subscription"), {
