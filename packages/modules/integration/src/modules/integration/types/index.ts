@@ -50,6 +50,8 @@ export type LicenseStateEntry = {
   latest_allowed_version: string | null
   /** Provider identifiers this package ships. Empty for a package that registers itself. */
   identifiers: string[]
+  /** The Gorgo cabinet the key belongs to, app.gorgojs.com or app.gorgojs.ru. */
+  cabinet_url: string
 }
 
 /** identifier → PackageMeta. Empty when resolution is unavailable. */

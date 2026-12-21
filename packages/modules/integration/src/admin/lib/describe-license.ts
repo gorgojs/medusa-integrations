@@ -1,11 +1,5 @@
 import type { LicenseStateEntry } from "../../modules/integration/types"
 
-/** Where the merchant manages projects, domains and subscriptions. */
-export const GORGO_CABINET_URL = "https://app.gorgojs.com"
-
-/** The cabinet sends this on to the key of the merchant's project. For a key that names no project. */
-export const GORGO_KEY_URL = `${GORGO_CABINET_URL}/key`
-
 /** A subscription that will not renew turns orange this many days before it ends. */
 const ENDING_SOON_DAYS = 3
 const DAY_MS = 24 * 60 * 60 * 1000
@@ -91,7 +85,9 @@ export function describeLicense(
   { now, format }: { now: number; format: LicenseFormat },
 ): LicenseView {
   const checked = entry.checked_at ? format.ago(entry.checked_at) : undefined
-  const projectUrl = entry.project?.url?.startsWith("https://") ? entry.project.url : GORGO_CABINET_URL
+  const projectUrl = entry.project?.url?.startsWith("https://") ? entry.project.url : entry.cabinet_url
+  // The cabinet sends this on to the key of the merchant's project. For a key that names no project.
+  const tokensUrl = `${entry.cabinet_url}/tokens`
   const latest = entry.latest_allowed_version
 
   const view = (
@@ -121,12 +117,12 @@ export function describeLicense(
         case "malformed":
           return view("red", text(`title.${entry.reason}`), {
             hint: text(`hint.${entry.reason}`),
-            action: action("action.getKey", GORGO_KEY_URL),
+            action: action("action.getKey", tokensUrl),
           })
         case "invalid_key":
           return view("red", text("title.invalid_key"), {
             hint: text("hint.invalid_key"),
-            action: action("action.reissueKey", GORGO_KEY_URL),
+            action: action("action.reissueKey", tokensUrl),
           })
         case "no_subscription":
           return view("red", text("title.no_subscription"), {

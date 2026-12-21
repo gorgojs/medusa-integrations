@@ -17,6 +17,7 @@ function identifiersOf(packageMeta: PackageMetaMap, packageName: string): string
 export function toLicenseStateEntries(
   states: Record<string, LibraryLicenseState>,
   packageMeta: PackageMetaMap,
+  cabinetUrl: string,
 ): LicenseStateEntry[] {
   return Object.entries(states).map(([packageName, s]) => ({
     package: packageName,
@@ -30,5 +31,6 @@ export function toLicenseStateEntries(
     subscription: s.subscription ?? null,
     latest_allowed_version: s.latestAllowedVersion ?? null,
     identifiers: identifiersOf(packageMeta, packageName),
+    cabinet_url: cabinetUrl,
   }))
 }

@@ -24,7 +24,7 @@ import {
   type LicenseStateEntry,
   type PackageMetaMap,
 } from "../types"
-import { licenseStates, recheckLicense } from "@gorgo/license"
+import { licenseCabinetUrl, licenseStates, recheckLicense } from "@gorgo/license"
 import { toLicenseStateEntries } from "../utils/license-entry"
 import { loadCatalog } from "../../../lib/catalog"
 import type { IntegrationOverviewItem, CatalogItem } from "../../../types"
@@ -100,7 +100,7 @@ export default class IntegrationModuleService extends MedusaService({
    */
   listLicenseStates(): LicenseStateEntry[] {
     try {
-      return toLicenseStateEntries(licenseStates(), this.packageMeta_)
+      return toLicenseStateEntries(licenseStates(), this.packageMeta_, licenseCabinetUrl())
     } catch {
       return []
     }

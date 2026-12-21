@@ -2,6 +2,7 @@ import { describe, expect, it } from "@jest/globals"
 import { toLicenseStateEntries } from "../license-entry"
 
 const PAID = "@gorgo-store/medusa-erp-1c"
+const CABINET = "https://app.gorgojs.ru"
 
 const packageMeta = {
   onec: { name: PAID, version: "0.3.0", author: null, authorUrl: null, license: "required" as const },
@@ -25,6 +26,7 @@ describe("toLicenseStateEntries", () => {
         "@gorgo-store/sandbox-medusa-payment": { state: "failed", reason: "no_subscription" },
       },
       packageMeta,
+      CABINET,
     )
 
     expect(entries).toEqual([
@@ -38,6 +40,7 @@ describe("toLicenseStateEntries", () => {
         subscription: { ends_at: "2027-01-01T00:00:00.000Z", cutoff: null },
         latest_allowed_version: null,
         identifiers: ["onec", "onec_catalog"],
+        cabinet_url: CABINET,
       },
       {
         package: "@gorgo-store/sandbox-medusa-payment",
@@ -48,6 +51,7 @@ describe("toLicenseStateEntries", () => {
         subscription: null,
         latest_allowed_version: null,
         identifiers: [],
+        cabinet_url: CABINET,
       },
     ])
   })
@@ -74,6 +78,7 @@ describe("toLicenseStateEntries", () => {
         },
       },
       packageMeta,
+      CABINET,
     )
 
     expect(ok).toMatchObject({
@@ -91,11 +96,11 @@ describe("toLicenseStateEntries", () => {
   })
 
   it("reads a state it does not know as pending", () => {
-    const [entry] = toLicenseStateEntries({ [PAID]: { state: "grace" } as never }, packageMeta)
+    const [entry] = toLicenseStateEntries({ [PAID]: { state: "grace" } as never }, packageMeta, CABINET)
     expect(entry).toMatchObject({ package: PAID, state: "pending" })
   })
 
   it("is empty while the library holds no verdict", () => {
-    expect(toLicenseStateEntries({}, packageMeta)).toEqual([])
+    expect(toLicenseStateEntries({}, packageMeta, CABINET)).toEqual([])
   })
 })

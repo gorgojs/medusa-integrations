@@ -449,6 +449,7 @@ describe("license states", () => {
   type AnyFn = (...args: any[]) => any
   const licenseStates = jest.fn<AnyFn>()
   const recheckLicense = jest.fn<AnyFn>()
+  const licenseCabinetUrl = jest.fn<AnyFn>()
   const packageMeta = {
     demo: { name: "@gorgo-store/demo", version: "1.0.0", author: null, authorUrl: null, license: "required" },
   }
@@ -456,7 +457,7 @@ describe("license states", () => {
   /** The service bound to a mocked `@gorgo/license`, loaded after the mock is in place. */
   function serviceWithLibrary(): any {
     jest.resetModules()
-    jest.doMock("@gorgo/license", () => ({ licenseStates, recheckLicense }))
+    jest.doMock("@gorgo/license", () => ({ licenseStates, recheckLicense, licenseCabinetUrl }))
     const Service = require("../integration-module").default
     const svc = Object.create(Service.prototype)
     svc.packageMeta_ = packageMeta
@@ -468,6 +469,8 @@ describe("license states", () => {
     recheckLicense.mockReset()
     licenseStates.mockReturnValue({})
     recheckLicense.mockImplementation(async () => undefined)
+    licenseCabinetUrl.mockReset()
+    licenseCabinetUrl.mockReturnValue("https://app.gorgojs.ru")
   })
 
   afterEach(() => {
@@ -478,7 +481,12 @@ describe("license states", () => {
     licenseStates.mockReturnValue({ "@gorgo-store/demo": { state: "ok" } })
 
     expect(serviceWithLibrary().listLicenseStates()).toEqual([
-      expect.objectContaining({ package: "@gorgo-store/demo", state: "ok", identifiers: ["demo"] }),
+      expect.objectContaining({
+        package: "@gorgo-store/demo",
+        state: "ok",
+        identifiers: ["demo"],
+        cabinet_url: "https://app.gorgojs.ru",
+      }),
     ])
   })
 

@@ -1,8 +1,6 @@
 import { describe, expect, it } from "@jest/globals"
 import {
   describeLicense,
-  GORGO_CABINET_URL,
-  GORGO_KEY_URL,
   licenseFormat,
   type LicenseFormat,
 } from "../describe-license"
@@ -11,6 +9,7 @@ import type { LicenseStateEntry } from "../../../modules/integration/types"
 const NOW = Date.UTC(2026, 9, 27, 12)
 const DAY = 24 * 60 * 60 * 1000
 const PROJECT_URL = "https://app.gorgojs.com/org_1/projects/prj_1/key"
+const CABINET = "https://app.gorgojs.com"
 
 const format: LicenseFormat = {
   date: (iso) => `date ${iso.slice(0, 10)}`,
@@ -31,6 +30,7 @@ function entry(over: Partial<LicenseStateEntry> = {}): LicenseStateEntry {
     subscription: { ends_at: null, cutoff: null },
     latest_allowed_version: null,
     identifiers: ["erp_1c"],
+    cabinet_url: CABINET,
     ...over,
   }
 }
@@ -133,7 +133,7 @@ describe("describeLicense", () => {
       tone: "red",
       title: { key: key(`title.${reason}`) },
       hint: { key: key(`hint.${reason}`) },
-      action: { key: key(action), href: GORGO_KEY_URL },
+      action: { key: key(action), href: `${CABINET}/tokens` },
     })
   })
 
@@ -195,12 +195,20 @@ describe("describeLicense", () => {
 
   it("opens the cabinet when the platform sent no project link", () => {
     const view = describeAt(entry({ state: "failed", reason: "no_subscription", project: { handle: "shop", name: "My Shop" } }))
-    expect(view.action).toEqual({ key: key("action.subscribe"), href: GORGO_CABINET_URL })
+    expect(view.action).toEqual({ key: key("action.subscribe"), href: CABINET })
+  })
+
+  it("links to the cabinet the key belongs to, such as the ru one", () => {
+    const ru = "https://app.gorgojs.ru"
+    expect(describeAt(entry({ state: "failed", reason: "invalid_key", project: null, cabinet_url: ru })).action?.href).toBe(
+      `${ru}/tokens`,
+    )
+    expect(describeAt(entry({ state: "failed", reason: "unknown", project: null, cabinet_url: ru })).action?.href).toBe(ru)
   })
 
   it("never links to an address that is not https", () => {
     const view = describeAt(entry({ project: { handle: "shop", name: "My Shop", url: "javascript:alert(1)" } }))
-    expect(view.action?.href).toBe(GORGO_CABINET_URL)
+    expect(view.action?.href).toBe(CABINET)
   })
 
   it("leaves out a hint whose value is unknown rather than show a blank", () => {
