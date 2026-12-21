@@ -42,6 +42,8 @@ The provider authenticates with the project key in the `GORGO_LICENSE_KEY` envir
 GORGO_LICENSE_KEY=<your project key>
 ```
 
+The dashboard shows the log of each project environment apart. Gorgo tells the environment by the backend host, taken from `MEDUSA_BACKEND_URL` or, without it, from `admin.backendUrl`, and matches it against the domains of your environments, as the license check does. Events from `localhost` or from a host outside every environment belong to no environment, so the dashboard doesn't show them on an environment's page.
+
 ---
 
 ## Step 2: Register the Gorgo Storage
