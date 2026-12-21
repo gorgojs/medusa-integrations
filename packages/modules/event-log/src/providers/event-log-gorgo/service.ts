@@ -1,4 +1,3 @@
-import { licenseStates } from "@gorgo/license"
 import { EventLogExportRejected } from "../../modules/event-log/utils"
 import type { EventLogSourceInfo, LogCheckResult, LogNotice, LogRecord, LogResource } from "../../types"
 import { VictoriaLogsProvider, type VictoriaLogsOptions } from "../event-log-victorialogs/service"
@@ -16,6 +15,16 @@ const gorgoUrl = (part: "i" | "api" | "app", license: string): string => {
   return `https://${part}.gorgojs.${domain}`
 }
 
+/** The host of a URL; none for a path such as Medusa's default `admin.backendUrl` of "/". */
+const urlHost = (url: string | undefined): string | undefined => {
+  if (!url || url.startsWith("/")) return undefined
+  try {
+    return new URL(url).hostname || undefined
+  } catch {
+    return undefined
+  }
+}
+
 /**
  * The journal stored by Gorgo: VictoriaLogs behind Gorgo's gateway, one tenant per project. The project
  * key from `GORGO_LICENSE_KEY` is the only credential; the gateway maps it to the project, so nothing in
@@ -29,6 +38,7 @@ export class GorgoEventLogProvider extends VictoriaLogsProvider<GorgoEventLogOpt
 
   private readonly sources_: SourceUploader
   private readonly subscription_: Subscription
+  private readonly backendUrl_: string | undefined
 
   constructor(cradle: Record<string, unknown>, options?: GorgoEventLogOptions & VictoriaLogsOptions) {
     super(cradle, options)
@@ -45,6 +55,12 @@ export class GorgoEventLogProvider extends VictoriaLogsProvider<GorgoEventLogOpt
       logger,
     })
     this.subscription_ = new Subscription(logger, () => this.cabinetUrl())
+    try {
+      const config = cradle?.configModule as { admin?: { backendUrl?: string } } | undefined
+      this.backendUrl_ = config?.admin?.backendUrl
+    } catch {
+      // The container has no config.
+    }
   }
 
   static validateOptions(): void {
@@ -82,14 +98,13 @@ export class GorgoEventLogProvider extends VictoriaLogsProvider<GorgoEventLogOpt
     return { Authorization: `Bearer ${this.license()}` }
   }
 
-  /** The environment this host belongs to, from whichever package's license check found it. */
+  /**
+   * The backend's host, as the license check takes it: `MEDUSA_BACKEND_URL`, else `admin.backendUrl`.
+   * The gateway matches it against the project's environments and names the environment itself.
+   */
   protected resourceExtra(): LogResource {
-    try {
-      const environment = Object.values(licenseStates()).find((state) => state.environment)?.environment
-      return environment?.id ? { "gorgo.environment.id": environment.id } : {}
-    } catch {
-      return {}
-    }
+    const host = urlHost(process.env.MEDUSA_BACKEND_URL) ?? urlHost(this.backendUrl_)
+    return host ? { "gorgo.host": host.toLowerCase() } : {}
   }
 
   /**

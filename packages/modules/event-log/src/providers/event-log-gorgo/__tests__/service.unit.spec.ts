@@ -1,10 +1,8 @@
 import { afterEach, beforeEach, describe, expect, it, jest } from "@jest/globals"
 
-const licenseStates = jest.fn<() => Record<string, { environment?: { id?: string } }>>(() => ({}))
 const licenseState = jest.fn<(name: string) => { state?: string; reason?: string; active?: boolean } | undefined>(() => undefined)
 // Not hoisted above the imports, so the service is required after the mock is in place.
 jest.doMock("@gorgo/license", () => ({
-  licenseStates: () => licenseStates(),
   licenseState: (name: string) => licenseState(name),
 }))
 const { GorgoEventLogProvider } = require("../service") as typeof import("../service")
@@ -39,7 +37,6 @@ describe("event-log-gorgo", () => {
   beforeEach(() => {
     delete process.env.GORGO_LICENSE_KEY
     delete process.env.GORGO_EVENTS_URL
-    licenseStates.mockReturnValue({})
   })
   afterEach(() => {
     process.env = { ...env }
@@ -105,20 +102,34 @@ describe("event-log-gorgo", () => {
     expect(calls[0].url).toBe("https://staging.example.test/v1/logs")
   })
 
-  it("adds the environment the license check found to the resource", async () => {
-    licenseStates.mockReturnValue({ "@gorgo-store/medusa-erp-1c": { environment: { id: "env_1" } } })
+  const sent = (calls: { init: RequestInit }[]) => Buffer.from(calls[0].init.body as Uint8Array).toString("latin1")
+
+  it("names the backend host from MEDUSA_BACKEND_URL and leaves the environment to the gateway", async () => {
+    process.env.MEDUSA_BACKEND_URL = "https://API.shop.ru/"
     const { instance, calls } = provider({ license: "gorgo_test_key" })
     await instance.export([record], {})
-    expect(Buffer.from(calls[0].init.body as Uint8Array).toString("latin1")).toContain("env_1")
+    expect(sent(calls)).toContain("gorgo.host")
+    expect(sent(calls)).toContain("api.shop.ru")
+    expect(sent(calls)).not.toContain("gorgo.environment.id")
   })
 
-  it("writes without the environment when the license check has none or throws", async () => {
-    licenseStates.mockImplementation(() => {
-      throw new Error("not configured")
-    })
+  it("takes the host from admin.backendUrl without MEDUSA_BACKEND_URL", async () => {
+    delete process.env.MEDUSA_BACKEND_URL
+    const instance = new GorgoEventLogProvider({ configModule: { admin: { backendUrl: "https://shop.example" } } }, { license: "gorgo_test_key" })
+    const calls: { url: string; init: RequestInit }[] = []
+    instance.fetch_ = async (input, init) => {
+      calls.push({ url: String(input), init: init ?? {} })
+      return new Response(null, { status: 204 })
+    }
+    await instance.export([record], {})
+    expect(sent(calls)).toContain("shop.example")
+  })
+
+  it("names no host while the backend URL is a path or unset", async () => {
+    delete process.env.MEDUSA_BACKEND_URL
     const { instance, calls } = provider({ license: "gorgo_test_key" })
-    await expect(instance.export([record], {})).resolves.toBeUndefined()
-    expect(calls).toHaveLength(1)
+    await instance.export([record], {})
+    expect(sent(calls)).not.toContain("gorgo.host")
   })
 })
 
