@@ -1,5 +1,11 @@
 # @gorgo/medusa-event-log
 
+## 0.1.5
+
+### Bug Fixes
+
+- keep the event drawer tabs clear of the first heading by [@PoSayDone](https://github.com/PoSayDone) in [#565](https://github.com/gorgojs/medusa-integrations/pull/565) ([`e704d00`](https://github.com/gorgojs/medusa-integrations/commit/e704d00b8fa73dd031a2ee3d41979236507fee8b))
+
 ## 0.1.4
 
 ### Bug Fixes
