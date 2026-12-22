@@ -22,7 +22,6 @@
       "searchPlaceholder": "Rechercher des intégrations",
       "by": "par {{author}}",
       "installed": "Installé",
-      "notInstalled": "Non installé",
       "add": "Ajouter",
       "settings": "Paramètres",
       "install_docs": "Lire la documentation",
@@ -30,7 +29,31 @@
       "install_truncated": "Ces instructions sont trop longues pour être affichées ici — ouvrez la documentation.",
       "buy": "Acheter",
       "perMonth": "{{price}} / mois",
-      "from": "à partir de {{price}}"
+      "from": "à partir de {{price}}",
+      "free": "Gratuit",
+      "billedYearly": "{{price}} facturés par an",
+      "installs_zero": "{{count}} installations",
+      "installs_one": "{{count}} installation",
+      "installs_two": "{{count}} installations",
+      "installs_few": "{{count}} installations",
+      "installs_many": "{{count}} installations",
+      "installs_other": "{{count}} installations",
+      "downloads": "Téléchargements des 30 derniers jours",
+      "quality": {
+        "title": "Indice de qualité",
+        "excellent": "Excellent",
+        "summary": "{{passed}} vérifications réussies sur {{total}}",
+        "notChecked": "{{count}} non vérifiés",
+        "about": "Gorgo vérifie la sécurité des plugins, leur compatibilité avec la dernière version de Medusa, leur maintenance et leur documentation.",
+        "checked": "La version {{version}} a été vérifiée sur Medusa {{medusa}} le {{date}}.",
+        "learnMore": "Comment Gorgo vérifie les plugins",
+        "groups": {
+          "secure": "Sécurité",
+          "compatible": "Compatibilité",
+          "maintained": "Maintenance",
+          "documented": "Documentation"
+        }
+      }
     },
     "columns": {
       "integration": "Intégration",

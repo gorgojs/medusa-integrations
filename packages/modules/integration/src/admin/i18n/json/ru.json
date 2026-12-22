@@ -22,7 +22,6 @@
       "searchPlaceholder": "Поиск интеграций",
       "by": "от {{author}}",
       "installed": "Установлено",
-      "notInstalled": "Не установлено",
       "add": "Добавить",
       "settings": "Настройки",
       "install_docs": "Читать документацию",
@@ -30,7 +29,31 @@
       "install_truncated": "Инструкция слишком длинная для показа здесь — откройте документацию.",
       "buy": "Купить",
       "perMonth": "{{price}} / мес.",
-      "from": "от {{price}}"
+      "from": "от {{price}}",
+      "free": "Бесплатно",
+      "billedYearly": "{{price}} при оплате за год",
+      "installs_zero": "{{count}} установки",
+      "installs_one": "{{count}} установка",
+      "installs_two": "{{count}} установки",
+      "installs_few": "{{count}} установки",
+      "installs_many": "{{count}} установок",
+      "installs_other": "{{count}} установки",
+      "downloads": "Загрузки за последние 30 дней",
+      "quality": {
+        "title": "Индекс качества",
+        "excellent": "Отлично",
+        "summary": "Пройдено {{passed}} из {{total}} проверок",
+        "notChecked": "не проверено: {{count}}",
+        "about": "Gorgo проверяет плагины на безопасность, совместимость с последним релизом Medusa, сопровождение и документацию.",
+        "checked": "Версия {{version}} проверена на Medusa {{medusa}} ({{date}}).",
+        "learnMore": "Как Gorgo проверяет плагины",
+        "groups": {
+          "secure": "Безопасность",
+          "compatible": "Совместимость",
+          "maintained": "Сопровождение",
+          "documented": "Документация"
+        }
+      }
     },
     "columns": {
       "integration": "Интеграция",

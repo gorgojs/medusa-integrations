@@ -22,7 +22,6 @@
       "searchPlaceholder": "Szukaj integracji",
       "by": "od {{author}}",
       "installed": "Zainstalowano",
-      "notInstalled": "Niezainstalowano",
       "add": "Dodaj",
       "settings": "Ustawienia",
       "install_docs": "Przeczytaj dokumentację",
@@ -30,7 +29,31 @@
       "install_truncated": "Ta instrukcja jest zbyt długa, aby wyświetlić ją tutaj — otwórz dokumentację.",
       "buy": "Kup",
       "perMonth": "{{price}} / mies.",
-      "from": "od {{price}}"
+      "from": "od {{price}}",
+      "free": "Za darmo",
+      "billedYearly": "{{price}} przy płatności rocznej",
+      "installs_zero": "{{count}} instalacji",
+      "installs_one": "{{count}} instalacja",
+      "installs_two": "{{count}} instalacji",
+      "installs_few": "{{count}} instalacje",
+      "installs_many": "{{count}} instalacji",
+      "installs_other": "{{count}} instalacji",
+      "downloads": "Pobrania w ciągu ostatnich 30 dni",
+      "quality": {
+        "title": "Wskaźnik jakości",
+        "excellent": "Doskonale",
+        "summary": "Zaliczone testy: {{passed}} z {{total}}",
+        "notChecked": "niesprawdzone: {{count}}",
+        "about": "Gorgo sprawdza wtyczki pod kątem bezpieczeństwa, zgodności z najnowszą wersją Medusa, utrzymania i dokumentacji.",
+        "checked": "Wersję {{version}} sprawdzono na Medusa {{medusa}} ({{date}}).",
+        "learnMore": "Jak Gorgo sprawdza wtyczki",
+        "groups": {
+          "secure": "Bezpieczeństwo",
+          "compatible": "Zgodność",
+          "maintained": "Utrzymanie",
+          "documented": "Dokumentacja"
+        }
+      }
     },
     "columns": {
       "integration": "Integracja",

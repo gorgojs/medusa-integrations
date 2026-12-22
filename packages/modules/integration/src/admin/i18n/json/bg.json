@@ -22,7 +22,6 @@
       "searchPlaceholder": "Търсене на интеграции",
       "by": "от {{author}}",
       "installed": "Инсталирано",
-      "notInstalled": "Не е инсталирано",
       "add": "Добави",
       "settings": "Настройки",
       "install_docs": "Прочети документацията",
@@ -30,7 +29,31 @@
       "install_truncated": "Инструкциите са твърде дълги, за да бъдат показани тук — отворете документацията.",
       "buy": "Купи",
       "perMonth": "{{price}} / месец",
-      "from": "от {{price}}"
+      "from": "от {{price}}",
+      "free": "Безплатно",
+      "billedYearly": "{{price}} при годишно плащане",
+      "installs_zero": "{{count}} инсталации",
+      "installs_one": "{{count}} инсталация",
+      "installs_two": "{{count}} инсталации",
+      "installs_few": "{{count}} инсталации",
+      "installs_many": "{{count}} инсталации",
+      "installs_other": "{{count}} инсталации",
+      "downloads": "Изтегляния за последните 30 дни",
+      "quality": {
+        "title": "Индекс на качеството",
+        "excellent": "Отлично",
+        "summary": "Преминати {{passed}} от {{total}} проверки",
+        "notChecked": "непроверени: {{count}}",
+        "about": "Gorgo проверява плъгините за сигурност, съвместимост с последната версия на Medusa, поддръжка и документация.",
+        "checked": "Версия {{version}} е проверена на Medusa {{medusa}} на {{date}}.",
+        "learnMore": "Как Gorgo проверява плъгините",
+        "groups": {
+          "secure": "Сигурност",
+          "compatible": "Съвместимост",
+          "maintained": "Поддръжка",
+          "documented": "Документация"
+        }
+      }
     },
     "columns": {
       "integration": "Интеграция",

@@ -22,7 +22,6 @@
       "searchPlaceholder": "Etsi integraatioita",
       "by": "tekijä {{author}}",
       "installed": "Asennettu",
-      "notInstalled": "Ei asennettu",
       "add": "Lisää",
       "settings": "Asetukset",
       "install_docs": "Lue ohjeet",
@@ -30,7 +29,31 @@
       "install_truncated": "Nämä ohjeet ovat liian pitkiä näytettäviksi tässä — avaa dokumentaatio.",
       "buy": "Osta",
       "perMonth": "{{price}} / kk",
-      "from": "alkaen {{price}}"
+      "from": "alkaen {{price}}",
+      "free": "Ilmainen",
+      "billedYearly": "{{price}} vuosittain laskutettuna",
+      "installs_zero": "{{count}} asennusta",
+      "installs_one": "{{count}} asennus",
+      "installs_two": "{{count}} asennusta",
+      "installs_few": "{{count}} asennusta",
+      "installs_many": "{{count}} asennusta",
+      "installs_other": "{{count}} asennusta",
+      "downloads": "Lataukset viimeisten 30 päivän aikana",
+      "quality": {
+        "title": "Laatupisteet",
+        "excellent": "Erinomainen",
+        "summary": "{{passed}}/{{total}} tarkistusta läpäisty",
+        "notChecked": "{{count}} tarkistamatta",
+        "about": "Gorgo tarkistaa lisäosien turvallisuuden, yhteensopivuuden uusimman Medusa-version kanssa, ylläpidon ja dokumentaation.",
+        "checked": "Versio {{version}} tarkistettiin Medusa-versiolla {{medusa}} {{date}}.",
+        "learnMore": "Miten Gorgo tarkistaa lisäosat",
+        "groups": {
+          "secure": "Turvallisuus",
+          "compatible": "Yhteensopivuus",
+          "maintained": "Ylläpito",
+          "documented": "Dokumentaatio"
+        }
+      }
     },
     "columns": {
       "integration": "Integraatio",

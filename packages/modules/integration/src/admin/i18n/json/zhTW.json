@@ -22,7 +22,6 @@
       "searchPlaceholder": "搜尋整合",
       "by": "由 {{author}} 提供",
       "installed": "已安裝",
-      "notInstalled": "未安裝",
       "add": "新增",
       "settings": "設定",
       "install_docs": "閱讀說明文件",
@@ -30,7 +29,31 @@
       "install_truncated": "這些說明過長，無法在此顯示 — 請開啟說明文件。",
       "buy": "購買",
       "perMonth": "{{price}} / 月",
-      "from": "{{price}} 起"
+      "from": "{{price}} 起",
+      "free": "免費",
+      "billedYearly": "按年付費 {{price}}",
+      "installs_zero": "{{count}} 次安裝",
+      "installs_one": "{{count}} 次安裝",
+      "installs_two": "{{count}} 次安裝",
+      "installs_few": "{{count}} 次安裝",
+      "installs_many": "{{count}} 次安裝",
+      "installs_other": "{{count}} 次安裝",
+      "downloads": "近 30 天下載量",
+      "quality": {
+        "title": "品質評分",
+        "excellent": "優秀",
+        "summary": "已通過 {{passed}}/{{total}} 項檢查",
+        "notChecked": "{{count}} 項未檢查",
+        "about": "Gorgo 會檢查外掛的安全性、與最新 Medusa 版本的相容性、維護情況和文件。",
+        "checked": "版本 {{version}} 已於 {{date}} 在 Medusa {{medusa}} 上檢查。",
+        "learnMore": "Gorgo 如何驗證外掛",
+        "groups": {
+          "secure": "安全性",
+          "compatible": "相容性",
+          "maintained": "維護",
+          "documented": "文件"
+        }
+      }
     },
     "columns": {
       "integration": "整合",

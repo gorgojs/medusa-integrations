@@ -56,8 +56,8 @@ export interface CatalogTerm {
 
 /**
  * How the Gorgo Store sells an integration. The catalog API fills it in for a paid integration;
- * a free one has none. The card shows the monthly term, or the cheapest one after "from" when the
- * integration sells by longer terms only, and a buy button that opens `checkoutUrl`.
+ * a free one has none. The card shows the monthly term, or a yearly one divided by 12, or the
+ * cheapest one after "from", and a buy button that opens `checkoutUrl`.
  */
 export interface CatalogPricing {
   /** Paid terms, shortest first. */
@@ -66,6 +66,21 @@ export interface CatalogPricing {
   monthly: CatalogTerm | null
   /** Dropped at the catalog boundary unless it is an absolute https URL — see `isSafeHref`. */
   checkoutUrl: string
+}
+
+export type CatalogQualityStatus = "pass" | "fail" | "unverified"
+
+/** The Quality Score of a package: four groups of checks, as gorgojs.com counts them. */
+export interface CatalogQuality {
+  /** The checked version of the package. */
+  version: string | null
+  /** The Medusa version it was checked on. */
+  medusa: string
+  checkedAt: string
+  groups: Record<
+    "secure" | "compatible" | "maintained" | "documented",
+    { status: CatalogQualityStatus; passed: number; total: number; notChecked: number }
+  >
 }
 
 /** One integration in the Gorgo catalog (from the live Gorgo API, with an offline yml fallback). */
@@ -91,9 +106,14 @@ export interface CatalogIntegration {
   /** Icon URL (relative to the Gorgo host). */
   icon: string
   stars: number | null
+  /** Downloads in the last 30 days. Null for a paid package, npm does not have it. */
   downloads: number | null
+  /** The Quality Score of the package. Absent when Gorgo has not checked it, and in the yml fallback. */
+  quality?: CatalogQuality
   /** Set when the Gorgo Store sells the integration. The yml fallback never has it. */
   pricing?: CatalogPricing
+  /** Stores running the integration. Absent until the catalog counts them; the yml fallback never has it. */
+  activeInstalls?: number
 }
 
 /** A catalog entry merged with local install state. */

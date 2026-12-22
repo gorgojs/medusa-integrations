@@ -22,7 +22,6 @@
       "searchPlaceholder": "Integraties zoeken",
       "by": "door {{author}}",
       "installed": "Geïnstalleerd",
-      "notInstalled": "Niet geïnstalleerd",
       "add": "Toevoegen",
       "settings": "Instellingen",
       "install_docs": "Documentatie lezen",
@@ -30,7 +29,31 @@
       "install_truncated": "Deze instructies zijn te lang om hier te tonen — open de documentatie.",
       "buy": "Kopen",
       "perMonth": "{{price}} / maand",
-      "from": "vanaf {{price}}"
+      "from": "vanaf {{price}}",
+      "free": "Gratis",
+      "billedYearly": "{{price}} bij jaarlijkse betaling",
+      "installs_zero": "{{count}} installaties",
+      "installs_one": "{{count}} installatie",
+      "installs_two": "{{count}} installaties",
+      "installs_few": "{{count}} installaties",
+      "installs_many": "{{count}} installaties",
+      "installs_other": "{{count}} installaties",
+      "downloads": "Downloads in de afgelopen 30 dagen",
+      "quality": {
+        "title": "Kwaliteitsscore",
+        "excellent": "Uitstekend",
+        "summary": "{{passed}} van {{total}} controles geslaagd",
+        "notChecked": "{{count}} niet gecontroleerd",
+        "about": "Gorgo controleert plugins op beveiliging, compatibiliteit met de nieuwste Medusa-release, onderhoud en documentatie.",
+        "checked": "Versie {{version}} is op {{date}} gecontroleerd op Medusa {{medusa}}.",
+        "learnMore": "Hoe Gorgo plugins controleert",
+        "groups": {
+          "secure": "Beveiliging",
+          "compatible": "Compatibiliteit",
+          "maintained": "Onderhoud",
+          "documented": "Documentatie"
+        }
+      }
     },
     "columns": {
       "integration": "Integratie",

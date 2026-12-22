@@ -22,7 +22,6 @@
       "searchPlaceholder": "インテグレーションを検索",
       "by": "{{author}} 作",
       "installed": "インストール済み",
-      "notInstalled": "未インストール",
       "add": "追加",
       "settings": "設定",
       "install_docs": "ドキュメントを読む",
@@ -30,7 +29,31 @@
       "install_truncated": "この手順はここに表示するには長すぎます — ドキュメントを開いてください。",
       "buy": "購入",
       "perMonth": "{{price}} / 月",
-      "from": "{{price}}から"
+      "from": "{{price}}から",
+      "free": "無料",
+      "billedYearly": "年払い {{price}}",
+      "installs_zero": "{{count}} 件のインストール",
+      "installs_one": "{{count}} 件のインストール",
+      "installs_two": "{{count}} 件のインストール",
+      "installs_few": "{{count}} 件のインストール",
+      "installs_many": "{{count}} 件のインストール",
+      "installs_other": "{{count}} 件のインストール",
+      "downloads": "過去30日間のダウンロード数",
+      "quality": {
+        "title": "品質スコア",
+        "excellent": "優秀",
+        "summary": "{{total}}件中{{passed}}件のチェックに合格",
+        "notChecked": "未確認 {{count}}件",
+        "about": "Gorgoはプラグインのセキュリティ、最新のMedusaリリースとの互換性、保守状況、ドキュメントを確認しています。",
+        "checked": "バージョン{{version}}はMedusa {{medusa}}で確認済みです（{{date}}）。",
+        "learnMore": "Gorgoによるプラグインの検証方法",
+        "groups": {
+          "secure": "セキュリティ",
+          "compatible": "互換性",
+          "maintained": "保守",
+          "documented": "ドキュメント"
+        }
+      }
     },
     "columns": {
       "integration": "インテグレーション",

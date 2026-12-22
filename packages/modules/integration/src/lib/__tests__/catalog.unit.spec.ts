@@ -37,6 +37,37 @@ describe("loadCatalog", () => {
     expect(await loadCatalog()).toEqual([remoteItem])
   })
 
+  it("keeps a usable install count and drops a malformed one", async () => {
+    global.fetch = jest.fn().mockResolvedValue(
+      okResponse([
+        { ...remoteItem, activeInstalls: 12 },
+        { ...remoteItem, activeInstalls: "12" },
+        { ...remoteItem, activeInstalls: -1 },
+      ])
+    ) as any
+    expect((await loadCatalog()).map((entry) => entry.activeInstalls)).toEqual([12, undefined, undefined])
+  })
+
+  it("keeps a complete quality score and drops one with a group missing", async () => {
+    const group = { status: "pass", passed: 5, total: 5, notChecked: 0 }
+    const quality = {
+      version: "2.3.0",
+      medusa: "2.25.1",
+      checkedAt: "2026-12-20T00:00:00.000Z",
+      groups: { secure: group, compatible: group, maintained: group, documented: group },
+    }
+    global.fetch = jest.fn().mockResolvedValue(
+      okResponse([
+        { ...remoteItem, quality, downloads: 40 },
+        { ...remoteItem, quality: { ...quality, groups: { secure: group } }, downloads: "40" },
+      ])
+    ) as any
+    const [complete, partial] = await loadCatalog()
+    expect(complete).toMatchObject({ quality, downloads: 40 })
+    expect(partial).not.toHaveProperty("quality")
+    expect(partial.downloads).toBeNull()
+  })
+
   it("caches within the TTL (no second fetch)", async () => {
     const fetchMock = jest.fn().mockResolvedValue(okResponse([remoteItem]))
     global.fetch = fetchMock as any

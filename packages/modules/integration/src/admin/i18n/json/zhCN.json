@@ -22,7 +22,6 @@
       "searchPlaceholder": "搜索集成",
       "by": "由 {{author}} 提供",
       "installed": "已安装",
-      "notInstalled": "未安装",
       "add": "添加",
       "settings": "设置",
       "install_docs": "阅读文档",
@@ -30,7 +29,31 @@
       "install_truncated": "这些说明过长，无法在此显示 — 请打开文档。",
       "buy": "购买",
       "perMonth": "{{price}} / 月",
-      "from": "{{price}} 起"
+      "from": "{{price}} 起",
+      "free": "免费",
+      "billedYearly": "按年付费 {{price}}",
+      "installs_zero": "{{count}} 次安装",
+      "installs_one": "{{count}} 次安装",
+      "installs_two": "{{count}} 次安装",
+      "installs_few": "{{count}} 次安装",
+      "installs_many": "{{count}} 次安装",
+      "installs_other": "{{count}} 次安装",
+      "downloads": "近 30 天下载量",
+      "quality": {
+        "title": "质量评分",
+        "excellent": "优秀",
+        "summary": "已通过 {{passed}}/{{total}} 项检查",
+        "notChecked": "{{count}} 项未检查",
+        "about": "Gorgo 会检查插件的安全性、与最新 Medusa 版本的兼容性、维护情况和文档。",
+        "checked": "版本 {{version}} 已于 {{date}} 在 Medusa {{medusa}} 上检查。",
+        "learnMore": "Gorgo 如何验证插件",
+        "groups": {
+          "secure": "安全性",
+          "compatible": "兼容性",
+          "maintained": "维护",
+          "documented": "文档"
+        }
+      }
     },
     "columns": {
       "integration": "集成",

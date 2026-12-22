@@ -1,4 +1,4 @@
-import type { CatalogIntegration, CatalogTerm } from "../types"
+import type { CatalogIntegration, CatalogQuality, CatalogTerm } from "../types"
 import { FALLBACK_CATALOG } from "./catalog.generated"
 import { isSafeHref } from "./markdown/href"
 import { MD_MAX_CHARS } from "./markdown/parse"
@@ -75,9 +75,34 @@ const sanitizePricing = (x: unknown): CatalogIntegration["pricing"] => {
   }
 }
 
+const isCount = (x: unknown): x is number => Number.isInteger(x) && (x as number) >= 0
+
+/** All four groups or nothing: a score with a group missing would read as a worse one. */
+const isQuality = (x: unknown): x is CatalogQuality => {
+  if (!x || typeof x !== "object") return false
+  const { version, medusa, checkedAt, groups } = x as Partial<CatalogQuality>
+  return (
+    (version === null || typeof version === "string") &&
+    typeof medusa === "string" &&
+    typeof checkedAt === "string" &&
+    !!groups &&
+    typeof groups === "object" &&
+    (["secure", "compatible", "maintained", "documented"] as const).every((id) => {
+      const group = groups[id]
+      return (
+        !!group &&
+        ["pass", "fail", "unverified"].includes(group.status) &&
+        isCount(group.passed) &&
+        isCount(group.total) &&
+        isCount(group.notChecked)
+      )
+    })
+  )
+}
+
 /**
- * Drop malformed/unsafe fields rather than rejecting the whole entry: all three are optional, so a
- * bad one costs the drawer its guide, its docs link or its price, not the merchant the integration.
+ * Drop malformed/unsafe fields rather than rejecting the whole entry: all of them are optional, so a
+ * bad one costs the card its guide, its docs link, its price, its score or its counts, not the merchant the integration.
  */
 const sanitizeEntry = (entry: CatalogIntegration): CatalogIntegration => {
   const result = { ...entry }
@@ -96,6 +121,16 @@ const sanitizeEntry = (entry: CatalogIntegration): CatalogIntegration => {
     const pricing = sanitizePricing(result.pricing)
     if (pricing) result.pricing = pricing
     else delete result.pricing
+  }
+
+  if (result.activeInstalls !== undefined && !isCount(result.activeInstalls)) {
+    delete result.activeInstalls
+  }
+
+  if (!isCount(result.downloads)) result.downloads = null
+
+  if (result.quality !== undefined && !isQuality(result.quality)) {
+    delete result.quality
   }
 
   return result

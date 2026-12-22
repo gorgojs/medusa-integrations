@@ -22,7 +22,6 @@
       "searchPlaceholder": "البحث في التكاملات",
       "by": "بواسطة {{author}}",
       "installed": "مثبَّت",
-      "notInstalled": "غير مثبَّت",
       "add": "إضافة",
       "settings": "الإعدادات",
       "install_docs": "قراءة التوثيق",
@@ -30,7 +29,31 @@
       "install_truncated": "هذه التعليمات أطول من أن تُعرض هنا — افتح التوثيق.",
       "buy": "شراء",
       "perMonth": "{{price}} / شهر",
-      "from": "من {{price}}"
+      "from": "من {{price}}",
+      "free": "مجاني",
+      "billedYearly": "{{price}} تُدفع سنويًا",
+      "installs_zero": "{{count}} تثبيت",
+      "installs_one": "{{count}} تثبيت",
+      "installs_two": "{{count}} تثبيت",
+      "installs_few": "{{count}} تثبيتات",
+      "installs_many": "{{count}} تثبيتًا",
+      "installs_other": "{{count}} تثبيت",
+      "downloads": "التنزيلات خلال آخر 30 يومًا",
+      "quality": {
+        "title": "مؤشر الجودة",
+        "excellent": "ممتاز",
+        "summary": "تم اجتياز {{passed}} من {{total}} فحصًا",
+        "notChecked": "لم يتم فحص {{count}}",
+        "about": "يفحص Gorgo الإضافات من حيث الأمان والتوافق مع أحدث إصدار من Medusa والصيانة والتوثيق.",
+        "checked": "تم فحص الإصدار {{version}} على Medusa {{medusa}} بتاريخ {{date}}.",
+        "learnMore": "كيف يتحقق Gorgo من الإضافات",
+        "groups": {
+          "secure": "الأمان",
+          "compatible": "التوافق",
+          "maintained": "الصيانة",
+          "documented": "التوثيق"
+        }
+      }
     },
     "columns": {
       "integration": "التكامل",

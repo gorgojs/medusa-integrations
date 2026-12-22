@@ -22,7 +22,6 @@
       "searchPlaceholder": "통합 검색",
       "by": "{{author}} 제작",
       "installed": "설치됨",
-      "notInstalled": "설치되지 않음",
       "add": "추가",
       "settings": "설정",
       "install_docs": "문서 읽기",
@@ -30,7 +29,31 @@
       "install_truncated": "안내가 너무 길어 여기에 표시할 수 없습니다 — 문서를 열어 보세요.",
       "buy": "구매",
       "perMonth": "{{price}} / 월",
-      "from": "{{price}}부터"
+      "from": "{{price}}부터",
+      "free": "무료",
+      "billedYearly": "연간 결제 시 {{price}}",
+      "installs_zero": "설치 {{count}}회",
+      "installs_one": "설치 {{count}}회",
+      "installs_two": "설치 {{count}}회",
+      "installs_few": "설치 {{count}}회",
+      "installs_many": "설치 {{count}}회",
+      "installs_other": "설치 {{count}}회",
+      "downloads": "최근 30일 다운로드 수",
+      "quality": {
+        "title": "품질 점수",
+        "excellent": "우수",
+        "summary": "검사 {{total}}개 중 {{passed}}개 통과",
+        "notChecked": "미확인 {{count}}개",
+        "about": "Gorgo는 플러그인의 보안, 최신 Medusa 릴리스와의 호환성, 유지 관리, 문서를 검사합니다.",
+        "checked": "버전 {{version}}은(는) Medusa {{medusa}}에서 검사되었습니다({{date}}).",
+        "learnMore": "Gorgo의 플러그인 검증 방법",
+        "groups": {
+          "secure": "보안",
+          "compatible": "호환성",
+          "maintained": "유지 관리",
+          "documented": "문서"
+        }
+      }
     },
     "columns": {
       "integration": "통합",
