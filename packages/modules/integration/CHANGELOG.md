@@ -1,5 +1,11 @@
 # @gorgo/medusa-integration
 
+## 2.3.4
+
+### Bug Fixes
+
+- redesign the catalog cards, show downloads and the quality score, put paid integrations first by [@PoSayDone](https://github.com/PoSayDone) in [#567](https://github.com/gorgojs/medusa-integrations/pull/567) ([`a637b6b`](https://github.com/gorgojs/medusa-integrations/commit/a637b6b07b6fb952025a47366c2b142c5e6a589c))
+
 ## 2.3.3
 
 ### Bug Fixes
