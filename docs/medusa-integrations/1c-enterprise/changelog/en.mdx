@@ -1,0 +1,175 @@
+---
+title: "Changelog @gorgo-store/medusa-erp-1c"
+description: "Version history and release notes"
+---
+
+<ChangelogTitle pkg="@gorgo-store/medusa-erp-1c">Changelog</ChangelogTitle>
+
+## 1.1.2
+
+### Bug Fixes
+
+- ship the russian readme in the package
+
+## 1.1.1
+
+### Documentation
+
+- note that package managers don't read .env
+
+## 1.1.0
+
+### Features
+
+- trim the 1c exchange journal to the start, result and end of each exchange
+
+- rebalance the 1c exchange log between the event log and the server output
+
+- send the delivery address to 1c
+
+- send payment systems, delivery services and the order's payment and delivery to 1c
+
+- answer the 1c request for the order status directory
+
+- send order status changes to 1c
+
+- list the ids of imported and exported orders in the exchange event log as order_ids
+
+- declare the exchange event log translations in the integration descriptor
+
+- move the event log translations into server-read json under onec.eventLog and send them with the package
+
+- tag every exchange event with its protocol step and send debug lines to the event log
+
+- write the exchange journal through gorgo logs as the integration:1c source
+
+- declare the exchange journal events
+
+- write the exchange to the integration journal
+
+### Bug Fixes
+
+- link imported products to the default shipping profile
+
+- serve the event log api at /admin/journal so ad blockers do not block its requests
+
+- require @gorgo/medusa-integration 2.3.0, whose event log writer is synchronous
+
+### Refactoring
+
+- drop await before event log calls
+
+### Documentation
+
+- name the key variable GORGO_LICENSE_KEY in the license
+
+- move the exchange log out of the roadmap and name the event log page as admin does
+
+- add an faq, the event log module and current requirements to the readme
+
+- keep the exchange log in the gorgo event log from @gorgo-store/medusa-event-log-gorgo
+
+- rename README.ru.md to README-ru.md
+
+- update license text
+
+### Tests
+
+- register the fake journal as the gorgoEventLog module
+
+- cover the exchange journal event catalog
+
+- read the exchange journal from a fake events client
+
+### Chores
+
+- drop the event log copies that moved to medusa-integrations
+
+- drop the bitrix exchange code from the assets
+
+- take the event log and the integration module from npm and drop their sandbox copies
+
+- resolve the event log and the integration module from the sandbox workspaces
+
+- require medusa 2.23.0 or later and test on medusa 2.25.0
+
+## 1.0.0
+
+### Highlights
+
+- **First stable release.** The closed beta ran from 19 October to 1 November 2026 and confirmed the plugin's functionality. From this version on, the workflow hooks are a public contract, so hook names and element shapes change only in major versions. The roadmap with dates is in the README and on the [plugin's page](/medusa-integrations/1c-enterprise) in the documentation.
+- **Change history of the settings.** The Integration Module records who changed which 1C:Enterprise settings and when, with the value before and after.
+
+## 0.3.1
+
+### Documentation
+
+- link the maintenance page from the readme
+
+## 0.3.0
+
+### Features
+
+- leave the license check to the integration module loader
+
+### Bug Fixes
+
+- drop the license dependency the integration module now brings
+
+## 0.2.2
+
+### Bug Fixes
+
+- keep the classifier, price types and warehouses between exchange sessions
+
+- leave a variant without a price when its retail price is zero or missing
+
+- accept sessid and other unknown query params from 1c
+
+## 0.2.0
+
+### Features
+
+- add the setVariants hook to the variants import
+
+- check the project license in the background on startup
+
+- plan and implement 1c integration
+
+- plan and implement initial 1c integration
+
+### Bug Fixes
+
+- enhance option descriptions
+
+- depend on the workspace license so ci installs without registry auth
+
+- match variants by their 1c id and use the article as the sku only while it is free
+
+- challenge for basic auth on a refused checkauth and return sessid like bitrix
+
+- add a part of the 1c id to product handles and keep them on rename unless updateHandle is on
+
+- bump version to 0.1.4 and update files configuration to include all server files
+
+- update version to 0.1.3 in package.json
+
+- update files configuration to include only the server directory
+
+- publish to the gorgo registry like the other packages
+
+- pack the whole medusa build, not only its type declarations
+
+### Refactoring
+
+- keep the provider identifier in ProviderKeys like the other providers
+
+### Documentation
+
+- update the readme to the current features and install steps
+
+## 0.1.2
+
+### Highlights
+
+- Initial Beta
