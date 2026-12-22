@@ -212,7 +212,7 @@ export const LogEventDrawer = ({
             </div>
           ) : (
             <Tabs value={tab} onValueChange={(value) => setTab(value as "overview" | "json")} className="flex flex-col">
-              <div className="border-ui-border-base border-b px-6 pt-2">
+              <div className="border-ui-border-base shrink-0 border-b px-6 py-3">
                 <Tabs.List>
                   <Tabs.Trigger value="overview">{t("eventLog.event.tabs.overview")}</Tabs.Trigger>
                   <Tabs.Trigger value="json">{t("eventLog.event.tabs.json")}</Tabs.Trigger>
