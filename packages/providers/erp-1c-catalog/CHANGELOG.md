@@ -1,5 +1,15 @@
 # @gorgo/medusa-1c
 
+## 0.5.2
+
+### Bug Fixes
+
+- replace the 1c logo with the medusa and 1c icon by [@gorgohead](https://github.com/gorgohead) in [`ef74bc3`](https://github.com/gorgojs/medusa-integrations/commit/ef74bc3e8bf5209013fbd24df1a1f95e7c2ee70a)
+
+### Documentation
+
+- name the catalog edition in the readme header image by [@gorgohead](https://github.com/gorgohead) in [`02f53e9`](https://github.com/gorgojs/medusa-integrations/commit/02f53e959e1cabd9407f7da8b5eeb333d3da0247)
+
 ## 0.5.1
 
 ### Refactoring

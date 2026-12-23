@@ -1,5 +1,11 @@
 # @gorgo/medusa-integration
 
+## 2.3.5
+
+### Bug Fixes
+
+- rename the paid 1c integration and update its icon in the offline catalog by [@gorgohead](https://github.com/gorgohead) in [`a841d5b`](https://github.com/gorgojs/medusa-integrations/commit/a841d5b810bdc698cdc0789df5e0bdd5ad42dee7)
+
 ## 2.3.4
 
 ### Bug Fixes
