@@ -146,7 +146,7 @@ The Integration Module is useful for any Medusa developer building plugins, prov
 
 <p>
   <a href="https://www.npmjs.com/package/@gorgo/medusa-1c">
-    <img src="https://raw.githubusercontent.com/gorgojs/medusa-integrations/refs/heads/main/catalog/icons/1c.svg" width="50" hspace="5" align="left" alt="1C logo"/>
+    <img src="https://raw.githubusercontent.com/gorgojs/medusa-integrations/refs/heads/main/catalog/icons/1c-catalog.svg" width="50" hspace="5" align="left" alt="1C logo"/>
   </a>
   <b>1C:Enterprise Catalog</b><br/>
   ERP · <a href="https://www.npmjs.com/package/@gorgo/medusa-1c">@gorgo/medusa-1c</a>
