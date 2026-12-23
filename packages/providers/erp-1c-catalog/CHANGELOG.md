@@ -1,5 +1,11 @@
 # @gorgo/medusa-1c
 
+## 0.5.3
+
+### Bug Fixes
+
+- make the 1c icon readable at small sizes by [@gorgohead](https://github.com/gorgohead) in [`41a8d8b`](https://github.com/gorgojs/medusa-integrations/commit/41a8d8b769766fff0529b4330397867ed5168dce)
+
 ## 0.5.2
 
 ### Bug Fixes

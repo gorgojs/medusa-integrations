@@ -1,10 +1,16 @@
 # @gorgo/medusa-integration
 
+## 2.3.6
+
+### Bug Fixes
+
+- update the integrations catalog by [@gorgohead](https://github.com/gorgohead) in [`90a0e7d`](https://github.com/gorgojs/medusa-integrations/commit/90a0e7deb83a5d45535db739d4632275e6a7f448) and [`4693f79`](https://github.com/gorgojs/medusa-integrations/commit/4693f79945ddbc24fee32bfa7b6caba006ffdd98)
+
 ## 2.3.5
 
 ### Bug Fixes
 
-- rename the paid 1c integration and update its icon in the offline catalog by [@gorgohead](https://github.com/gorgohead) in [`a841d5b`](https://github.com/gorgojs/medusa-integrations/commit/a841d5b810bdc698cdc0789df5e0bdd5ad42dee7)
+- update the integrations catalog by [@gorgohead](https://github.com/gorgohead) in [`a841d5b`](https://github.com/gorgojs/medusa-integrations/commit/a841d5b810bdc698cdc0789df5e0bdd5ad42dee7)
 
 ## 2.3.4
 
