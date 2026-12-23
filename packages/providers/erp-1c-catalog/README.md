@@ -1,6 +1,6 @@
 <p align="center">
   <a href="https://docs.gorgojs.com/medusa-integrations/1c-enterprise-catalog">
-    <img alt="Medusa and 1C:Enterprise" src="https://raw.githubusercontent.com/gorgojs/medusa-integrations/refs/heads/main/assets/1c-medusa-logo-en.svg" width="368">
+    <img alt="Medusa and 1C:Enterprise Catalog" src="https://raw.githubusercontent.com/gorgojs/medusa-integrations/refs/heads/main/assets/1c-medusa-logo-catalog-en.svg" width="368">
   </a>
 </p>
 
