@@ -1,6 +1,6 @@
 <p align="center">
   <a href="https://docs.gorgojs.ru/medusa-integrations/1c-enterprise-catalog">
-    <img alt="Medusa-1C logo" src="https://raw.githubusercontent.com/gorgojs/medusa-integrations/refs/heads/main/assets/1c-medusa-logo.svg" width="270">
+    <img alt="Medusa и 1С:Предприятие" src="https://raw.githubusercontent.com/gorgojs/medusa-integrations/refs/heads/main/assets/1c-medusa-logo-ru.svg" width="410">
   </a>
 </p>
 
@@ -13,6 +13,8 @@
   <a href="https://gorgojs.ru/medusa/plugins/gorgo-medusa-1c">Каталог</a>
   <br/>
   Импорт товаров, категорий и цен из ERP 1С:Предприятие в Medusa.
+  <br/>
+  Плагин разработан Gorgo и не является продуктом фирмы «1С».
   <br/>
   <a href="https://github.com/gorgojs/medusa-integrations/blob/HEAD/packages/providers/erp-1c-catalog/README.md">Read README in English ↗</a>
 </p>

@@ -1,6 +1,6 @@
 <p align="center">
   <a href="https://docs.gorgojs.com/medusa-integrations/1c-enterprise-catalog">
-    <img alt="Medusa-1C logo" src="https://raw.githubusercontent.com/gorgojs/medusa-integrations/refs/heads/main/assets/1c-medusa-logo.svg" width="270">
+    <img alt="Medusa and 1C:Enterprise" src="https://raw.githubusercontent.com/gorgojs/medusa-integrations/refs/heads/main/assets/1c-medusa-logo-en.svg" width="368">
   </a>
 </p>
 
@@ -13,6 +13,8 @@
   <a href="https://gorgojs.com/medusa/plugins/gorgo-medusa-1c">Catalog</a>
   <br/>
   Import products, categories and prices from 1C:Enterprise into Medusa.
+  <br/>
+  The plugin is developed by Gorgo and is not a 1C Company product.
   <br/>
   <a href="https://github.com/gorgojs/medusa-integrations/blob/HEAD/packages/providers/erp-1c-catalog/README.ru.md">Читать README на русском ↗</a>
 </p>
