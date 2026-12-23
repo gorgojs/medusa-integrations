@@ -32,7 +32,7 @@ describe("FALLBACK_CATALOG (generated from catalog/integrations/*.yml)", () => {
       category: "erp",
       author: "gorgo",
       authorLocalized: "Gorgo",
-      label: "1C:Enterprise",
+      label: "Medusa integration with 1C:Enterprise",
       stars: null,
       downloads: null,
     })
