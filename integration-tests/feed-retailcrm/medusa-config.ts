@@ -15,9 +15,6 @@ module.exports = defineConfig({
   },
   modules: [
     {
-      resolve: "@gorgo/medusa-feed-yandex/modules/feed",
-    },
-    {
       resolve: "@gorgo/medusa-feed-retailcrm/modules/retailcrm-feed",
     },
     {
@@ -37,10 +34,6 @@ module.exports = defineConfig({
     },
   ],
   plugins: [
-    {
-      resolve: "@gorgo/medusa-feed-yandex",
-      options: {},
-    },
     {
       resolve: "@gorgo/medusa-feed-retailcrm",
       options: {},
