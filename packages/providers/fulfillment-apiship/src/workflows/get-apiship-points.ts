@@ -13,6 +13,7 @@ import type { GetApishipOptionsMode } from "./steps/get-apiship-options"
 import { validateApishipOptionsStep } from "./steps/validate-apiship-options"
 import { resolveApishipProviderIdStep } from "./steps/resolve-apiship-provider-id"
 
+import { APISHIP_CACHE_TTL } from "../lib/cache"
 import { createApishipClient } from "../lib/client"
 
 export type FetchApishipPointsStepInput = {
@@ -73,9 +74,9 @@ export const getCachedOrFetchApishipPointsStep = createStep(
     }: GetCachedOrFetchApishipPointsStepInput,
     { container }
   ) => {
-    const cache = container.resolve(Modules.CACHE)
+    const cache = container.resolve(Modules.CACHING)
 
-    const cached = (await cache.get(key)) as Record<string, any>[] | null
+    const cached = (await cache.get({ key })) as Record<string, any>[] | null
     if (Array.isArray(cached) && cached.length > 0) {
       return new StepResponse(cached)
     }
@@ -92,7 +93,7 @@ export const getCachedOrFetchApishipPointsStep = createStep(
     const points = data.rows ?? []
 
     if (points.length > 0) {
-      await cache.set(key, points)
+      await cache.set({ key, data: points, ttl: APISHIP_CACHE_TTL })
     }
 
     return new StepResponse(points)

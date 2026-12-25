@@ -13,10 +13,8 @@ export type GetCalculationStepInput = {
 export const getCalculationStep = createStep(
   "get-calculation-step",
   async ({ key }: GetCalculationStepInput, { container }) => {
-    const cachingModuleService = container.resolve(Modules.CACHE)
-    const calculation = await cachingModuleService.get(
-      key
-    )
+    const cachingModuleService = container.resolve(Modules.CACHING)
+    const calculation = await cachingModuleService.get({ key })
     return new StepResponse(calculation)
   }
 )

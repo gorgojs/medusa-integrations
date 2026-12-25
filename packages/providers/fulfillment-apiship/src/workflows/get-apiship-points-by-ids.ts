@@ -33,7 +33,7 @@ export const fetchApishipPointsByIdsStep = createStep(
 
     const points = await fetchApishipPointsByIds({
       listsApi,
-      cache: container.resolve(Modules.CACHE),
+      cache: container.resolve(Modules.CACHING),
       providerId: provider_id,
       pointIds: point_ids,
       fields,

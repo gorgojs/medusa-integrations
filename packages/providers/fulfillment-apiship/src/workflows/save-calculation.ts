@@ -3,6 +3,7 @@ import {
   createWorkflow
 } from "@medusajs/framework/workflows-sdk"
 import { Modules } from "@medusajs/framework/utils"
+import { APISHIP_CACHE_TTL } from "../lib/cache"
 
 export type SaveCalculationStepInput = {
   key: string
@@ -12,13 +13,9 @@ export type SaveCalculationStepInput = {
 
 export const saveCalculationStep = createStep(
   "save-calculation-step",
-  async ({key, data, ttl}: SaveCalculationStepInput, { container }) => {
-    const cachingModuleService = container.resolve(Modules.CACHE)
-    await cachingModuleService.set(
-      key,
-      data,
-      ttl
-    )
+  async ({ key, data, ttl = APISHIP_CACHE_TTL }: SaveCalculationStepInput, { container }) => {
+    const cachingModuleService = container.resolve(Modules.CACHING)
+    await cachingModuleService.set({ key, data, ttl })
   }
 )
 
