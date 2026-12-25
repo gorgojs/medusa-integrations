@@ -35,6 +35,7 @@ const LOCALE_DIRS = [
   'packages/providers/feed-yandex/src/admin/i18n/json',
   'packages/providers/fulfillment-apiship/src/admin/i18n/json',
   'packages/providers/payment-authorizenet/src/admin/i18n/json',
+  'packages/providers/payment-cloudpayments/src/admin/i18n/json',
   'packages/providers/payment-mollie/src/admin/i18n/json',
   'packages/providers/payment-robokassa/src/admin/i18n/json',
   'packages/providers/payment-paypal/src/admin/i18n/json',
