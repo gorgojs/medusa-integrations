@@ -47,6 +47,11 @@ export const paymentInfoMap: Record<string, PaymentInfo> = {
     title: "PayPal",
     icon: <PayPal />,
   },
+  pp_cloudpayments_cloudpayments: {
+    title: "CloudPayments",
+    subtitle: "Bank cards",
+    icon: <CreditCard />,
+  },
   pp_system_default: {
     title: "Manual Payment",
     icon: <CreditCard />,
@@ -97,17 +102,41 @@ export const isStripeLike = (providerId?: string) => {
   return providerId?.startsWith("pp_stripe_") || isMedusaPayments(providerId)
 }
 
+export const isCloudPayments = (providerId?: string) => {
+  return providerId?.startsWith("pp_cloudpayments_")
+}
+
 const paymentSessionDataBuilders: Array<{
   test: (providerId?: string) => boolean | undefined
   isReady?: (cart: HttpTypes.StoreCart) => boolean
-  build: (cart: HttpTypes.StoreCart) => Record<string, unknown>
-}> = []
+  build?: (cart: HttpTypes.StoreCart) => Record<string, unknown>
+  /**
+   * The provider's own pay button starts the payment session when the customer pays, so the
+   * checkout does not start one when the method is picked or the cart changes. For a provider
+   * whose session carries the amount the customer is charged, which has to be final by then.
+   * `isReady` still gates the pay button.
+   */
+  deferred?: boolean
+}> = [
+  {
+    // The session holds the widget parameters, the amount among them, so the pay button starts
+    // it right before the widget opens and picking CloudPayments makes no request.
+    test: isCloudPayments,
+    deferred: true,
+    isReady: (cart) =>
+      !!(cart.email && cart.shipping_address && cart.shipping_methods?.length),
+  },
+]
 
 export const buildPaymentSessionData = (
   providerId: string | undefined,
   cart: HttpTypes.StoreCart
 ) => {
-  return paymentSessionDataBuilders.find((b) => b.test(providerId))?.build(cart)
+  return paymentSessionDataBuilders.find((b) => b.test(providerId))?.build?.(cart)
+}
+
+export const isPaymentSessionDeferred = (providerId: string | undefined) => {
+  return !!paymentSessionDataBuilders.find((b) => b.test(providerId))?.deferred
 }
 
 export const isPaymentSessionReady = (

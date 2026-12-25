@@ -3,6 +3,7 @@
 import { loadStripe } from "@stripe/stripe-js/pure"
 import type { Stripe } from "@stripe/stripe-js"
 import type React from "react"
+import CloudPaymentsWrapper from "./cloudpayments-wrapper"
 import StripeWrapper from "./stripe-wrapper"
 import type { HttpTypes } from "@medusajs/types"
 import {
@@ -13,6 +14,8 @@ import {
 
 type PaymentWrapperProps = {
   cart: HttpTypes.StoreCart
+  /** The cart's region takes CloudPayments, so its widget script is needed. */
+  cloudPayments?: boolean
   children: React.ReactNode
 }
 
@@ -35,7 +38,25 @@ const getStripePromise = (key: string, stripeAccount?: string) => {
   return stripePromises.get(cacheKey)!
 }
 
-const PaymentWrapper: React.FC<PaymentWrapperProps> = ({ cart, children }) => {
+const PaymentWrapper: React.FC<PaymentWrapperProps> = ({
+  cart,
+  cloudPayments,
+  children,
+}) => {
+  const content = (
+    <StripePaymentWrapper cart={cart}>{children}</StripePaymentWrapper>
+  )
+
+  return cloudPayments ? (
+    <CloudPaymentsWrapper>{content}</CloudPaymentsWrapper>
+  ) : (
+    content
+  )
+}
+
+const StripePaymentWrapper: React.FC<
+  Omit<PaymentWrapperProps, "cloudPayments">
+> = ({ cart, children }) => {
   const paymentSession = cart.payment_collection?.payment_sessions?.find(
     (s) => s.status === "pending"
   )

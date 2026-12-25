@@ -4,6 +4,7 @@ import {
   reindexSearch,
   seedCategories,
   seedCollections,
+  seedExampleData,
   seedFulfillment,
   seedInventoryLevels,
   seedProductOptionMetadata,
@@ -37,4 +38,7 @@ export default async function initial_data_seed({
   await step(seedTranslations(container), "translations");
   await step(seedInventoryLevels(container), "inventory levels");
   await step(reindexSearch(container), "search index");
+
+  // Seed example related data
+  await step(seedExampleData(container), "example data");
 }

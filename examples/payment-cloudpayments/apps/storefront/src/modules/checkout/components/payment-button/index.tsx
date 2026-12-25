@@ -1,6 +1,7 @@
 "use client"
 
 import {
+  isCloudPayments,
   isManual,
   isPaymentSessionReady,
   isShippingMethodReady,
@@ -13,6 +14,7 @@ import { useCartUpdate } from "@modules/checkout/context/cart-update-context"
 import { useSelectedShippingOptionId } from "@modules/checkout/context/shipping-selection-context"
 import { useLocale, useTranslations } from "next-intl"
 import type React from "react"
+import CloudPaymentsPaymentButton from "./providers/cloudpayments"
 import ManualPaymentButton from "./providers/manual"
 import StripePaymentButton from "./providers/stripe"
 
@@ -84,6 +86,13 @@ const PaymentButton: React.FC<PaymentButtonProps> = ({
   switch (true) {
     case isStripeLike(activePaymentMethod):
       return <StripePaymentButton {...providerProps} />
+    case isCloudPayments(activePaymentMethod):
+      return (
+        <CloudPaymentsPaymentButton
+          {...providerProps}
+          providerId={activePaymentMethod}
+        />
+      )
     case isManual(activePaymentMethod):
       return <ManualPaymentButton {...providerProps} />
     default:

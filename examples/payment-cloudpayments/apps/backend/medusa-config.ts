@@ -3,6 +3,7 @@ import { defineConfig, loadEnv } from "@medusajs/framework/utils";
 loadEnv(process.env.NODE_ENV || "development", process.cwd());
 
 const isProd = process.env.NODE_ENV === "production";
+const CLOUDPAYMENTS_INTEGRATION_ID = "cloudpayments-1";
 const redisUrl = process.env.REDIS_URL;
 
 // create-medusa-app writes REDIS_URL into every generated .env whether Redis runs
@@ -94,6 +95,16 @@ module.exports = defineConfig({
       secure: process.env.COOKIE_SECURE === "true",
     },
   },
+  admin: {
+    vite: () => {
+      return {
+        // Used only during testing, do not enable in production
+        server: {
+          allowedHosts: true,
+        },
+      };
+    },
+  },
   featureFlags: {
     translation: true,
   },
@@ -105,8 +116,22 @@ module.exports = defineConfig({
         // Integration providers plug in here. Browse the catalog at
         // https://gorgojs.com/medusa/plugins?integrationModule=true or read
         // https://docs.gorgojs.com/medusa-modules/integration
-        providers: [],
+        providers: [
+          {
+            resolve:
+              "@gorgo/medusa-payment-cloudpayments/providers/integration-cloudpayments",
+            id: CLOUDPAYMENTS_INTEGRATION_ID,
+            options: {},
+          },
+        ],
       },
+    },
+    // Registered as its own plugin (not just referenced from `modules` below) so the
+    // Admin build discovers its extensions (the i18n bundle and the notification URLs
+    // widget) and the backend loads its webhook routes and subscribers.
+    {
+      resolve: "@gorgo/medusa-payment-cloudpayments",
+      options: {},
     },
     {
       resolve: "@gorgo/medusa-event-log",
@@ -126,6 +151,22 @@ module.exports = defineConfig({
   ],
   modules: [
     { resolve: "@medusajs/medusa/translation" },
+    {
+      resolve: "@medusajs/medusa/payment",
+      options: {
+        providers: [
+          {
+            resolve:
+              "@gorgo/medusa-payment-cloudpayments/providers/payment-cloudpayments",
+            id: "cloudpayments",
+            options: {
+              // must match the provider id used in the integration module above
+              id: CLOUDPAYMENTS_INTEGRATION_ID,
+            },
+          },
+        ],
+      },
+    },
     {
       resolve: "@medusajs/medusa/notification",
       options: {

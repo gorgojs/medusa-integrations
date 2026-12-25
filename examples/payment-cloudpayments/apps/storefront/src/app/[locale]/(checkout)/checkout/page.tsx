@@ -1,5 +1,7 @@
 import { retrieveCart } from "@lib/data/cart"
 import { retrieveCustomer } from "@lib/data/customer"
+import { listCartPaymentMethods } from "@lib/data/payment"
+import { isCloudPayments } from "@lib/constants"
 import PaymentWrapper from "@modules/checkout/components/payment-wrapper"
 import { CartUpdateProvider } from "@modules/checkout/context/cart-update-context"
 import { ShippingSelectionProvider } from "@modules/checkout/context/shipping-selection-context"
@@ -26,10 +28,17 @@ export default async function Checkout() {
     return notFound()
   }
 
-  const customer = await retrieveCustomer()
+  const [customer, paymentMethods] = await Promise.all([
+    retrieveCustomer(),
+    listCartPaymentMethods(cart.region?.id ?? ""),
+  ])
+  // the widget script loads only where the cart's region takes CloudPayments
+  const cloudPayments = (paymentMethods ?? []).some((method) =>
+    isCloudPayments(method.id)
+  )
 
   return (
-    <PaymentWrapper cart={cart}>
+    <PaymentWrapper cart={cart} cloudPayments={cloudPayments}>
       <CartUpdateProvider>
         <ShippingSelectionProvider>
           <div className="overflow-x-hidden">
