@@ -1,5 +1,15 @@
 # @gorgo/medusa-fulfillment-apiship
 
+## 2.4.0
+
+### Features
+
+- require medusa 2.24.0 by [@KaneFlak](https://github.com/KaneFlak) in [#575](https://github.com/gorgojs/medusa-integrations/pull/575) ([`3f0ab4e`](https://github.com/gorgojs/medusa-integrations/commit/3f0ab4ea89e6dafcb2202baa0b03bfe76fec5063))
+
+### Bug Fixes
+
+- cache apiship responses through the caching module by [@KaneFlak](https://github.com/KaneFlak) in [#575](https://github.com/gorgojs/medusa-integrations/pull/575) ([`7147f5d`](https://github.com/gorgojs/medusa-integrations/commit/7147f5da7d2f887300d3c4312c03f941b4de419b))
+
 ## 2.3.0
 
 ### Features
