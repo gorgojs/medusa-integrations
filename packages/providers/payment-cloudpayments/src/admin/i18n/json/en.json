@@ -1,0 +1,99 @@
+{
+  "cloudpayments": {
+    "name": "CloudPayments",
+    "description": "CloudPayments payment system",
+    "sections": {
+      "credentials": "Credentials",
+      "behavior": "Behavior",
+      "receipt": "54-FZ receipts through CloudKassir"
+    },
+    "fields": {
+      "publicId": "Public ID",
+      "apiSecret": "API Secret",
+      "capture": "One-stage payment",
+      "useReceipt": "Send receipts",
+      "taxation": "Taxation system",
+      "taxItemDefault": "VAT on goods",
+      "taxShippingDefault": "VAT on delivery",
+      "itemObject": "Payment subject",
+      "itemMethod": "Payment method sign",
+      "receiptMode": "Receipt scheme",
+      "inn": "INN",
+      "postSaleReceiptOn": "Send the second receipt"
+    },
+    "hints": {
+      "publicId": "Copy it from the site settings in the CloudPayments dashboard",
+      "apiSecret": "Copy it from the same site settings in the CloudPayments dashboard",
+      "capture": "Turned off, the money is held until you capture the payment in Admin",
+      "useReceipt": "CloudKassir has to be connected to your site in CloudPayments",
+      "taxation": "Can stay empty when your cash register has one taxation system",
+      "taxItemDefault": "Used for goods that have no tax rate in Medusa",
+      "taxShippingDefault": "Used for delivery that has no tax rate in Medusa",
+      "itemObject": "What you sell. Delivery always goes as a service",
+      "itemMethod": "For a single receipt. With prepayment the sign is set automatically",
+      "receiptMode": "The second receipt goes when the order is delivered or shipped",
+      "inn": "The INN your cash register is registered to, 10 or 12 digits",
+      "postSaleReceiptOn": "The order event that sends the full settlement receipt"
+    },
+    "vat": {
+      "none": "No VAT",
+      "0": "VAT 0%",
+      "5": "VAT 5%",
+      "7": "VAT 7%",
+      "10": "VAT 10%",
+      "22": "VAT 22%",
+      "105": "VAT 5/105",
+      "107": "VAT 7/107",
+      "110": "VAT 10/110",
+      "122": "VAT 22/122"
+    },
+    "taxation": {
+      "osn": "General (OSN)",
+      "usn_income": "Simplified, income",
+      "usn_income_outcome": "Simplified, income minus expenses",
+      "esn": "Unified agricultural tax",
+      "patent": "Patent"
+    },
+    "itemObjects": {
+      "1": "Goods",
+      "2": "Excisable goods",
+      "3": "Work",
+      "4": "Service",
+      "13": "Other payment subject"
+    },
+    "itemMethods": {
+      "1": "100% prepayment",
+      "2": "Partial prepayment",
+      "3": "Advance",
+      "4": "Full settlement",
+      "5": "Partial settlement and credit",
+      "6": "Transfer on credit",
+      "7": "Credit payment"
+    },
+    "receiptModes": {
+      "single": "One receipt",
+      "prepayment": "100% prepayment and a full settlement receipt"
+    },
+    "postSaleReceiptEvents": {
+      "delivery": "When the order is delivered",
+      "shipment": "When the order is shipped"
+    },
+    "notifications": {
+      "title": "Notification URLs",
+      "kinds": {
+        "check": "Check",
+        "pay": "Pay",
+        "fail": "Fail",
+        "confirm": "Confirm",
+        "refund": "Refund",
+        "cancel": "Cancel"
+      },
+      "markers": {
+        "required": "required",
+        "twoStage": "for two-stage payment",
+        "optional": "optional"
+      },
+      "format": "POST method, UTF-8 encoding, CloudPayments format"
+    }
+  }
+}

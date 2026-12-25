@@ -1,0 +1,2 @@
+// Temporary mark: the vendor mark replaces it together with the catalog icon in phase 11.
+export const CLOUDPAYMENTS_ICON = `data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNjQ3NDhiIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik03IDE4YTQuNSA0LjUgMCAwIDEtLjYtOC45NkE2IDYgMCAwIDEgMTggMTAuNSAzLjc1IDMuNzUgMCAwIDEgMTcuMjUgMThaIi8+PC9zdmc+`
