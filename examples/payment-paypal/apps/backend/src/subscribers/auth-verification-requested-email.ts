@@ -2,7 +2,7 @@ import type { SubscriberArgs, SubscriberConfig } from "@medusajs/framework";
 import type {
   ConfigModule,
   IAuthModuleService,
-  ICacheService,
+  ICachingModuleService,
   INotificationModuleService,
   Logger,
 } from "@medusajs/framework/types";
@@ -100,10 +100,10 @@ export default async function emailVerificationHandler({
     return;
   }
 
-  const cache = container.resolve(Modules.CACHE) as ICacheService;
+  const cache = container.resolve(Modules.CACHING) as ICachingModuleService;
   const hour = Math.floor(Date.now() / 3_600_000);
   const countKey = `email-verification:sent:${email.toLowerCase()}:${hour}`;
-  const sent = (await cache.get<number>(countKey)) ?? 0;
+  const sent: number = (await cache.get({ key: countKey }))?.sent ?? 0;
 
   if (sent >= MAX_EMAILS_PER_HOUR) {
     logger.warn(
@@ -111,7 +111,7 @@ export default async function emailVerificationHandler({
     );
     return;
   }
-  await cache.set(countKey, sent + 1, 3600);
+  await cache.set({ key: countKey, data: { sent: sent + 1 }, ttl: 3600 });
 
   const notificationService = container.resolve(
     Modules.NOTIFICATION,

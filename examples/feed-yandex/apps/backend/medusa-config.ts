@@ -35,8 +35,17 @@ const smtpProvider = {
 
 const redisModules = [
   {
-    resolve: "@medusajs/medusa/cache-redis",
-    options: { redisUrl: process.env.CACHE_REDIS_URL || redisUrl },
+    resolve: "@medusajs/medusa/caching",
+    options: {
+      providers: [
+        {
+          resolve: "@medusajs/medusa/caching-redis",
+          id: "caching-redis",
+          is_default: true,
+          options: { redisUrl: process.env.CACHE_REDIS_URL || redisUrl },
+        },
+      ],
+    },
   },
   {
     resolve: "@medusajs/medusa/event-bus-redis",
