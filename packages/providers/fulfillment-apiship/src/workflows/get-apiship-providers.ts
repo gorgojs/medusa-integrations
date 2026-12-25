@@ -13,6 +13,7 @@ import { validateApishipOptionsStep } from "./steps/validate-apiship-options"
 import { getApishipOptionsStep } from "./steps/get-apiship-options"
 import type { GetApishipOptionsMode } from "./steps/get-apiship-options"
 import { resolveApishipProviderIdStep } from "./steps/resolve-apiship-provider-id"
+import { APISHIP_CACHE_TTL } from "../lib/cache"
 import { createApishipClient } from "../lib/client"
 import { getApishipProviderIcon } from "../lib/provider-icons"
 
@@ -26,10 +27,10 @@ export const getApishipProvidersFromCacheStep = createStep(
     { key }: GetApishipProvidersFromCacheStepInput,
     { container }
   ) => {
-    const cachingModuleService = container.resolve(Modules.CACHE)
+    const cachingModuleService = container.resolve(Modules.CACHING)
 
     const providers =
-      (await cachingModuleService.get(key)) as ProviderObject[] | null
+      (await cachingModuleService.get({ key })) as ProviderObject[] | null
 
     return new StepResponse(providers)
   }
@@ -69,9 +70,9 @@ export type SaveProvidersToCacheStepInput = {
 export const saveProvidersToCacheStep = createStep(
   "save-providers-to-cache-step",
   async ({ key, data }: SaveProvidersToCacheStepInput, { container }) => {
-    const cachingModuleService = container.resolve(Modules.CACHE)
+    const cachingModuleService = container.resolve(Modules.CACHING)
 
-    await cachingModuleService.set(key, data)
+    await cachingModuleService.set({ key, data, ttl: APISHIP_CACHE_TTL })
   }
 )
 

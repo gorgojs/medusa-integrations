@@ -4,9 +4,9 @@ const makeCache = () => {
   const store = new Map<string, unknown>()
   return {
     store,
-    get: jest.fn(async (key: string) => store.get(key) ?? null),
-    set: jest.fn(async (key: string, value: unknown) => {
-      store.set(key, value)
+    get: jest.fn(async ({ key }: { key: string }) => store.get(key) ?? null),
+    set: jest.fn(async ({ key, data }: { key: string; data: object; ttl?: number }) => {
+      store.set(key, data)
     }),
   }
 }
@@ -67,5 +67,13 @@ describe("fetchApishipPointsByIds", () => {
 
     expect(points).toHaveLength(3)
     expect(listsApi.getListPoints).toHaveBeenCalledTimes(1)
+  })
+
+  it("keeps a chunk for 30 seconds, not for the hour the Caching Module defaults to", async () => {
+    const cache = makeCache()
+
+    await fetchApishipPointsByIds({ listsApi: makeListsApi(), cache, providerId: "int_apiship", pointIds: [1] })
+
+    expect(cache.set).toHaveBeenCalledWith(expect.objectContaining({ data: [{ id: 1 }], ttl: 30 }))
   })
 })

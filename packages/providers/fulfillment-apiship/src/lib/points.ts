@@ -1,4 +1,6 @@
+import type { ICachingModuleService } from "@medusajs/framework/types"
 import { hashObject } from "../providers/fulfillment-apiship/utils/hash"
+import { APISHIP_CACHE_TTL } from "./cache"
 
 const POINTS_CHUNK_SIZE = 100
 const POINTS_CONCURRENCY = 4
@@ -11,10 +13,7 @@ type PointsListsApi = {
   }) => Promise<{ data: { rows?: Record<string, any>[] } }>
 }
 
-type PointsCache = {
-  get: (key: string) => Promise<unknown>
-  set: (key: string, value: unknown) => Promise<unknown>
-}
+type PointsCache = Pick<ICachingModuleService, "get" | "set">
 
 export type FetchApishipPointsByIdsInput = {
   listsApi: PointsListsApi
@@ -40,7 +39,7 @@ export async function fetchApishipPointsByIds({
 
   const fetchChunk = async (chunk: string[]) => {
     const key = `apiship:points:${providerId}:${hashObject({ ids: chunk, fields })}`
-    const cached = await cache.get(key)
+    const cached = await cache.get({ key })
     if (Array.isArray(cached)) {
       return cached as Record<string, any>[]
     }
@@ -52,7 +51,7 @@ export async function fetchApishipPointsByIds({
     })
 
     const rows = data.rows ?? []
-    await cache.set(key, rows)
+    await cache.set({ key, data: rows, ttl: APISHIP_CACHE_TTL })
     return rows
   }
 

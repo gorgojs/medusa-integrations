@@ -14,6 +14,7 @@
  *   updateApishipOptionsWorkflow only replaces the plugin-owned connection list.
  */
 
+import { Modules } from "@medusajs/framework/utils"
 import { medusaIntegrationTestRunner } from "@medusajs/test-utils"
 import nock from "nock"
 import { upsertIntegrationWorkflow } from "@gorgo/medusa-integration"
@@ -588,6 +589,25 @@ medusaIntegrationTestRunner({
         })
 
         expect(result == null).toBe(true)
+      })
+
+      it("keeps a calculation for 30 seconds unless the caller sets a ttl", async () => {
+        const container = getContainer()
+        const set = jest.spyOn(container.resolve(Modules.CACHING), "set")
+
+        await saveCalculationWorkflow(container).run({
+          input: { key: "it_test_ttl_default", data: { price: 1 } },
+        })
+        await saveCalculationWorkflow(container).run({
+          input: { key: "it_test_ttl_day", data: { orderId: 1 }, ttl: 60 * 60 * 24 },
+        })
+
+        const ttls = set.mock.calls.map(([input]) => [input.key, input.ttl])
+        set.mockRestore()
+        expect(ttls).toEqual([
+          ["it_test_ttl_default", 30],
+          ["it_test_ttl_day", 86400],
+        ])
       })
     })
 
