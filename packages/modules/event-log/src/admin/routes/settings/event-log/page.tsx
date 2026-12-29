@@ -82,6 +82,8 @@ const P = {
 /** Columns the table sorts by; the API sorts by the same ones. Newest first by default. */
 const SORTABLE = ["time", "source", "level", "event"] as const
 const DEFAULT_SORTING = { id: "time", desc: true }
+/** How long Live at the top waits for more events before it reads the page again. */
+const FOLLOW_DELAY_MS = 500
 /** A run reads like a story, from its start. */
 const RUN_SORTING = { id: "time", desc: false }
 
@@ -302,6 +304,8 @@ const EventLogPage = () => {
   const events = useMemo(() => loaded.map((row) => row.event!), [loaded])
   const histogram = useLogHistogram(filterOf(query), !runView)
   const fresh = useLiveEvents(filterOf(query), live)
+  // Whether the first row of the table is in view; nothing is scrolled while the table is not shown.
+  const [atTop, setAtTop] = useState(true)
 
   const state = data?.state
   const hasFilters =
@@ -338,6 +342,18 @@ const EventLogPage = () => {
     fresh.reset()
     client.invalidateQueries({ queryKey: [EVENT_LOG_QUERY_KEY] })
   }
+
+  // Live at the top of the newest-first table shows new events as they come. Scrolled down, sorted
+  // another way or with a card open, they are counted in the bar, so the rows being read don't move.
+  const follow = live && (atTop || !total) && sorting.id === DEFAULT_SORTING.id && sorting.desc && !openId
+  const pending = follow && fresh.count > 0
+  useEffect(() => {
+    if (!pending) return
+    // A burst of events is read once.
+    const timer = setTimeout(refresh, FOLLOW_DELAY_MS)
+    return () => clearTimeout(timer)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [pending])
 
   const setPeriodPreset = (key: PeriodKey) => {
     setNow(Date.now())
@@ -680,6 +696,7 @@ const EventLogPage = () => {
         widths={COLUMN_WIDTHS}
         total={total}
         onRange={showRange}
+        onTopChange={setAtTop}
         resetKey={JSON.stringify(query)}
         footer={
           <div className="text-ui-fg-subtle txt-compact-small flex items-center justify-center gap-x-2 px-6 py-4">
@@ -802,7 +819,7 @@ const EventLogPage = () => {
             </div>
           </DataTable.Toolbar>
 
-          {live && fresh.count > 0 && (
+          {live && fresh.count > 0 && !follow && (
             <div className="bg-ui-bg-subtle flex flex-wrap items-center justify-between gap-2 px-6 py-2">
               <div className="flex items-center gap-x-2">
                 <span className="bg-ui-fg-interactive size-2 rounded-full" aria-hidden />

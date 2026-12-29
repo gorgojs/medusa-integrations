@@ -45,12 +45,14 @@ function scrollParent(node: HTMLElement | null): HTMLElement | null {
  * rows in view are in the DOM, between two spacer rows. The rows come from `instance`, each with
  * its position as its id; a position whose row has not come yet shows a skeleton row. Once the
  * scroll settles, `onRange` reports the positions in view, for their pages to be read.
+ * `onTopChange` says whether the first row is in view, not yet under the stuck header.
  */
 export function VirtualLogTable<T extends DataTableRowData>({
   instance,
   total,
   widths = {},
   onRange,
+  onTopChange,
   resetKey,
   footer,
 }: {
@@ -61,6 +63,8 @@ export function VirtualLogTable<T extends DataTableRowData>({
   widths?: Record<string, number | string>
   /** The first and last position in view, after the scroll settles. */
   onRange?: (first: number, last: number) => void
+  /** Whether the first row is in view, on every change of it. */
+  onTopChange?: (atTop: boolean) => void
   /** Another list: a new filter or order. The view goes back to the top of the table. */
   resetKey?: string
   footer?: ReactNode
@@ -85,6 +89,18 @@ export function VirtualLogTable<T extends DataTableRowData>({
     for (let sibling = el.parentElement; sibling && sibling !== scroller; sibling = sibling.parentElement) observer.observe(sibling)
     return () => observer.disconnect()
   }, [scroller])
+
+  useEffect(() => {
+    if (!scroller || !onTopChange) return
+    let last: boolean | undefined
+    const check = () => {
+      const atTop = scroller.scrollTop <= margin + 1
+      if (atTop !== last) onTopChange((last = atTop))
+    }
+    check()
+    scroller.addEventListener("scroll", check, { passive: true })
+    return () => scroller.removeEventListener("scroll", check)
+  }, [scroller, margin, onTopChange])
 
   const shownKey = useRef(resetKey)
   useLayoutEffect(() => {
