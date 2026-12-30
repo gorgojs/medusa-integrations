@@ -138,10 +138,21 @@ module.exports = defineConfig({
         providers: [],
       },
     },
-    // Registered as a plugin (not just referenced from `modules` below) so the admin
-    // build discovers its admin extensions, the feed management UI and its i18n bundle.
-    // Without this entry the feed module still works, but the Admin never gets a page
-    // to manage feeds from.
+    // The Feed Module stores the feeds, generates them on a schedule and adds
+    // Settings → Feeds to the Admin.
+    {
+      resolve: "@gorgo/medusa-feed",
+      options: {
+        providers: [
+          {
+            resolve: "@gorgo/medusa-feed-retailcrm/providers/feed-retailcrm",
+            id: "default",
+            options: {},
+          },
+        ],
+      },
+    },
+    // Registered as a plugin too, so the Admin build picks up the translations of its settings.
     {
       resolve: "@gorgo/medusa-feed-retailcrm",
       options: {},
@@ -149,7 +160,6 @@ module.exports = defineConfig({
   ],
   modules: [
     { resolve: "@medusajs/medusa/translation" },
-    { resolve: "@gorgo/medusa-feed-retailcrm/modules/retailcrm-feed" },
     {
       resolve: "@medusajs/medusa/notification",
       options: {

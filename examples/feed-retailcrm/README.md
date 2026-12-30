@@ -1,7 +1,7 @@
 # `@gorgo/medusa-feed-retailcrm` example
 
 Example for the [@gorgo/medusa-feed-retailcrm](https://www.npmjs.com/package/@gorgo/medusa-feed-retailcrm)
-plugin, scaffolded from the [Medusa DTC Starter](https://github.com/gorgojs/medusa-dtc-starter). Like
+plugin and the [Feed Module](https://www.npmjs.com/package/@gorgo/medusa-feed) it runs on, scaffolded from the [Medusa DTC Starter](https://github.com/gorgojs/medusa-dtc-starter). Like
 `all-integrations`, this example is backend-only. The plugin generates the catalog file in the backend and
 RetailCRM downloads it from there, so there is no `apps/storefront`. The backend lives in
 [`apps/backend`](./apps/backend) and is installed from the workspace root with yarn.
@@ -32,8 +32,8 @@ demo catalog and start the backend. There is no storefront to start here, so run
 
 ## Exporting a RetailCRM Feed
 
-1. Open the Admin at http://localhost:9000/app and go to **Settings → RetailCRM feeds**. Create a feed
-   with a title and a file name made of lowercase Latin letters, digits, hyphens and underscores. See
+1. Open the Admin at http://localhost:9000/app and go to **Settings → Feeds**. Create a feed
+   with the RetailCRM format, a title and a file name made of lowercase Latin letters, digits, hyphens and underscores. See
    [RetailCRM ICML Feed](https://docs.gorgojs.com/medusa-integrations/retailcrm-icml-feed).
 
 2. Open the feed and edit its settings. A feed cannot be generated until you choose a sales channel and
@@ -41,17 +41,17 @@ demo catalog and start the backend. There is no storefront to start here, so run
    calculated in that currency. The shop name, the company, the product link template and the units
    your products store weight and dimensions in are optional.
 
-3. The feed is generated on its own schedule, and can be launched by hand from the same page with
-   **Launch now**. Each run writes an ICML file into the local file store under `apps/backend/static`.
+3. A new feed is inactive. Edit it and turn on **Active** to have it generated on its own schedule, or
+   launch it by hand from the same page with **Launch now**. Each run writes an ICML file into the local file store under `apps/backend/static`.
 
 4. The file is served from the backend at:
 
    ```text
-   {MEDUSA_BACKEND_URL}/retailcrm-feeds/{FEED_ID}/{FILE_NAME}.xml
+   {MEDUSA_BACKEND_URL}/feeds/{FEED_ID}/{FILE_NAME}.xml
    ```
 
    The route appends `.xml` to the file name stored on the feed, so a feed whose file name is
-   `catalog` is served at `/retailcrm-feeds/{FEED_ID}/catalog.xml`. The Admin shows the link as
+   `catalog` is served at `/feeds/{FEED_ID}/catalog.xml`. The Admin shows the link as
    **Feed link** once the file has been generated.
 
 5. RetailCRM downloads that link over the public internet, so serve the backend through a tunnel
@@ -70,8 +70,8 @@ The plugin is backend-only, so the whole integration is three files.
 
 | File | Change |
 |---|---|
-| [`apps/backend/medusa-config.ts`](./apps/backend/medusa-config.ts) | Registers the feed module, the plugin itself so the Admin build picks up its feed UI and i18n, and a local file provider for development, since the starter only configures S3 and only in production |
-| [`apps/backend/package.json`](./apps/backend/package.json) | Adds the plugin, the tunnel scripts and `predev` to link a locally published copy of the plugin before `dev` starts |
+| [`apps/backend/medusa-config.ts`](./apps/backend/medusa-config.ts) | Registers the Feed Module with the RetailCRM provider, the plugin itself so the Admin build picks up its translations, and a local file provider for development, since the starter only configures S3 and only in production |
+| [`apps/backend/package.json`](./apps/backend/package.json) | Adds the module and the plugin, the tunnel scripts and `predev` to link their locally published copies before `dev` starts |
 | [`apps/backend/.env.template`](./apps/backend/.env.template) | Points `DB_NAME` at `medusa_feed_retailcrm`, drops the storefront onboarding variable, since there is no storefront, and documents `MEDUSA_BACKEND_URL` |
 
 The seed scripts are the starter's own and are not changed, so the seed creates no feed. Create one
