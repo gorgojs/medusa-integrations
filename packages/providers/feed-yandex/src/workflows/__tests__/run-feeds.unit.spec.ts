@@ -296,12 +296,13 @@ describe("runFeedsWorkflow", () => {
       expect(xml).toContain("<offers/>")
     })
 
-    it.skip("lists a product that belongs to two selected categories once", async () => {
+    it("lists a product that belongs to two selected categories once", async () => {
       const { xml } = await generate([
         makeProduct({ id: "prod_both", title: "Hybrid", category_ids: ["pcat_shoes", "pcat_boots"] }),
       ])
 
       expect(offerBlocks(xml)).toHaveLength(1)
+      expect(xml).toContain("<categoryId>pcat_shoes</categoryId>")
     })
   })
 

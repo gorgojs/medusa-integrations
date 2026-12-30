@@ -78,9 +78,13 @@ export const GenerateFeedFilesStep = createStep(
       }
 
       const offers: any[] = []
+      // Offer ids must be unique, so a product goes under its first selected category only.
+      const offerIds = new Set<string>()
 
       for (const [categoryId, products] of categoryProductsMap.entries()) {
         for (const product of products) {
+          if (offerIds.has(product.id)) continue
+          offerIds.add(product.id)
           const offer: Record<string, any> = {
             id: product.id,
             name: product.title,
