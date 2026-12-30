@@ -9,22 +9,24 @@ import {
   toast,
   usePrompt,
 } from "@medusajs/ui"
-import { EllipsisHorizontal, PencilSquare, Trash, Spinner } from "@medusajs/icons"
-import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query"
+import { EllipsisHorizontal, Trash, Spinner } from "@medusajs/icons"
+import { useMutation, useQueryClient } from "@tanstack/react-query"
 import { useTranslation } from "react-i18next"
 import { useNavigate, useParams } from "react-router-dom"
-import { useState, type ReactNode } from "react"
+import { useState } from "react"
 import { FetchError } from "@medusajs/js-sdk"
 import { JsonViewSection, LayoutComposer } from "@medusajs/dashboard/components"
 import { sdk } from "../../../../lib/sdk"
 import { toModuleProviderId } from "../../../../lib/provider-id"
 import { IntegrationIcon } from "../../../../components/integration-icon"
-import { IntegrationFieldValue } from "../../../../components/integration-form/field-value"
-import { EditSectionDrawer } from "../../../../components/integration-form/edit-section-drawer"
-import { isFieldVisible } from "../../../../components/integration-form/visibility"
+import { IntegrationSettings } from "../../../../components/integration-form/integration-settings"
+import { IntegrationSettingsSection } from "../../../../components/integration-form/settings-section"
+import { SectionRow } from "../../../../components/section-row"
 import { LicenseSummary } from "../../../../components/license-summary"
 import { IntegrationEventLogSection } from "../../../../components/integration-event-log-section"
+import { useIntegration } from "../../../../lib/integrations"
 import { useLicenseStatus } from "../../../../lib/license"
+import { registerIntegrationSettingsSlot } from "../../../../lib/settings-slot"
 import { invalidateChanges } from "../../../../lib/changes"
 import { IntegrationHistorySection } from "../../../../components/history/history-section"
 import { ChangeDrawer, useChangeParam } from "../../../../components/history/change-drawer"
@@ -35,20 +37,11 @@ import {
   JSON_VIEW_SECTION_ENTRY,
   METADATA_SECTION_ENTRY,
 } from "../../../../../lib/page-layout"
-import type { AdminIntegrationResponse, IntegrationSectionData, UiSection } from "../../../../../types"
+import type { IntegrationSectionData, UiSection } from "../../../../../types"
 
-/**
- * A Medusa-admin section row: label on the left, value on the right. A value without spaces, such as an
- * ID or a URL, breaks wherever it has to instead of running out of the section.
- */
-const Row = ({ label, children }: { label: string; children: ReactNode }) => (
-  <div className="text-ui-fg-subtle grid grid-cols-2 px-6 py-4 [overflow-wrap:anywhere]">
-    <Text size="small" weight="plus" leading="compact">
-      {label}
-    </Text>
-    <div className="flex items-center gap-x-2">{children}</div>
-  </div>
-)
+// Admin imports every plugin's entry before it renders, so other plugins find the component by then.
+// Registered here, in a module the entry imports: a bundler could drop a file of its own as unused.
+registerIntegrationSettingsSlot(IntegrationSettings)
 
 const EditPage = () => {
   const { t } = useTranslation("gorgo")
@@ -56,15 +49,11 @@ const EditPage = () => {
   const qc = useQueryClient()
   const navigate = useNavigate()
   const prompt = usePrompt()
-  const [editingSection, setEditingSection] = useState<string | null>(null)
   const [editingMetadata, setEditingMetadata] = useState(false)
   const { changeId, open: openChange, close: closeChange } = useChangeParam()
 
   // Single query: the resource endpoint returns descriptor (UI schema) + current values.
-  const { data, isLoading } = useQuery({
-    queryKey: ["integration", provider_id],
-    queryFn: () => sdk.client.fetch<AdminIntegrationResponse>(`/admin/integrations/${provider_id}`),
-  })
+  const { data, isLoading } = useIntegration(provider_id)
 
   // Display query of its own: a free integration simply has no entry and shows no license block.
   const { data: licenseData } = useLicenseStatus()
@@ -173,11 +162,6 @@ const EditPage = () => {
 
   const license = licenseData?.packages.find((entry) => entry.identifiers.includes(descriptor.identifier))
 
-  const editing = descriptor.sections.find((s) => s.id === editingSection) ?? null
-  // Secret keys with a stored value — per field, so only the actually-set secrets render as
-  // "configured" (••••••) and skip the "required" hint; unset ones still prompt to fill.
-  const configuredSecrets = new Set<string>(record?.configured_secrets ?? [])
-
   // Data handed to provider-supplied custom-section widgets (injected via LayoutComposer's
   // per-plugin zone). Secrets are never included.
   const sectionData: IntegrationSectionData = {
@@ -189,35 +173,12 @@ const EditPage = () => {
 
   const renderSection = (section: UiSection) => (
     <LayoutComposer.Entry id={section.id}>
-      <Container key={section.id} className="divide-y p-0">
-        <div className="flex items-center justify-between px-6 py-4">
-          <Heading level="h2">{t(section.title)}</Heading>
-          <DropdownMenu>
-            <DropdownMenu.Trigger asChild>
-              <IconButton size="small" variant="transparent">
-                <EllipsisHorizontal />
-              </IconButton>
-            </DropdownMenu.Trigger>
-            <DropdownMenu.Content>
-              <DropdownMenu.Item className="gap-x-2" onClick={() => setEditingSection(section.id)}>
-                <PencilSquare className="text-ui-fg-subtle" />
-                {t("integration.actions.edit")}
-              </DropdownMenu.Item>
-            </DropdownMenu.Content>
-          </DropdownMenu>
-        </div>
-        {section.fields
-          .filter((f) => isFieldVisible(f, (record?.values as Record<string, unknown>) ?? {}))
-          .map((f) => (
-            <Row key={f.name} label={t(f.label)}>
-              <IntegrationFieldValue
-                field={f}
-                value={record?.values?.[f.name] ?? f.default}
-                secretConfigured={configuredSecrets.has(f.name)}
-              />
-            </Row>
-          ))}
-      </Container>
+      <IntegrationSettingsSection
+        key={section.id}
+        providerId={provider_id!}
+        section={section}
+        record={record ?? null}
+      />
     </LayoutComposer.Entry>
   )
 
@@ -337,11 +298,11 @@ const EditPage = () => {
             {license && <LicenseSummary entry={license} />}
           </div>
 
-          <Row label={t("integration.labels.category")}>
+          <SectionRow label={t("integration.labels.category")}>
             <Badge size="2xsmall" color="grey">
               {t(`integration.categories.${descriptor.category}`)}
             </Badge>
-          </Row>
+          </SectionRow>
         </Container>
       </LayoutComposer.Entry>
 
@@ -374,18 +335,6 @@ const EditPage = () => {
       )}
 
       <ChangeDrawer changeId={changeId} onClose={closeChange} />
-
-      {editing && (
-        <EditSectionDrawer
-          key={editing.id}
-          open
-          onOpenChange={(open) => !open && setEditingSection(null)}
-          providerId={provider_id!}
-          section={editing}
-          values={record?.values ?? {}}
-          configuredSecrets={record?.configured_secrets ?? []}
-        />
-      )}
     </>
   )
 
@@ -418,12 +367,7 @@ const EditPage = () => {
 const IntegrationBreadcrumb = ({ params }: { params: { provider_id?: string } }) => {
   const { t } = useTranslation("gorgo")
   const providerId = params.provider_id
-  const { data } = useQuery({
-    queryKey: ["integration", providerId],
-    queryFn: () =>
-      sdk.client.fetch<AdminIntegrationResponse>(`/admin/integrations/${providerId}`),
-    enabled: !!providerId,
-  })
+  const { data } = useIntegration(providerId)
   const descriptor = data?.descriptor
   if (!descriptor) return <></>
   const name = t(descriptor.displayName)

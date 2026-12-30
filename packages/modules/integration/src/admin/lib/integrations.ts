@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query"
 import { sdk } from "./sdk"
-import type { AdminIntegrationListResponse } from "../../types"
+import type { AdminIntegrationListResponse, AdminIntegrationResponse } from "../../types"
 
 /**
  * Every registered integration. The list is short, and its names and descriptions are translated
@@ -11,5 +11,14 @@ export function useIntegrationOverview() {
     queryKey: ["integration-overview"],
     queryFn: () =>
       sdk.client.fetch<AdminIntegrationListResponse>("/admin/integrations", { query: { limit: 1000 } }),
+  })
+}
+
+/** One integration: its descriptor (UI schema) and current values. */
+export function useIntegration(providerId: string | undefined) {
+  return useQuery({
+    queryKey: ["integration", providerId],
+    queryFn: () => sdk.client.fetch<AdminIntegrationResponse>(`/admin/integrations/${providerId}`),
+    enabled: !!providerId,
   })
 }
