@@ -23,7 +23,8 @@
   "scripts": {
     "build": "medusa build && node scripts/copy-migration-data.js",
     "start": "medusa start",
-    "dev": "medusa develop",
+    "predev": "yalc add @gorgo/medusa-monitoring",
+    "dev": "yarn predev && yarn && medusa develop",
     "seed": "medusa exec ./src/migration-scripts/initial-data-seed.ts",
     "lint": "medusa lint",
     "test:integration:http": "TEST_TYPE=integration:http NODE_OPTIONS=--experimental-vm-modules jest --silent=false --runInBand --forceExit",
@@ -31,6 +32,7 @@
     "test:unit": "TEST_TYPE=unit NODE_OPTIONS=--experimental-vm-modules jest --silent --runInBand --forceExit"
   },
   "dependencies": {
+    "@gorgo/medusa-monitoring": "file:.yalc/@gorgo/medusa-monitoring",
     "@medusajs/admin-sdk": "2.25.7",
     "@medusajs/admin-shared": "2.25.7",
     "@medusajs/caching": "2.25.7",

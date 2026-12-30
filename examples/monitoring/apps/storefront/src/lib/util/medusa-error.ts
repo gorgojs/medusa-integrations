@@ -18,10 +18,12 @@ export default function medusaError(error: unknown): never {
 
     const clean = String(message ?? "").trim()
 
-    throw new Error(clean ? clean.charAt(0).toUpperCase() + clean.slice(1) : "")
+    throw new Error(clean ? clean.charAt(0).toUpperCase() + clean.slice(1) : "", {
+      cause: error,
+    })
   } else if (err.request) {
-    throw new Error("Network error")
+    throw new Error("Network error", { cause: error })
   } else {
-    throw new Error(err.message ?? "")
+    throw new Error(err.message ?? "", { cause: error })
   }
 }

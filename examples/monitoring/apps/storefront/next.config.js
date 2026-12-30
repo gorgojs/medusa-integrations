@@ -1,6 +1,7 @@
 const path = require("path")
 const checkEnvVariables = require("./check-env-variables")
 const createNextIntlPlugin = require("next-intl/plugin")
+const { withSentryConfig } = require("@sentry/nextjs/config")
 
 const withNextIntl = createNextIntlPlugin()
 
@@ -110,4 +111,10 @@ const nextConfig = {
   },
 }
 
-module.exports = withNextIntl(nextConfig)
+// Errors go to Gorgo Monitoring, so the build uploads nothing to Sentry and
+// sends it no telemetry.
+module.exports = withSentryConfig(withNextIntl(nextConfig), {
+  silent: true,
+  telemetry: false,
+  sourcemaps: { disable: true },
+})

@@ -1,3 +1,4 @@
+import { rememberRequestId } from "@lib/monitoring/request-id"
 import { getLocaleHeader } from "@lib/util/get-locale-header"
 import Medusa, { type FetchArgs, type FetchInput } from "@medusajs/js-sdk"
 
@@ -44,5 +45,19 @@ sdk.client.fetch = async <T>(
     ...init,
     headers: newHeaders,
   }
-  return originalFetch(input, init)
+
+  // Next.js keys its cache by the headers too, so a fresh id would make every
+  // cached request a miss.
+  if (init.cache === "force-cache") {
+    return originalFetch(input, init)
+  }
+
+  const requestId = crypto.randomUUID()
+  init.headers = { ...newHeaders, "x-request-id": requestId }
+  try {
+    return await originalFetch<T>(input, init)
+  } catch (error) {
+    rememberRequestId(error, requestId)
+    throw error
+  }
 }
