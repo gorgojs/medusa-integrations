@@ -83,11 +83,31 @@ describe("deleteFeedFilesWorkflow", () => {
     expect(result).toEqual(["feed_a", "feed_b"])
   })
 
-  it.skip("decodes a percent-encoded file name before deleting the file", async () => {
+  it("decodes a percent-encoded file name before deleting the file", async () => {
     const { fileService } = await deleteFilesOf([
       makeFeed({ id: "feed_a", file_path: "http://localhost:9000/static/1700000000001-summer%20sale.xml.gz" }),
     ])
 
     expect(fileService.deleteFiles).toHaveBeenCalledWith(["1700000000001-summer sale.xml.gz"])
+  })
+
+  it("decodes a Cyrillic file name before deleting the file", async () => {
+    const { fileService } = await deleteFilesOf([
+      makeFeed({
+        id: "feed_a",
+        file_path: new URL("1700000000001-обувь.xml.gz", "http://localhost:9000/static/").toString(),
+      }),
+    ])
+
+    expect(fileService.deleteFiles).toHaveBeenCalledWith(["1700000000001-обувь.xml.gz"])
+  })
+
+  it("keeps a file name that is not valid percent-encoding", async () => {
+    const { fileService, feedService } = await deleteFilesOf([
+      makeFeed({ id: "feed_a", file_path: "http://localhost:9000/static/1700000000001-sale-50%.xml.gz" }),
+    ])
+
+    expect(fileService.deleteFiles).toHaveBeenCalledWith(["1700000000001-sale-50%.xml.gz"])
+    expect(feedService.feeds.get("feed_a")!.file_path).toBe("")
   })
 })

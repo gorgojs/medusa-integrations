@@ -13,6 +13,15 @@ import { deleteFilesWorkflow } from "@medusajs/medusa/core-flows"
 
 export type GetFeedFilesIdsStepInput = string[]
 
+/** The local file provider leaves a bare `%` in the url, such a name is returned as is. */
+const decodeFileName = (fileName: string) => {
+  try {
+    return decodeURIComponent(fileName)
+  } catch {
+    return fileName
+  }
+}
+
 export const getFeedFilesIdsStep = createStep(
   'get-feed-files-ids-step',
   async (ids: GetFeedFilesIdsStepInput, { container }) => {
@@ -30,7 +39,7 @@ export const getFeedFilesIdsStep = createStep(
         const cleanPath = path.split('?')[0].split('#')[0]
         const parts = cleanPath.split('/')
         const fileName = parts[parts.length - 1]
-        return fileName.includes('.') ? fileName : null
+        return fileName.includes('.') ? decodeFileName(fileName) : null
       })
       .filter((fileName): fileName is string => fileName !== null)
     return new StepResponse(feedFilesIds)
