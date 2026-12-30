@@ -3,8 +3,8 @@ import path from "path"
 
 import { medusaIntegrationTestRunner } from "@medusajs/test-utils"
 import { updateProductsWorkflow } from "@medusajs/medusa/core-flows"
-import { runRetailcrmFeedsWorkflow } from "@gorgo/medusa-feed-retailcrm/workflows"
-import { RETAILCRM_FEED_MODULE } from "@gorgo/medusa-feed-retailcrm/modules/retailcrm-feed"
+import { runFeedsWorkflow } from "@gorgo/medusa-feed/workflows"
+import { FEED_MODULE } from "@gorgo/medusa-feed/modules/feed"
 
 import { createAdminHeaders } from "../helpers/admin"
 import { seedCatalog, type SeededCatalog } from "../helpers/catalog"
@@ -76,7 +76,7 @@ medusaIntegrationTestRunner({
         const secondKey = second.data.result.file_key
         expect(secondKey).not.toBe(firstKey)
         expect(second.data.result.previous_file_key).toBe(firstKey)
-        expect(second.data.retailcrm_feed.file_key).toBe(secondKey)
+        expect(second.data.feed.file_key).toBe(secondKey)
 
         expect(fileExists(secondKey)).toBe(true)
         expect(fileExists(firstKey)).toBe(false)
@@ -91,7 +91,7 @@ medusaIntegrationTestRunner({
 
       it("regenerates the feeds that are due when run with no ids, and only those", async () => {
         const container = getContainer()
-        const service: any = container.resolve(RETAILCRM_FEED_MODULE)
+        const service: any = container.resolve(FEED_MODULE)
         const settings = feedSettings(catalog.salesChannelId)
 
         const due = await createFeed(api, headers, {
@@ -124,13 +124,13 @@ medusaIntegrationTestRunner({
         const inactiveKey = inactiveFirst.data.result.file_key
 
         // The schedule of "due" has passed, the one of "fresh" has not.
-        await service.updateRetailcrmFeeds([
+        await service.updateFeeds([
           { id: due.id, last_export_at: new Date(Date.now() - 2 * HOUR) },
           { id: inactive.id, last_export_at: new Date(Date.now() - 2 * HOUR) },
         ])
         await renameProduct("Renamed by the schedule")
 
-        const { result } = await runRetailcrmFeedsWorkflow(container).run({
+        const { result } = await runFeedsWorkflow(container).run({
           input: { ids: [] },
         })
 
@@ -148,7 +148,7 @@ medusaIntegrationTestRunner({
         expect(fileExists(freshKey)).toBe(true)
         expect(fileExists(inactiveKey)).toBe(true)
 
-        const stored = await service.listRetailcrmFeeds({
+        const stored = await service.listFeeds({
           id: [due.id, fresh.id, inactive.id],
         })
         const byId = new Map(stored.map((feed: any) => [feed.id, feed]))
@@ -172,7 +172,7 @@ medusaIntegrationTestRunner({
       it("generates nothing when no feed is due", async () => {
         const container = getContainer()
 
-        const { result } = await runRetailcrmFeedsWorkflow(container).run({
+        const { result } = await runFeedsWorkflow(container).run({
           input: { ids: [] },
         })
 
@@ -181,7 +181,7 @@ medusaIntegrationTestRunner({
 
       it("records the error, keeps the previous file and leaves no unfinished file when generation fails", async () => {
         const container = getContainer()
-        const service: any = container.resolve(RETAILCRM_FEED_MODULE)
+        const service: any = container.resolve(FEED_MODULE)
 
         const feed = await createFeed(api, headers, {
           title: "Fails later",
@@ -204,20 +204,20 @@ medusaIntegrationTestRunner({
         expect(second.status).toBe(200)
         expect(second.data.result).toMatchObject({ id: feed.id, status: "failed" })
         expect(second.data.result.error).toMatch(/hook failed on purpose/)
-        expect(second.data.retailcrm_feed.file_key).toBe(firstKey)
-        expect(second.data.retailcrm_feed.last_error).toMatch(/hook failed on purpose/)
-        expect(second.data.retailcrm_feed.last_error_at).toBeTruthy()
+        expect(second.data.feed.file_key).toBe(firstKey)
+        expect(second.data.feed.last_error).toMatch(/hook failed on purpose/)
+        expect(second.data.feed.last_error_at).toBeTruthy()
 
         expect(fileExists(firstKey)).toBe(true)
         expect(filesOf(feed.file_name)).toEqual([firstKey])
-        const stored = await service.retrieveRetailcrmFeed(feed.id)
+        const stored = await service.retrieveFeed(feed.id)
         expect(stored.file_key).toBe(firstKey)
 
         // The next run succeeds and clears the error.
         const third = await launchFeed(api, headers, feed.id)
         expect(third.data.result.status).toBe("generated")
-        expect(third.data.retailcrm_feed.last_error).toBeNull()
-        expect(third.data.retailcrm_feed.last_error_at).toBeNull()
+        expect(third.data.feed.last_error).toBeNull()
+        expect(third.data.feed.last_error_at).toBeNull()
         expect(fileExists(firstKey)).toBe(false)
       })
     })

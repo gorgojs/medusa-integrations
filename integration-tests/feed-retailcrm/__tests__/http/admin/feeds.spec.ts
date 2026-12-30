@@ -6,6 +6,7 @@ import {
   downloadFeed,
   fileExists,
   launchFeed,
+  PROVIDER_ID,
   removeUploads,
 } from "../../helpers/feed"
 
@@ -13,7 +14,7 @@ jest.setTimeout(120 * 1000)
 
 medusaIntegrationTestRunner({
   testSuite: ({ api, getContainer }) => {
-    describe("/admin/retailcrm-feeds", () => {
+    describe("/admin/feeds", () => {
       let headers: Record<string, string>
 
       const failure = { validateStatus: () => true }
@@ -25,18 +26,18 @@ medusaIntegrationTestRunner({
       afterAll(removeUploads)
 
       it("requires authentication", async () => {
-        const res = await api.get("/admin/retailcrm-feeds", failure)
+        const res = await api.get("/admin/feeds", failure)
 
         expect(res.status).toBe(401)
       })
 
-      describe("GET /admin/retailcrm-feeds", () => {
+      describe("GET /admin/feeds", () => {
         it("returns an empty list", async () => {
-          const res = await api.get("/admin/retailcrm-feeds", { headers })
+          const res = await api.get("/admin/feeds", { headers })
 
           expect(res.status).toBe(200)
           expect(res.data).toEqual({
-            retailcrm_feeds: [],
+            feeds: [],
             count: 0,
             limit: 20,
             offset: 0,
@@ -47,35 +48,49 @@ medusaIntegrationTestRunner({
           await createFeed(api, headers, { title: "First", file_name: "first" })
           await createFeed(api, headers, { title: "Second", file_name: "second" })
 
-          const all = await api.get("/admin/retailcrm-feeds", { headers })
+          const all = await api.get("/admin/feeds", { headers })
           expect(all.data.count).toBe(2)
-          expect(all.data.retailcrm_feeds.map((feed: any) => feed.title)).toEqual([
+          expect(all.data.feeds.map((feed: any) => feed.title)).toEqual([
             "Second",
             "First",
           ])
 
-          const page = await api.get("/admin/retailcrm-feeds?limit=1&offset=1", {
+          const page = await api.get("/admin/feeds?limit=1&offset=1", {
             headers,
           })
           expect(page.data.count).toBe(2)
           expect(page.data.limit).toBe(1)
           expect(page.data.offset).toBe(1)
-          expect(page.data.retailcrm_feeds).toHaveLength(1)
-          expect(page.data.retailcrm_feeds[0].title).toBe("First")
+          expect(page.data.feeds).toHaveLength(1)
+          expect(page.data.feeds[0].title).toBe("First")
+        })
+
+        it("finds no linked feeds when there are none", async () => {
+          await createFeed(api, headers, { title: "Own", file_name: "own" })
+
+          const linked = await api.get("/admin/feeds?linked=true", { headers })
+          expect(linked.data).toMatchObject({ feeds: [], count: 0 })
+
+          const own = await api.get("/admin/feeds?linked=false", { headers })
+          expect(own.data.count).toBe(1)
         })
       })
 
-      describe("POST /admin/retailcrm-feeds", () => {
+      describe("POST /admin/feeds", () => {
         it("creates a feed from a flat body with defaults", async () => {
           const res = await api.post(
-            "/admin/retailcrm-feeds",
-            { title: "Main feed", file_name: "main-feed" },
+            "/admin/feeds",
+            { provider_id: PROVIDER_ID, title: "Main feed", file_name: "main-feed" },
             { headers }
           )
 
           expect(res.status).toBe(200)
-          expect(res.data.retailcrm_feed).toMatchObject({
-            id: expect.stringMatching(/^rcfeed_/),
+          expect(res.data.feed).toMatchObject({
+            id: expect.any(String),
+            provider_id: PROVIDER_ID,
+            integration_id: null,
+            provider_connected: true,
+            public_path: null,
             title: "Main feed",
             file_name: "main-feed",
             file_key: null,
@@ -121,6 +136,14 @@ medusaIntegrationTestRunner({
 
         it.each([
           ["an empty title", { title: " ", file_name: "ok" }],
+          [
+            "a provider that is not registered",
+            { provider_id: "fd_other_default", title: "Bad", file_name: "bad" },
+          ],
+          [
+            "a setting the format does not have",
+            { title: "Bad", file_name: "bad", settings: { utm: "x" } },
+          ],
           ["a missing file name", { title: "No file" }],
           ["a file name that is not URL-safe", { title: "Bad", file_name: "Bad Name.xml" }],
           [
@@ -153,19 +176,19 @@ medusaIntegrationTestRunner({
           ],
           ["a zero schedule", { title: "Bad", file_name: "bad", schedule: 0 }],
         ])("rejects %s", async (_name, body) => {
-          const res = await api.post("/admin/retailcrm-feeds", body, {
+          const res = await api.post("/admin/feeds", { provider_id: PROVIDER_ID, ...(body as object) }, {
             headers,
             ...failure,
           })
 
           expect(res.status).toBe(400)
 
-          const list = await api.get("/admin/retailcrm-feeds", { headers })
+          const list = await api.get("/admin/feeds", { headers })
           expect(list.data.count).toBe(0)
         })
       })
 
-      describe("GET /admin/retailcrm-feeds/:id", () => {
+      describe("GET /admin/feeds/:id", () => {
         it("returns the feed with its settings", async () => {
           const created = await createFeed(api, headers, {
             title: "Readable",
@@ -173,12 +196,12 @@ medusaIntegrationTestRunner({
             settings: { company: "Company" },
           })
 
-          const res = await api.get(`/admin/retailcrm-feeds/${created.id}`, {
+          const res = await api.get(`/admin/feeds/${created.id}`, {
             headers,
           })
 
           expect(res.status).toBe(200)
-          expect(res.data.retailcrm_feed).toMatchObject({
+          expect(res.data.feed).toMatchObject({
             id: created.id,
             title: "Readable",
             settings: { company: "Company" },
@@ -186,7 +209,7 @@ medusaIntegrationTestRunner({
         })
 
         it("returns 404 for an unknown feed", async () => {
-          const res = await api.get("/admin/retailcrm-feeds/rcfeed_missing", {
+          const res = await api.get("/admin/feeds/feed_missing", {
             headers,
             ...failure,
           })
@@ -195,7 +218,7 @@ medusaIntegrationTestRunner({
         })
       })
 
-      describe("POST /admin/retailcrm-feeds/:id", () => {
+      describe("POST /admin/feeds/:id", () => {
         it("updates the feed", async () => {
           const created = await createFeed(api, headers, {
             title: "Before",
@@ -204,7 +227,7 @@ medusaIntegrationTestRunner({
           })
 
           const res = await api.post(
-            `/admin/retailcrm-feeds/${created.id}`,
+            `/admin/feeds/${created.id}`,
             {
               title: "After",
               is_active: true,
@@ -215,7 +238,7 @@ medusaIntegrationTestRunner({
           )
 
           expect(res.status).toBe(200)
-          expect(res.data.retailcrm_feed).toMatchObject({
+          expect(res.data.feed).toMatchObject({
             id: created.id,
             title: "After",
             file_name: "before",
@@ -224,10 +247,28 @@ medusaIntegrationTestRunner({
             settings: { company: "New company", currency_code: "rub" },
           })
 
-          const stored = await api.get(`/admin/retailcrm-feeds/${created.id}`, {
+          const stored = await api.get(`/admin/feeds/${created.id}`, {
             headers,
           })
-          expect(stored.data.retailcrm_feed.title).toBe("After")
+          expect(stored.data.feed.title).toBe("After")
+        })
+
+        it("clears a setting that the new settings leave out", async () => {
+          const created = await createFeed(api, headers, {
+            title: "Cleared",
+            file_name: "cleared",
+            settings: { company: "Company", currency_code: "rub" },
+          })
+
+          await api.post(
+            `/admin/feeds/${created.id}`,
+            { settings: { currency_code: "usd" } },
+            { headers }
+          )
+
+          const stored = await api.get(`/admin/feeds/${created.id}`, { headers })
+          expect(stored.data.feed.settings.currency_code).toBe("usd")
+          expect(stored.data.feed.settings.company ?? null).toBeNull()
         })
 
         it("rejects invalid settings and keeps the feed as it was", async () => {
@@ -238,21 +279,21 @@ medusaIntegrationTestRunner({
           })
 
           const res = await api.post(
-            `/admin/retailcrm-feeds/${created.id}`,
+            `/admin/feeds/${created.id}`,
             { settings: { currency_code: "ruble" } },
             { headers, ...failure }
           )
 
           expect(res.status).toBe(400)
 
-          const stored = await api.get(`/admin/retailcrm-feeds/${created.id}`, {
+          const stored = await api.get(`/admin/feeds/${created.id}`, {
             headers,
           })
-          expect(stored.data.retailcrm_feed.settings.currency_code).toBe("rub")
+          expect(stored.data.feed.settings.currency_code).toBe("rub")
         })
       })
 
-      describe("POST /admin/retailcrm-feeds/:id/launch", () => {
+      describe("POST /admin/feeds/:id/launch", () => {
         it("answers 400 when the sales channel and the currency are not chosen", async () => {
           const created = await createFeed(api, headers, {
             title: "Incomplete",
@@ -264,10 +305,10 @@ medusaIntegrationTestRunner({
           expect(res.status).toBe(400)
           expect(res.data.message).toMatch(/Settings incomplete/)
 
-          const stored = await api.get(`/admin/retailcrm-feeds/${created.id}`, {
+          const stored = await api.get(`/admin/feeds/${created.id}`, {
             headers,
           })
-          expect(stored.data.retailcrm_feed.file_key).toBeNull()
+          expect(stored.data.feed.file_key).toBeNull()
         })
 
         it("answers 400 when only the currency is missing", async () => {
@@ -283,7 +324,7 @@ medusaIntegrationTestRunner({
         })
 
         it("answers 404 for an unknown feed", async () => {
-          const res = await launchFeed(api, headers, "rcfeed_missing")
+          const res = await launchFeed(api, headers, "feed_missing")
 
           expect(res.status).toBe(404)
         })
@@ -301,16 +342,16 @@ medusaIntegrationTestRunner({
           expect(res.data.result).toMatchObject({
             id: created.id,
             status: "generated",
-            offers: 0,
+            items: 0,
           })
-          expect(res.data.retailcrm_feed.file_key).toBe(res.data.result.file_key)
-          expect(res.data.retailcrm_feed.last_export_at).toBeTruthy()
-          expect(res.data.retailcrm_feed.last_error).toBeNull()
+          expect(res.data.feed.file_key).toBe(res.data.result.file_key)
+          expect(res.data.feed.last_export_at).toBeTruthy()
+          expect(res.data.feed.last_error).toBeNull()
           expect(fileExists(res.data.result.file_key)).toBe(true)
         })
       })
 
-      describe("POST /admin/retailcrm-feeds/:id/delete-file", () => {
+      describe("POST /admin/feeds/:id/delete-file", () => {
         it("deletes the file and keeps the feed", async () => {
           const created = await createFeed(api, headers, {
             title: "File to delete",
@@ -322,13 +363,13 @@ medusaIntegrationTestRunner({
           expect(fileExists(fileKey)).toBe(true)
 
           const res = await api.post(
-            `/admin/retailcrm-feeds/${created.id}/delete-file`,
+            `/admin/feeds/${created.id}/delete-file`,
             {},
             { headers }
           )
 
           expect(res.status).toBe(200)
-          expect(res.data.retailcrm_feed).toMatchObject({
+          expect(res.data.feed).toMatchObject({
             id: created.id,
             file_key: null,
           })
@@ -337,7 +378,7 @@ medusaIntegrationTestRunner({
           const download = await downloadFeed(api, created.id, "file-to-delete")
           expect(download.status).toBe(404)
 
-          const stored = await api.get(`/admin/retailcrm-feeds/${created.id}`, {
+          const stored = await api.get(`/admin/feeds/${created.id}`, {
             headers,
           })
           expect(stored.status).toBe(200)
@@ -350,17 +391,17 @@ medusaIntegrationTestRunner({
           })
 
           const res = await api.post(
-            `/admin/retailcrm-feeds/${created.id}/delete-file`,
+            `/admin/feeds/${created.id}/delete-file`,
             {},
             { headers }
           )
 
           expect(res.status).toBe(200)
-          expect(res.data.retailcrm_feed.file_key).toBeNull()
+          expect(res.data.feed.file_key).toBeNull()
         })
       })
 
-      describe("DELETE /admin/retailcrm-feeds/:id", () => {
+      describe("DELETE /admin/feeds/:id", () => {
         it("deletes the feed and its file", async () => {
           const created = await createFeed(api, headers, {
             title: "To delete",
@@ -371,25 +412,25 @@ medusaIntegrationTestRunner({
           const fileKey = launched.data.result.file_key
           expect(fileExists(fileKey)).toBe(true)
 
-          const res = await api.delete(`/admin/retailcrm-feeds/${created.id}`, {
+          const res = await api.delete(`/admin/feeds/${created.id}`, {
             headers,
           })
 
           expect(res.status).toBe(200)
           expect(res.data).toEqual({
             id: created.id,
-            object: "retailcrm_feed",
+            object: "feed",
             deleted: true,
           })
           expect(fileExists(fileKey)).toBe(false)
 
-          const stored = await api.get(`/admin/retailcrm-feeds/${created.id}`, {
+          const stored = await api.get(`/admin/feeds/${created.id}`, {
             headers,
             ...failure,
           })
           expect(stored.status).toBe(404)
 
-          const list = await api.get("/admin/retailcrm-feeds", { headers })
+          const list = await api.get("/admin/feeds", { headers })
           expect(list.data.count).toBe(0)
         })
       })

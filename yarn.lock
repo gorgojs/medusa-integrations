@@ -1993,7 +1993,9 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@gorgo/it-feed-retailcrm@workspace:integration-tests/feed-retailcrm"
   dependencies:
+    "@gorgo/medusa-feed": "workspace:*"
     "@gorgo/medusa-feed-retailcrm": "workspace:*"
+    "@gorgo/medusa-integration": "workspace:*"
     "@medusajs/framework": "npm:2.25.1"
     "@medusajs/medusa": "npm:2.25.1"
     "@medusajs/test-utils": "npm:2.25.1"

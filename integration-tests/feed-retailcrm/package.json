@@ -8,7 +8,9 @@
     "test": "yarn run -T turbo run test:integration:http test:integration:modules"
   },
   "dependencies": {
+    "@gorgo/medusa-feed": "workspace:*",
     "@gorgo/medusa-feed-retailcrm": "workspace:*",
+    "@gorgo/medusa-integration": "workspace:*",
     "@medusajs/framework": "2.25.1",
     "@medusajs/medusa": "2.25.1",
     "@medusajs/test-utils": "2.25.1",

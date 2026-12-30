@@ -34,6 +34,7 @@ medusaIntegrationTestRunner({
       let headers: Record<string, string>
       let catalog: SeededCatalog
       let feed: Record<string, any>
+      let pageSizes: number[]
       let launched: any
       let download: any
       let icml: ParsedIcml
@@ -52,7 +53,9 @@ medusaIntegrationTestRunner({
           file_name: "catalog",
           settings: feedSettings(catalog.salesChannelId),
         })
+        pageSizes = (globalThis as any).feedPageSizes = []
         launched = await launchFeed(api, headers, feed.id)
+        delete (globalThis as any).feedPageSizes
         download = await downloadFeed(api, feed.id, "catalog")
         icml = parseIcml(download.data)
         offerByVariant = new Map(icml.offers.map((offer) => [offer["@_id"], offer]))
@@ -72,15 +75,19 @@ medusaIntegrationTestRunner({
           id: feed.id,
           status: "generated",
           products: catalog.channelProductCount,
-          offers: catalog.channelVariantCount,
+          items: catalog.channelVariantCount,
           skipped: 0,
         })
-        expect(launched.data.retailcrm_feed.file_key).toBe(
+        expect(launched.data.feed.file_key).toBe(
           launched.data.result.file_key
         )
-        expect(launched.data.retailcrm_feed.last_export_at).toBeTruthy()
-        expect(launched.data.retailcrm_feed.last_error).toBeNull()
+        expect(launched.data.feed.last_export_at).toBeTruthy()
+        expect(launched.data.feed.last_error).toBeNull()
         expect(fileExists(launched.data.result.file_key)).toBe(true)
+      })
+
+      it("reads the catalog 100 products at a time", () => {
+        expect(pageSizes).toEqual([100, catalog.channelProductCount - 100])
       })
 
       it("serves the file by the public link as UTF-8 XML", () => {

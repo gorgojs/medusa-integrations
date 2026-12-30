@@ -1,35 +1,42 @@
 import { medusaIntegrationTestRunner } from "@medusajs/test-utils"
-import { RETAILCRM_FEED_MODULE } from "@gorgo/medusa-feed-retailcrm/modules/retailcrm-feed"
+import { FEED_MODULE } from "@gorgo/medusa-feed/modules/feed"
 
 import { createAdminHeaders } from "../../helpers/admin"
-import { createFeed, downloadFeed, launchFeed, removeUploads } from "../../helpers/feed"
+import {
+  createFeed,
+  downloadFeed,
+  launchFeed,
+  PROVIDER_ID,
+  removeUploads,
+} from "../../helpers/feed"
 import { parseIcml } from "../../helpers/xml"
 
 jest.setTimeout(120 * 1000)
 
 medusaIntegrationTestRunner({
   testSuite: ({ api, getContainer }) => {
-    describe("GET /retailcrm-feeds/:id/:fileName", () => {
+    describe("GET /feeds/:id/:fileName", () => {
       const failure = { validateStatus: () => true }
 
       afterAll(removeUploads)
 
       it("returns 404 for a feed that does not exist", async () => {
-        const res = await api.get("/retailcrm-feeds/rcfeed_missing/feed.xml", failure)
+        const res = await api.get("/feeds/feed_missing/feed.xml", failure)
 
         expect(res.status).toBe(404)
       })
 
       it("returns 404 for a feed without a file", async () => {
-        const service: any = getContainer().resolve(RETAILCRM_FEED_MODULE)
-        const created = await service.createRetailcrmFeeds({
+        const service: any = getContainer().resolve(FEED_MODULE)
+        const created = await service.createFeeds({
+          provider_id: PROVIDER_ID,
           title: "Feed without a file",
           file_name: "no-file",
           is_active: false,
           schedule: 30,
         })
 
-        const res = await api.get(`/retailcrm-feeds/${created.id}/no-file.xml`, failure)
+        const res = await api.get(`/feeds/${created.id}/no-file.xml`, failure)
 
         expect(res.status).toBe(404)
       })
@@ -46,7 +53,7 @@ medusaIntegrationTestRunner({
         expect((await downloadFeed(api, feed.id, "named")).status).toBe(200)
 
         for (const name of ["other.xml", "named", "named.xml.gz", "named.XML"]) {
-          const res = await api.get(`/retailcrm-feeds/${feed.id}/${name}`, failure)
+          const res = await api.get(`/feeds/${feed.id}/${name}`, failure)
           expect(res.status).toBe(404)
         }
       })
@@ -86,7 +93,7 @@ medusaIntegrationTestRunner({
         expect((await downloadFeed(api, feed.id, "deleted-file")).status).toBe(200)
 
         const deleted = await api.post(
-          `/admin/retailcrm-feeds/${feed.id}/delete-file`,
+          `/admin/feeds/${feed.id}/delete-file`,
           {},
           { headers }
         )

@@ -5,6 +5,12 @@ import { CURRENCY, PRODUCT_URL_TEMPLATE } from "./catalog"
 
 type Api = any
 
+/** The registration whose feeds are created through `/admin/feeds`. */
+export const PROVIDER_ID = "fd_retailcrm-feed_default"
+/** The registration that takes its settings from the integration below. */
+export const LINKED_PROVIDER_ID = "fd_retailcrm-feed_linked"
+export const INTEGRATION_ID = "int_retailcrm-feed_linked"
+
 export const feedSettings = (salesChannelId: string) => ({
   shop_name: "Test shop",
   company: "Test company",
@@ -20,24 +26,29 @@ export const createFeed = async (
   headers: Record<string, string>,
   body: Record<string, unknown>
 ) => {
-  const res = await api.post("/admin/retailcrm-feeds", body, { headers })
+  const res = await api.post(
+    "/admin/feeds",
+    { provider_id: PROVIDER_ID, ...body },
+    { headers }
+  )
   expect(res.status).toBe(200)
-  return res.data.retailcrm_feed as Record<string, any>
+  return res.data.feed as Record<string, any>
 }
 
 export const launchFeed = (
   api: Api,
   headers: Record<string, string>,
   id: string
-) => api.post(
-    `/admin/retailcrm-feeds/${id}/launch`,
+) =>
+  api.post(
+    `/admin/feeds/${id}/launch`,
     {},
     { headers, validateStatus: () => true }
   )
 
 /** Downloads the feed through the public route, as RetailCRM does. */
 export const downloadFeed = (api: Api, id: string, fileName: string) =>
-  api.get(`/retailcrm-feeds/${id}/${fileName}.xml`, {
+  api.get(`/feeds/${id}/${fileName}.xml`, {
     responseType: "text",
     transformResponse: (data: string) => data,
     validateStatus: () => true,

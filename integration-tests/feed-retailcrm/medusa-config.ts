@@ -5,6 +5,8 @@ loadEnv(process.env.NODE_ENV || "test", process.cwd())
 module.exports = defineConfig({
   projectConfig: {
     databaseUrl: process.env.DATABASE_URL,
+    // No scheduled jobs: the specs run them themselves, so a run never lands in the middle of a test.
+    workerMode: "server",
     http: {
       storeCors: process.env.STORE_CORS || "http://localhost:8000",
       adminCors: process.env.ADMIN_CORS || "http://localhost:9000",
@@ -14,9 +16,6 @@ module.exports = defineConfig({
     },
   },
   modules: [
-    {
-      resolve: "@gorgo/medusa-feed-retailcrm/modules/retailcrm-feed",
-    },
     {
       resolve: "@medusajs/medusa/file",
       options: {
@@ -34,6 +33,38 @@ module.exports = defineConfig({
     },
   ],
   plugins: [
+    {
+      resolve: "@gorgo/medusa-integration",
+      options: {
+        encryptionKey: process.env.INTEGRATION_ENCRYPTION_KEY || "supersecret",
+        providers: [
+          {
+            resolve: "@gorgo/medusa-feed-retailcrm/providers/integration-retailcrm-feed",
+            id: "linked",
+            options: {},
+          },
+        ],
+      },
+    },
+    {
+      resolve: "@gorgo/medusa-feed",
+      options: {
+        providers: [
+          // Feeds of this one are created through /admin/feeds.
+          {
+            resolve: "@gorgo/medusa-feed-retailcrm/providers/feed-retailcrm",
+            id: "default",
+            options: {},
+          },
+          // This one takes its settings from the integration above.
+          {
+            resolve: "@gorgo/medusa-feed-retailcrm/providers/feed-retailcrm",
+            id: "linked",
+            options: { id: "linked" },
+          },
+        ],
+      },
+    },
     {
       resolve: "@gorgo/medusa-feed-retailcrm",
       options: {},
