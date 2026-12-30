@@ -120,7 +120,7 @@ export const GenerateFeedFilesStep = createStep(
         company: feed.settings?.company || "-",
         url: feed.settings?.url || "-",
         platform: feed.settings?.platform || "-",
-        categories: feed.settings?.categories || [],
+        categories: (feed.settings?.categories as Category[] ?? []).map(({ id, parentId, value }) => ({ id, parentId, name: value })),
         offers,
       }
       const ymlString = yml(YmlObject, { validate: false }).end({ pretty: true })

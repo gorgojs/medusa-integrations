@@ -128,7 +128,7 @@ describe("runFeedsWorkflow", () => {
       expect(xml).toMatch(/<category id="pcat_boots" parentId="pcat_shoes"[ />]/)
     })
 
-    it.skip("writes each category name as the element text", async () => {
+    it("writes each category name as the element text", async () => {
       const { xml } = await generate()
 
       expect(section(xml, "categories")).toBe(
