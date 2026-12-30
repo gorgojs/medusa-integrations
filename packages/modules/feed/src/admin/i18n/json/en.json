@@ -1,0 +1,99 @@
+{
+  "feed": {
+    "general": {
+      "active": "Active",
+      "inactive": "Inactive",
+      "success": "Success",
+      "error": "Error",
+      "warning": "Warning",
+      "yes": "Yes",
+      "no": "No"
+    },
+    "actions": {
+      "create": "Create",
+      "edit": "Edit",
+      "delete": "Delete",
+      "deleteFile": "Delete file",
+      "save": "Save",
+      "cancel": "Cancel",
+      "launchNow": "Launch now",
+      "openIntegration": "Open integration"
+    },
+    "list": {
+      "title": "Feeds",
+      "empty": "No feeds yet",
+      "emptyDescription": "Create a feed to export your catalog to a file.",
+      "noProviders": "No feed formats are connected",
+      "noProvidersDescription": "Add a feed provider to the plugin's options in medusa-config.",
+      "allLinked": "The settings of your feeds are in Integrations."
+    },
+    "create": {
+      "title": "Create feed",
+      "description": "A feed exports your catalog to a file and keeps it up to date."
+    },
+    "edit": {
+      "title": "Edit feed"
+    },
+    "details": {
+      "title": "General",
+      "notGenerated": "Not generated yet",
+      "notConnected": "Provider not connected",
+      "notConnectedHint": "This feed is no longer generated, because its provider is not in medusa-config or gets its settings from another place. The link to the last file still works.",
+      "linked": "The settings of this feed are in Integrations.",
+      "missing": "Fill in the required settings to generate the feed.",
+      "inactiveHint": "The feed is inactive and is not generated on schedule, so its file goes out of date. To turn it on, edit the feed."
+    },
+    "sections": {
+      "file": "File and schedule"
+    },
+    "fields": {
+      "id": "ID",
+      "title": "Title",
+      "provider": "Format",
+      "fileName": "File name",
+      "link": "Feed link",
+      "lastExport": "Last generation",
+      "lastError": "Last error",
+      "status": "Status",
+      "schedule": "Schedule"
+    },
+    "hints": {
+      "fileName": "Part of the feed link. Use lowercase Latin letters, digits, hyphens and underscores.",
+      "schedule": "How often the feed file is generated again.",
+      "active": "An inactive feed is not generated on schedule."
+    },
+    "placeholders": {
+      "provider": "Select a format",
+      "salesChannelId": "Sales channel ID, for example sc_01JZ",
+      "currencyCode": "Currency code, for example usd",
+      "sales_channel": "Select a sales channel",
+      "currency": "Select a currency",
+      "enum": "Select a value",
+      "none": "Not selected"
+    },
+    "schedules": {
+      "10": "Every 10 minutes",
+      "30": "Every 30 minutes",
+      "60": "Every hour",
+      "120": "Every 2 hours",
+      "180": "Every 3 hours",
+      "360": "Every 6 hours",
+      "720": "Every 12 hours",
+      "1440": "Once a day",
+      "other": "Every {{minutes}} min"
+    },
+    "toasts": {
+      "created": "The feed was created",
+      "saved": "Changes saved",
+      "launched": "The feed was generated",
+      "launchBusy": "The feed is already being generated. Try again in a minute.",
+      "fileDeleted": "The feed file was deleted",
+      "deleted": "The feed was deleted"
+    },
+    "prompts": {
+      "title": "Are you sure?",
+      "deleteFeed": "You are about to delete the feed and its file. This action cannot be undone.",
+      "deleteFile": "You are about to delete the feed file. The link will not work until the next generation."
+    }
+  }
+}
