@@ -13,6 +13,7 @@ This repository is organized as a Yarn v4 monorepo with shared workspaces for pl
 │   ├── event-log/
 │   ├── feed-yandex/
 │   ├── fulfillment-apiship/
+│   ├── monitoring/
 │   ├── payment-robokassa/
 │   ├── payment-tkassa/
 │   └── payment-yookassa/
@@ -39,6 +40,7 @@ This repository is organized as a Yarn v4 monorepo with shared workspaces for pl
 │   └── utils/
 │       ├── event-logger/
 │       ├── license/
+│       ├── monitoring/
 │       └── telemetry/
 ├── scripts/
 └── docs/                            # documentation content (built by gorgo/packages/docs)
@@ -121,6 +123,7 @@ Commits must follow [Conventional Commits](https://www.conventionalcommits.org/)
 - Package scope from `packages/utils/` (folder name as-is):
   - `event-logger`
   - `license`
+  - `monitoring`
   - `telemetry`
 - Repo-level:
   - `deps`

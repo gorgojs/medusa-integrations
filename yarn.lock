@@ -2442,6 +2442,25 @@ __metadata:
   languageName: unknown
   linkType: soft
 
+"@gorgo/medusa-monitoring@workspace:packages/utils/monitoring":
+  version: 0.0.0-use.local
+  resolution: "@gorgo/medusa-monitoring@workspace:packages/utils/monitoring"
+  dependencies:
+    "@medusajs/framework": "npm:^2.23.0"
+    "@swc/core": "npm:^1.7.28"
+    "@swc/jest": "npm:^0.2.36"
+    "@types/jest": "npm:^29.5.13"
+    "@types/node": "npm:^20.0.0"
+    jest: "npm:^29.7.0"
+    typescript: "npm:^5.6.2"
+    winston: "npm:^3.8.2"
+    winston-transport: "npm:^4.9.0"
+    yalc: "npm:^1.0.0-pre.53"
+  peerDependencies:
+    "@medusajs/framework": ^2.23.0
+  languageName: unknown
+  linkType: soft
+
 "@gorgo/medusa-payment-authorizenet@workspace:*, @gorgo/medusa-payment-authorizenet@workspace:packages/providers/payment-authorizenet":
   version: 0.0.0-use.local
   resolution: "@gorgo/medusa-payment-authorizenet@workspace:packages/providers/payment-authorizenet"
@@ -18238,7 +18257,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"winston@npm:^3.9.0":
+"winston@npm:^3.8.2, winston@npm:^3.9.0":
   version: 3.19.0
   resolution: "winston@npm:3.19.0"
   dependencies:
