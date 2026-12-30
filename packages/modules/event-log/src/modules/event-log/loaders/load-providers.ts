@@ -11,6 +11,7 @@ import {
   type EventLogModuleOptions,
   type EventLogProviderRegistration,
 } from "../types"
+import { trackStarted } from "./track-started"
 
 /**
  * Picks the storage Admin reads from. One readable storage is the default by itself; several need
@@ -101,4 +102,6 @@ export default async ({ container, options, logger }: LoaderOptions<EventLogModu
   providers.publish()
 
   if (typeof process?.once === "function") process.once("beforeExit", () => void providers.flush())
+
+  trackStarted(entries, registrations)
 }
