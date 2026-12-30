@@ -1,0 +1,135 @@
+# RetailCRM ICML feed, authored by Gorgo. See example.yml for the fully-annotated template.
+#
+# Hidden until the package is on npm: set `active: true` with its first release.
+
+identifier: "retailcrm-feed"
+npm: "@gorgo/medusa-feed-retailcrm"
+category: "feed"
+author: "gorgo"
+displayName:
+  en: "RetailCRM ICML Feed"
+  ru: "ICML-фид RetailCRM"
+shortDescription:
+  en: "The ICML catalog file that RetailCRM (Simla.com) loads products from"
+  ru: "Файл каталога ICML, из которого RetailCRM загружает товары"
+icon: "retailcrm-feed.svg"
+repository: "https://github.com/gorgojs/medusa-integrations"
+docsUrl: "https://docs.gorgojs.com/medusa-integrations/retailcrm-icml-feed"
+docsSnippet:
+  en: |
+    ## Install
+
+    ```bash
+    # with npm
+    npm install @gorgo/medusa-feed @gorgo/medusa-feed-retailcrm
+    # or with yarn
+    yarn add @gorgo/medusa-feed @gorgo/medusa-feed-retailcrm
+    # or with pnpm
+    pnpm add @gorgo/medusa-feed @gorgo/medusa-feed-retailcrm
+    ```
+
+    ## Use
+
+    Add the following to your Medusa configuration. The feed's `options.id` is the `id` of the integration:
+
+    ```medusa-config.ts
+    module.exports = defineConfig({
+      plugins: [
+        {
+          resolve: "@gorgo/medusa-integration",
+          options: {
+            encryptionKey: process.env.INTEGRATION_ENCRYPTION_KEY,
+            providers: [
+              {
+                resolve: "@gorgo/medusa-feed-retailcrm/providers/integration-retailcrm-feed",
+                id: "retailcrm-1",
+                options: {},
+              },
+            ],
+          },
+        },
+        {
+          resolve: "@gorgo/medusa-feed",
+          options: {
+            providers: [
+              {
+                resolve: "@gorgo/medusa-feed-retailcrm/providers/feed-retailcrm",
+                id: "default",
+                options: { id: "retailcrm-1" },
+              },
+            ],
+          },
+        },
+        {
+          resolve: "@gorgo/medusa-feed-retailcrm",
+          options: {},
+        },
+      ],
+    })
+    ```
+
+    Then run the migrations with `npx medusa db:migrate` and restart the server.
+
+    ## Set up
+
+    1. Open **Settings → Integrations → RetailCRM ICML feed**.
+    2. Fill in the file name, the sales channel and the currency.
+  ru: |
+    ## Установка
+
+    ```bash
+    # with npm
+    npm install @gorgo/medusa-feed @gorgo/medusa-feed-retailcrm
+    # or with yarn
+    yarn add @gorgo/medusa-feed @gorgo/medusa-feed-retailcrm
+    # or with pnpm
+    pnpm add @gorgo/medusa-feed @gorgo/medusa-feed-retailcrm
+    ```
+
+    ## Подключение
+
+    Добавьте следующий код в конфигурацию Medusa. В `options.id` фида указан `id` интеграции:
+
+    ```medusa-config.ts
+    module.exports = defineConfig({
+      plugins: [
+        {
+          resolve: "@gorgo/medusa-integration",
+          options: {
+            encryptionKey: process.env.INTEGRATION_ENCRYPTION_KEY,
+            providers: [
+              {
+                resolve: "@gorgo/medusa-feed-retailcrm/providers/integration-retailcrm-feed",
+                id: "retailcrm-1",
+                options: {},
+              },
+            ],
+          },
+        },
+        {
+          resolve: "@gorgo/medusa-feed",
+          options: {
+            providers: [
+              {
+                resolve: "@gorgo/medusa-feed-retailcrm/providers/feed-retailcrm",
+                id: "default",
+                options: { id: "retailcrm-1" },
+              },
+            ],
+          },
+        },
+        {
+          resolve: "@gorgo/medusa-feed-retailcrm",
+          options: {},
+        },
+      ],
+    })
+    ```
+
+    Затем примените миграции командой `npx medusa db:migrate` и перезапустите сервер.
+
+    ## Настройка
+
+    1. Откройте **Настройки → Интеграции → ICML-фид RetailCRM**.
+    2. Заполните имя файла, канал продаж и валюту.
+active: false
