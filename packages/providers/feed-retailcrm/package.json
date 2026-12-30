@@ -14,9 +14,6 @@
   ],
   "exports": {
     "./package.json": "./package.json",
-    "./workflows": "./.medusa/server/src/workflows/index.js",
-    "./.medusa/server/src/modules/*": "./.medusa/server/src/modules/*/index.js",
-    "./modules/*": "./.medusa/server/src/modules/*/index.js",
     "./providers/*": "./.medusa/server/src/providers/*/index.js",
     "./*": "./.medusa/server/src/*.js",
     "./admin": {
@@ -52,6 +49,8 @@
     "@gorgo/telemetry": "^1.4.1"
   },
   "devDependencies": {
+    "@gorgo/medusa-feed": "workspace:*",
+    "@gorgo/medusa-integration": "^2.3.6",
     "@medusajs/admin-sdk": "^2.23.0",
     "@medusajs/cli": "^2.23.0",
     "@medusajs/framework": "^2.23.0",
@@ -77,22 +76,20 @@
     "yalc": "^1.0.0-pre.53"
   },
   "peerDependencies": {
+    "@gorgo/medusa-feed": ">=0.1.0 <1.0.0",
+    "@gorgo/medusa-integration": "^2.0.0",
     "@medusajs/admin-sdk": "^2.23.0",
     "@medusajs/cli": "^2.23.0",
     "@medusajs/framework": "^2.23.0",
     "@medusajs/icons": "^2.23.0",
-    "@medusajs/js-sdk": "^2.23.0",
     "@medusajs/medusa": "^2.23.0",
     "@medusajs/test-utils": "^2.23.0",
-    "@medusajs/ui": "^4.3.0",
-    "@tanstack/react-query": "^5.0.0",
-    "date-fns": "^3.6.0",
-    "i18next": "^27.1.1",
-    "i18next-browser-languagedetector": "^7.2.0",
-    "i18next-http-backend": "^2.4.2",
-    "react-i18next": "^18.0.1",
-    "react-router-dom": "^6.30.4 || ^7.0.0",
-    "zod": "^4.0.2"
+    "@medusajs/ui": "^4.3.0"
+  },
+  "peerDependenciesMeta": {
+    "@gorgo/medusa-integration": {
+      "optional": true
+    }
   },
   "engines": {
     "node": "^22.23.4 || ^24.22.1 || >=26.12.1"

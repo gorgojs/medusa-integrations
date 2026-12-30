@@ -12,7 +12,7 @@ RetailCRM ICML Feed Generator for Medusa
   <a href="https://docs.gorgojs.com/medusa-integrations/retailcrm-icml-feed">Documentation</a> |
   <a href="https://gorgojs.com/medusa/plugins/gorgo-medusa-feed-retailcrm">Catalog</a>
   <br/>
-  A Medusa plugin that exports the catalog of a sales channel to an <a href="https://docs.retailcrm.ru/developers/modules/icml/">ICML</a> file that RetailCRM loads its products from.
+  A Feed Module provider that exports the catalog of a sales channel to an <a href="https://docs.retailcrm.ru/developers/modules/icml/">ICML</a> file that RetailCRM loads its products from.
   <br/>
   <a href="https://github.com/gorgojs/medusa-integrations/blob/HEAD/packages/providers/feed-retailcrm/README.ru.md">Читать README на русском ↗</a>
 </p>
@@ -51,8 +51,8 @@ RetailCRM ICML Feed Generator for Medusa
 - **Values RetailCRM Accepts:** The plugin cuts text to RetailCRM's length limits and leaves out values in a format RetailCRM rejects, logging each one.
 - **Large Catalogs:** The plugin reads the catalog 100 products at a time and streams the file to the File Module, so it never holds all products or the whole file in memory.
 - **Scheduled and Manual Generation:** The plugin generates each feed again on its own interval, from 10 minutes to 1 day, and on demand with **Launch now**.
-- **Offer Hook:** The `setOffers` workflow hook lets your project change the offers before the plugin writes them, for example to add a vendor or a VAT rate.
-- **Admin UI:** Create and manage feeds in Medusa Admin under **Settings → RetailCRM feeds**.
+- **Offer Hook:** The `setItems` workflow hook of the Feed Module lets your project change the offers before the plugin writes them, for example to add a vendor or a VAT rate.
+- **Admin UI:** Create and manage feeds in Medusa Admin under **Settings → Feeds**, or keep a feed's settings with your other integrations in the [Integration Module](https://docs.gorgojs.com/medusa-modules/integration).
 
 ## What Is ICML
 
@@ -74,23 +74,30 @@ The [Maintenance](https://docs.gorgojs.com/resources/maintenance) page explains 
 ## Installation
 
 ```bash
-yarn add @gorgo/medusa-feed-retailcrm
+yarn add @gorgo/medusa-feed @gorgo/medusa-feed-retailcrm
 # or
-npm install @gorgo/medusa-feed-retailcrm
+npm install @gorgo/medusa-feed @gorgo/medusa-feed-retailcrm
 ```
 
 ## Configuration
 
-Register the feed module and the plugin in `medusa-config.ts`:
+The plugin runs on the [Feed Module](https://www.npmjs.com/package/@gorgo/medusa-feed). Register the module with the RetailCRM provider, and the plugin itself, in `medusa-config.ts`:
 
 ```ts
 module.exports = defineConfig({
-  modules: [
-    {
-      resolve: "@gorgo/medusa-feed-retailcrm/modules/retailcrm-feed",
-    },
-  ],
   plugins: [
+    {
+      resolve: "@gorgo/medusa-feed",
+      options: {
+        providers: [
+          {
+            resolve: "@gorgo/medusa-feed-retailcrm/providers/feed-retailcrm",
+            id: "default",
+            options: {},
+          },
+        ],
+      },
+    },
     {
       resolve: "@gorgo/medusa-feed-retailcrm",
       options: {},
@@ -101,7 +108,9 @@ module.exports = defineConfig({
 
 The plugin takes no options and needs no environment variables. It writes the feed files through Medusa's File Module, which Medusa registers with the local file provider unless your configuration registers it. In production, register the file provider you use, such as S3.
 
-Then run the migrations with `npx medusa db:migrate`, restart the server and create a feed in Medusa Admin under **Settings → RetailCRM feeds**. Once the feed has a sales channel and a currency, give its link to RetailCRM on the **Catalogue** tab of the store's settings, as [RetailCRM's guide to loading a catalog](https://docs.simla.com/users/administration/stores/add-new-store/catalogue-uploading/) describes.
+Then run the migrations with `npx medusa db:migrate`, restart the server and create a feed in Medusa Admin under **Settings → Feeds**. Choose a sales channel and a currency in the feed's settings, then edit the feed and turn on **Active**, because a new feed is inactive and isn't generated on schedule. After the first generation, give the feed's link to RetailCRM on the **Catalogue** tab of the store's settings, as [RetailCRM's guide to loading a catalog](https://docs.simla.com/users/administration/stores/add-new-store/catalogue-uploading/) describes.
+
+To set the feed up in **Settings → Integrations** instead, follow [Set Up a Feed in the Integration Module](https://github.com/gorgojs/medusa-integrations/blob/HEAD/packages/modules/feed/README.md#set-up-a-feed-in-the-integration-module).
 
 ## Documentation
 

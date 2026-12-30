@@ -57,47 +57,5 @@ export type IcmlOffer = {
   markingProvider?: "chestny_znak" | "giis_dmdk" | "none"
 }
 
-/**
- * The part of a Medusa product the generator reads. Phase 3 fills it from
- * `query.graph`; every field the catalog may lack is optional or nullable.
- */
-export type CatalogOptionValue = {
-  value: string
-  option_id?: string | null
-  option?: { id: string; title: string } | null
-}
-
-export type CatalogVariant = {
-  id: string
-  title?: string | null
-  sku?: string | null
-  barcode?: string | null
-  ean?: string | null
-  upc?: string | null
-  manage_inventory?: boolean | null
-  variant_rank?: number | null
-  weight?: number | null
-  length?: number | null
-  width?: number | null
-  height?: number | null
-  options?: CatalogOptionValue[] | null
-}
-
-export type CatalogProduct = {
-  id: string
-  title: string
-  handle?: string | null
-  status?: string | null
-  thumbnail?: string | null
-  weight?: number | null
-  length?: number | null
-  width?: number | null
-  height?: number | null
-  images?: { url: string; rank?: number | null }[] | null
-  categories?: { id: string }[] | null
-  options?: { id: string; title: string }[] | null
-  variants?: CatalogVariant[] | null
-}
-
 export type WeightUnit = "g" | "kg"
 export type DimensionUnit = "mm" | "cm" | "m"

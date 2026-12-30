@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<yml_catalog date="2026-12-30 09:05:07">
+  <shop>
+    <name>Gorgo &amp; Co</name>
+    <company>Gorgo LLC</company>
+    <categories>
+      <category id="pcat_shirts">Shirts</category>
+      <category id="pcat_tees" parentId="pcat_shirts">T-shirts &amp; tops</category>
+      <category id="pcat_lost">Lost</category>
+    </categories>
+    <offers>
+      <offer id="variant_draft" productId="prod_draft" quantity="1">
+        <productActivity>N</productActivity>
+        <url>https://shop.example.com/products/draft?ref=crm</url>
+        <price>1.00</price>
+        <name>Черновик &lt;1&gt;</name>
+        <productName>Черновик &lt;1&gt;</productName>
+      </offer>
+      <offer id="variant_gift" productId="prod_gift">
+        <url>https://shop.example.com/products/gift%20card?ref=crm</url>
+        <price>500.00</price>
+        <picture>https://cdn.example.com/gift.png</picture>
+        <name>Gift card</name>
+        <xmlId>GIFT</xmlId>
+        <productName>Gift card</productName>
+        <param name="Article" code="article">GIFT</param>
+      </offer>
+      <offer id="variant_tee_s" productId="prod_tee" quantity="7">
+        <url>https://shop.example.com/products/tee?ref=crm</url>
+        <price>1990.50</price>
+        <categoryId>pcat_tees</categoryId>
+        <categoryId>pcat_shirts</categoryId>
+        <picture>https://cdn.example.com/tee.png</picture>
+        <picture>https://cdn.example.com/tee-back.png?a=1&amp;b=2</picture>
+        <name>Tee &quot;Classic&quot; S / Белый</name>
+        <xmlId>TEE-S</xmlId>
+        <productName>Tee &quot;Classic&quot;</productName>
+        <param name="Article" code="article">TEE-S</param>
+        <param name="Size" code="size">S</param>
+        <param name="Цвет" code="color">Белый</param>
+        <dimensions>30/20/2</dimensions>
+        <weight>0.23</weight>
+        <barcode>4006381333931</barcode>
+      </offer>
+      <offer id="variant_tee_m" productId="prod_tee" quantity="0">
+        <url>https://shop.example.com/products/tee?ref=crm</url>
+        <categoryId>pcat_tees</categoryId>
+        <categoryId>pcat_shirts</categoryId>
+        <picture>https://cdn.example.com/tee.png</picture>
+        <picture>https://cdn.example.com/tee-back.png?a=1&amp;b=2</picture>
+        <name>Tee &quot;Classic&quot; M / Белый</name>
+        <xmlId>TEE-M</xmlId>
+        <productName>Tee &quot;Classic&quot;</productName>
+        <param name="Article" code="article">TEE-M</param>
+        <param name="Size" code="size">M</param>
+        <param name="Цвет" code="color">Белый</param>
+        <dimensions>30/20/2</dimensions>
+        <weight>0.25</weight>
+        <barcode>96385074</barcode>
+      </offer>
+    </offers>
+  </shop>
+</yml_catalog>

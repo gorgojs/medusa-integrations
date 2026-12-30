@@ -1,5 +1,5 @@
 import { buildOffers, type BuildOffersContext } from "../offers"
-import type { CatalogProduct, CatalogVariant } from "../types"
+import type { CatalogProduct, CatalogVariant } from "@gorgo/medusa-feed"
 import { mockLogger } from "./helpers"
 
 const context = (overrides: Partial<BuildOffersContext> = {}): BuildOffersContext => ({

@@ -12,7 +12,7 @@
   <a href="https://docs.gorgojs.ru/medusa-integrations/retailcrm-icml-feed">Документация</a> |
   <a href="https://gorgojs.ru/medusa/plugins/gorgo-medusa-feed-retailcrm">Каталог</a>
   <br/>
-  Плагин Medusa, который выгружает каталог канала продаж в файл <a href="https://docs.retailcrm.ru/developers/modules/icml/">ICML</a>, а RetailCRM загружает из него товары.
+  Провайдер модуля фидов, который выгружает каталог канала продаж в файл <a href="https://docs.retailcrm.ru/developers/modules/icml/">ICML</a>, а RetailCRM загружает из него товары.
   <br/>
   <a href="https://github.com/gorgojs/medusa-integrations/blob/HEAD/packages/providers/feed-retailcrm/README.md">Read README in English ↗</a>
 </p>
@@ -51,8 +51,8 @@
 - **Значения, которые принимает RetailCRM:** Плагин обрезает текст до пределов длины RetailCRM и не пишет значения в формате, который RetailCRM отклонит, записывая каждый такой случай в лог.
 - **Большие каталоги:** Плагин читает каталог порциями по 100 товаров и пишет файл потоком в File Module, поэтому никогда не держит в памяти все товары или весь файл.
 - **Генерация по расписанию и вручную:** Плагин заново генерирует каждый фид со своим интервалом, от 10 минут до суток, и по кнопке **Запустить сейчас**.
-- **Хук для предложений:** Хук воркфлоу `setOffers` позволяет проекту изменить предложения перед записью, например добавить производителя или ставку НДС.
-- **Интерфейс в панели администратора:** Создавайте и настраивайте фиды в Medusa Admin в разделе **Настройки → Фиды RetailCRM**.
+- **Хук для предложений:** Хук воркфлоу `setItems` модуля фидов позволяет проекту изменить предложения перед записью, например добавить производителя или ставку НДС.
+- **Интерфейс в Medusa Admin:** Создавайте и настраивайте фиды в разделе **Настройки → Фиды** или храните настройки фида вместе с другими интеграциями в [модуле интеграций](https://docs.gorgojs.ru/medusa-modules/integration).
 
 ## Что такое ICML
 
@@ -74,23 +74,30 @@
 ## Установка
 
 ```bash
-yarn add @gorgo/medusa-feed-retailcrm
+yarn add @gorgo/medusa-feed @gorgo/medusa-feed-retailcrm
 # или
-npm install @gorgo/medusa-feed-retailcrm
+npm install @gorgo/medusa-feed @gorgo/medusa-feed-retailcrm
 ```
 
 ## Подключение
 
-Зарегистрируйте модуль фидов и плагин в `medusa-config.ts`:
+Плагин работает на [модуле фидов](https://www.npmjs.com/package/@gorgo/medusa-feed). Зарегистрируйте в `medusa-config.ts` модуль с провайдером RetailCRM и сам плагин:
 
 ```ts
 module.exports = defineConfig({
-  modules: [
-    {
-      resolve: "@gorgo/medusa-feed-retailcrm/modules/retailcrm-feed",
-    },
-  ],
   plugins: [
+    {
+      resolve: "@gorgo/medusa-feed",
+      options: {
+        providers: [
+          {
+            resolve: "@gorgo/medusa-feed-retailcrm/providers/feed-retailcrm",
+            id: "default",
+            options: {},
+          },
+        ],
+      },
+    },
     {
       resolve: "@gorgo/medusa-feed-retailcrm",
       options: {},
@@ -101,7 +108,9 @@ module.exports = defineConfig({
 
 У плагина нет опций, и переменные окружения ему не нужны. Файлы фидов он записывает через File Module Medusa, который Medusa сама подключает с локальным провайдером файлов, если его нет в конфигурации. В продакшене подключите провайдер файлов, которым вы пользуетесь, например S3.
 
-Затем примените миграции командой `npx medusa db:migrate`, перезапустите сервер и создайте фид в Medusa Admin в разделе **Настройки → Фиды RetailCRM**. Когда у фида будут выбраны канал продаж и валюта, укажите его ссылку в RetailCRM на вкладке **Каталог** в настройках магазина, как описано в статье RetailCRM [Загрузка каталога](https://docs.retailcrm.ru/users/administration/stores/store-settings/catalogue-uploading/).
+Затем примените миграции командой `npx medusa db:migrate`, перезапустите сервер и создайте фид в Medusa Admin в разделе **Настройки → Фиды**. Выберите в настройках фида канал продаж и валюту, затем измените фид и включите переключатель **Активен**, потому что новый фид неактивен и не генерируется по расписанию. После первой генерации укажите ссылку на фид в RetailCRM на вкладке **Каталог** в настройках магазина, как описано в статье RetailCRM [Загрузка каталога](https://docs.retailcrm.ru/users/administration/stores/store-settings/catalogue-uploading/).
+
+Чтобы настраивать фид в разделе **Настройки → Интеграции**, подключите его по [инструкции модуля фидов](https://github.com/gorgojs/medusa-integrations/blob/HEAD/packages/modules/feed/README.md#set-up-a-feed-in-the-integration-module).
 
 ## Документация
 

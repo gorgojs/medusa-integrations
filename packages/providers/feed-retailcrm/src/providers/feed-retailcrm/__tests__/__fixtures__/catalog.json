@@ -1,0 +1,73 @@
+{
+  "categories": [
+    { "id": "pcat_tees", "name": "T-shirts & tops", "parent_category_id": "pcat_shirts" },
+    { "id": "pcat_shirts", "name": "Shirts", "parent_category_id": null },
+    { "id": "pcat_lost", "name": "Lost", "parent_category_id": "pcat_gone" }
+  ],
+  "products": [
+    {
+      "id": "prod_draft",
+      "title": "Черновик <1>",
+      "handle": "draft",
+      "status": "draft",
+      "thumbnail": null,
+      "images": [],
+      "categories": [],
+      "options": [],
+      "variants": [{ "id": "variant_draft", "title": "Default", "sku": null, "manage_inventory": true, "options": [] }]
+    },
+    {
+      "id": "prod_gift",
+      "title": "Gift card",
+      "handle": "gift card",
+      "status": "published",
+      "thumbnail": "https://cdn.example.com/gift.png",
+      "images": [{ "url": "https://cdn.example.com/gift.png", "rank": 0 }, { "url": "/local.png", "rank": 1 }],
+      "categories": [{ "id": "pcat_gone" }],
+      "options": [],
+      "variants": [{ "id": "variant_gift", "title": "Default", "sku": "GIFT", "manage_inventory": false, "options": [] }]
+    },
+    {
+      "id": "prod_tee",
+      "title": "Tee \"Classic\"",
+      "handle": "tee",
+      "status": "published",
+      "thumbnail": "https://cdn.example.com/tee.png",
+      "weight": 250,
+      "length": 30,
+      "width": 20,
+      "height": 2,
+      "images": [{ "url": "https://cdn.example.com/tee-back.png?a=1&b=2", "rank": 0 }],
+      "categories": [{ "id": "pcat_tees" }, { "id": "pcat_shirts" }],
+      "options": [{ "id": "opt_size", "title": "Size" }, { "id": "opt_color", "title": "Цвет" }],
+      "variants": [
+        {
+          "id": "variant_tee_s",
+          "title": "S / Белый",
+          "sku": "TEE-S",
+          "barcode": "4006381333931",
+          "manage_inventory": true,
+          "weight": 230,
+          "options": [
+            { "value": "S", "option": { "id": "opt_size", "title": "Size" } },
+            { "value": "Белый", "option": { "id": "opt_color", "title": "Цвет" } }
+          ]
+        },
+        {
+          "id": "variant_tee_m",
+          "title": "M / Белый",
+          "sku": "TEE-M",
+          "ean": "96385074",
+          "manage_inventory": true,
+          "options": [
+            { "value": "M", "option": { "id": "opt_size", "title": "Size" } },
+            { "value": "Белый", "option": { "id": "opt_color", "title": "Цвет" } }
+          ]
+        }
+      ]
+    },
+    { "id": "prod_empty", "title": "No variants", "handle": "empty", "status": "published", "variants": [] }
+  ],
+  "prices": { "variant_draft": 1, "variant_gift": 500, "variant_tee_s": 1990.5 },
+  "availability": { "variant_draft": 1, "variant_tee_s": 7, "variant_tee_m": -2 }
+}

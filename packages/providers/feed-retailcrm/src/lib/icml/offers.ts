@@ -1,10 +1,9 @@
+import type { CatalogProduct, CatalogVariant } from "@gorgo/medusa-feed"
 import type { Logger } from "@medusajs/framework/types"
 
 import { paramCode, RESERVED_PARAM_CODES } from "./codes"
 import { toCm, toKg } from "./units"
 import type {
-  CatalogProduct,
-  CatalogVariant,
   DimensionUnit,
   IcmlDimensions,
   IcmlOffer,
