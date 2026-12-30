@@ -25,11 +25,13 @@
 
 /**
  * Admin i18n catalogs. modules/integration and modules/event-log ship every language of Medusa
- * Admin, the event log also for its catalog of Medusa's events; the providers ship en and ru only.
+ * Admin, the event log also for its catalog of Medusa's events; modules/feed and the providers
+ * ship en and ru only.
  */
 const LOCALE_DIRS = [
   'packages/modules/event-log/src/admin/i18n/json',
   'packages/modules/event-log/src/lib/bus-events/i18n',
+  'packages/modules/feed/src/admin/i18n/json',
   'packages/modules/integration/src/admin/i18n/json',
   'packages/providers/erp-1c-catalog/src/admin/i18n/json',
   'packages/providers/feed-retailcrm/src/admin/i18n/json',
